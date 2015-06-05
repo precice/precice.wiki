@@ -2,7 +2,7 @@
 
 #### [Contributing to the project](Contribution)
 
-#### [Adapter example](Adapter)
+#### [Adapter example](Adapter Example)
 
 ### Building
 
