@@ -2,6 +2,8 @@
 
 #### [Contributing to the project](Contribution)
 
+#### [Adapter example](Adapter)
+
 ### Building
 
 #### [Building preCICE](Building)
