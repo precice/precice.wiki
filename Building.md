@@ -15,7 +15,11 @@ In build step 6 the environment variables should be adapted if needed. Here is a
 * ```PRECICE_BOOST_ROOT``` should contain the path to the folder containing the folder ```boost``` with all headers.
 * The other variables are include and library search pathes, as well as library names (without the initial lib and the suffix .a or .so)
 
-### Building dependency: Petsc
+### Build time dependency: Eigen ###
+Precice uses Eigen for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
+If it's not installed you can simply download and extract the ```Eigen``` folder into Precice ```src/``` directory.
+
+### Optional dependency: Petsc
 1. Get version 3.5 from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
 2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
 3. Use the make command like the configure script proposes, e.g.
