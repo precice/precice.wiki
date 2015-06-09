@@ -1,18 +1,17 @@
 ### Building preCICE
 
-1. Go to a directory where you want to have the preCICE repository files in a subfolder, e.g., your eclipse workspace.
-2. Clone the project repository, e.g., by tpying ```git clone http://vmbungartz6.informatik.tu-muenchen.de/gatzhamm/precice.git```.
-3. Get Boost (recommended is 1.53.0, you don't need to compile/install it, also compare [Compiler Compatiblity Matrix] (CompilerCompatiblityMatrix)) from www.boost.org.
-4. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
-5. Get SCons from http://www.scons.org/ or install it using your package manager.
-6. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
-7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-8. Again, call ```scons``` with desired options and exported environment variables.
-9. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
+1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
+2. Get Boost (recommended is 1.53.0, you don't need to compile/install it, also compare [Compiler Compatiblity Matrix] (CompilerCompatiblityMatrix)) from www.boost.org.
+3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
+4. Get scons from http://www.scons.org/ or install it using your package manager.
+5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
+6. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
+7. Again, call ```scons``` with desired options and exported environment variables.
+8. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
 
 ### Configuring the environment variables
 
-In build step 8 the environment variables should be adapted if needed. Here is a short guide on that: 
+In build step 6 the environment variables should be adapted if needed. Here is a short guide on that: 
 * ```PRECICE_BOOST_ROOT``` should contain the path to the folder containing the folder ```boost``` with all headers.
 * The other variables are include and library search pathes, as well as library names (without the initial lib and the suffix .a or .so)
 
