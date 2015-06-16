@@ -33,7 +33,7 @@ This page documents the status quo of the parallelization of preCICE.
 * an example for the config (old ```communication``` tag is not supported any longer):
 
 ```xml
-<m2n:mpi distribution-type="point-to-point" from="NASTIN" to="SOLIDZ"  exchange-directory="../"/>
+<m2n:mpi from="NASTIN" to="SOLIDZ" exchange-directory="../"/>
 ```
 
 ### Non-supported Features (Error messages should appear) ###
