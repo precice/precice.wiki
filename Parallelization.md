@@ -6,7 +6,7 @@ This page documents the status quo of the parallelization of preCICE.
 * mapping and post processing are computed on distributed data
 
 ### Changes to the Config ###
-* server tag is substituted by master tag
+* server tag is substituted by master tag in case you want to use the master-based approach.
 * server approach is also still possible
 * example:
 
@@ -51,5 +51,4 @@ This page documents the status quo of the parallelization of preCICE.
 * many features will give binary identical results, including the communication itself
 * computations, however, might differ as dot-products are now based on a different summation order
 * also the receiving of a mesh might lead to the duplication of nodes, which are then accounted twice. Please not, that this is not the case for provided meshes
-
 
