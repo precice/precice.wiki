@@ -24,7 +24,7 @@ This page documents the status quo of the parallelization of preCICE.
 * for the decompositions, two possibilities are implemented:
     * `pre-filter-post-filter`: The master pre-filters every slave mesh with respect to the slave's bounding box, sends the filtered mesh to each slave. Afterwards, each slave post-filters his local mesh (with respect to all defined mappings)
     * `broadcast-filter`: The master broadcasts the complete mesh. Each slave filters the global mesh, then (with respect to a bounding box, first, and the mappings, second).
-    * default is `broadcast-filter`. This option is normally faster for many processors. `pre-filter-post-filter` is preferable for memory problematic meshes and if the master-slave communication is not MPI based.
+    * default is `broadcast-filter`. This option is normally faster for many processors. `pre-filter-post-filter` is preferable for memory problematic meshes and or if the master-slave communication is not MPI based.
 
 ```xml
 <use-mesh name="AcousticSurface_left" from="Ateles_left" decomposition="pre-filter-post-filter"/>
