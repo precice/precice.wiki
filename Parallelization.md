@@ -19,9 +19,16 @@ This page documents the status quo of the parallelization of preCICE.
 ```
 
 ### Gather/Scatter Meshes ###
-* during `initialize()`, received meshes are scattered (`scatterMesh()`) and meshes to sent are gathered (`gatherMesh`). Both happens in `CommunicatedGeometry.specializedCreate()`
+* during `initialize()`, received meshes are decomposed (`Decomposition`) and meshes to sent are gathered (`gatherMesh`). Both happens in `CommunicatedGeometry.specializedCreate()`
 * to store the distribution every `Mesh` (only the master) holds a `std::map<int,std::vector<int> > _vertexDistribution` mapping each rank to all vertexIDs that this rank holds
-* the scattering works in two filtering steps. First, the mesh is filtered at the master individually for each slave, according to a bounding box. Second, each slave filters the remaining bounding box by a preliminary mapping.
+* for the decompositions, two possibilities are implemented:
+** `pre-filter-post-filter`: The master pre-filters every slave mesh with respect to the slave's bounding box, sends the filtered mesh to each slave. Afterwards, each slave post-filters his local mesh (with respect to all defined mappings)
+** `broadcast-filter`: The master broadcasts the complete mesh. Each slave filters the global mesh, then (with respect to a bounding box, first, and the mappings, second).
+** default is `broadcast-filter`. This option is normally faster for many processors. `pre-filter-post-filter` is preferable for memory problematic meshes and if the master-slave communication is not MPI based.
+
+```xml
+<use-mesh name="AcousticSurface_left" from="Ateles_left" decomposition="pre-filter-post-filter"/>
+```
  
 ### Master-Slave Communication ###
 * is handled in `utils/MasterSlaveCommunication.hpp` (static)
