@@ -6,7 +6,7 @@
 4. Get scons from http://www.scons.org/ or install it using your package manager.
 5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
 6. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-7. Again, call ```scons``` with desired options and exported environment variables.
+7. Again, call ```scons``` with desired options and exported environment variables. For building as a shared library use ```scons solib```.
 8. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
 
 ### Configuring the environment variables
