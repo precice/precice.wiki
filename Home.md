@@ -12,7 +12,7 @@
 
 #### [Building and Running on the MAC-Cluster] (mac_cluster)
 
-#### [SuperMUC] (supermuc)
+#### [SuperMUC] (SuperMUC)
 
 ### Features
 
