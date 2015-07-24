@@ -41,7 +41,6 @@ module load gcc/4.8  # This is needed even if you use the icc to switch the icc 
   * `export PRECICE_BOOST_ROOT=~/software/src/boost_1_53_0/`
 * copy precice here (you cannot reach gitlab from supermuc)
 * `cd precice`
-* `python tools/python_scripts/insert_mpi_header.py` 
 * `scons python=off compiler=mpicxx build=release`
 
 ### Petsc
