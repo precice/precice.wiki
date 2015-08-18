@@ -1,8 +1,8 @@
 ## Build
 
---------------------------------------------------------------------------------
+See also the [general build instructions](Building).
 
-* to put in your .bashrc: 
+* To be put in your .bashrc: 
 
 ```
 module load python
