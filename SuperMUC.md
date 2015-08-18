@@ -21,6 +21,15 @@ module load gcc/4.8  # This is needed even if you use the icc to switch the icc 
 * `cd precice`
 * `scons python=off compiler=mpicxx build=release`
 
+### Boost
+You can also use boost version that is available on the the SuperMUC.
+```
+module load boost/1.58_gcc
+export LIBRARY_PATH=$BOOST_LIBDIR
+export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
+```
+and use ```boost_int=True``` when building preCICE.
+
 ### Petsc
 
 * Use the petsc version provided from the LRZ: https://www.lrz.de/services/software/parallel/petsc/
