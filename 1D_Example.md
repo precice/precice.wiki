@@ -5,3 +5,9 @@ This tutorial explains the basic concepts of using PreCICE to couple two functio
 ### Configuration File
 
 With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using PreCICE. The details of this coupling are specified to PreCICE through a Configuration File. [Click here] (Configuration_File) for a detailed explanation of this configuration file.
+
+### Solver APIs
+
+We saw that the configuration file is responsible for defining how the two solvers interact with one another. But for each solver, an Application Programming Interface (API) is needed that defines the way it interacts with the PreCICE environment.
+* [Click here] (Structure Solver API) for a detailed explanation of the Structure Solver API.
+* [Click here] (Fluid Solver API) for the Fluid Solver API explanation.
