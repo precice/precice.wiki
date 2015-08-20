@@ -168,3 +168,39 @@ interface.advance(0.01);
 interface.readBlockScalarData(aID, N+1, vertexIDs, a);
 ```
 
+In the first line of this snippet, the first line ensures that the solver has mapped the dataset `stresses` to the `Structure_Nodes`.
+Then, `interface.advance(0.01);` causes the actual exchange of data between the two solvers. 0.01 is the timestep by which the solvers advance in time.
+Finally, the solver reads the data 'displacements' received from `STRUCTURE`.
+
+***
+
+```cpp
+if (interface.isActionRequired(actionReadIterationCheckpoint())) // i.e. not yet converged
+{
+    interface.fulfilledAction(actionReadIterationCheckpoint());
+}
+else 
+{
+    t++;
+    for (int i = 0; i <= N; i++)
+    {
+        u_n[i] = u[i];
+	p_n[i] = p[i];
+	a_n[i] = a[i];
+    }
+}
+```
+
+Here, first the solver checks if the implicit checks if convergence has been achieved in the implicit iterations. If not, then it reads the checkpoints and resumes iterations. If convergence has occured, the time-counter is incremented, and the old datasets are replaced with the new results.
+
+***
+
+```cpp
+interface.finalize();
+```
+
+Finally, after end of the simulation, `interface.finalize()` is called, which ensures that
+* Communication channels are closed.
+* Meshes and data are deallocated
+
+***
