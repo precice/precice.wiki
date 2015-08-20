@@ -26,7 +26,7 @@ After successful compilation, the fluid_solver program requires as input 4 input
 
 * Name of the configuration file - this must be the same configuration file that was defined previously.
 * The number of mesh elements, which in our example must be equal for both solvers (this is specific to this example only!).
-* The dimensionless step-size (see the [problem definition document] (Case_Description) ).
+* The dimensionless step-size (see the [problem definition document] (Case_Description)).
 * The dimensionless structural stiffness.
 
 This snippet ensures, that the program terminates if the right number of arguments are not provided, else they are read into the respective variables.
