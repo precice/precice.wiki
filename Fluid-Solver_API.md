@@ -30,3 +30,28 @@ After successful compilation, the fluid_solver program requires as input 4 input
 * The dimensionless structural stiffness.
 
 This snippet ensures, that the program terminates if the right number of arguments are not provided, else they are read into the respective variables.
+
+***
+
+```cpp
+std::string solverName = "FLUID";
+SolverInterface interface(solverName, 0, 1);
+interface.configure(configFileName);
+```
+
+It is important to use the same name for the participant solver as the one used in the configuration file. Using this `solverName`, PreCICE creates a `SolverInterface` instance called `interface`. All PreCICE-related tasks are done through this interface. Since here we use only one process, we assign process ID 0 and only 1 solver process as arguments. With this `interface` object, we configure the participant based on the parameters specified in `configFileName`.
+
+Functions used:
+
+```cpp
+SolverInterface (
+    const std::string& solverName,
+    int                solverProcessIndex,
+    int                solverProcessSize);
+
+void configure (
+    const std::string& configurationFileName);
+```
+
+***
+
