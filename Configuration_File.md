@@ -62,3 +62,32 @@ Note that, if required a scalar field can be specified in a similar manner. The 
 ```
 
 These lines specify a surface mesh consisting of vertices and, optionally, edges and triangles (in 2D they are needed in special circumstances, for example when a nearest neighbor mapping is used). The vertices carry data, specified in the `use-data` tag. The geometry of the mesh can either be provided by a participant (see tag `use-mesh`) or by the `geometry` tag.
+* `mesh name`: Specifies a unique name for the mesh
+* `use-data name`: Specifies a previously-defined dataset that is assigned to this mesh.
+
+***
+
+```xml
+<participant name="FLUID"> 
+    <use-mesh name="Fluid_Nodes" provide="yes"/> 
+    <use-mesh name="Structure_Nodes" provide="STRUCTURE"/> 
+
+    <write-data name="Stresses" mesh="Fluid_Nodes"/> 
+    <read-data name="Displacements" mesh="Fluid_Nodes"/> 
+
+    <mapping:nearest-projection direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/> 
+    <mapping:nearest-projection direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
+
+    <export:vtk timestep-interval="10" directory="output/"/> 
+</participant>
+
+<participant name="STRUCTURE"> 
+    <use-mesh name="Structure_Nodes" provide="yes"/> 
+
+    <write-data name="Displacements" mesh="Structure_Nodes"/> 
+    <read-data name="Stresses" mesh="Structure_Nodes"/> 
+
+    <export:vtk timestep-interval="10" directory="output/"/> 
+</participant>
+```
+
