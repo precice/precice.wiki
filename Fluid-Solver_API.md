@@ -97,6 +97,7 @@ These lines declare the actual interface grid of the fluid solver. The function 
 
 ```cpp
 interface.initialize();
+int t = 0;
 ```
 
 An important prerequisite of this step is that `configure()` has been successfully executed. Two important things happen in this one step:
@@ -112,7 +113,7 @@ if (interface.isActionRequired(actionWriteInitialData())) {
 }
 ```
 
-This piece of code checks if the initial data needs to be written for exchange. If yes, it writes that data from the details given as input.
+This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input.
 
 ***
 
@@ -120,6 +121,50 @@ This piece of code checks if the initial data needs to be written for exchange. 
 interface.initializeData();
 ```
 
-In the previous step, the solvers had (if enabled) written the initial data to be exchanged. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that, `initialize()` must have been called successfully for this statement to be executed.
+In the previous step, the solvers had (if enabled) written the initial data. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that, `initialize()` must have been called successfully for this statement to be executed.
 
 ***
+
+```cpp
+if (interface.isReadDataAvailable()) {
+    interface.readBlockScalarData(aID,N+1,vertexIDs,a);
+}
+```
+
+This code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, `displacements` are read from the mesh provided by `STRUCTURE`.
+
+***
+
+```cpp
+while (interface.isCouplingOngoing()){
+}
+```
+
+The main execution occurs in this block, and it is executed until the simulation still needs to run (end of timestep, convergence criterion, etc.).
+
+***
+
+```cpp
+if (interface.isActionRequired(actionWriteIterationCheckpoint())){
+      interface.fulfilledAction(actionWriteIterationCheckpoint());
+}
+```
+
+One instance when checkpoints are needed is in case the coupling scheme is implicit. Checkpoints are written at the beginning of each timestep.
+
+***
+
+```cpp
+fluid_nl( a, a_n, u, u_n, p, p_n, p, t+1, N, kappa, tau, 0.0);
+```
+
+This is the actual solver step where the equations for the fluid region are solved. Note that this call is where the solver is accessed by the API.
+
+***
+
+```cpp
+interface.writeBlockScalarData(pID, N+1, vertexIDs, p);
+interface.advance(0.01);
+interface.readBlockScalarData(aID, N+1, vertexIDs, a);
+```
+
