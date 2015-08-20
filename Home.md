@@ -22,4 +22,4 @@
 
 ### Tutorials
 
-#### [1D Example] (1D_Example)
+#### [1D Example] (1D Example)
