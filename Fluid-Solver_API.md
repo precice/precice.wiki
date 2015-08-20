@@ -43,15 +43,83 @@ It is important to use the same name for the participant solver as the one used 
 
 Functions used:
 
-```cpp
-SolverInterface (
-    const std::string& solverName,
-    int                solverProcessIndex,
-    int                solverProcessSize);
+***
 
-void configure (
-    const std::string& configurationFileName);
+```cpp
+int dimensions = interface.getDimensions();
+double *u, *u_n, *p, *p_n, *a, *a_n, *grid;
+
+u     = new double[N+1];  // Velocity
+u_n   = new double[N+1];
+p     = new double[N+1];  // Stresses
+p_n   = new double[N+1];
+a     = new double[N+1];  // Displacements
+a_n   = new double[N+1];
+grid  = new double[dimensions*(N+1)];
+
+for (int i = 0; i <= N; i++)
+{
+    u[i]   = 1.0 / ( kappa * 1.0 );
+    u_n[i] = 1.0 / ( kappa * 1.0 );
+    a[i]   = 1.0;
+    a_n[i] = 1.0;
+    p[i]   = 0.0;
+    p_n[i] = 0.0;
+    
+    for (int dim = 0; dim < dimensions; dim++)
+        grid[i*dimensions + dim]= i*(1-dim);
+}
 ```
+
+This section of the API declares and initializes all variables used in the fluid solver and their temporary buffers, namely `u` (velocity), `p` (stresses) and `a` (displacements). Here, we also create the `grid`, which has to be at least 2-dimensional by definition for PreCICE. Thus, for the 1D case, the grid is forced to be 1D with the expression `i*(1-dim)` in the dimension loop.
 
 ***
 
+```cpp
+int meshID = interface.getMeshID("Fluid_Nodes");
+int aID = interface.getDataID("Displacements", meshID);
+int pID = interface.getDataID("Stresses", meshID);
+```
+
+These lines are internal processes for PreCICE, which basically ask the `interface` object to provide IDs to the mesh and the data on it.
+
+***
+
+```cpp
+int *vertexIDs;
+vertexIDs = new int[(N+1)];
+interface.setMeshVertices(meshID, N+1, grid, vertexIDs);
+```
+
+These lines declare the actual interface grid of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`.
+
+***
+
+```cpp
+interface.initialize();
+```
+
+An important prerequisite of this step is that `configure()` has been successfully executed. Two important things happen in this one step:
+* Communication to the coupling partner is established.
+* The mesh `Structure_Nodes` is received from the partner.
+
+***
+
+```cpp
+if (interface.isActionRequired(actionWriteInitialData())) {
+    interface.writeBlockScalarData(pID,N+1,vertexIDs,p);
+    interface.fulfilledAction(actionWriteInitialData());
+}
+```
+
+This piece of code checks if the initial data needs to be written for exchange. If yes, it writes that data from the details given as input.
+
+***
+
+```cpp
+interface.initializeData();
+```
+
+In the previous step, the solvers had (if enabled) written the initial data to be exchanged. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that, `initialize()` must have been called successfully for this statement to be executed.
+
+***
