@@ -9,5 +9,6 @@ With the problem statement defined, the next task is to pick solvers for the sol
 ### Solver APIs
 
 We saw that the configuration file is responsible for defining how the two solvers interact with one another. But for each solver, an Application Programming Interface (API) is needed that defines the way it interacts with the PreCICE environment.
-* [Click here] (Structure Solver_API) for a detailed explanation of the Structure Solver API.
+
 * [Click here] (Fluid Solver_API) for the Fluid Solver API explanation.
+* The Structure Solver API is very similar to the other, the main difference being in the solver.
