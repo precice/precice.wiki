@@ -49,3 +49,16 @@ Note that, if required a scalar field can be specified in a similar manner. The 
 
 ***
 
+```xml
+<mesh name="Fluid_Nodes"> 
+    <use-data name="Displacements"/> 
+    <use-data name="Stresses"/> 
+    </mesh> 
+
+    <mesh name="Structure_Nodes"> 
+    <use-data name="Displacements"/>   
+    <use-data name="Stresses"/> 
+</mesh>
+```
+
+These lines specify a surface mesh consisting of vertices and, optionally, edges and triangles (in 2D they are needed in special circumstances, for example when a nearest neighbor mapping is used). The vertices carry data, specified in the `use-data` tag. The geometry of the mesh can either be provided by a participant (see tag `use-mesh`) or by the `geometry` tag.
