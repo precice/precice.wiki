@@ -1,6 +1,6 @@
 ### Introduction
 
-This tutorial explains the basic concepts of using PreCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here] (Case Description) for a detailed description of the case.
+This tutorial explains the basic concepts of using PreCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here] (Case_Description) for a detailed description of the case.
 
 ### Configuration File
 
