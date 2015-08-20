@@ -6,7 +6,7 @@
 * public repository on [github](https://github.com/davidsblom/FOAM-FSI)
 
 ## Fluent and Comsol
-* adapters and instructions included in preCICE repository
+* adapters and instructions included in preCICE repository in ```tools/adapters```
 
 ## Fixed-Grid Griebel-Solver
 * private repository on [gitlab](http://vmbungartz6.informatik.tu-muenchen.de/mikerov/fsi-simulation)
