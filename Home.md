@@ -3,7 +3,7 @@
 #### [Contributing to the project](Contribution)
 
 #### [Adapter example](Adapter Example)
-#### [Projects using preCICE](Prjects using preCICE)
+#### [Projects using preCICE](Projects using preCICE)
 
 ### Building
 
