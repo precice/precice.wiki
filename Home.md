@@ -1,7 +1,7 @@
 ### General
 
 #### [Contributing to the project](Contribution)
-#### [Coding Guidelines](CodingGuidelines)
+#### [Coding Guidelines](Coding Guidelines)
 
 #### [Adapter example](Adapter Example)
 #### [Projects using preCICE](Projects using preCICE)
