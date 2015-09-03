@@ -181,7 +181,7 @@ Then, `interface.advance(0.01);` causes three steps:
 * Exchange of data between the two solvers
 * Mapping of exchanged data
 
-dt is the timestep by which the solvers advance in time. Finally, the solver reads the data 'displacements'.
+dt is the timestep by which the solvers advance in time. Finally, the solver reads the data `displacements`.
 
 ***
 
