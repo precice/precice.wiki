@@ -16,3 +16,15 @@
                                          ))))
 (setq c-default-style "my-cc-style")
 ```
+
+### Code Documentation
+We use [Doxygen](https://www.stack.nl/~dimitri/doxygen/manual/index.html) for documentation, which allows various ways of code documentation, e.g.
+```
+/// A brief doc string, just one line
+/** Some more elaborate description
+* @param[in] i Parameter going into the function
+* @param[out] o Parameter coming from the function
+* @param x One more parameter
+*/
+void foo(int i, double o, bool x);
+```
