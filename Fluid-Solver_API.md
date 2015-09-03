@@ -41,7 +41,6 @@ interface.configure(configFileName);
 
 It is important to use the same name for the participant solver as the one used in the configuration file. Using this `solverName`, PreCICE creates a `SolverInterface` instance called `interface`. All PreCICE-related tasks are done through this interface. Since here we use only one process, we assign process ID 0 and only 1 solver process as arguments. With this `interface` object, we configure the participant based on the parameters specified in `configFileName`.
 
-Functions used:
 
 ***
 
@@ -81,7 +80,7 @@ int aID = interface.getDataID("Displacements", meshID);
 int pID = interface.getDataID("Stresses", meshID);
 ```
 
-These lines are internal processes for PreCICE, which basically ask the `interface` object to provide IDs to the mesh and the data on it.
+These lines basically ask the `interface` object to provide IDs to the mesh and the data on it.
 
 ***
 
@@ -91,7 +90,7 @@ vertexIDs = new int[(N+1)];
 interface.setMeshVertices(meshID, N+1, grid, vertexIDs);
 ```
 
-These lines declare the actual interface grid of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`.
+These lines declare the actual wet surface of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `N+1` (the number of elements), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, which basically represents the wet-surface between the solid and fluid domains. In this API, `vertexIDs` belongs to `FLUID`.
 
 ***
 
@@ -113,7 +112,13 @@ if (interface.isActionRequired(actionWriteInitialData())) {
 }
 ```
 
-This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input.
+PreCICE uses actions to check if a particular task needs to be done at that moment. It consists of the following steps: 
+* Provide a string that describes the action to be checked - in this case it is `actionWriteInitialData()` i.e., the action of writing initial data
+* This string is sent as argument to the funtion `isActionRequired(..)`. This function returns `true` if the action needs to be performed.
+* If `true`, we perform the necessary task(s) - here, the `stresses` data is written to `vertexIDs`.
+* PreCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
+
+This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pID` (ID of the data to be written), `N+1` (the number of elements), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `p` (the data source).
 
 ***
 
@@ -122,6 +127,7 @@ interface.initializeData();
 ```
 
 In the previous step, the solvers had (if enabled) written the initial data. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that, `initialize()` must have been called successfully for this statement to be executed.
+Note, that although this function is optional, there is no harm in calling it even if it is not required - PreCICE recognizes that there is no initialization required (from the XML configuration file).
 
 ***
 
@@ -131,7 +137,7 @@ if (interface.isReadDataAvailable()) {
 }
 ```
 
-This code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, `displacements` are read from the mesh provided by `STRUCTURE`.
+This action code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, `displacements` are read.
 
 ***
 
@@ -140,7 +146,7 @@ while (interface.isCouplingOngoing()){
 }
 ```
 
-The main execution occurs in this block, and it is executed until the simulation still needs to run (end of timestep, convergence criterion, etc.).
+The main execution occurs in this block, and it is executed until the simulation still needs to run (end of timestep etc.). This statement allows the simulation to be steered through PreCICE (apart from, of course, through the participating solvers themselves).
 
 ***
 
@@ -150,7 +156,7 @@ if (interface.isActionRequired(actionWriteIterationCheckpoint())){
 }
 ```
 
-One instance when checkpoints are needed is in case the coupling scheme is implicit. Checkpoints are written at the beginning of each timestep.
+In case, the user wishes to write the current state of data, checkpoints can be written. One instance when checkpoints are needed is in case the mesh changes between time-steps.
 
 ***
 
@@ -158,19 +164,24 @@ One instance when checkpoints are needed is in case the coupling scheme is impli
 fluid_nl( a, a_n, u, u_n, p, p_n, p, t+1, N, kappa, tau, 0.0);
 ```
 
-This is the actual solver step where the equations for the fluid region are solved. Note that this call is where the solver is accessed by the API.
+This is the actual solver step where the equations for the fluid region are solved.
 
 ***
 
 ```cpp
 interface.writeBlockScalarData(pID, N+1, vertexIDs, p);
-interface.advance(0.01);
+int dt = 0.01
+interface.advance(dt);
 interface.readBlockScalarData(aID, N+1, vertexIDs, a);
 ```
 
-In the first line of this snippet, the first line ensures that the solver has mapped the dataset `stresses` to the `Structure_Nodes`.
-Then, `interface.advance(0.01);` causes the actual exchange of data between the two solvers. 0.01 is the timestep by which the solvers advance in time.
-Finally, the solver reads the data 'displacements' received from `STRUCTURE`.
+The first line ensures that the solver copied the dataset `stresses` to the 'vertexIDs`.
+Then, `interface.advance(0.01);` causes three steps:
+* Mapping of written data
+* Exchange of data between the two solvers
+* Mapping of exchanged data
+
+dt is the timestep by which the solvers advance in time. Finally, the solver reads the data 'displacements'.
 
 ***
 
@@ -191,7 +202,7 @@ else
 }
 ```
 
-Here, first the solver checks if the implicit checks if convergence has been achieved in the implicit iterations. If not, then it reads the checkpoints and resumes iterations. If convergence has occured, the time-counter is incremented, and the old datasets are replaced with the new results.
+Here, first the solver checks if convergence has been achieved in the implicit iterations. If not, then it reads the checkpoints and resumes iterations. If convergence has occured, the time-counter is incremented, and the old datasets are replaced with the new results. Please note, that an explicit convergence check is not required here because reading of the checkpoint is itself a check of convergence.
 
 ***
 
