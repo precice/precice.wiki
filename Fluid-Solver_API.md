@@ -175,7 +175,7 @@ interface.advance(dt);
 interface.readBlockScalarData(aID, N+1, vertexIDs, a);
 ```
 
-The first line ensures that the solver copied the dataset `stresses` to the 'vertexIDs`.
+The first line ensures that the solver copied the dataset `stresses` to the `vertexIDs`.
 Then, `interface.advance(0.01);` causes three steps:
 * Mapping of written data
 * Exchange of data between the two solvers
