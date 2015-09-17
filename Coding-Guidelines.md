@@ -28,3 +28,8 @@ We use [Doxygen](https://www.stack.nl/~dimitri/doxygen/manual/index.html) for do
 */
 void foo(int i, double o, bool x);
 ```
+
+### Static Code Analysis
+Running a tool like [Cppcheck](http://cppcheck.sourceforge.net/) is quick, easy and can detect some errors and bad programming practice. Simply run ```cppcheck --enable=all .``` inside ```precice/src``` or inside the directory you're working.
+
+Also pay attention to compiler generated warnings and try to fix them.
