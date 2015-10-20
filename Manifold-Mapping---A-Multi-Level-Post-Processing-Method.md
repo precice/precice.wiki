@@ -36,9 +36,13 @@ Two solvers to be coupled with preCICE using the manifold mapping post processin
 * the manifold mapping scheme of repeated coarse model optimization interlaced with re-computation of the coarse model design specification until convergence of the overall coupling is achieved.
 
 ***
+***
+
+
 
 ## Technical Aspects - Solver Adapters and Configuration of preCICE ##
 The following technical aspects on how to write the solver adapters and the way preCICE should be configured to apply the manifold mapping post processing are given for the tutorial scenario, the one-dimensional elastic tube. 
+
 ### 1. preCICE Configuration ###
 
 In addition to the fine model coupling data vectors, we have to add coupling data vectors for the coarse model, i. e., data vectors that store the input and output for the coarse model evaluations. Please note that the length of the coarse model data vectors is exactly the same as for the fine model data vectors, as the all computations within the manifold mapping are done with respect to the fine resolution. The solver itself is responsible for the mapping between the fine and coarse data structures it reads and writes to preCICE.
@@ -143,6 +147,9 @@ The coarse model optimization technique is defined like a post processing method
 
 ***
 
+
+
+
 ### 2. Modifying the preCICE Solver Adapters ###
 
 The preCICE API has been enriched by two additional interface functions, i. e., `hasToEvaluateSurrogateModel()` and `hasToEvaluateFineModel()`, which tell the respective solver whether it has to evaluate a time step for the original problem or for the reduced order model. The interface function `hasToEvaluateSurrogateModel()` returns true if and only if the coarse model optimization is active and a manifold mapping post processing is used. Hence, the same solver adapter can be used for multi-level based post processing approaches as well as for single level approaches like the known quasi-Newton solvers. 
@@ -197,5 +204,6 @@ if(interface.hasToEvaluateFineModel())
  ***
 
 ### A few Remarks ###
-* For the first participant (which is the case for the code snippets above), the coarse model response has to be written to preCICE to both data structures, the coarse coupling data vectors and the fine coupling data vectors. Otherwise, it would be not possible for the second participant to evaluate the fine model response `S2_f(x_k)` based on the result of the coarse model optimization loop `x_k+1` (as the input from the first participant would always be zero or uninitialized). Note: `f(x_k) = S2_f( S1_f(x_k) ) - x_k`.
+* For the first participant (which is the case for the code snippets above), the coarse model response has to be written to preCICE to both data structures, the coarse coupling data vectors and the fine coupling data vectors. Otherwise, it would be not possible for the second participant to evaluate the fine model response `S2_f(x_k)` based on the result of the coarse model optimization loop `x_k+1` (as the input from the first participant would always be zero or uninitialized). 
+Note: `f(x_k) = S2_f( S1_f(x_k) ) - x_k`.
 * If one or both of the solvers need coupling data from previous time steps or other secondary data that is modified during the coupling iteration for their evaluation routine, a synchronization of this data has to be done manually. Especially because the fine model is evaluated comparatively seldom, the user has to guarantee, that the secondary data needed by the solver such as velocity or pressure values from previous time steps are mapped and copied from the internal data structures that are associated with the coarse model evaluation.
