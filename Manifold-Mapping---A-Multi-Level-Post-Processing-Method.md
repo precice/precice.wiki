@@ -20,10 +20,14 @@ The algorithm includes/requires the following main steps:
 ### Limitations and Restrictions ###
 The current implementation is restricted to exactly two participants, i.e., both participants have to provide the functionality to evaluate the original problem and to evaluate a surrogate or reduced order model of the original problem. This however limits the parallel scalability of the approach, as the surrogate model evaluation of the participant does not scale well on a high number of processors (assumed to be cheap).
 
+***
+
 ### Requirements for the Single-Physics Solvers ###
 Two solvers to be coupled with preCICE using the manifold mapping post processing method must meet the following requirements:
 * provide a interface to evaluate one time step for the original problem `f(x)` as well as one time step for the surrogate or reduced order model problem `c(x)`.
 * provide data mapping functionality `p` and `p^-1` to map between the coarse and fine representations of coupling variables.
+
+***
 
 ### Features included in preCICE ###
 * data mapping between the fine representations of coupling data of both participants
@@ -36,7 +40,7 @@ Two solvers to be coupled with preCICE using the manifold mapping post processin
 ## Technical Aspects - Solver Adapters and Configuration of preCICE ##
 The following technical aspects on how to write the solver adapters and the way preCICE should be configured to apply the manifold mapping post processing are given for the tutorial scenario, the one-dimensional elastic tube. 
 
-# preCICE Configuration #
+### preCICE Configuration ###
 
 In addition to the fine model coupling data vectors, we have to add coupling data vectors for the coarse model, i. e., data vectors that store the input and output for the coarse model evaluations. Please note that the length of the coarse model data vectors is exactly the same as for the fine model data vectors, as the all computations within the manifold mapping are done with respect to the fine resolution. The solver itself is responsible for the mapping between the fine and coarse data structures it reads and writes to preCICE.
 
@@ -114,3 +118,30 @@ Here, it is absolutely crucial for the manifold mapping algorithm to converge th
 For the configuration of the manifold mapping post processing, the namespace `post-processing:MM` is introduced, offering some distinctions compared to the configuration options for the quasi-Newton solvers:
 * there is no initial relaxation needed for manifold mapping, therefore this tag does not exist
 * there is a additional tag `<estimate-jacobian />` that switches between the explicit representation and estimation of the manifold mapping Jacobian matrix and the pure matrix-vector product based approach. In particular, the former allows for an implicit re-use of information from previous time steps, similar to the IQN-IMVJ multi-vector method.
+
+The coarse model optimization technique is defined like a post processing method. This recursive configuration allows for a true multi-level approach. Please note, that the data for the manifold mapping is exactly the fine coupling data vectors, while for the coarse model optimization the coarse data vectors are used.
+
+```xml
+<post-processing:MM> 
+  <!-- PostProcessing always done on the second solver -->
+  <data name="Displacements" mesh="Structure_Nodes" scaling="1.0">
+  <data name="Stresses" mesh="Structure_Nodes" scaling="1e7">
+  <estimate-jacobian value="false"/> 
+  <max-used-iterations value="50"/>
+  <timesteps-reused value="0"/>
+   
+  <!-- coarse model optimization method -->         
+  <post-processing:IQN-ILS>           
+  <data mesh="Structure_Nodes" name="Coarse_Displacements" />
+  <data mesh="Structure_Nodes" name="Coarse_Stresses" scaling="1e7" />
+  <initial-relaxation value="0.001" enforce="false" />
+  <max-used-iterations value="50" />
+  <timesteps-reused value="0" />
+  <filter name="QR1-filter" singularity-limit="1e-13 "/>
+  </post-processing:IQN-ILS>
+</post-processing:MM>
+```
+
+***
+
+### Configuring the preCICE Solver Adapters ###
