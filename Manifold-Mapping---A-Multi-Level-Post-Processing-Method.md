@@ -39,8 +39,7 @@ Two solvers to be coupled with preCICE using the manifold mapping post processin
 
 ## Technical Aspects - Solver Adapters and Configuration of preCICE ##
 The following technical aspects on how to write the solver adapters and the way preCICE should be configured to apply the manifold mapping post processing are given for the tutorial scenario, the one-dimensional elastic tube. 
-
-### preCICE Configuration ###
+### 1. preCICE Configuration ###
 
 In addition to the fine model coupling data vectors, we have to add coupling data vectors for the coarse model, i. e., data vectors that store the input and output for the coarse model evaluations. Please note that the length of the coarse model data vectors is exactly the same as for the fine model data vectors, as the all computations within the manifold mapping are done with respect to the fine resolution. The solver itself is responsible for the mapping between the fine and coarse data structures it reads and writes to preCICE.
 
@@ -144,4 +143,54 @@ The coarse model optimization technique is defined like a post processing method
 
 ***
 
-### Configuring the preCICE Solver Adapters ###
+### 2. Modifying the preCICE Solver Adapters ###
+
+The preCICE API has been enriched by two additional interface functions, i. e., `hasToEvaluateSurrogateModel()` and `hasToEvaluateFineModel()`, which tell the respective solver whether it has to evaluate a time step for the original problem or for the reduced order model. The interface function `hasToEvaluateSurrogateModel()` returns true if and only if the coarse model optimization is active and a manifold mapping post processing is used. Hence, the same solver adapter can be used for multi-level based post processing approaches as well as for single level approaches like the known quasi-Newton solvers. 
+
+In general, the responses for the above functions have to be checked previous to the writing and reading process from the solver adapter to preCICE and vice versa and also previous to the model evaluation, i. e., 
+```cpp
+// read coupling data from preCICE.
+// read coarse cplData from preCICE, but on fine mesh
+if (interface.hasToEvaluateSurrogateModel()){
+  interface.readBlockScalarData(coarseReadData_ID, N_fine, vertexIDs, coarseCplDataOnFineMesh);
+}
+// read fine cplData from preCICE on fine mesh
+if(interface.hasToEvaluateFineModel()){
+  interface.readBlockScalarData(fineReadData_ID, N_fine, vertexIDs, fineCplData);
+}
+```
+and
+```cpp
+// evaluation of one time step for the surrogate model. 
+// includes the mapping of coupling data from fine resolution to coarse resolution and vice versa
+if(interface.hasToEvaluateSurrogateModel())
+{
+  // map down:  fine --> coarse 
+  downMapping.map(N_fine, N_coarse, coarseCplDataOnFineMesh, cplDataOnCoarseMesh);
+
+  // surrogate model evaluation 
+  solver.evaluate(t, tau, cplDataOnCoarseMesh)
+
+  // map up:  coarse --> fine 
+  upMapping.map(N_coarse, N_fine, cplDataOnCoarseMesh, coarseCplDataOnFineMesh);
+
+  // write coarse model response to precice
+  interface.writeBlockScalarData(coarseWriteData_ID, N_fine, vertexIDs, coarseCplDataOnFineMesh);
+
+  // Write also coarse model response on fine mesh to preCICE.
+  // This is necessary, as the pressure values for the current iterate need
+  // to be propagated to the second solver.
+  interface.writeBlockScalarData(fineWriteData_ID, N_fine, vertexIDs, coarseCplDataOnFineMesh);
+}
+
+// fine model evaluation 
+if(interface.hasToEvaluateFineModel())
+{
+     
+      // fine model evaluation
+      solver.evaluate(t, tau, fineCplData)
+
+      // write fine model response
+      interface.writeBlockScalarData(fineWriteData_ID, N_fine, vertexIDs, fineCplData);
+    }
+```
