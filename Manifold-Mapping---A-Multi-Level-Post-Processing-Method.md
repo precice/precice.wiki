@@ -1,5 +1,3 @@
-# Manifold Mapping - A Multi-Level Post Processing Method #
-
 ### Algorithmic Level, Concept ###
 The manifold mapping method is a stabilizing and accelerating post processing method of the applied coupling scheme, based on a multi-level approach. It follows the general defect correction idea/concept. With a two level approach, it basically consists of two major steps that are repeated until convergence is achieved: First, solving a optimization problem with respect to a certain design specification `q_k` on a surrogate or reduced order model `c(x)` of the original problem which is assumed to be cheap.
 
@@ -17,6 +15,8 @@ The algorithm includes/requires the following main steps:
 * singular value decomposition of matrices that store input/output modes of the surrogate and fine model evaluations to compute an estimate of the manifold mapping matrix.
 * computation of the surrogate model design specification in each coupling iteration includes several matrix-vector multiplications and SVD decomposition.
 
+***
+
 ### Limitations and Restrictions ###
 The current implementation is restricted to exactly two participants, i.e., both participants have to provide the functionality to evaluate the original problem and to evaluate a surrogate or reduced order model of the original problem. This however limits the parallel scalability of the approach, as the surrogate model evaluation of the participant does not scale well on a high number of processors (assumed to be cheap).
 
@@ -31,4 +31,64 @@ Two solvers to be coupled with preCICE using the manifold mapping post processin
 * coarse model optimization methods, i.e., quasi-Newton solvers like the IQN-ILS and IQN-IMVJ.
 * the manifold mapping scheme of repeated coarse model optimization interlaced with re-computation of the coarse model design specification until convergence of the overall coupling is achieved.
 
+***
+
 ## Technical Aspects - Solver Adapters and Configuration of preCICE ##
+The following technical aspects on how to write the solver adapters and the way preCICE should be configured to apply the manifold mapping post processing are given for the tutorial scenario, the one-dimensional elastic tube. 
+
+# preCICE Configuration #
+
+In addition to the fine model coupling data vectors, we have to add coupling data vectors for the coarse model, i. e., data vectors that store the input and output for the coarse model evaluations. Please note that the length of the coarse model data vectors is exactly the same as for the fine model data vectors, as the all computations within the manifold mapping are done with respect to the fine resolution. The solver itself is responsible for the mapping between the fine and coarse data structures it reads and writes to preCICE.
+
+```xml
+ <!-- Data fields that are exchanged between the solvers -->
+ <!-- fine model coupling data -->
+ <data:vector name="Stresses"/>
+ <data:vector name="Displacements"/>
+
+ <!-- coarse model coupling data -->
+ <data:vector name="Coarse_Stresses"/>
+ <data:vector name="Coarse_Displacements"/>
+```
+This is visible from the definition of the meshes, where we add the coarse model coupling data vectors to the fine model meshes of the participants.
+
+```xml
+<!-- A common mesh that uses these data fields -->
+<!-- fine model meshes -->
+<mesh name="Fluid_Nodes">
+  <use-data name="Displacements"/>
+  <use-data name="Stresses"/>
+  <use-data name="Coarse_Displacements"/>
+  <use-data name ="Coarse_Stresses"/>
+</mesh>
+
+<mesh name="Structure_Nodes">
+  <use-data name="Displacements"/>   
+  <use-data name="Stresses"/>
+  <use-data name="Coarse_Displacements"/>
+  <use-data name ="Coarse_Stresses"/>
+</mesh>
+```
+For both participants we have to add the read and write data also for the coarse data vectors, i. e., 
+```xml
+<participant name="FLUID_1D">
+  <!-- fine model -->
+  <!-- Makes the named mesh available to the participant. Mesh is provided by the solver directly. -->
+  <use-mesh name="Fluid_Nodes" provide="yes"/>
+  <use-mesh name="Structure_Nodes" from="STRUCTURE_1D"/>
+  <!-- Define input/output of the solver.  -->
+   <write-data name="Stresses" mesh="Fluid_Nodes"/>
+   <read-data  name="Displacements" mesh="Fluid_Nodes"/>
+      
+   <mapping:nearest-projection direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/>
+   <mapping:nearest-projection direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/>
+
+   <!-- NEW -->   
+   <write-data name="Coarse_Stresses" mesh="Fluid_Nodes"/>
+   <read-data  name="Coarse_Displacements" mesh="Fluid_Nodes"/>
+</participant>
+```
+and likewise for the second participant.
+
+***
+
