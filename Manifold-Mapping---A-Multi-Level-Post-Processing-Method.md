@@ -92,3 +92,25 @@ and likewise for the second participant.
 
 ***
 
+For the coupling scheme configuration there are a couple of new features. First of all, the manifold mapping algorithm can still be used with both the serial and the parallel coupling scheme. To communicate the coarse coupling data vectors between preCICE and the participants, we need to add the corresponding `exchange` tags in the coupling scheme config. Also, the convergence measure for the coarse model optimization method needs to be specified.
+```xml
+<coupling-scheme:parallel-implicit>
+  ...
+  <!-- fine model exchange data and associated convergence measures -->
+  <exchange data="Displacements" mesh="Structure_Nodes" from="STRUCTURE_1D" to="FLUID_1D"  initialize="true"/>
+  <exchange data="Stresses"      mesh="Structure_Nodes" from="FLUID_1D" to="STRUCTURE_1D" />
+  <relative-convergence-measure  limit="1e-4" data="Stresses"        mesh="Structure_Nodes" level="0" /> 
+  <relative-convergence-measure  limit="1e-4" data="Displacements"   mesh="Structure_Nodes" level="0" />
+
+  <!-- coarse model exchange data and associated convergence measures -->
+  <exchange data="Coarse_Displacements" mesh="Structure_Nodes" from="STRUCTURE_1D" to="FLUID_1D"  initialize="true"/>
+  <exchange data="Coarse_Stresses"      mesh="Structure_Nodes" from="FLUID_1D" to="STRUCTURE_1D"/>  
+  <!-- convergence criterion for coarse coupling data needs to be more restrictive -->
+  <relative-convergence-measure  limit="1e-5" data="Coarse_Stresses"        mesh="Structure_Nodes"  level="1" />  
+  <relative-convergence-measure  limit="1e-5" data="Coarse_Displacements"   mesh="Structure_Nodes"  level="1" />
+```
+Here, it is absolutely crucial for the manifold mapping algorithm to converge that the convergence measure for the coarse model optimization is stricter than the convergence measure for the overall coupling iteration.
+
+For the configuration of the manifold mapping post processing, the namespace `post-processing:MM` is introduced, offering some distinctions compared to the configuration options for the quasi-Newton solvers:
+* there is no initial relaxation needed for manifold mapping, therefore this tag does not exist
+* there is a additional tag `<estimate-jacobian />` that switches between the explicit representation and estimation of the manifold mapping Jacobian matrix and the pure matrix-vector product based approach. In particular, the former allows for an implicit re-use of information from previous time steps, similar to the IQN-IMVJ multi-vector method.
