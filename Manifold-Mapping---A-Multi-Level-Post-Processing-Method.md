@@ -186,11 +186,16 @@ if(interface.hasToEvaluateSurrogateModel())
 // fine model evaluation 
 if(interface.hasToEvaluateFineModel())
 {
-     
-      // fine model evaluation
-      solver.evaluate(t, tau, fineCplData)
+  // fine model evaluation
+  solver.evaluate(t, tau, fineCplData)
 
-      // write fine model response
-      interface.writeBlockScalarData(fineWriteData_ID, N_fine, vertexIDs, fineCplData);
-    }
+  // write fine model response
+  interface.writeBlockScalarData(fineWriteData_ID, N_fine, vertexIDs, fineCplData);
+}
 ```
+
+ ***
+
+### A few Remarks ###
+* For the first participant (which is the case for the code snippets above), the coarse model response has to be written to preCICE to both data structures, the coarse coupling data vectors and the fine coupling data vectors. Otherwise, it would be not possible for the second participant to evaluate the fine model response `S2_f(x_k)` based on the result of the coarse model optimization loop `x_k+1` (as the input from the first participant would always be zero or uninitialized). Note: `f(x_k) = S2_f( S1_f(x_k) ) - x_k`.
+* If one or both of the solvers need coupling data from previous time steps or other secondary data that is modified during the coupling iteration for their evaluation routine, a synchronization of this data has to be done manually. Especially because the fine model is evaluated comparatively seldom, the user has to guarantee, that the secondary data needed by the solver such as velocity or pressure values from previous time steps are mapped and copied from the internal data structures that are associated with the coarse model evaluation.
