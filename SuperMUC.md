@@ -37,6 +37,15 @@ and use ```boost_int=True``` when building preCICE.
 * ```module load valgrind``` is required by petsc on supermuc. Add it to the include dir: ```export CPATH=$VALGRIND_BASE/include:$CPATH```.
 * Compile as usual.
 
+### Python
+ * ```module load python```
+ * To be put in your .bashrc: 
+```
+export PRECICE_PYTHON_LIB_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib
+export PRECICE_PYTHON_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/include/python2.7
+export PRECICE_NUMPY_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib/python2.7/site-packages/numpy/core/include
+```
+
 ## Standard Session
 
 --------------------------------------------------------------------------------
