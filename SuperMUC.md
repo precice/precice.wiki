@@ -45,6 +45,10 @@ export PRECICE_PYTHON_LIB_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib
 export PRECICE_PYTHON_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/include/python2.7
 export PRECICE_NUMPY_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib/python2.7/site-packages/numpy/core/include
 ```
+* ... and I added the following in my job script. This is really hacky. If somebody comes up with a better solution let us know! (You cannot add this in your bash, since it conflicts with the module system) 
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lrz/sys/tools/python/2.7_anaconda_nompi/lib64
+```
 
 ## Standard Session
 
