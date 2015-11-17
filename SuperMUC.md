@@ -21,7 +21,7 @@ module load gcc/4.8  # This is needed even if you use the icc to switch the icc 
 * `cd precice`
 * `scons python=off compiler=mpicxx build=release`
 
-When running a test case with a large number of cores on the $WORK disk, the following line should be added to the SConstruct file:
+When running a test case with a large number of cores on the $WORK disk, the following line should be added to the SConstruct file around line 119:
 ``` python
 env.Append(CPPDEFINES = ['SuperMUC_WORK'])
 ```
