@@ -4,7 +4,7 @@ This tutorial explains the basic concepts of using PreCICE to couple two functio
 
 ### Configuration File
 
-With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using PreCICE. The details of this coupling are specified to PreCICE through a Configuration File. [Click here] (Configuration_File) for a detailed explanation of this configuration file.
+With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using PreCICE. The details of this coupling are specified to PreCICE through a Configuration File. [Click here] (Configuration_File_Serial) for a detailed explanation of this configuration file.
 
 ### Solver APIs
 
