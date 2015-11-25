@@ -14,7 +14,7 @@ for the serial version, and
 
 for the parallel version. You may need to define `PRECICE_ROOT` to point to the root directory of PreCICE on your system. This can be done by typing
 
-`export PRECICE_ROOT=\path\to\PreCICE`
+`export PRECICE_ROOT="\path\to\PreCICE"`
 
 If you installed PreCICE without PETSc support, build with:
 
