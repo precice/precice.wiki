@@ -53,5 +53,5 @@ For the parallel version, the configuration file needs some changes. [Click here
 
 The solver APIs for the two solvers need to be defined in a certain way for them to function correctly.
 
-* [Click here] (Fluid Solver (Serial) API) for the Fluid Solver API explanation.
+* [Click here] (Fluid Solver (Parallel) API) for the Fluid Solver API explanation for a parallel solver.
 * The Structure Solver API is very similar to the other, the main difference being in the solver.
