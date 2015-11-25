@@ -37,3 +37,21 @@ We saw that the configuration file is responsible for defining how the two solve
 * [Click here] (Fluid Solver (Serial) API) for the Fluid Solver API explanation.
 * The Structure Solver API is very similar to the other, the main difference being in the solver.
 
+## Parallel Implementation
+
+This section describes how PreCICE can be used to couple two parallel solvers. Parallelization has been realized using MPI. Please note, that the purpose of this tutorial is to showcase how PreCICE works for parallel solvers. Therefore, the code here has been parallelized trivially. 
+
+The structure solver has no inherent nonlinearity in its equations. Since it doesn't solve a system of equations, each processor works on its section of the domain, and there is no communication required between processors. The fluid solver however, solves a system of equations and requires data to be communicated between processors. Here, the parallelization is trivial in the sense that, one "Master" process (#0) receives data from all processes, calls the nonlinear solver on the data, and sends the results back to the respective processes.
+
+We first look through the changes needed in the Configuration file.
+
+### Configuration File
+
+For the parallel version, the configuration file needs some changes. [Click here] (Configuration File (Parallel)) for a detailed explanation of this configuration file.
+
+### Solver APIs
+
+The solver APIs for the two solvers need to be defined in a certain way for them to function correctly.
+
+* [Click here] (Fluid Solver (Serial) API) for the Fluid Solver API explanation.
+* The Structure Solver API is very similar to the other, the main difference being in the solver.
