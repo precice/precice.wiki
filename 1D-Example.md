@@ -1,6 +1,26 @@
-### Introduction
+## Introduction
 
 This tutorial explains the basic concepts of using PreCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here] (Case_Description) for a detailed description of the case.
+
+PreCICE supports both serial and parallel solvers. This tutorial comprises of two parts - the first takes the user through the case solved using a serial implementation. This is followed by the parallel version of the solvers.
+
+Please clone the repository on your system. SCons is used for building the code. To build, open a terminal in the cloned directory, and run
+
+`scons`
+
+for the serial version, and
+
+`scons parallel=on`
+
+for the parallel version. You may need to define PRECICE_ROOT to the root directory of PreCICE on your system. If you installed PreCICE without PETSc support, build with:
+
+`scons petsc=off` OR `scons petsc=off parallel=on`
+
+depending on which version you desire.
+
+## Serial Implementation
+
+This section describes how PreCICE can be used to couple two serial solvers. We start off by understanding the configuration file.
 
 ### Configuration File
 
@@ -12,3 +32,4 @@ We saw that the configuration file is responsible for defining how the two solve
 
 * [Click here] (Fluid Solver_API) for the Fluid Solver API explanation.
 * The Structure Solver API is very similar to the other, the main difference being in the solver.
+
