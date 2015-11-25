@@ -1,5 +1,3 @@
-**--EDIT UNDER PROCESS--**
-
 The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel 1D case `precice_config_for_1D_solvers_parallel.xml`.
 
 ```xml
@@ -95,7 +93,7 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
 
 Here we specify the behavior of the participant `FLUID`. 
 
-A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, it has to use preCICE in form of a separatly running server. Both `master` and `server` provide the following modes of communication:
+**Import for parallel solvers!** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, it has to use preCICE in form of a separatly running server. Both `master` and `server` provide the following modes of communication:
 
 * `mpi`: The communication between Master and slaves is done by mpi with startup in separated communication spaces.
 * `mpi-single`: The communication between Master and slaves is done by mpi with startup in one communication spaces.
