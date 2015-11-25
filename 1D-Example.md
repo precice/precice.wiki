@@ -12,7 +12,11 @@ for the serial version, and
 
 `scons parallel=on`
 
-for the parallel version. You may need to define PRECICE_ROOT to the root directory of PreCICE on your system. If you installed PreCICE without PETSc support, build with:
+for the parallel version. You may need to define `PRECICE_ROOT` to point to the root directory of PreCICE on your system. This can be done by typing
+
+`export PRECICE_ROOT=\path\to\PreCICE`
+
+If you installed PreCICE without PETSc support, build with:
 
 `scons petsc=off` OR `scons petsc=off parallel=on`
 
