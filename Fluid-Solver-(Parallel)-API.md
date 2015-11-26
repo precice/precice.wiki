@@ -82,7 +82,9 @@ It is important to use the same name for the participant solver as the one used 
 
 ```cpp
 int dimensions = interface.getDimensions();
-double *pressure, *pressure_n, *displacement, *displacement_n, *velocity, *velocity_n, *grid;
+double *pressure, *pressure_n; 
+double *displacement, *displacement_n;
+double *velocity, *velocity_n, *grid;
 
 pressure       = new double[chunkLength];
 pressure_n     = new double[chunkLength];
@@ -100,9 +102,7 @@ for (int i = 0; i < chunkLength; i++) {
     velocity[i] = 1.0 / kappa;
     velocity_n[i] = 1.0 / kappa;
     for (int j = 0; j < dimensions; j++) {
-	grid[i*dimensions + j] = 
-                       j == 0 ? gridOffset + (double)i 
-                              : 0.0;
+	grid[i*dimensions + j] = j == 0 ? gridOffset + (double)i : 0.0;
     }
 }
 ```
