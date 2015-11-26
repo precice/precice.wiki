@@ -12,9 +12,11 @@ std::cout << "Starting Fluid Solver..." << std::endl;
 if ( argc != 5 )
 {
 	std::cout << std::endl;
-	std::cout << "Fluid: Usage: mpiexec -np <#procs> " << argv[0] << " <configurationFileName> <N> <tau> <kappa>" << std::endl;
+	std::cout << "Fluid: Usage: mpiexec -np <#procs> " << argv[0] 
+                << " <configurationFileName> <N> <tau> <kappa>" << std::endl;
 	std::cout << std::endl;
-	std::cout << "N:     Number of mesh elements, needs to be equal for fluid and structure solver." << std::endl;
+	std::cout << "N:     Number of mesh elements, needs to be equal for" 
+                << " fluid and structure solver." << std::endl;
 	std::cout << "tau:   Dimensionless time step size." << std::endl;
 	std::cout << "kappa: Dimensionless structural stiffness." << std::endl;
 
@@ -56,7 +58,8 @@ if ((domainSize+1) % size == 0) {
     gridOffset = rank * chunkLength;
 } else {
     chunkLength = (domainSize+1)/size;
-    gridOffset = ((domainSize+1) % size) * ((domainSize+1)/size + 1) + (rank - ((domainSize+1) % size)) * (domainSize+1)/size;
+    gridOffset = ((domainSize+1) % size) * ((domainSize+1)/size + 1) 
+             + (rank - ((domainSize+1) % size)) * (domainSize+1)/size;
 }
 ```
 
@@ -97,7 +100,9 @@ for (int i = 0; i < chunkLength; i++) {
     velocity[i] = 1.0 / kappa;
     velocity_n[i] = 1.0 / kappa;
     for (int j = 0; j < dimensions; j++) {
-	grid[i*dimensions + j] = j == 0 ? gridOffset + (double)i : 0.0;
+	grid[i*dimensions + j] = 
+                       j == 0 ? gridOffset + (double)i 
+                              : 0.0;
     }
 }
 ```
