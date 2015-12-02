@@ -167,7 +167,8 @@ An important prerequisite of this step is that `configure()` has been successful
 
 ```cpp
 if (interface.isActionRequired(actionWriteInitialData())) {
-    interface.writeBlockScalarData(pressureID, chunkLength, vertexIDs, pressure);
+    interface.writeBlockScalarData(pressureID, chunkLength, 
+                                   vertexIDs, pressure);
     interface.fulfilledAction(actionWriteInitialData());
 }
 ```
@@ -193,7 +194,8 @@ Note, that although this function is optional, there is no harm in calling it ev
 
 ```cpp
 if (interface.isReadDataAvailable()) {
-    interface.readBlockScalarData(displacementID, chunkLength, vertexIDs, displacement);
+    interface.readBlockScalarData(displacementID, chunkLength, 
+                                  vertexIDs, displacement);
 }
 ```
 
@@ -255,7 +257,7 @@ dt is the time-step by which the solvers advance in time. Finally, the solver re
 ***
 
 ```cpp
-if (interface.isActionRequired(actionReadIterationCheckpoint())) { // i.e. not yet converged
+if (interface.isActionRequired(actionReadIterationCheckpoint())) {
     interface.fulfilledAction(actionReadIterationCheckpoint());
     convergenceCounter++;
 } else {
