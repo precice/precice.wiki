@@ -1,4 +1,4 @@
-The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel 1D case `precice_config_for_1D_solvers_parallel.xml`.
+The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel 1D case [`precice_config_for_1D_solvers_parallel.xml`](https://github.com/precice/Tube1D/blob/master/ConfigurationFiles/precice_config_for_parallel_1D_solvers_parallel).
 
 ```xml
 <precice-configuration>
