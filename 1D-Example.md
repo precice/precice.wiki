@@ -28,7 +28,7 @@ This section describes how PreCICE can be used to couple two serial solvers. We 
 
 ### Configuration File
 
-With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using PreCICE. The details of this coupling are specified to PreCICE through a Configuration File, found [here](https://github.com/precice/Tube1D/blob/master/ConfigurationFiles/precice_config_for_1D_solvers_serial). [Click here] (Configuration File (Serial)) for a detailed explanation of this configuration file.
+With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using PreCICE. The details of this coupling are specified to PreCICE through a Configuration File. [Click here] (Configuration File (Serial)) for a detailed explanation of this configuration file.
 
 ### Solver APIs
 
@@ -47,7 +47,7 @@ We first look through the changes needed in the Configuration file.
 
 ### Configuration File
 
-For the parallel version, the configuration file needs some changes. [Click here] (Configuration File (Parallel)) for a detailed explanation of this configuration file. The file itself can be found [here](https://github.com/precice/Tube1D/blob/master/ConfigurationFiles/precice_config_for_parallel_1D_solvers_parallel).
+For the parallel version, the configuration file needs some changes. [Click here] (Configuration File (Parallel)) for a detailed explanation of this configuration file.
 
 ### Solver APIs
 
