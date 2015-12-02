@@ -137,8 +137,8 @@ And for our 1D case, for `dimensions = 3`, the grid looks would be as follows:
 
 ```cpp
 int meshID = interface.getMeshID("Fluid_Nodes");
-int aID = interface.getDataID("Displacements", meshID);
-int pID = interface.getDataID("Stresses", meshID);
+int pressureID = interface.getDataID("pressure", meshID);
+int displacementID = interface.getDataID("displacement", meshID);
 ```
 
 These lines basically ask the `interface` object to provide IDs to the mesh and the data on it.
@@ -146,12 +146,11 @@ These lines basically ask the `interface` object to provide IDs to the mesh and 
 ***
 
 ```cpp
-int *vertexIDs;
-vertexIDs = new int[(N+1)];
-interface.setMeshVertices(meshID, N+1, grid, vertexIDs);
+vertexIDs = new int[chunkLength];
+interface.setMeshVertices(meshID, chunkLength, grid, vertexIDs);
 ```
 
-These lines declare the actual wet surface of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `N+1` (the number of elements), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, which basically represents the wet-surface between the solid and fluid domains. In this API, `vertexIDs` belongs to `FLUID`.
+These lines declare the actual wet surface of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `chunkLength` (the number of elements), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, which basically represents the wet-surface between the solid and fluid domains. In this API, `vertexIDs` belongs to `FLUID`.
 
 ***
 
@@ -168,7 +167,7 @@ An important prerequisite of this step is that `configure()` has been successful
 
 ```cpp
 if (interface.isActionRequired(actionWriteInitialData())) {
-    interface.writeBlockScalarData(pID,N+1,vertexIDs,p);
+    interface.writeBlockScalarData(pressureID, chunkLength, vertexIDs, pressure);
     interface.fulfilledAction(actionWriteInitialData());
 }
 ```
@@ -176,10 +175,10 @@ if (interface.isActionRequired(actionWriteInitialData())) {
 PreCICE uses actions to check if a particular task needs to be done at that moment. It consists of the following steps: 
 * Provide a string that describes the action to be checked - in this case it is `actionWriteInitialData()` i.e., the action of writing initial data
 * This string is sent as argument to the funtion `isActionRequired(..)`. This function returns `true` if the action needs to be performed.
-* If `true`, we perform the necessary task(s) - here, the `stresses` data is written to `vertexIDs`.
+* If `true`, we perform the necessary task(s) - here, the `pressure` data is written to `vertexIDs`.
 * PreCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
 
-This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pID` (ID of the data to be written), `N+1` (the number of elements), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `p` (the data source).
+This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `chunkLength` (the number of elements), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `pressure` (the data source).
 
 ***
 
@@ -194,11 +193,11 @@ Note, that although this function is optional, there is no harm in calling it ev
 
 ```cpp
 if (interface.isReadDataAvailable()) {
-    interface.readBlockScalarData(aID,N+1,vertexIDs,a);
+    interface.readBlockScalarData(displacementID, chunkLength, vertexIDs, displacement);
 }
 ```
 
-This action code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, `displacements` are read.
+This action code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, `displacement` is read.
 
 ***
 
@@ -207,7 +206,15 @@ while (interface.isCouplingOngoing()){
 }
 ```
 
-The main execution occurs in this block, and it is executed until the simulation still needs to run (end of timestep etc.). This statement allows the simulation to be steered through PreCICE (apart from, of course, through the participating solvers themselves).
+The main execution occurs in this block, and it is executed until the simulation still needs to run (end of time-step etc.). This statement allows the simulation to be steered through PreCICE (apart from, of course, through the participating solvers themselves).
+
+***
+
+```cpp
+int convergenceCounter = 0;
+```
+
+The `convergenceCounter` keeps track of the number of iterations required for the fluid solver to converge for each time-step.
 
 ***
 
@@ -222,10 +229,12 @@ In case, the user wishes to write the current state of data, checkpoints can be 
 ***
 
 ```cpp
-fluid_nl( a, a_n, u, u_n, p, p_n, p, t+1, N, kappa, tau, 0.0);
+fluidComputeSolution(rank, size, domainSize, chunkLength, kappa, tau, 1, 
+        t, pressure, pressure_n, pressure, displacement, displacement_n, 
+        velocity, velocity_n);
 ```
 
-This is the actual solver step where the equations for the fluid region are solved.
+This is the actual solver step where the equations for the fluid region are solved. The details of the solver implementation can be found in [this](https://github.com/precice/Tube1D/blob/master/FluidSolver_Parallel/fluidComputeSolution.cpp) file.
 
 ***
 
@@ -242,7 +251,7 @@ Then, `interface.advance(0.01);` causes three steps:
 * Exchange of data between the two solvers
 * Mapping of exchanged data
 
-dt is the timestep by which the solvers advance in time. Finally, the solver reads the data `displacements`.
+dt is the time-step by which the solvers advance in time. Finally, the solver reads the data `displacements`.
 
 ***
 
