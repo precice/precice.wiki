@@ -59,5 +59,5 @@ This page documents the status quo of the parallelization of preCICE.
 ### Comparison of Results to the Server Approach ###
 * many features will give binary identical results, including the communication itself
 * computations, however, might differ as dot-products are now based on a different summation order
-* also the receiving of a mesh might lead to the duplication of nodes, which are then accounted twice. Please not, that this is not the case for provided meshes
+* also the receiving of a mesh might lead to the duplication of nodes, which are then accounted twice. Please note, that this is not the case for provided meshes
 
