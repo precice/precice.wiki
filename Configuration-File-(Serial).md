@@ -118,7 +118,7 @@ The `export:vtk` tag specifies that the output must be written in vtk format.
 <m2n:sockets from="FLUID" to="STRUCTURE" />
 ```
 
-The participants and need a way to communicate with one another. PreCICE provides a host of options for communication (see XML reference). Here, we use socket communication.
+The participants need a way to communicate with one another. PreCICE provides a host of options for communication (see XML reference). Here, we use socket communication.
 * `from`: Name of the first participant involved in communication. This is the one that initiates communication.
 * `to`: Name of the second participant involved in communication.
 
