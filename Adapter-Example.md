@@ -20,7 +20,7 @@ int forceID = precice.getDataID("Forces", meshID);
 double[vertexSize*dim] forces;
 double[vertexSize*dim] displacements;
 
-double dt; // solver timesetp size
+double dt; // solver timestep size
 double precice_dt; // maximum precice timestep size
 
 precice_dt = precice.initialize()
