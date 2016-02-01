@@ -1,4 +1,4 @@
-The FSI scenario consists of an internal flow in a flexible tube as shown in the figure shown below, where the flow is unsteady and incompressible. 
+The FSI scenario has been taken from [1] consists of an internal flow in a flexible tube as shown in the figure shown below, where the flow is unsteady and incompressible. 
 
 ![schematic](http://i.imgur.com/M1PtLSe.png)
 
@@ -21,3 +21,5 @@ In the discretization of the scenario, a mesh is created by a one-dimensional te
 To study the behavior of different coupling schemes, two relevant characteristic quantities are used. These are the dimensionless structural stiffness _κ_ and dimensionless time step _τ_, reading:
 
 ![equations4](http://i.imgur.com/Mqm6otQ.png)
+
+[1] J.Degroote,P.Bruggeman,R.Haelterman,and J.Vierendeels. Stability of a coupling technique for partitioned solvers in FSI applications. Computers&Structures, 86(23–24):2224–2234, 2008.
