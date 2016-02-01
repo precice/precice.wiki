@@ -1,4 +1,4 @@
-The FSI scenario has been taken from [1] consists of an internal flow in a flexible tube as shown in the figure shown below, where the flow is unsteady and incompressible. 
+The FSI scenario has been taken from [[1]](http://www.sciencedirect.com/science/article/pii/S0045794908001466) consists of an internal flow in a flexible tube as shown in the figure shown below, where the flow is unsteady and incompressible. 
 
 ![schematic](http://i.imgur.com/M1PtLSe.png)
 
