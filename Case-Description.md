@@ -23,3 +23,5 @@ To study the behavior of different coupling schemes, two relevant characteristic
 ![equations4](http://i.imgur.com/Mqm6otQ.png)
 
 [1] J.Degroote, P.Bruggeman, R.Haelterman, J.Vierendeels. Stability of a coupling technique for partitioned solvers in FSI applications. *Computers & Structures*, 86(23–24): 2224–2234, 2008.
+
+[2] B. Gatzhammer. Efficient and Flexible Partitioned Simulation of Fluid-Structure Interactions. *Technische Universit¨at M¨unchen, Fakult¨at f¨ur Informatik*, 2014
