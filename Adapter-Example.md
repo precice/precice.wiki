@@ -31,7 +31,7 @@ while (precice.isCouplingOngoing()){
   }
 
   beginTimeStep(); // e.g. compute adaptive dt
-  dt = min(preciceMaxDt, dt);
+  dt = min(precice_dt, dt);
   computeTimeStep();
   computeForces(forces);
   precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
