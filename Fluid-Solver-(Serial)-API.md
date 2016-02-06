@@ -50,9 +50,9 @@ double *velocity, *velocity_n, *pressure, *pressure_n, *crossSectionLength, *cro
 
 velocity     = new double[N+1];  // Velocity
 velocity_n   = new double[N+1];
-pressure     = new double[N+1];  // Stresses
+pressure     = new double[N+1];  // Pressure
 pressure_n   = new double[N+1];
-crossSectionLength     = new double[N+1];  // Displacements
+crossSectionLength     = new double[N+1];  // Cross Section Length
 crossSectionLength_n   = new double[N+1];
 grid  = new double[dimensions*(N+1)];
 
