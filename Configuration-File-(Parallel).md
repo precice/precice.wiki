@@ -1,4 +1,4 @@
-The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel 1D case [`precice_config_for_1D_solvers_parallel.xml`](https://github.com/precice/Tube1D/blob/master/ConfigurationFiles/precice_config_for_parallel_1D_solvers_parallel).
+The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel 1D case [`precice-config-parallel.xml`](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config-parallel.xml).
 
 ```xml
 <participant name="FLUID"> 
@@ -33,22 +33,5 @@ Here we specify the behavior of the participant `FLUID`.
 * `sockets`: The communication between Master and slaves is done by sockets.
 
 In this case, we use the `master` tag with `mpi` communication.
-
-`FLUID` uses two meshes | it defines / provides its own mesh `Fluid_Nodes` (see `fluid_solver.cpp`) and accepts `Structure_Nodes` from participant `STRUCTURE`.
-* `participant name`: Name of participant whose behavior we wish to specify.
-* `use-mesh name`: Name of mesh that will be used by participant participant name.
-* `provide`: Does the participant participant name provide mesh in its implementation? 
-* `from`: If mesh is provided by another participant, specify the name here.
-
-We know that the participant `FLUID` writes to the preCICE interface dataset `pressure`. `FLUID` needs to read from the preCICE interface dataset `displacement`. However, since `displacement` is provided by participant `STRUCTURE` in mesh `Structure_Nodes`, we need to map it to the mesh `Fluid_Nodes`. Similarly, since participant `STRUCTURE` reads dataset `pressure` from mesh `Structure_Nodes`, we need to map it from `Fluid_Nodes` to `Structure_Nodes`.
-Mapping is done in a nearest projection manner `mapping:nearest-projection`.
-* `write-data name`: Name of previously-defined dataset that needs to be written
-* `read-data name`: Name of previously-defined dataset that needs to be read
-* `mesh`: Name of mesh to / from which data needs to be written / read resp.
-* `direction`: Specify direction of mapping. Can be write or read.
-* `from`: Name of source mesh
-* `to`: Name of destination mesh
-* `constraint`: |add description|. Can be either consistent or conservative.
-* `timing`: |add description|. Can be initial, onadvance, or ondemand.
 
 ***
