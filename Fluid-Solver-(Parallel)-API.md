@@ -14,3 +14,5 @@ MPI_Comm_size(MPI_COMM_WORLD, &size);
 Here, we initialize the MPI environment, and get the rank of the process in `rank`. The total number of processors is stored in `size`. This is the only real difference concerning preCICE between the serial and parallel APIs.
 
 ***
+
+For other changes to the API (concerning data distribution between processors), please see [here](Parallel Solver API (other details))
