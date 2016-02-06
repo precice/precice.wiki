@@ -15,4 +15,4 @@ Here, we initialize the MPI environment, and get the rank of the process in `ran
 
 ***
 
-For other changes to the API (concerning data distribution between processors), please see [here](Parallel Solver API (other details))
+For other changes to the API (concerning data distribution between processors), please see [here](Parallel Solver API (other details)).
