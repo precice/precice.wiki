@@ -4,7 +4,7 @@ This tutorial explains the basic concepts of using PreCICE to couple two functio
 
 PreCICE supports both serial and parallel solvers. This tutorial comprises of two parts - the first takes the user through the case solved using a serial implementation. This is followed by the parallel version of the solvers.
 
-[Here](https://github.com/precice/Tube1D) is the link to the repository. Please clone the repository on your system. SCons is used for building the code. To build, open a terminal in the cloned directory, and run
+[Here](https://github.com/precice/elastictube1d) is the link to the repository. Please clone the repository on your system. SConstruct is used for building the code. To build, open a terminal in the cloned directory, and run
 
 `scons`
 
@@ -16,11 +16,17 @@ for the parallel version. You may need to define `PRECICE_ROOT` to point to the 
 
 `export PRECICE_ROOT="\path\to\PreCICE"`
 
-If you installed PreCICE without PETSc support, build with:
+If you installed PreCICE without PETSc and/or Python support, build with:
 
-`scons petsc=off` OR `scons petsc=off parallel=on`
+`scons petsc=off python=off` 
 
-depending on which version you desire.
+respectively, and the desired value for `parallel`.
+
+If you are compiling on the SuperMUC, please build with 
+
+`scons supermuc=on`
+
+and other options as desired.
 
 ## Serial Implementation
 
