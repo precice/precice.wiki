@@ -46,38 +46,38 @@ It is important to use the same name for the participant solver as the one used 
 
 ```cpp
 int dimensions = interface.getDimensions();
-double *u, *u_n, *p, *p_n, *a, *a_n, *grid;
+double *velocity, *velocity_n, *pressure, *pressure_n, *crossSectionLength, *crossSectionLength_n, *grid;
 
-u     = new double[N+1];  // Velocity
-u_n   = new double[N+1];
-p     = new double[N+1];  // Stresses
-p_n   = new double[N+1];
-a     = new double[N+1];  // Displacements
-a_n   = new double[N+1];
+velocity     = new double[N+1];  // Velocity
+velocity_n   = new double[N+1];
+pressure     = new double[N+1];  // Stresses
+pressure_n   = new double[N+1];
+crossSectionLength     = new double[N+1];  // Displacements
+crossSectionLength_n   = new double[N+1];
 grid  = new double[dimensions*(N+1)];
 
 for (int i = 0; i <= N; i++)
 {
-    u[i]   = 1.0 / ( kappa * 1.0 );
-    u_n[i] = 1.0 / ( kappa * 1.0 );
-    a[i]   = 1.0;
-    a_n[i] = 1.0;
-    p[i]   = 0.0;
-    p_n[i] = 0.0;
+    velocity[i]   = 1.0 / ( kappa * 1.0 );
+    velocity_n[i] = 1.0 / ( kappa * 1.0 );
+    crossSectionLength[i]   = 1.0;
+    crossSectionLength_n[i] = 1.0;
+    pressure[i]   = 0.0;
+    pressure_n[i] = 0.0;
     
     for (int dim = 0; dim < dimensions; dim++)
         grid[i*dimensions + dim]= i*(1-dim);
 }
 ```
 
-This section of the API declares and initializes all variables used in the fluid solver and their temporary buffers, namely `u` (velocity), `p` (stresses) and `a` (displacements). Here, we also create the `grid`, which has to be at least 2-dimensional by definition for PreCICE. Thus, for the 1D case, the grid is forced to be 1D with the expression `i*(1-dim)` in the dimension loop.
+This section of the API declares and initializes all variables used in the fluid solver and their temporary buffers, namely `velocity`, `pressure` and `crossSectionLength`. Here, we also create the `grid`, which has to be at least 2-dimensional by definition for PreCICE. Thus, for the 1D case, the grid is forced to be 1D with the expression `i*(1-dim)` in the dimension loop.
 
 ***
 
 ```cpp
 int meshID = interface.getMeshID("Fluid_Nodes");
-int aID = interface.getDataID("Displacements", meshID);
-int pID = interface.getDataID("Stresses", meshID);
+int aID = interface.getDataID("CrossSectionLength", meshID);
+int pID = interface.getDataID("Pressure", meshID);
 ```
 
 These lines basically ask the `interface` object to provide IDs to the mesh and the data on it.
@@ -107,7 +107,7 @@ An important prerequisite of this step is that `configure()` has been successful
 
 ```cpp
 if (interface.isActionRequired(actionWriteInitialData())) {
-    interface.writeBlockScalarData(pID,N+1,vertexIDs,p);
+    interface.writeBlockScalarData(pressureID,N+1,vertexIDs,pressure);
     interface.fulfilledAction(actionWriteInitialData());
 }
 ```
@@ -118,7 +118,7 @@ PreCICE uses actions to check if a particular task needs to be done at that mome
 * If `true`, we perform the necessary task(s) - here, the `stresses` data is written to `vertexIDs`.
 * PreCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
 
-This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pID` (ID of the data to be written), `N+1` (the number of elements), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `p` (the data source).
+This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of elements), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `pressure` (the data source).
 
 ***
 
@@ -133,7 +133,7 @@ Note, that although this function is optional, there is no harm in calling it ev
 
 ```cpp
 if (interface.isReadDataAvailable()) {
-    interface.readBlockScalarData(aID,N+1,vertexIDs,a);
+    interface.readBlockScalarData(crossSectionLengthID,N+1,vertexIDs,crossSectionLength);
 }
 ```
 
@@ -161,7 +161,7 @@ In case, the user wishes to write the current state of data, checkpoints can be 
 ***
 
 ```cpp
-fluid_nl( a, a_n, u, u_n, p, p_n, p, t+1, N, kappa, tau, 0.0);
+fluid_nl( crossSectionLength, crossSectionLength_n, velocity, velocity_n, pressure, pressure_n, pressure, t+1, N, kappa, tau, 0.0);
 ```
 
 This is the actual solver step where the equations for the fluid region are solved.
@@ -169,10 +169,10 @@ This is the actual solver step where the equations for the fluid region are solv
 ***
 
 ```cpp
-interface.writeBlockScalarData(pID, N+1, vertexIDs, p);
+interface.writeBlockScalarData(pressureID, N+1, vertexIDs, pressure);
 int dt = 0.01
 interface.advance(dt);
-interface.readBlockScalarData(aID, N+1, vertexIDs, a);
+interface.readBlockScalarData(crossSectionLengthID, N+1, vertexIDs, crossSectionLength);
 ```
 
 The first line ensures that the solver copied the dataset `stresses` to the `vertexIDs`.
@@ -195,9 +195,9 @@ else
     t++;
     for (int i = 0; i <= N; i++)
     {
-        u_n[i] = u[i];
-	p_n[i] = p[i];
-	a_n[i] = a[i];
+        velocity_n[i] = velocity[i];
+	pressure_n[i] = pressure[i];
+	crossSectionLength_n[i] = crossSectionLength[i];
     }
 }
 ```
