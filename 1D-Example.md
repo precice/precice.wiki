@@ -84,5 +84,4 @@ In order to compile the tutorial on SuperMUC, please follow these steps:
    `module load mkl`
 
 * Edit the `PRECICE_ROOT` environment variable to the preCICE root directory.
-
 * Run the `scons` command with the tag `supermuc=on` and `boost_inst=on`, and with other options as explained before.
