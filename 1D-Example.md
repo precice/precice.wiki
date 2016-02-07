@@ -6,11 +6,11 @@ PreCICE supports both serial and parallel solvers. This tutorial comprises of tw
 
 [Here](https://github.com/precice/elastictube1d) is the link to the repository. Please clone the repository on your system. SConstruct is used for building the code. To build, open a terminal in the cloned directory, and run
 
-`scons`
+`scons --config=force`
 
 for the serial version, and
 
-`scons parallel=on`
+`scons parallel=on --config=force`
 
 for the parallel version. You may need to define `PRECICE_ROOT` to point to the root directory of PreCICE on your system. This can be done by typing
 
@@ -18,13 +18,13 @@ for the parallel version. You may need to define `PRECICE_ROOT` to point to the 
 
 If you installed PreCICE without PETSc and/or Python support, build with:
 
-`scons petsc=off python=off` 
+`scons petsc=off python=off --config=force` 
 
 respectively, and the desired value for `parallel`.
 
 If you are compiling on the SuperMUC, please build with 
 
-`scons supermuc=on`
+`scons supermuc=on --config=force`
 
 and other options as desired.
 
