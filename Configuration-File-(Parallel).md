@@ -2,7 +2,7 @@ The configuration file, as seen already in the serial version, enables you to al
 
 ```xml
 <participant name="FLUID"> 
-    <master:mpi-single>
+    <master:mpi-single network="lo">
     <use-mesh name="Fluid_Nodes" provide="yes"/> 
     <use-mesh name="Structure_Nodes" provide="STRUCTURE"/> 
 
@@ -14,7 +14,7 @@ The configuration file, as seen already in the serial version, enables you to al
 </participant>
 
 <participant name="STRUCTURE"> 
-    <master:mpi-single>
+    <master:mpi-single network="lo">
     <use-mesh name="Structure_Nodes" provide="yes"/> 
     <use-mesh name="Fluid_Nodes" provide="FLUID"/> 
 
@@ -35,6 +35,8 @@ Here we specify the behavior of the participant `FLUID`.
 * `sockets`: The communication between Master and slaves is done by sockets.
 
 In this case, we use the `master` tag with `mpi-single` communication.
+
+* `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the SuperMUC to specify the infiniband network.
 
 **Mapping restrictions**: The variables used in this simulation are `pressure` and `crossSectionLength`. Both these quantities need to be mapped _consistently_. A short explanation follows:
 
