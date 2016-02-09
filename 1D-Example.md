@@ -65,7 +65,7 @@ The solver APIs for the two solvers need to be defined in a certain way for them
 ## Running the tutorial on SuperMUC
 
 In order to compile the tutorial on SuperMUC, please follow these steps: 
-* Install preCICE on SuperMUC. Follow the instructions given [here](SuperMUC)
+* Install preCICE on SuperMUC. Follow the instructions given [here](SuperMUC).
 * Run the following bash commands:
 
 ```cpp
