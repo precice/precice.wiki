@@ -67,21 +67,17 @@ The solver APIs for the two solvers need to be defined in a certain way for them
 In order to compile the tutorial on SuperMUC, please follow these steps: 
 * Run the following bash commands:
 
-   `module unload poe`
-
-   `module unload mpi.ibm`
-
-   `module load boost/1.58_gcc`
-
-   `module load python`
-
-   `module load mpi.intel`
-
-   `module load gcc/4.8`
-
-   `module load scons`
-
-   `module load mkl`
+```cpp
+   module unload poe
+   module unload mpi.ibm
+   module load boost/1.58_gcc
+   module load python
+   module load mpi.intel
+   module load gcc/4.8
+   module load scons
+   module load mkl
+```
 
 * Edit the `PRECICE_ROOT` environment variable to the preCICE root directory.
 * Run the `scons` command with the tag `supermuc=on` and `boost_inst=on`, and with other options as explained before.
+* Change the `network` option in the config files to `ib0` before running the case.
