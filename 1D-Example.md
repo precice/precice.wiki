@@ -68,14 +68,14 @@ In order to compile the tutorial on SuperMUC, please follow these steps:
 * Run the following bash commands:
 
 ```cpp
-   module unload poe
-   module unload mpi.ibm
-   module load boost/1.58_gcc
-   module load python
-   module load mpi.intel
-   module load gcc/4.8
-   module load scons
-   module load mkl
+module unload poe
+module unload mpi.ibm
+module load boost/1.58_gcc
+module load python
+module load mpi.intel
+module load gcc/4.8
+module load scons
+module load mkl
 ```
 
 * Edit the `PRECICE_ROOT` environment variable to the preCICE root directory.
