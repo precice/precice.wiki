@@ -115,12 +115,13 @@ The `export:vtk` tag specifies that the output must be written in vtk format.
 ***
 
 ```xml
-<m2n:sockets from="FLUID" to="STRUCTURE" />
+<m2n:sockets from="FLUID" to="STRUCTURE" network="lo"/>
 ```
 
 The participants need a way to communicate with one another. PreCICE provides a host of options for communication (see XML reference). Here, we use socket communication.
 * `from`: Name of the first participant involved in communication. This is the one that initiates communication.
 * `to`: Name of the second participant involved in communication.
+* `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the SuperMUC to specify the infiniband network.
 
 ***
 
