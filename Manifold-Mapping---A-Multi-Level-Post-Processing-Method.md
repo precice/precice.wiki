@@ -1,3 +1,8 @@
+* #### [Anderson Acceleration (IQN-ILS)]
+* #### [Generalized Broyden (IQN-IMVJ)] (Generalized Broyden Post-Processing (IMVJ))
+* #### [Manifold Mapping - A Multi-Level Post Processing Method] (Manifold Mapping - A Multi-Level Post Processing Method)
+
+
 ### Algorithmic Level, Concept ###
 The manifold mapping method is a stabilizing and accelerating post processing method of the applied coupling scheme, based on a multi-level approach. It follows the general defect correction idea/concept. With a two level approach, it basically consists of two major steps that are repeated until convergence is achieved: First, solving a optimization problem with respect to a certain design specification `q_k` on a surrogate or reduced order model `c(x)` of the original problem which is assumed to be cheap.
 
