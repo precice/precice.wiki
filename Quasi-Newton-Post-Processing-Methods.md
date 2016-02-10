@@ -26,4 +26,4 @@ Thus, the Jacobian update can be written as
     
     J_inv := J_prev + (W - J_prev*V)*(V^T*V)^-1 * V^T    and   x_k+1 = H(x) + J_prev*(-R(x^k)) + (W - J_prev*V)(V^T * V)^-1 * V^T * (-R(x^k)).
 
-Obviously, this method has a substantially higher computational cost and storage requirement.
+Obviously, this method has a substantially higher computational cost and storage requirement. However, due to the implicit incorporation of information from previous time steps within the minimization condition, this method renders the costly tuning of the parameter **R** of re-used old time steps redundant. 
