@@ -22,7 +22,7 @@
 
 #### [Parallelization] (Parallelization)
 
-#### [Manifold Mapping - A Multi-Level Post Processing Method] (Manifold Mapping - A Multi-Level Post Processing Method)
+#### [Manifold Mapping - A Multi-Level Post Processing Method] (Quasi-Newton Post-Processing Methods)
 
 ### Tutorials
 
