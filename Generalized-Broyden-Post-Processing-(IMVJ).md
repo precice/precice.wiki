@@ -61,3 +61,15 @@ or re-built if convergence is achieved:
 
     re-compute Wtil: Wtil = W - sum_q [ Wtil^q * (Z^q*V) ]
                                       |--- J_prev ---|
+The update **dx** is computed as follows:
+
+    dx = - sum_q=0^M [ Wtil^q * (Z^q*res) ] - Wtil^k*(Z^k*res)
+
+There are three different alternatives for the restart of the IMVJ after **M** time steps, that differ in the amount of information that is transferred across chunk borders:
+
+* RS-0 (restart-ZERO): All matrices **Wtil^q** and **Z^q** are dropped and IMVJ is restarted with **J_prev = 0** and zero information.
+* RS-LS (restart-LeastSquares): All matrices are dropped. A initial guess **J_prev = W(V^TV)^-1V^T** is computed from the IQN-ILS Jacobian update, explicitly re-using past information in the matrices **V** and **W**. The attribute ```reused-timesteps-at-restart``` controls the number of reused time steps in the least-squares system at restart.
+* RS-SVD (restart-SingularValueDecomposition): All matrices are dropped. Though, a truncated SVD factorization of the Jacobian is maintained and updated by rank-k updates at restart, i.e.,
+
+     PSI * SIGMA * PHI^T <-- PSI * SIGMA * PHI^T + Wtil^q * Z^q
+and 
