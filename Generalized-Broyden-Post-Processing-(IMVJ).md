@@ -43,3 +43,9 @@ As the initial guess **J_prev** (i.e. approximation of the inverse Jacobian from
     [ J_prev*(-res) ] + [Wtil * [Z * (-res)] ]
       '----- 1 -------'           '----- 2 ----'
                           '-------- 3 ---------'
+Furthermore, the matrix Wtil is not re-computed in each iteration but also updated, exploiting the fact, that the matrices **V** and **W** grow by one column in each iteration. 
+
+     Wtil(:,0) = W(:,0) - J_prev * V(:,0)
+
+### 3. IMVJ Restart-Mode
+    
