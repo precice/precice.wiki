@@ -43,9 +43,12 @@ As the initial guess **J_prev** (i.e. approximation of the inverse Jacobian from
     [ J_prev*(-res) ] + [Wtil * [Z * (-res)] ]
       '----- 1 -------'           '----- 2 ----'
                           '-------- 3 ---------'
-Furthermore, the matrix Wtil is not re-computed in each iteration but also updated, exploiting the fact, that the matrices **V** and **W** grow by one column in each iteration. 
+Furthermore, the matrix **Wtil** is not re-computed in each iteration but also updated, exploiting the fact, that the matrices **V** and **W** grow by one column in each iteration. 
 
      Wtil(:,0) = W(:,0) - J_prev * V(:,0)
+If columns are deleted from matrices **V** and **W**, the same column is deleted from **Wtil**. If a convergence is achieved within one time step, the matrix **Wtil** needs to be rebuild, as the Jacobian changes and thus the columns in **Wtil** are outdated.
+
+By default, the IMVJ runs in *efficient update mode*. However, one can return to the inefficient update by setting the attribute ```always-build-jacobian="true"``` for purpose of run-time comparison or validation.
 
 ### 3. IMVJ Restart-Mode
     
