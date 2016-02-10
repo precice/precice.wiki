@@ -71,5 +71,9 @@ There are three different alternatives for the restart of the IMVJ after **M** t
 * RS-LS (restart-LeastSquares): All matrices are dropped. A initial guess **J_prev = W(V^TV)^-1V^T** is computed from the IQN-ILS Jacobian update, explicitly re-using past information in the matrices **V** and **W**. The attribute ```reused-timesteps-at-restart``` controls the number of reused time steps in the least-squares system at restart.
 * RS-SVD (restart-SingularValueDecomposition): All matrices are dropped. Though, a truncated SVD factorization of the Jacobian is maintained and updated by rank-k updates at restart, i.e.,
 
-    PSI * SIGMA * PHI^T <-- PSI * SIGMA * PHI^T + Wtil^q * Z^q
 
+        PSI * SIGMA * PHI^T <-- PSI * SIGMA * PHI^T + Wtil^q * Z^q
+and the matrices are initialized with ```Wtil^0 := PSI``` and ```Z^0 := SIGMA*PHI``` at restart. The attribute ```truncation-threshold``` controls the truncation of the SVD factorization, i.e., cut off if ```sigma(i) < truncation-threshold * sigma(1)```.
+
+
+The attribute ```chunk-size``` sets the number of time steps **M** after that a restart for the IMVJ method is triggered.
