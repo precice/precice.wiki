@@ -15,7 +15,7 @@ To use Generalized Broyden method as post-processing, the tag ```<post-processin
  * ```<initial-relaxation value="0.1" enforce="false"/>``` sets the underrelaxation factor for the very first iteration in the first time step, where we do not have enough information to build the difference matrices **V** and **W**. The attribute ```enforce``` steers whether the method uses underrelaxation in the first iteration of each time step or rather re-uses the matrices **V** and **W** from the previous converged time step for the first update.
  * ```<max-used-iterations value="30"/>``` controls the maximum number of columns within the matrices **V** and **W**. Old columns are discarded if this upper bound is exceeded. 
  * ```<timesteps-reused value="0"/>``` specifies the number of reused time steps **R**. This number is highly problem dependent.
- * ```<filter type="QR2" limit="1e-2"/>``` This tag allows to define a [Filter](Filter Alternatives for the Least Squares System) that maintains good conditioning of the least-squares system, i.e., deletes linear dependent or contradicting columns in the matrices **V** and **W**. 
+ * ```<filter type="QR2" limit="1e-2"/>``` This tag allows to define a [filter](Filter Alternatives for the Least Squares System) that maintains good conditioning of the least-squares system, i.e., deletes linear dependent or contradicting columns in the matrices **V** and **W**. 
  * ```<preconditioner type="constant"/>``` A [preconditioner](Preconditioner for the Least-Squares System) is only needed for the vectorial coupling scheme.
  * ```<imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>``` The IMVJ method comes with a number of restart variants with different convergence properties that allow for a Jacobian alternative to the IMVJ method.
 
@@ -34,3 +34,12 @@ A generic configuration of the IMVJ as post-processing could read as follows
 ```
 
 ### 2. Efficient Update ###
+The Jacobian update within the IMVJ method is a very costly process, most notably the assembly of the large (n x n) Jacobian matrix.
+
+    J_inv = J_prev + (W - J_prev*V)(V^T * V)^-1V^T = J_prev + Wtil * Z, 
+    where Z = (V^T*V)^-1V^T is the pseudo inverse of V
+As the initial guess **J_prev** (i.e. approximation of the inverse Jacobian from the old time step) is only updated if convergence for a time step is achieved, we do not need to build the Jacobian in each iteration, but it suffices to perform the costly multiplications only for the last iteration. Thus, we change the order of  multiplication such that only (cheap) matrix-vector products are required per iteration:
+    
+    [ J_prev*(-res) ] + [Wtil * [Z * (-res)] ]
+      '----- 1 -------'           '----- 2 ----'
+                          '-------- 3 ---------'
