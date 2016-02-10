@@ -16,7 +16,8 @@ Based on input/output relations, these methods try to approximate the inverse Ja
     J_inv V = W,  s.t.  || J_inv ||_F --> min
 where W = [(H(x^i) - H(x^k))_i=0..k-1] and V = [(R(x^i) - R(x^k))_i=0..k-1] are the matrices that store the input/output relations from previous iterations. The Jacobian update reads 
 
-    J_inv := W(V^T*V)^-1 * V^T    and   x_k+1 = H(x) + W(V^T * V)^-1 * V^T * (-R(x^k)).
+    J_inv := W(V^T*V)^-1 * V^T    and   
+    x_k+1 = H(x) + W(V^T * V)^-1 * V^T * (-R(x^k)).
 Hence, the Anderson Acceleration method is **matrix free** and of low computational costs. Re-using information from previous time steps can in some cases improve the convergence speed considerably. However, the optimal parameter **R** of retained old time steps in the matrices **V** and **W** is highly problem dependent and has to be tuned in a costly try and error process.
 
 **Generalized Broyden** methods explicitly build the Jacobian matrix and minimize the difference of the inverse Jacobian to a initial guess **J_inv^0 != 0** from the old time step within each rank-k update. The least squares problem reads
