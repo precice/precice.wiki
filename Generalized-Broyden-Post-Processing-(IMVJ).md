@@ -1,0 +1,21 @@
+## Basic Theory
+
+**Generalized Broyden** methods explicitly build the Jacobian matrix and minimize the difference of the inverse Jacobian to a initial guess **J_inv^0 != 0** from the old time step within each rank-k update. The least squares problem reads
+
+    J_inv V = W,  s.t.  || J_inv - J_prev ||_F --> min
+Thus, the Jacobian update can be written as
+    
+    J_inv := J_prev + (W - J_prev*V)*(V^T*V)^-1 * V^T    and   
+    x_k+1 = H(x) + J_prev*(-R(x^k)) + (W - J_prev*V)(V^T * V)^-1 * V^T * (-R(x^k)).
+
+Obviously, this method has a substantially higher computational cost and storage requirement. However, due to the implicit incorporation of information from previous time steps within the minimization condition, this method renders the costly tuning of the parameter **R** of re-used old time steps redundant. 
+
+### 1. preCICE Configuration ###
+To use Generalized Broyden method as post-processing, the tag ```<post-processing:IQN-IMVJ> ... </post-processing:IQN-IMVJ>``` needs to be added to the preCICE config within the ```<coupling-scheme:XX>``` tag. A whole number of further tags allow to configure and tune the method as explained in the following:
+ * ```<initial-relaxation value="0.1" enforce="false"/>``` sets the underrelaxation factor for the very first iteration in the first time step, where we do not have enough information to build the difference matrices **V** and **W**. The attribute ```enforce``` steers whether the method uses underrelaxation in the first iteration of each time step or rather re-uses the matrices **V** and **W** from the previous converged time step for the first update.
+* ```<max-used-iterations value="30"/>``` controls the maximum number of columns within the matrices **V** and **W**. Old columns are discarded if this upper bound is exceeded. 
+* ```<timesteps-reused value="0"/>``` specifies the number of reused time steps **R**. This number is highly problem dependent.
+* ```<filter type="QR2" limit="1e-2"/>``` This tag allows to define a [Filter](Filter Alternatives for the Least Squares System) that maintains good conditioning of the least-squares system, i.e., deletes linear dependent or contradicting columns in the matrices **V** and **W**. 
+* ```<preconditioner type="constant"/>``` A [preconditioner](Preconditioner for the Least-Squares System) is only needed for the vectorial coupling scheme.
+* ```<imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>``` The IMVJ method comes with a number of restart variants with different convergence properties that allow for a Jacobian alternative to the IMVJ method.
+
