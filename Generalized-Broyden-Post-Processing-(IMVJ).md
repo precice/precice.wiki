@@ -13,9 +13,24 @@ Obviously, this method has a substantially higher computational cost and storage
 ### 1. preCICE Configuration ###
 To use Generalized Broyden method as post-processing, the tag ```<post-processing:IQN-IMVJ> ... </post-processing:IQN-IMVJ>``` needs to be added to the preCICE config within the ```<coupling-scheme:XX>``` tag. A whole number of further tags allow to configure and tune the method as explained in the following:
  * ```<initial-relaxation value="0.1" enforce="false"/>``` sets the underrelaxation factor for the very first iteration in the first time step, where we do not have enough information to build the difference matrices **V** and **W**. The attribute ```enforce``` steers whether the method uses underrelaxation in the first iteration of each time step or rather re-uses the matrices **V** and **W** from the previous converged time step for the first update.
-* ```<max-used-iterations value="30"/>``` controls the maximum number of columns within the matrices **V** and **W**. Old columns are discarded if this upper bound is exceeded. 
-* ```<timesteps-reused value="0"/>``` specifies the number of reused time steps **R**. This number is highly problem dependent.
-* ```<filter type="QR2" limit="1e-2"/>``` This tag allows to define a [Filter](Filter Alternatives for the Least Squares System) that maintains good conditioning of the least-squares system, i.e., deletes linear dependent or contradicting columns in the matrices **V** and **W**. 
-* ```<preconditioner type="constant"/>``` A [preconditioner](Preconditioner for the Least-Squares System) is only needed for the vectorial coupling scheme.
-* ```<imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>``` The IMVJ method comes with a number of restart variants with different convergence properties that allow for a Jacobian alternative to the IMVJ method.
+ * ```<max-used-iterations value="30"/>``` controls the maximum number of columns within the matrices **V** and **W**. Old columns are discarded if this upper bound is exceeded. 
+ * ```<timesteps-reused value="0"/>``` specifies the number of reused time steps **R**. This number is highly problem dependent.
+ * ```<filter type="QR2" limit="1e-2"/>``` This tag allows to define a [Filter](Filter Alternatives for the Least Squares System) that maintains good conditioning of the least-squares system, i.e., deletes linear dependent or contradicting columns in the matrices **V** and **W**. 
+ * ```<preconditioner type="constant"/>``` A [preconditioner](Preconditioner for the Least-Squares System) is only needed for the vectorial coupling scheme.
+ * ```<imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>``` The IMVJ method comes with a number of restart variants with different convergence properties that allow for a Jacobian alternative to the IMVJ method.
 
+A generic configuration of the IMVJ as post-processing could read as follows
+```xml
+<post-processing:IQN-IMVJ always-build-jacobian="false" >
+  <data name="DisplacementDeltas" mesh="SOLIDZ_Mesh" scaling="1.0"/>
+  <data name="Forces" mesh="SOLIDZ_Mesh" scaling="10000.0"/>
+  <initial-relaxation value="0.1" enforce="false"/>
+  <max-used-iterations value="30"/>
+  <timesteps-reused value="0"/>
+  <preconditioner type="constant"/>
+  <filter type="QR2" limit="1e-2"/>
+  <imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>
+</post-processing:IQN-IMVJ>
+```
+
+### 2. Efficient Update ###
