@@ -51,4 +51,13 @@ If columns are deleted from matrices **V** and **W**, the same column is deleted
 By default, the IMVJ runs in *efficient update mode*. However, one can return to the inefficient update by setting the attribute ```always-build-jacobian="true"``` for purpose of run-time comparison or validation.
 
 ### 3. IMVJ Restart-Mode
-    
+The fact that the Jacobian matrix needs to be stored in explicit form renders the IMVJ method impractical for most real world scenarios, as the memory requirement and computational cost are enormous - even on parallel machines. This motivates the introduction of several restart alternatives for the IMVJ method. 
+
+Starting from the idea from the *efficient update* we go one step further and store the matrices **Wtil^q** and **Z^q** from the converged configurations for the last **M** time steps. As before, the matrix **Wtil** is updated, by computing and adding one additional column per iteration
+
+    add column: Wtil(:,0) = W(:,0) - sum_q [ Wtil^q * ( Z^q * V(:,0)) ]
+                                             |--- J_prev ---|
+or re-built if convergence is achieved: 
+
+    re-compute Wtil: Wtil = W - sum_q [ Wtil^q * (Z^q*V) ]
+                                      |--- J_prev ---|
