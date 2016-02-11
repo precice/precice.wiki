@@ -68,7 +68,7 @@ The update **dx** is computed as follows:
 There are three different alternatives for the restart of the IMVJ after **M** time steps, that differ in the amount of information that is transferred across chunk borders:
 
 * RS-0 (restart-ZERO): All matrices **Wtil^q** and **Z^q** are dropped and IMVJ is restarted with **J_prev = 0** and zero information.
-* RS-LS (restart-LeastSquares): All matrices are dropped. A initial guess **J_prev = W(V^TV)^-1V^T** is computed from the IQN-ILS Jacobian update, explicitly re-using past information in the matrices **V** and **W**. The attribute ```reused-timesteps-at-restart``` controls the number of reused time steps in the least-squares system at restart.
+* RS-LS (restart-LeastSquares): All matrices are dropped. A initial guess **J_prev = W(V^TV)^-1V^T** is computed from the IQN-ILS Jacobian update, explicitly re-using past information in the matrices **V_RS** and **W_RS**. The attribute ```reused-timesteps-at-restart``` controls the number of reused time steps in the least-squares system at restart. We do only use the five initial iterations from each time step. If a filter is specified for the least-squares system of the post-processing method, the same filter is applied for the LS system of the restart. 
 * RS-SVD (restart-SingularValueDecomposition): All matrices are dropped. Though, a truncated SVD factorization of the Jacobian is maintained and updated by rank-k updates at restart, i.e.,
 
 
