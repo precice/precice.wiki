@@ -19,7 +19,7 @@ module load gcc/4.8  # This is needed even if you use the icc to switch the icc 
   * `export PRECICE_BOOST_ROOT=~/software/src/boost_1_53_0/`
 * copy precice here (you cannot reach gitlab from supermuc)
 * `cd precice`
-* `scons python=off compiler=mpicxx build=release`
+* `scons python=off compiler=mpicxx build=release platform=supermuc`
 
 When running a test case with a large number of cores on the $WORK disk, the following line should be added to the SConstruct file around line 119:
 ``` python
