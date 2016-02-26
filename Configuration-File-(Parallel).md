@@ -2,7 +2,7 @@ The configuration file, as seen already in the serial version, enables you to al
 
 ```xml
 <participant name="FLUID"> 
-    <master:mpi-single network="lo">
+    <master:mpi-single>
     <use-mesh name="Fluid_Nodes" provide="yes"/> 
     <use-mesh name="Structure_Nodes" provide="STRUCTURE"/> 
 
@@ -14,7 +14,7 @@ The configuration file, as seen already in the serial version, enables you to al
 </participant>
 
 <participant name="STRUCTURE"> 
-    <master:mpi-single network="lo">
+    <master:mpi-single>
     <use-mesh name="Structure_Nodes" provide="yes"/> 
     <use-mesh name="Fluid_Nodes" provide="FLUID"/> 
 
