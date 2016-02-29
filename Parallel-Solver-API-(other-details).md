@@ -13,7 +13,7 @@ if ((domainSize+1) % size == 0) {
 }
 ```
 
-This piece of code is responsible for distributing the domain with maximum uniformity among the processes. After the execution of this part of the code for each process, `chunkLength` holds the size of the domain that will be operated by this process, and `gridOffset` holds the index in the domain from this this domain begins.
+This piece of code is responsible for distributing the domain with maximum uniformity among the processes. After the execution of this part of the code for each process, `chunkLength` holds the size of the domain that will be operated by this process, and `gridOffset` holds the index in the domain from which this domain begins.
 
 For example, if `chunkLength` is 20, and `gridOffset` is 80, then the process works on the domain indices `80` to `99`.
 
