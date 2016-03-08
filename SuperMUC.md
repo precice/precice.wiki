@@ -30,7 +30,7 @@ module load boost/1.58_gcc
 export LIBRARY_PATH=$BOOST_LIBDIR
 export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
 ```
-and use ```boost_int=True``` when building preCICE.
+and use ```boost_inst=True``` when building preCICE.
 
 ### Petsc
 
