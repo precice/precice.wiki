@@ -40,7 +40,7 @@ In this case, we use the `master` tag with `mpi-single` communication.
 
 **Mapping restrictions**: The variables used in this simulation are `pressure` and `crossSectionLength`. Both these quantities need to be mapped _consistently_. A short explanation follows:
 
-_Consistent mapping_: When mapping between different grids (example, from a fine to a coarse grid, the value at a coarse node is computed as an aggregation of the corresponding fine nodes, such that the total force on the coarse and fine grid is the same. This is required for quantities that are absolute (e.g. Force, Mass, etc.). An example can be seen here:
+_Conservative mapping_: When mapping between different grids (example, from a fine to a coarse grid, the value at a coarse node is computed as an aggregation of the corresponding fine nodes, such that the total force on the coarse and fine grid is the same. This is required for quantities that are absolute (e.g. Force, Mass, etc.). An example can be seen here:
 
 ```
      f=2    f=1    f=2    f=1    f=2
@@ -50,7 +50,7 @@ _Consistent mapping_: When mapping between different grids (example, from a fine
          f=(2+1+1)     f=(1+1+2)         
 ```
 
-_Conservative mapping_: For quantities that are normalized (for example, pressure, which is force _per unit area_), we need a conservative mapping. This means that the value at coarse nodes is the same as the value at the corresponding fine node. See here for an example:
+_Consistent mapping_: For quantities that are normalized (for example, pressure, which is force _per unit area_), we need a consistent mapping. This means that the value at coarse nodes is the same as the value at the corresponding fine node. See here for an example:
 
 ```
      p=2    p=1    p=2    p=1    p=2
