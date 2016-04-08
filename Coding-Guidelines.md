@@ -1,5 +1,6 @@
 ### General
 * Use `std::vector::empty()` to check for emptiness, not `vector.size() == 0`. `empty()` is guaranteed to be O(1) for all STL container classes. Furthermore, it says what you are actually doing.
+* Use `#pragma once` as an include guard.
 
 ### Indention
 * Use 2 Spaces to indent, do not use tabs.
