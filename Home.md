@@ -12,7 +12,7 @@
 
 #### [Compiler Compatiblity Matrix] (CompilerCompatiblityMatrix)
 
-#### [Building and Running on the MAC-Cluster] (mac_cluster)
+#### [MAC-Cluster] (mac_cluster)
 
 #### [SuperMUC] (SuperMUC)
 
