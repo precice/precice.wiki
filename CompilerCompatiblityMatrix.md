@@ -13,4 +13,4 @@
 | icc 14.0.3 -std=c++11 | mpicc,gcc/4.8,python=off       | mpi.intel/4.1 |                   1.55 | SuperMuc      | Multiple defintions in /boost/once_atomic.cpp during linking |
 | icc 14.0.3 -std=c++11 | mpicc,gcc/4.8,python=off       | mpi.intel/4.1 |                   1.54 | SuperMuc      | Multiple defintions in /boost/once_atomic.cpp during linking |
 | icc 14.0.3 -std=c++11 | mpicc,gcc/4.8,python=off       | mpi.intel/4.1 |                   1.53 | SuperMuc      | OK 
-| icc 14.0.3  | petsc=off, python=off       | mpi.intel/4.1 |                   1.45 | MAC-Cluster      | OK                                                           |
+| icc 14.0.3  | petsc=off, python=off       | mpi.intel/4.1 |                   1.45 | MAC-Cluster      | OK                                                           | Apple LLVM version 7.3.0 (clang-703.0.29) | petsc=off,python=off | OpenMPI 1.10.0 | 1.59 | alexander laptop (MAC) | OK
