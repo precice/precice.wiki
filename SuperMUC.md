@@ -35,9 +35,9 @@ and use ```boost_inst=True``` when building preCICE.
 ### Petsc
 
 * Use the petsc version provided from the LRZ: https://www.lrz.de/services/software/parallel/petsc/
-* ```module load petsc/3.5```
+* ```module load petsc/3.6```
 * ```module load valgrind``` is required by petsc on supermuc. Add it to the include dir: ```export CPATH=$VALGRIND_BASE/include:$CPATH```.
-* Compile as usual.
+* Compile as usual with petsc=on.
 
 ### Python
  * To be put in your .bashrc: 
