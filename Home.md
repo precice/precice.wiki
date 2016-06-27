@@ -19,7 +19,7 @@
 #### [Symmetric Mesh Treatment] (Symmetric_Mesh_Treatment)
 #### [Parallelization] (Parallelization)
 #### [Quasi-Newton Post-Processing Methods] (Quasi Newton Post Processing Methods)
-#### [Logging Configuration](LoggingConfiguration
+#### [Logging Configuration](LoggingConfiguration)
 
 ### Tutorials
 
