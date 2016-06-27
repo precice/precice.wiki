@@ -9,22 +9,17 @@
 ### Building
 
 #### [Building preCICE](Building)
-
 #### [Compiler Compatiblity Matrix] (CompilerCompatiblityMatrix)
-
 #### [MAC-Cluster] (mac_cluster)
-
 #### [SuperMUC] (SuperMUC)
-
 #### [MareNostrum] (MareNostrum)
 
 ### Features
 
 #### [Symmetric Mesh Treatment] (Symmetric_Mesh_Treatment)
-
 #### [Parallelization] (Parallelization)
-
 #### [Quasi-Newton Post-Processing Methods] (Quasi Newton Post Processing Methods)
+#### [Logging Configuration](LoggingConfiguration
 
 ### Tutorials
 
