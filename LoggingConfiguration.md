@@ -1,3 +1,5 @@
+**This stuff has not been merged to develop so far!**
+
 Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html) and uses the XML configuration file:
 
 ```
