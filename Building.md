@@ -19,7 +19,7 @@ Precice uses Eigen for linear algebra computations. Eigen is a header-only libra
 If it's not installed you can simply download and extract the ```Eigen``` folder into Precice ```src/``` directory.
 
 ### Optional dependency: PETSc
-1. Get version 3.5 from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
+1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
 2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
 3. Use the make command like the configure script proposes, e.g.
 ```make PETSC_DIR=/data2/scratch/lindner/petsc PETSC_ARCH=arch-linux2-c-opt all```
