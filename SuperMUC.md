@@ -5,6 +5,10 @@ See also the [general build instructions](Building).
 * To be put in your .bashrc: 
 
 ```
+module load boost/1.58_gcc
+export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
+export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
+
 module load python
 module load scons
 module unload mpi.ibm
@@ -13,30 +17,16 @@ module load mpi.intel
 module load gcc/4.8  # This is needed even if you use the icc to switch the icc into gcc 4.8.1 compatibility mode
 ```
 * `mkdir software; cd software; mkdir src; cd src`
-* copy boost here (e.g. boost_1_53_0) (no installation needed!)
-* `cd ..`
-* add to pathes, e.g.: 
-  * `export PRECICE_BOOST_ROOT=~/software/src/boost_1_53_0/`
 * copy precice here (you cannot reach gitlab from supermuc)
 * `cd precice`
 * `scons python=off compiler=mpicxx build=release platform=supermuc`
 
 When running a test case with a large number of cores on the $WORK disk you should use the scons option ```platform=supermuc``` in order to create `.address` files in separate folders instead of files.
 
-### Boost
-You can also use boost version that is available on the the SuperMUC.
-```
-module load boost/1.58_gcc
-export LIBRARY_PATH=$BOOST_LIBDIR
-export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
-```
-and use ```boost_inst=True``` when building preCICE.
-
-### Petsc
+### PETSc
 
 * Use the petsc version provided from the LRZ: https://www.lrz.de/services/software/parallel/petsc/
-* ```module load petsc/3.6```
-* ```module load valgrind``` is required by petsc on supermuc. Add it to the include dir: ```export CPATH=$VALGRIND_BASE/include:$CPATH```.
+* ```module load petsc/3.7```
 * Compile as usual with petsc=on.
 
 ### Python
