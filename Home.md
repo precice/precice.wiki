@@ -13,6 +13,7 @@
 #### [MAC-Cluster] (mac_cluster)
 #### [SuperMUC] (SuperMUC)
 #### [MareNostrum] (MareNostrum)
+#### [HazelHen] (HazelHen)
 
 ### Features
 
