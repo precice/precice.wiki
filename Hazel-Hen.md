@@ -8,7 +8,12 @@ module load tools/python/2.7.8
 module load tools/boost
 ```
 ## Other dependencies
+
+### Eigen
 Install Eigen and set the variables as described in [Building](Building)
+
+### PETSc
+Just load the module and use ```petsc=on``` for compilation: ´´´module load cray-petsc```
 
 ## Compilation
 You **must** use ```platform=hazelhen``` for compilation.
