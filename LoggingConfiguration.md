@@ -23,3 +23,9 @@ The ```<log>``` tag is optional. If it is ommitted, default values are used.
 Some more examples can be found in the file ```src/logging/log.conf.example```
 
 ```binprecice``` has been enhanced by an additional positional argument, so that log configuration can also be put in a seperate file, see the beforementioned ```log.conf```
+
+## Examples
+* All info messages, except for module ```precice::mapping::PetRadialBasisFctMapping``` for which also trace is printed:
+```
+Filter = (%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")
+```
