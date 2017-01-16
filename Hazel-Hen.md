@@ -23,6 +23,6 @@ You **must** use ```platform=hazelhen``` for compilation.
 scons petsc=off python=off compiler=CC platform=hazelhen
 ```
 
-# Executing
-## aprun
+## Executing
+### aprun
 ```aprun``` is used instead of ```mpirun```. However, you can execute only one ```aprun``` per node, i.e. for two aprun calls you must reserve at least two nodes.
