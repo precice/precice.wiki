@@ -7,12 +7,13 @@
 #### [Projects using preCICE](Projects using preCICE)
 
 ### Building
-
 #### [Building preCICE](Building)
 #### [Compiler Compatiblity Matrix] (CompilerCompatiblityMatrix)
 #### [MAC-Cluster] (mac_cluster)
 #### [SuperMUC] (SuperMUC)
 #### [MareNostrum] (MareNostrum)
+
+### Platforms
 #### [Hazel Hen] (Hazel Hen)
 
 ### Features
