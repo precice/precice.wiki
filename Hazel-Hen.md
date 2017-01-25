@@ -7,7 +7,7 @@
 module swap PrgEnv-cray PrgEnv-gnu
 module load tools/scons
 module load tools/python/2.7.8
-module load tools/boost
+module load tools/boost/1.60.0
 ```
 ### Other dependencies
 
