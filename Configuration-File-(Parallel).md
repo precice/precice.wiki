@@ -24,6 +24,10 @@ The configuration file, as seen already in the serial version, enables you to al
     <mapping:nearest-neighbor direction="read" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="ondemand"/> 
 
 </participant>
+
+
+<!-- Communication method, use TCP sockets, Change network to "ib0" on SuperMUC -->
+<m2n:sockets from="FLUID" to="STRUCTURE" network="lo"/>
 ```
 
 Here we specify the behavior of the participant `FLUID`. 
