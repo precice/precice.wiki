@@ -105,8 +105,8 @@ Mapping is done in a nearest projection manner `mapping:nearest-projection`.
 * `direction`: Specify direction of mapping. Can be write or read.
 * `from`: Name of source mesh
 * `to`: Name of destination mesh
-* `constraint`: |add description|. Can be either consistent or conservative.
-* `timing`: |add description|. Can be initial, onadvance, or ondemand.
+* `constraint`: Mapping restriction. Can be either consistent or conservative. Read more about this in the [Configuration File (Parallel)](https://github.com/precice/precice/wiki/Configuration-File-(Parallel)).
+* `timing`: Timing of the mapping. Can be initial, onadvance, or ondemand.
 
 The `export:vtk` tag specifies that the output must be written in vtk format.
 * `timestep-interval`: Timestep-interval in which data should be written.
