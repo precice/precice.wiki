@@ -70,7 +70,7 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
 ```xml
 <participant name="FLUID"> 
     <use-mesh name="Fluid_Nodes" provide="yes"/> 
-    <use-mesh name="Structure_Nodes" provide="STRUCTURE"/> 
+    <use-mesh name="Structure_Nodes" from="STRUCTURE"/> 
 
     <write-data name="Stresses" mesh="Fluid_Nodes"/> 
     <read-data name="Displacements" mesh="Fluid_Nodes"/> 
@@ -163,7 +163,7 @@ Recall, that in participant `FLUID`, we had mapped `Displacements` from and `Str
 * `to`: Destination participant
 * `initialize`: |add description| (false (default) or true)
 
-We can also set a convergence measure for the datasets, after which the implicit iterations will be stopped. This convergence measure can be defined in different ways (see XML reference) - here we use the `relative-convergence-measure`.the first participant is responsible for mapping and 
+We can also set a convergence measure for the datasets, after which the implicit iterations will be stopped. This convergence measure can be defined in different ways (see XML reference) - here we use the `relative-convergence-measure`. The first participant is responsible for mapping.
 * `data`: Dataset to be measured
 * `mesh`: Mesh holding the dataset data
 * `limit`: Convergence limit
