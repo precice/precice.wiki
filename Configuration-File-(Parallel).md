@@ -4,7 +4,7 @@ The configuration file, as seen already in the serial version, enables you to al
 <participant name="FLUID"> 
     <master:mpi-single>
     <use-mesh name="Fluid_Nodes" provide="yes"/> 
-    <use-mesh name="Structure_Nodes" provide="STRUCTURE"/> 
+    <use-mesh name="Structure_Nodes" from="STRUCTURE"/> 
 
     <write-data name="pressure" mesh="Fluid_Nodes"/> 
     <read-data name="displacement" mesh="Fluid_Nodes"/> 
@@ -16,7 +16,7 @@ The configuration file, as seen already in the serial version, enables you to al
 <participant name="STRUCTURE"> 
     <master:mpi-single>
     <use-mesh name="Structure_Nodes" provide="yes"/> 
-    <use-mesh name="Fluid_Nodes" provide="FLUID"/> 
+    <use-mesh name="Fluid_Nodes" from="FLUID"/> 
 
     <write-data name="displacement" mesh="Structure_Nodes"/> 
     <read-data name="pressure" mesh="Structure_Nodes"/> 
