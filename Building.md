@@ -25,6 +25,8 @@ If it's not installed you can simply download and extract the ```Eigen``` folder
 ```make PETSC_DIR=/data2/scratch/lindner/petsc PETSC_ARCH=arch-linux2-c-opt all```
 Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installation.html
 4. Usage: You will need to add petsc to your dynamic linker search path:
-```export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib```
+```export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib```,
+where you may also need to first set the `$PETSC_ARCH`, e.g. with
+```export PETSC_ARCH=arch-linux2-c-opt```.
 
 If you do not want to use petsc, use ```petsc=off``` as argument to scons when compiling precice.
