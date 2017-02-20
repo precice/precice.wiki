@@ -90,7 +90,7 @@ vertexIDs = new int[(N+1)];
 interface.setMeshVertices(meshID, N+1, grid, vertexIDs);
 ```
 
-These lines declare the actual wet surface of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `N+1` (the number of elements), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, which basically represents the wet-surface between the solid and fluid domains. In this API, `vertexIDs` belongs to `FLUID`.
+These lines declare the actual wet surface of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `N+1` (the number of vertices), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, which basically represents the wet-surface between the solid and fluid domains. In this API, `vertexIDs` belongs to `FLUID`.
 
 ***
 
