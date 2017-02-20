@@ -1,7 +1,7 @@
 ### Building preCICE
 
 1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
-2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer).
+2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer). [Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.]
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
 4. Get scons from http://www.scons.org/ or install it using your package manager.
 5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
