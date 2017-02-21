@@ -3,11 +3,20 @@
 1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
 2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer). [Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.]
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
-4. Get scons from http://www.scons.org/ or install it using your package manager.
+4. Get SCons from http://www.scons.org/ or install it using your package manager.
 5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
 6. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
 7. Again, call ```scons``` with desired options and exported environment variables. For building as a shared library use ```scons solib```.
 8. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
+
+### Using SCons
+When typing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
+
+```
+scons compiler=mpicxx
+```
+
+In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
 
 ### Configuring the environment variables
 
@@ -29,4 +38,4 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 where you may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
-If you do not want to use petsc, use ```petsc=off``` as argument to scons when compiling precice.
+If you do not want to use petsc, use ```petsc=off``` as argument to SCons when compiling precice.
