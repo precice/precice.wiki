@@ -32,7 +32,7 @@ The configuration file, as seen already in the serial version, enables you to al
 
 Here we specify the behavior of the participant `FLUID`. 
 
-**Import for parallel solvers!** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, it has to use preCICE in form of a separatly running server. Both `master` and `server` provide the following modes of communication:
+**Important for parallel solvers!** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, it has to use preCICE in form of a separatly running server. Both `master` and `server` provide the following modes of communication:
 
 * `mpi`: The communication between Master and slaves is done by mpi with startup in separated communication spaces.
 * `mpi-single`: The communication between Master and slaves is done by mpi with startup in one communication space.
