@@ -118,7 +118,7 @@ PreCICE uses actions to check if a particular task needs to be done at that mome
 * If `true`, we perform the necessary task(s) - here, the `stresses` data is written to `vertexIDs`.
 * PreCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
 
-This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of elements), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `pressure` (the data source).
+This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of vertices), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `pressure` (the data source).
 
 ***
 
