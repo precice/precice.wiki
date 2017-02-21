@@ -12,7 +12,7 @@ for the serial version, and
 
 `scons parallel=on --config=force`
 
-for the parallel version. You may need to define `PRECICE_ROOT` to point to the root directory of PreCICE on your system. This can be done by typing
+for the parallel version. You may need to define `PRECICE_ROOT` to point to the root directory of PreCICE on your system (the one that *contains* the `build/` directory). This can be done by typing
 
 `export PRECICE_ROOT="\path\to\PreCICE"`
 
