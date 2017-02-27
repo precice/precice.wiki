@@ -6,8 +6,8 @@ The configuration file, as seen already in the serial version, enables you to al
     <use-mesh name="Fluid_Nodes" provide="yes"/> 
     <use-mesh name="Structure_Nodes" from="STRUCTURE"/> 
 
-    <write-data name="pressure" mesh="Fluid_Nodes"/> 
-    <read-data name="displacement" mesh="Fluid_Nodes"/> 
+    <write-data name="Stresses" mesh="Fluid_Nodes"/> 
+    <read-data name="Displacements" mesh="Fluid_Nodes"/> 
 
     <mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
 
@@ -18,10 +18,10 @@ The configuration file, as seen already in the serial version, enables you to al
     <use-mesh name="Structure_Nodes" provide="yes"/> 
     <use-mesh name="Fluid_Nodes" from="FLUID"/> 
 
-    <write-data name="displacement" mesh="Structure_Nodes"/> 
-    <read-data name="pressure" mesh="Structure_Nodes"/> 
+    <write-data name="Displacements" mesh="Structure_Nodes"/> 
+    <read-data name="Stresses" mesh="Structure_Nodes"/> 
 
-    <mapping:nearest-neighbor direction="read" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="ondemand"/> 
+    <mapping:nearest-neighbor direction="read" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/> 
 
 </participant>
 
@@ -32,15 +32,13 @@ The configuration file, as seen already in the serial version, enables you to al
 
 Here we specify the behavior of the participant `FLUID`. 
 
-**Important for parallel solvers!** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, it has to use preCICE in form of a separatly running server. Both `master` and `server` provide the following modes of communication:
+**Important for parallel solvers** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, you have to use `binprecice` as a separately running server. Both `master` and `server` provide the following modes of communication:
 
 * `mpi`: The communication between Master and slaves is done by mpi with startup in separated communication spaces.
 * `mpi-single`: The communication between Master and slaves is done by mpi with startup in one communication space.
-* `sockets`: The communication between Master and slaves is done by sockets.
+* `sockets`: The communication between Master and slaves is done by TCP/IP sockets.
 
 In this case, we use the `master` tag with `mpi-single` communication.
-
-* `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the SuperMUC to specify the infiniband network.
 
 **Mapping restrictions**: The variables used in this simulation are `pressure` and `crossSectionLength`. Both these quantities need to be mapped _consistently_. A short explanation follows:
 
@@ -66,8 +64,17 @@ _Consistent mapping_: For quantities that are normalized (for example, pressure,
 
 preCICE's parallel version supports the consistent mapping only in a `read` sense, i.e. when reading from another solver's mesh. Thus: 
 * We need to remove the `write` mapping from the `FLUID` solver, and change it to a `read` mapping in the `STRUCTURE` solver.
-* We also need to provide the mesh `Fluid_Nodes` in `STRUCTURE`.
-* Finally, the timing of the mapping should be `ondemand`.
+* The participant `STRUCTURE` needs to `use` the mesh `Fluid_Nodes` (in order to define the mapping).
+* Data exchange of the `Stresses` must be executed over the mesh `Fluid_Nodes`, see just next.
+
+```xml
+<coupling-scheme:serial-implicit>
+...
+      <exchange data="Stresses"      mesh="Fluid_Nodes" from="FLUID" to="STRUCTURE" />
+      <exchange data="Displacements" mesh="Structure_Nodes" from="STRUCTURE" to="FLUID" initialize="true"/>
+...
+</coupling-scheme:serial-implicit>
+```
 
 **Note that this is the only real change needed in the configuration file to switch from serial to parallel.**
 
