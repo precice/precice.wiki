@@ -25,13 +25,13 @@ preCICE does not fully support 1D solvers. For this example, however, we can tre
 <data:scalar name="Displacements"/>
 ```
 
-Here, vector datasets are defined, which are later assigned to the meshes used in the simulation. The number of components of each vector depends on the value of dimensions specified before.
+Here, vector datasets are defined, which are later assigned to the meshes used in the simulation. 
 * `name`: Unique name for the dataset.
 
-Note that, if required a scalar field can be specified in a similar manner. The format is as follows: 
+Note that, if required a vector field can be specified in a similar manner. The format is as follows: 
 
 ```xml
-<data:scalar name="{string}"/>
+<data:vector name="{string}"/>
 ```
 
 ***
@@ -48,7 +48,7 @@ Note that, if required a scalar field can be specified in a similar manner. The 
 </mesh>
 ```
 
-These lines specify a surface mesh consisting of vertices and, optionally, edges and triangles (they are needed in special circumstances, for example when a nearest projection mapping is used). The vertices carry data, specified in the `use-data` tag. The geometry of the mesh can either be provided by a participant (see tag `use-mesh`) or by the `geometry` tag.
+These lines specify a surface mesh consisting of vertices and, optionally, edges and triangles (they are needed in special circumstances, for example when a nearest projection mapping is used). The vertices carry data, specified in the `use-data` tag. The geometry data of the mesh can either be provided by a participant (see tag `use-mesh`) or by the `geometry` tag (not used here).
 * `mesh name`: Specifies a unique name for the mesh
 * `use-data name`: Specifies a previously-defined dataset that is assigned to this mesh.
 
@@ -62,8 +62,8 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
     <write-data name="Stresses" mesh="Fluid_Nodes"/> 
     <read-data name="Displacements" mesh="Fluid_Nodes"/> 
 
-    <mapping:nearest-projection direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/> 
-    <mapping:nearest-projection direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
+    <mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="conservative" timing="initial"/> 
+    <mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
 
     <export:vtk timestep-interval="10" directory="output/"/> 
 </participant>
@@ -78,14 +78,14 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
 </participant>
 ```
 
-Here we specify the behavior of the participant `FLUID`. `FLUID` uses two meshes | it defines / provides its own mesh `Fluid_Nodes` (see `fluid_solver.cpp`) and accepts `Structure_Nodes` from participant `STRUCTURE`.
+Here we specify the behavior of both coupled solvers `FLUID` and `STRUCTURE` (in preCICE nomenclature: participants). `FLUID` uses two meshes: it defines / provides its own mesh `Fluid_Nodes` (see `fluid_solver.cpp`) and accepts `Structure_Nodes` from participant `STRUCTURE`.
 * `participant name`: Name of participant whose behavior we wish to specify.
 * `use-mesh name`: Name of mesh that will be used by participant participant name.
 * `provide`: Does the participant participant name provide mesh in its implementation? 
 * `from`: If mesh is provided by another participant, specify the name here.
 
-We know that the participant `FLUID` writes to the preCICE interface dataset `Stresses`. `FLUID` needs to read from the preCICE interface dataset Displacements. However, since `Displacements` is provided by participant `STRUCTURE` in mesh `Structure_Nodes`, we need to map it to the mesh `Fluid_Nodes`. Similarly, since participant `STRUCTURE` reads dataset `Stresses` from mesh `Structure_Nodes`, we need to map it from `Fluid_Nodes` to `Structure_Nodes`.
-Mapping is done in a nearest projection manner `mapping:nearest-projection`.
+We know that the participant `FLUID` writes to the preCICE interface dataset `Stresses`. `FLUID` needs to read from the preCICE interface dataset `Displacements`. However, since `Displacements` is provided by participant `STRUCTURE` on mesh `Structure_Nodes`, we need to map it to the mesh `Fluid_Nodes`. Similarly, since participant `STRUCTURE` reads dataset `Stresses` from mesh `Structure_Nodes`, we need to map it from `Fluid_Nodes` to `Structure_Nodes`.
+Mapping is done in a nearest neighbor manner `mapping:nearest-neighbor`.
 * `write-data name`: Name of previously-defined dataset that needs to be written
 * `read-data name`: Name of previously-defined dataset that needs to be read
 * `mesh`: Name of mesh to / from which data needs to be written / read resp.
@@ -93,7 +93,7 @@ Mapping is done in a nearest projection manner `mapping:nearest-projection`.
 * `from`: Name of source mesh
 * `to`: Name of destination mesh
 * `constraint`: Mapping restriction. Can be either consistent or conservative. Read more about this in the [Configuration File (Parallel)](https://github.com/precice/precice/wiki/Configuration-File-(Parallel)).
-* `timing`: Timing of the mapping. Can be initial, onadvance, or ondemand.
+* `timing`: Timing of the mapping, i.e. when the mapping is computed. Can be initial (computed only once), onadvance, or ondemand (re-computed multiple times in case of changing coupling meshes).
 
 The `export:vtk` tag specifies that the output must be written in vtk format.
 * `timestep-interval`: Timestep-interval in which data should be written.
@@ -102,13 +102,14 @@ The `export:vtk` tag specifies that the output must be written in vtk format.
 ***
 
 ```xml
-<m2n:sockets from="FLUID" to="STRUCTURE" network="lo"/>
+<m2n:sockets from="FLUID" to="STRUCTURE" distribution-type="gather-scatter" network="lo"/>
 ```
 
-The participants need a way to communicate with one another. PreCICE provides a host of options for communication (see XML reference). Here, we use socket communication.
-* `from`: Name of the first participant involved in communication. This is the one that initiates communication.
+The participants need a way to communicate with one another. preCICE provides different options for communication (see XML reference). Here, we use TCP/IP socket communication.
+* `from`: Name of the first participant involved in communication. This is the one that initiates communication. For most cases, it makes no difference which participant initiates the communication. 
 * `to`: Name of the second participant involved in communication.
-* `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the SuperMUC to specify the infiniband network.
+* `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the SuperMUC (or other clusters) to specify the infiniband network.
+* `distribution-type`: this option is only relevant for parallel computations. If at least one participant runs in serial, the option should always be set to `gather-scatter`.  
 
 ***
 
@@ -116,8 +117,8 @@ The participants need a way to communicate with one another. PreCICE provides a 
 <coupling-scheme:serial-implicit> 
     <participants first="FLUID" second="STRUCTURE"/> 
 
-    <max-time value="40.0"/> 
-    <timestep-length value="1" valid-digits="8"/> 
+    <max-time value="1.0"/> 
+    <timestep-length value="1e-2"/> 
     <max-iterations value="40"/> 
 
     <exchange data="Stresses" mesh="Structure_Nodes" from="FLUID" to="STRUCTURE"/> 
@@ -126,29 +127,33 @@ The participants need a way to communicate with one another. PreCICE provides a 
     <relative-convergence-measure data="Stresses" mesh="Structure_Nodes" limit="1e-5"/> 
     <relative-convergence-measure data="Displacements" mesh="Structure_Nodes" limit="1e-5"/> 
 
-    <post-processing:aitken> 
-        <data name="Displacements" mesh="Structure_Nodes"> 
-        <initial-relaxation value="0.001"/> 
-    </post-processing:aitken> 
+    <post-processing:IQN-ILS>
+        <data name="CrossSectionLength" mesh="Structure_Nodes"/>
+        <initial-relaxation value="0.01"/>
+        <max-used-iterations value="50"/>
+        <timesteps-reused value="8"/>
+        <filter type="QR2" limit="1e-3"/>
+    </post-processing:IQN-ILS>
 
     <extrapolation-order value="2"/> 
 </coupling-scheme:serial-implicit>
 ```
 
-Here we define the way the two participants are coupled with one another. We use a `serial-implicit` coupling scheme (preCICE provides several schemes to choose from). `serial` refers to the fact that the two solvers operate serially - one waits for the other to finish. `implicit` refers to implicit solution of equations by the solvers. The two participants are provided.
+Here we define the way the two participants are coupled with one another. We use a `serial-implicit` coupling scheme (preCICE provides several schemes to choose from). `serial` refers to the fact that the two solvers operate serially with respect to each other - one waits for the other to finish. `implicit` leads to a sub-iteration between both participants in every timestep until convergence. The two participants are provided.
 * `first`: Name of the first participant
 * `second`: Name of the second participant
 * `max-time value`: Total simulation runtime
-* `timestep-length value`: Length of default timestep (recomputed in the simulation)
-* `valid-digits`: Number of significant digits in timestep
-* `max-iterations value`: Maximum number of implicit iterations
+* `timestep-length value`: Length of the maximum allowed coupling timestep.
+* `max-iterations value`: Maximum number of implicit sub-iterations
 
-Recall, that in participant `FLUID`, we had mapped `Displacements` from and `Stresses` to the  mesh `Structure_Nodes`. Therefore, we need to exchange data through this mesh between the two participants. Each dataset must be exchanged in the correct direction.
+Recall that in participant `FLUID`, we had mapped `Displacements` from and `Stresses` to the  mesh `Structure_Nodes`. Therefore, we need to exchange data through this mesh between the two participants. 
+Please note that both participants must `use` this mesh.  
+Each dataset must be exchanged in the correct direction.
 * `data`: Dataset to be exchanged
 * `mesh`: Name of mesh through which data is exchanged
 * `from`: Source participant
 * `to`: Destination participant
-* `initialize`: |add description| (false (default) or true)
+* `initialize`: Decided whether the coupling data should be already exchanged in the initialization (from the second to the first participant for serial coupling). This is necessary for the `Displacements` here as their referential position is at 1.0 (not at 0.0). Defaults to `false`. 
 
 We can also set a convergence measure for the datasets, after which the implicit iterations will be stopped. This convergence measure can be defined in different ways (see XML reference) - here we use the `relative-convergence-measure`. The first participant is responsible for mapping.
 * `data`: Dataset to be measured
