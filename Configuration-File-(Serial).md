@@ -166,7 +166,7 @@ We further convergence measures for the data sets, after which the implicit sub-
 * `data`: Dataset to be measured
 * `mesh`: Mesh holding the dataset data
 * `limit`: Convergence limit
-Relative convergence measure simply means that convergence is achieved if |data - oldData|< limit * |data|, where all norms are l^2 norms. The expression on the right-hand side is referred to as relative limit in the preCICE logging output. 
+Relative convergence measure simply means that convergence is achieved if |data - oldData|< limit * |data|, where all norms are _l^2^_ norms. The expression on the right-hand side is referred to as relative limit in the preCICE logging output. 
 
 
 The `extrapolation-order value` specifies the number of previous timesteps from which the initial guess for the next timestep is constructed. For example, if `value` is 2, then a second-order extrapolation of the next timestep's initial guess is done from the current and the previous timestep results.
