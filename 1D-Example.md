@@ -25,7 +25,7 @@ This section describes how preCICE can be used to couple two parallel solvers, r
 
 The structure solver has no inherent nonlinearity in its equations. Since it doesn't solve a system of equations, each processor works on its section of the domain, and there is no communication required between processors. The fluid solver however, solves a system of equations and requires data to be communicated between processors. Here, the parallelization is trivial in the sense that, one "Master" process (#0) receives data from all processes, calls the nonlinear solver on the data, and sends the results back to the respective processes.
 
-All necessary changes in the configuration file and in the preCICE API, are described [here](Configuration File (Parallel)).
+All necessary changes in the configuration file and in the preCICE API, are described [here](Changes for Parallel Solvers).
 
 ## Running the tutorial on SuperMUC
 
