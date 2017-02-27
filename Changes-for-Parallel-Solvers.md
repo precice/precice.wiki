@@ -72,6 +72,8 @@ preCICE's parallel version supports the consistent mapping only in a `read` sens
 ...
       <exchange data="Stresses"      mesh="Fluid_Nodes" from="FLUID" to="STRUCTURE" />
       <exchange data="Displacements" mesh="Structure_Nodes" from="STRUCTURE" to="FLUID" initialize="true"/>
+      <relative-convergence-measure data="Stresses"        mesh="Fluid_Nodes" limit="1e-5"/>
+      <relative-convergence-measure data="Displacements" mesh="Structure_Nodes" limit="1e-5"/>
 ...
 </coupling-scheme:serial-implicit>
 ```
