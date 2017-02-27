@@ -1,3 +1,8 @@
+If you are new to preCICE, we recommend to work through the 1D tutorial. 
+
+## Tutorials
+* [1D Example] (1D Example)
+
 ## General
 * [Contributing to the project](Contribution)
 * [Coding Guidelines](Coding Guidelines)
@@ -21,5 +26,3 @@
 * [Quasi-Newton Post-Processing Methods] (Quasi Newton Post Processing Methods)
 * [Logging Configuration](LoggingConfiguration)
 
-## Tutorials
-* [1D Example] (1D Example)
