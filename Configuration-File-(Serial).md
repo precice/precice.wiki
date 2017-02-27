@@ -1,4 +1,9 @@
 The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the serial 1D case [`precice-config.xml`](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config.xml).
+You can always generate a complete reference for all allowed options by
+```
+./binprecice xml 100 > manual.xml
+```
+
 
 ```xml
 <precice-configuration>
