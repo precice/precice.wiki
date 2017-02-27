@@ -76,8 +76,6 @@ preCICE's parallel version supports the consistent mapping only in a `read` sens
 </coupling-scheme:serial-implicit>
 ```
 
-**Note that this is the only real change needed in the configuration file to switch from serial to parallel.**
-
 ***
 
 In the source code, you simply have to give the correct rank and size to preCICE. This is the only necessary change.
