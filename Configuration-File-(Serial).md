@@ -145,8 +145,8 @@ The participants need a way to communicate with one another. preCICE provides di
 ```
 
 Here we define the way the two participants are coupled with one another. We use a `serial-implicit` coupling scheme (preCICE provides several schemes to choose from). `serial` refers to the fact that the two solvers operate serially with respect to each other - one waits for the other to finish. `implicit` leads to a sub-iteration between both participants in every timestep until convergence. The two participants are provided.
-* `first`: Name of the first participant
-* `second`: Name of the second participant
+* `first`: Name of the first participant (the one who leads the coupling)
+* `second`: Name of the second participant (the post-processing at the convergence measures are applied at the second participant)
 * `max-time value`: Total simulation runtime
 * `timestep-length value`: Length of the maximum allowed coupling timestep.
 * `max-iterations value`: Maximum number of implicit sub-iterations
@@ -160,17 +160,20 @@ Each dataset must be exchanged in the correct direction.
 * `to`: Destination participant
 * `initialize`: Decided whether the coupling data should be already exchanged in the initialization (from the second to the first participant for serial coupling). This is necessary for the `Displacements` here as their referential position is at 1.0 (not at 0.0). Defaults to `false`. 
 
-We can also set a convergence measure for the datasets, after which the implicit iterations will be stopped. This convergence measure can be defined in different ways (see XML reference) - here we use the `relative-convergence-measure`. The first participant is responsible for mapping.
+We further convergence measures for the data sets, after which the implicit sub-iterations will be stopped. Different options are possible - here we use the `relative-convergence-measure`. 
 * `data`: Dataset to be measured
 * `mesh`: Mesh holding the dataset data
 * `limit`: Convergence limit
 
-PreCICE offers various methods for post-processing. Here, we use the `aitken` routine. Note that post-processing is done by the second participant.
+The `extrapolation-order value` specifies the number of previous timesteps from which the initial guess for the next timestep is constructed. For example, if `value` is 2, then a second-order extrapolation of the next timestep's initial guess is done from the current and the previous timestep results.
+
+preCICE offers various methods for post-processing. Here, we use the `IQN-ILS` scheme. For details on the method, please refer to the relevant literature, e.g. [here](https://www5.in.tum.de/pub/Lindner2015_MVQN.pdf) 
 * `data name`: Name of dataset to be post-processed
 * `mesh`: Mesh on which data is located
-* `initial-relaxation value`: |add description|
-
-The `extrapolation-order value` specifies the number of previous timesteps from which the initial guess for the next timestep is constructed. For example, if `value` is 2, then a second-order extrapolation of the next timestep's initial guess is done from the current and the previous timestep results.
+* `initial-relaxation value`: value for first underrelaxation. 0.01 is a robust choice. 
+* `max-used-iterations`: maximum number of columns in the quasi-Newton system. 50 is a robust choice.
+* `timesteps-reused`: maximum number of reused timesteps in the quasi-Newton system. 8 is a good trade-off between efficiency and robustness. 
+* `filter`: numerical scheme to filter out linear dependent columns in the quasi-Newton system. For more information, please refer to [the literature](http://www.sciencedirect.com/science/article/pii/S004579491630164X
 
 ***
 
