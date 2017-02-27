@@ -21,8 +21,8 @@ preCICE does not fully support 1D solvers. For this example, however, we can tre
 ***
 
 ```xml
-<data:vector name="Stresses"/> 
-<data:vector name="Displacements"/>
+<data:scalar name="Stresses"/> 
+<data:scalar name="Displacements"/>
 ```
 
 Here, vector datasets are defined, which are later assigned to the meshes used in the simulation. The number of components of each vector depends on the value of dimensions specified before.
