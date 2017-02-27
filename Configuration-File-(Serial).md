@@ -173,7 +173,7 @@ preCICE offers various methods for post-processing. Here, we use the `IQN-ILS` s
 * `initial-relaxation value`: value for first underrelaxation. 0.01 is a robust choice. 
 * `max-used-iterations`: maximum number of columns in the quasi-Newton system. 50 is a robust choice.
 * `timesteps-reused`: maximum number of reused timesteps in the quasi-Newton system. 8 is a good trade-off between efficiency and robustness. 
-* `filter`: numerical scheme to filter out linear dependent columns in the quasi-Newton system. For more information, please refer to [the literature](http://www.sciencedirect.com/science/article/pii/S004579491630164X)
+* `filter`: numerical scheme to filter out linear dependent columns in the quasi-Newton system. For more information, please refer to [the literature](http://www.sciencedirect.com/science/article/pii/S004579491630164X).
 
 ***
 
