@@ -1,6 +1,6 @@
-PreCICE offers ease in communication, interpolation and numerical coupling between two separate solver implementations - each with its separate mesh, operations etc. As a user, our first job was to define the configuration file `precice_config_for_1D_solvers.xml`. We now take a look at the implementations of the two participating solvers, starting with [`fluid_solver.cpp`](https://github.com/precice/elastictube1d/blob/master/FluidSolver_Serial/fluid_solver.cpp). 
+preCICE offers methods for communication, interpolation and numerical coupling between two separate solver implementations - each with its separate mesh, operations etc. As a user, our first job was to define the configuration file `precice_config.xml`. We now take a look at the implementations of the two participating solvers, starting with [`fluid_solver.cpp`](https://github.com/precice/elastictube1d/blob/master/FluidSolver_Serial/fluid_solver.cpp). 
 
-Note, that the purpose of the solvers shown here is to illustrate the positioning and functions of PreCICE commands that are responsible for effective coupling; as a result, the solvers themselves are quite simple. Of course, actual programs could be much more complex. 
+Note, that the purpose of the solvers shown here is to illustrate the positioning and functions of preCICE commands that are responsible for effective coupling; as a result, the solvers themselves are quite simple. Of course, actual programs could be much more complex. 
 Okay, let's begin!
 
 ***
@@ -39,7 +39,8 @@ SolverInterface interface(solverName, 0, 1);
 interface.configure(configFileName);
 ```
 
-It is important to use the same name for the participant solver as the one used in the configuration file. Using this `solverName`, PreCICE creates a `SolverInterface` instance called `interface`. All PreCICE-related tasks are done through this interface. Since here we use only one process, we assign process ID 0 and only 1 solver process as arguments. With this `interface` object, we configure the participant based on the parameters specified in `configFileName`.
+It is important to use the same name for the participant solver as the one used in the configuration file. Using this `solverName`, preCICE creates a `SolverInterface` instance called `interface`. All preCICE-related tasks are done through this interface. Since the fluid solver runs in serial with assign rank 0 and communicator size 1. 
+With this `interface` object, we configure the participant based on the parameters specified in `configFileName`.
 
 
 ***
@@ -70,7 +71,7 @@ for (int i = 0; i <= N; i++)
 }
 ```
 
-This section of the API declares and initializes all variables used in the fluid solver and their temporary buffers, namely `velocity`, `pressure` and `crossSectionLength`. Here, we also create the `grid`, which has to be at least 2-dimensional by definition for PreCICE. Thus, for the 1D case, the grid is forced to be 1D with the expression `i*(1-dim)` in the dimension loop.
+This section of the API declares and initializes all variables used in the fluid solver and their temporary buffers, namely `velocity`, `pressure` and `crossSectionLength`. Here, we also create the `grid`, which has to be 2-dimensional - we defined it this way in the configuration file (as preCICE does not yet fully support 1D solvers). 
 
 ***
 
@@ -90,7 +91,7 @@ vertexIDs = new int[(N+1)];
 interface.setMeshVertices(meshID, N+1, grid, vertexIDs);
 ```
 
-These lines declare the actual wet surface of the fluid solver. The function `setMeshVertices(..)` ensures that PreCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `N+1` (the number of vertices), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, which basically represents the wet-surface between the solid and fluid domains. In this API, `vertexIDs` belongs to `FLUID`.
+These lines declare the actual coupling interface of the fluid solver. The function `setMeshVertices(..)` ensures that preCICE associates `vertexIDs` with `grid`. Here, the inputs are: `meshID` (the ID of the fluid mesh), `N+1` (the number of vertices), and `grid` (the grid used by the fluid solver). The output is stored in vertexIDs, an array of IDs, one per vertex.  
 
 ***
 
@@ -100,8 +101,8 @@ int t = 0;
 ```
 
 An important prerequisite of this step is that `configure()` has been successfully executed. Two important things happen in this one step:
-* Communication to the coupling partner is established.
-* The mesh `Structure_Nodes` is received from the partner.
+* Communication between the coupling partners is established.
+* The mesh `Structure_Nodes` is received from the partner (as specified in the configuration).
 
 ***
 
@@ -112,13 +113,13 @@ if (interface.isActionRequired(actionWriteInitialData())) {
 }
 ```
 
-PreCICE uses actions to check if a particular task needs to be done at that moment. It consists of the following steps: 
+preCICE uses actions to check if a particular task needs to be done at that moment. It consists of the following steps: 
 * Provide a string that describes the action to be checked - in this case it is `actionWriteInitialData()` i.e., the action of writing initial data
 * This string is sent as argument to the funtion `isActionRequired(..)`. This function returns `true` if the action needs to be performed.
 * If `true`, we perform the necessary task(s) - here, the `stresses` data is written to `vertexIDs`.
-* PreCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
+* preCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
 
-This piece of code checks if the initial data needs to be written. If yes, it writes that data from the details given as input. The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of vertices), `vertexIDs` (wet-surface of `FLUID`, the data is written to this), and `pressure` (the data source).
+The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of vertices), `vertexIDs` (the vertex IDs), and `pressure` (the data source).
 
 ***
 
@@ -127,7 +128,7 @@ interface.initializeData();
 ```
 
 In the previous step, the solvers had (if enabled) written the initial data. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that, `initialize()` must have been called successfully for this statement to be executed.
-Note, that although this function is optional, there is no harm in calling it even if it is not required - PreCICE recognizes that there is no initialization required (from the XML configuration file).
+Note, that although this function is optional, there is no harm in calling it even if it is not required - preCICE recognizes that there is no initialization required (from the XML configuration file).
 
 ***
 
@@ -146,7 +147,7 @@ while (interface.isCouplingOngoing()){
 }
 ```
 
-The main execution occurs in this block, and it is executed until the simulation still needs to run (end of timestep etc.). This statement allows the simulation to be steered through PreCICE (apart from, of course, through the participating solvers themselves).
+The main execution occurs in this block. This statement allows the simulation to be stoped through preCICE (apart from, of course, through the participating solvers themselves).
 
 ***
 
@@ -156,7 +157,8 @@ if (interface.isActionRequired(actionWriteIterationCheckpoint())){
 }
 ```
 
-In case, the user wishes to write the current state of data, checkpoints can be written. One instance when checkpoints are needed is in case the mesh changes between time-steps.
+For implicit coupling, it can be necessary to reload data in case of non-convergence in one iteration. Therefore, here, the user can store the current data, referred to as the iteration checkpoint. For our 1D example, this 
+In case, the user wishes to write the current state of data, checkpoints can be written. This, however, is not necessary for our 1D example. Still, preCICE needs the user to fulfill the action.
 
 ***
 
@@ -175,11 +177,12 @@ interface.advance(dt);
 interface.readBlockScalarData(crossSectionLengthID, N+1, vertexIDs, crossSectionLength);
 ```
 
-The first line ensures that the solver copied the dataset `stresses` to the `vertexIDs`.
-Then, `interface.advance(0.01);` causes three steps:
-* Mapping of written data
-* Exchange of data between the two solvers
-* Mapping of exchanged data
+The first line writes `stresses` to the preCICE data structures.
+Then, `interface.advance(0.01);` triggers the actual coupling causes. Here, this means
+* Mapping of written data (write mapping)
+* (The second participant, the structure solver computes the post-processing - the quasi-Newton update.)
+* Exchange of data between both solvers 
+* Mapping of exchanged data (read mapping)
 
 dt is the timestep by which the solvers advance in time. Finally, the solver reads the data `displacements`.
 
@@ -201,8 +204,8 @@ else
     }
 }
 ```
-
-Here, first the solver checks if convergence has been achieved in the implicit iterations. If not, then it reads the checkpoints and resumes iterations. If convergence has occured, the time-counter is incremented, and the old datasets are replaced with the new results. Please note, that an explicit convergence check is not required here because reading of the checkpoint is itself a check of convergence.
+Here, the solver checks whether a reading of an iteration checkpoint is necessary or not. Such a re-start from a checkpoint is only necessary if the coupling sub-iteration has not converged. 
+If convergence has occurred, the time-counter is incremented, and the old datasets are replaced with the new results. 
 
 ***
 
@@ -212,6 +215,6 @@ interface.finalize();
 
 Finally, after end of the simulation, `interface.finalize()` is called, which ensures that
 * Communication channels are closed.
-* Meshes and data are deallocated
+* Meshes and data structures are deallocated
 
 ***
