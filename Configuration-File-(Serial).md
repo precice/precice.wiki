@@ -16,6 +16,7 @@ We open the scope of the configuration file. Please note that in this document, 
 
 This block specifies the scope in which details and features of the simulation are defined.
 * `dimensions`: specifies the number of dimensions of the problem. Can be either 2 or 3.
+preCICE does not fully support 1D solvers. For this example, however, we can treat our 1D solvers as 2D solvers by ignoring all y-components.  
 
 ***
 
