@@ -79,3 +79,17 @@ preCICE's parallel version supports the consistent mapping only in a `read` sens
 **Note that this is the only real change needed in the configuration file to switch from serial to parallel.**
 
 ***
+
+In the source code, you simply have to give the correct rank and size to preCICE. This is the only necessary change.
+
+```cpp
+MPI_Init(&argc, &argv);
+MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+MPI_Comm_size(MPI_COMM_WORLD, &size);
+std::string solverName = "FLUID";
+SolverInterface interface(solverName, rank, size);
+```
+
+***
+
+For the parallelization of the fluid solver itself, you may have a look [here](Parallel Solver API (other details)). 
