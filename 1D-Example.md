@@ -2,35 +2,7 @@
 
 This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here] (Case Description) for a detailed description of the case.
 
-### Compilation
-preCICE supports both serial and parallel solvers. This tutorial comprises of two parts - the first takes the user through the case solved using a serial implementation. This is followed by the parallel version of the solvers.
-
-[Here](https://github.com/precice/elastictube1d) is the link to the repository. Please clone the repository on your system. SConstruct is used for building the code. To build, open a terminal in the cloned directory, and run
-
-`scons --config=force`
-
-for the serial version, and
-
-`scons parallel=on --config=force`
-
-for the parallel version. You may need to define `PRECICE_ROOT` to point to the root directory of preCICE on your system (the one that *contains* the `build/` directory). This can be done by typing
-
-`export PRECICE_ROOT="\path\to\PreCICE"`
-
-If you installed preCICE without PETSc and/or Python support, build with:
-
-`scons petsc=off python=off --config=force` 
-
-respectively, and the desired value for `parallel`.
-
-If you are compiling on the SuperMUC, please build with 
-
-`scons supermuc=on --config=force`
-
-and other options as desired.
-
-### Execution
-In order to execute the tutorial, you only need to execute the two solvers, with the respective preCICE configuration file in their arguments. Read more details in the [repository of the tutorial](https://github.com/precice/elastictube1d).
+The code for the tutorial is hosted [here](https://github.com/precice/elastictube1d). Please clone and follow the build descriptions as written in the readme. 
 
 ## Serial Implementation
 
