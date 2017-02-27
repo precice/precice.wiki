@@ -33,7 +33,9 @@ preCICE does not fully support 1D solvers. For this example, however, we can tre
 Here, vector datasets are defined, which are later assigned to the meshes used in the simulation. 
 * `name`: Unique name for the dataset.
 
-Note that, if required a vector field can be specified in a similar manner. The format is as follows: 
+Please note that throughout the tutorial, the more general coupling field `Stresses` and `Displacements` are used. The actual code uses the specific field `Pressure` and `CrossSectionLength` instead.
+
+If required a vector field can be specified in a similar manner. The format is as follows: 
 
 ```xml
 <data:vector name="{string}"/>
