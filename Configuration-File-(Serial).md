@@ -67,7 +67,7 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
     <write-data name="Stresses" mesh="Fluid_Nodes"/> 
     <read-data name="Displacements" mesh="Fluid_Nodes"/> 
 
-    <mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="conservative" timing="initial"/> 
+    <mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/> 
     <mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
 
     <export:vtk timestep-interval="10" directory="output/"/> 
