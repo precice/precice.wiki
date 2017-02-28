@@ -103,7 +103,7 @@ The mapping is done in a nearest neighbor manner `mapping:nearest-neighbor`.
 * `direction`: Specify the direction of mapping. Can be `write` or `read`.
 * `from`: Name of source mesh.
 * `to`: Name of destination mesh.
-* `constraint`: Mapping restriction. Can be either consistent or conservative. Read more about this in the [Configuration File (Parallel)](https://github.com/precice/precice/wiki/Configuration-File-(Parallel)).
+* `constraint`: Mapping restriction. Can be either consistent or conservative. Read more about this in the [Changes for Parallel Solvers](https://github.com/precice/precice/wiki/Changes-for-Parallel-Solvers).
 * `timing`: Timing of the mapping, i.e. when the mapping is computed. Can be `initial` (computed only once), `onadvance`, or `ondemand` (re-computed multiple times in case of changing coupling meshes).
 
 The `export:vtk` tag specifies that the output must be written in vtk format.
