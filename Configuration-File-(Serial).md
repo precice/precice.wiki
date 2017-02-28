@@ -76,6 +76,7 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
     <mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/> 
     <mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
 
+    <!-- Optional - Not included in the provided configuration file. -->
     <export:vtk timestep-interval="10" directory="output/"/> 
 </participant>
 
@@ -85,6 +86,7 @@ These lines specify a surface mesh consisting of vertices and, optionally, edges
     <write-data name="Displacements" mesh="Structure_Nodes"/> 
     <read-data name="Stresses" mesh="Structure_Nodes"/> 
 
+    <!-- Optional - Not included in the provided configuration file. -->
     <export:vtk timestep-interval="10" directory="output/"/> 
 </participant>
 ```
@@ -108,7 +110,9 @@ The mapping is done in a nearest neighbor manner `mapping:nearest-neighbor`.
 
 The `export:vtk` tag specifies that the output must be written in vtk format.
 * `timestep-interval`: Timestep-interval in which data should be written.
-* `directory`: Directory in which the output should be written.
+* `directory`: Directory in which the output should be written (it must already exist).
+
+This tag is optional. In practice the output is usually handled and configured separately by each participant, although this option remains available.
 
 ***
 
