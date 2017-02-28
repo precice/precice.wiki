@@ -3,7 +3,9 @@ You can always generate a complete reference for all allowed options by
 ```
 ./binprecice xml 100 > manual.xml
 ```
+where `100` is the desired line length in the output file `manual.xml`.
 
+***
 
 ```xml
 <precice-configuration>
