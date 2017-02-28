@@ -5,7 +5,7 @@ See also the [general build instructions](Building).
 * To be put in your .bashrc: 
 
 ```
-module load boost/1.58_gcc
+module load boost/1.61_gcc
 export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
 export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
 
