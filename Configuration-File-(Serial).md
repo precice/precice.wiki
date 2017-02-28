@@ -3,7 +3,7 @@ You can always generate a complete reference for all allowed options by
 ```
 ./binprecice xml 100 > manual.xml
 ```
-where `100` is the desired line length in the output file `manual.xml`.
+where `100` is the desired line length in the output file `manual.xml`. A copy of this can be found in the [XML Reference](https://github.com/precice/precice/wiki/XML-Reference) page.
 
 Let's dive into the file and discuss the individual options.
 
@@ -116,7 +116,7 @@ The `export:vtk` tag specifies that the output must be written in vtk format.
 <m2n:sockets from="FLUID" to="STRUCTURE" distribution-type="gather-scatter" network="lo"/>
 ```
 
-The participants need a way to communicate with one another. preCICE provides different options for communication (see the XML reference). Here, we use TCP/IP socket communication.
+The participants need a way to communicate with one another. preCICE provides different options for communication (see the [XML reference](https://github.com/precice/precice/wiki/XML-Reference)). Here, we use TCP/IP socket communication.
 * `from`: Name of the first participant involved in communication. This is the one that initiates communication. For the most of the cases, it makes no difference which participant initiates the communication. 
 * `to`: Name of the second participant involved in communication.
 * `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the [SuperMUC](https://github.com/precice/precice/wiki/SuperMUC) (or other clusters) to specify the infiniband network.
