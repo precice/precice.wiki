@@ -40,25 +40,3 @@ export PRECICE_NUMPY_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib64/pyt
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lrz/sys/tools/python/2.7_anaconda_nompi/lib64
 ```
-
-## Standard Session
-
---------------------------------------------------------------------------------
-
-Synthesizing the two guides, [Multi-Hop SSH and SCP](multi-hop-ssh-and-scp) and [Git Behind a Restrictive Firewall](git-behind-a-restrictive-firewall), the standard session to work with preCICE on SuperMUC would look as follows:
-
-```shell
-ssh -N -L 54321:supermuc.lrz.de:22 user@atsccs30.informatik.tu-muenchen.de
-```
-
-```shell
-ssh -p 54321 -R 12345:vmbungartz6.informatik.tu-muenchen.de:22 di73fix@localhost
-```
-
-```shell
-module load git
-```
-
-```shell
-git clone ssh://git@localhost:12345/gatzhamm/precice.git
-```
