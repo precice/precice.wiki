@@ -72,7 +72,7 @@ For example, for our 1D case, for `dimensions = 2`, the grid looks as follows:
 |<- point-0 ->|<- point-1 ->|<- point-2 ->|<- point-3 ->|<- point..
 ```
 
-And for our 1D case, for `dimensions = 3`, the grid looks would be as follows:
+And for our 1D case, for `dimensions = 3`, the grid would be as follows:
 ```
 +------+------+------+------+------+------+------+------+------+---
 |      |      |      |      |      |      |      |      |      | ..
