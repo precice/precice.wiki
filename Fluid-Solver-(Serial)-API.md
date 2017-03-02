@@ -157,8 +157,7 @@ if (interface.isActionRequired(actionWriteIterationCheckpoint())){
 }
 ```
 
-For implicit coupling, it can be necessary to reload data in case of non-convergence in one iteration. Therefore, here, the user can store the current data, referred to as the iteration checkpoint. For our 1D example, this 
-In case, the user wishes to write the current state of data, checkpoints can be written. This, however, is not necessary for our 1D example. Still, preCICE needs the user to fulfill the action.
+For implicit coupling, it can be necessary to reload data in case of non-convergence in one iteration. Therefore, here, the user can store the current data, referred to as the iteration checkpoint. For our 1D example, however, this is not necessary. Still, the user needs to tell preCICE that the action is fulfilled.
 
 ***
 
