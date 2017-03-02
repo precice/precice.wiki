@@ -154,8 +154,8 @@ The participants need a way to communicate with one another. preCICE provides di
 </coupling-scheme:serial-implicit>
 ```
 
-Here we define the way the two participants are coupled with each other. We use a `serial-implicit` coupling scheme. `serial` refers to the fact that the two solvers operate serially with respect to each other - one waits for the other to finish its timestep. A parallel coupling-scheme would allow simultaneous computation of both solvers. `implicit`
-means that we sub-iterate between both solvers in every timestep until convergence. An explicit scheme would let every solver only compute once and then already move on to the next timestep. 
+Here we define the way the two participants are coupled with each other. We use a `serial-implicit` coupling scheme. `serial` refers to the fact that the two solvers operate serially with respect to each other - one waits for the other to finish its timestep. A `parallel` coupling-scheme would allow simultaneous computation of both solvers. `implicit`
+means that we sub-iterate between both solvers in every timestep until convergence. An `explicit` scheme would let every solver only compute once and then already move on to the next timestep. 
 
 * `first`: Name of the first participant (the one who leads the coupling).
 * `second`: Name of the second participant (the post-processing at the convergence measures are applied at the second participant).
