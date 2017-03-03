@@ -124,7 +124,7 @@ The participants need a way to communicate with one another. preCICE provides di
 * `from`: Name of the first participant involved in communication. This is the one that initiates communication. For the most of the cases, it makes no difference which participant initiates the communication. 
 * `to`: Name of the second participant involved in communication.
 * `network`: This option specifies the network over which communication must occur, and is by default set to `lo` to indicate the local network. **Note**: Change this to `ib0` when working on the [SuperMUC](https://github.com/precice/precice/wiki/SuperMUC) (or other clusters) to specify the infiniband network.
-* `distribution-type`: this option is only relevant for parallel computations. If at least one participant runs in serial, the option should always be set to `gather-scatter`.  
+* `distribution-type`: Please set this option to `gather-scatter` if at least one participant runs in serial. If both participants run in parallel, communication is more efficient if you set the option to `point-to-point`.   
 
 ***
 
