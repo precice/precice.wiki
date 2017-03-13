@@ -5,15 +5,22 @@
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
 4. Get SCons from http://www.scons.org/ or install it using your package manager.
 5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
-6. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-7. Again, call ```scons``` with desired options and exported environment variables. For building as a shared library use ```scons solib```.
-8. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
+6. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
+7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
+8. Again, call ```scons``` with desired options and exported environment variables. For building as a shared library use ```scons solib```.
+9. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
 
 ### Using SCons
 When typing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
 
 ```
 scons compiler=mpicxx
+```
+
+You can set boolean options (e.g. PETSc, Python) like this:
+
+```
+scons petsc=no python=no
 ```
 
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
