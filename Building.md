@@ -24,7 +24,7 @@ In build step 6 the environment variables should be adapted if needed. Here is a
 * The other variables are include and library search pathes, as well as library names (without the initial lib and the suffix .a or .so)
 
 ### Build time dependency: Eigen
-Precice uses Eigen for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
+Precice uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
 If it's not installed you can simply download and extract the ```Eigen``` folder into Precice ```src/``` directory.
 
 ### Optional dependency: PETSc
