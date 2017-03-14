@@ -5,7 +5,7 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 
 ## General
 * [Contributing to the project](Contribution)
-* [Coding Guidelines](Coding Guidelines)
+* [Coding Guidelines](Coding-Guidelines)
 * [Tools](Tools included in preCICE)
 * [Adapter example](Adapter Example)
 * [Projects using preCICE](Projects using preCICE)
