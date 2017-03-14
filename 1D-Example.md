@@ -1,6 +1,6 @@
 ## Introduction
 
-This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here] (Case-Description) for a detailed description of the case.
+This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here](Case-Description) for a detailed description of the case.
 
 The code for the tutorial is hosted [here](https://github.com/precice/elastictube1d). Please clone and follow the build descriptions as written in the readme. 
 
@@ -10,13 +10,13 @@ This section describes how preCICE can be used to couple two serial solvers. We 
 
 ### Configuration File
 
-With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using preCICE. The details of this coupling are specified to preCICE through a Configuration File. [Click here] (Configuration-File-Serial) for a detailed explanation of this configuration file.
+With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using preCICE. The details of this coupling are specified to preCICE through a Configuration File. [Click here](Configuration-File-Serial) for a detailed explanation of this configuration file.
 
 ### Solver APIs
 
 We saw that the configuration file is responsible for defining how the two solvers interact with one another. Now, each solver has to incorporate the Application Programming Interface (API) of preCICE.
 
-* [Click here] (Fluid-Solver-Serial-API) for the Fluid Solver API explanation.
+* [Click here](Fluid-Solver-Serial-API) for the Fluid Solver API explanation.
 * The Structure Solver API is very similar to the other, the main difference being in the solver.
 
 ## Parallel Implementation
