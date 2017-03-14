@@ -1,7 +1,7 @@
 If you are new to preCICE, we recommend to work through the 1D tutorial. 
 
 ## Tutorials
-* [1D Example] (1D Example)
+* [1D Example](1D Example)
 
 ## General
 * [Contributing to the project](Contribution)
@@ -12,15 +12,15 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 
 ## Building and Platforms
 * [Building preCICE](Building)
-* [Compiler Compatiblity Matrix] (CompilerCompatiblityMatrix)
-* [MAC-Cluster] (mac_cluster)
-* [SuperMUC] (SuperMUC)
-* [MareNostrum] (MareNostrum)
-* [Hazel Hen] (Hazel Hen)
+* [Compiler Compatiblity Matrix](CompilerCompatiblityMatrix)
+* [MAC-Cluster](mac_cluster)
+* [SuperMUC](SuperMUC)
+* [MareNostrum](MareNostrum)
+* [Hazel Hen](Hazel Hen)
 
 ## Details on some specific features
-* [Symmetric Mesh Treatment] (Symmetric_Mesh_Treatment)
-* [Parallelization] (Parallelization)
-* [Quasi-Newton Post-Processing Methods] (Quasi Newton Post Processing Methods)
+* [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
+* [Parallelization](Parallelization)
+* [Quasi-Newton Post-Processing Methods](Quasi Newton Post Processing Methods)
 * [Logging Configuration](LoggingConfiguration)
 
