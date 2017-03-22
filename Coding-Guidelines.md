@@ -1,6 +1,7 @@
 ### General
-* Main rule: orient yourself on the already written code
-* CamelCase notation is used, no underlines please
+* Main rule: orient yourself on the already written code.
+* CamelCase notation is used, no underlines please.
+* Pay attention to compiler generated warnings and try to fix them.
 * Use `std::vector::empty()` to check for emptiness, not `vector.size() == 0`. `empty()` is guaranteed to be O(1) for all STL container classes. Furthermore, it says what you are actually doing.
 * Use `#pragma once` as an include guard.
 * Use ```std::make_shared``` for creating smart pointers? Why: [Difference in make_shared and normal shared_ptr in C++](http://stackoverflow.com/questions/18301511/stdshared-ptr-initialization-make-sharedfoo-vs-shared-ptrtnew-foo)
@@ -35,5 +36,3 @@ void foo(int i, double o, bool x);
 
 ### Static Code Analysis
 Running a tool like [Cppcheck](http://cppcheck.sourceforge.net/) is quick, easy and can detect some errors and bad programming practice. Simply run ```cppcheck --enable=all .``` inside ```precice/src``` or inside the directory you're working.
-
-Also pay attention to compiler generated warnings and try to fix them.
