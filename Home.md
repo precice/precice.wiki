@@ -12,7 +12,6 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 
 ## Building and Platforms
 * [Building preCICE](Building)
-* [Compiler Compatiblity Matrix](CompilerCompatiblityMatrix)
 * [MAC-Cluster](mac_cluster)
 * [SuperMUC](SuperMUC)
 * [MareNostrum](MareNostrum)
