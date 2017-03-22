@@ -21,8 +21,3 @@ To have some control on what goes into preCICE, the master branch is only writea
 * Merge the latest version of branch develop into your branch.
 * Tell Florian or Benjamin to merge your branch into the develop branch.
 
-#### Coding Style
-* Main rule: orient yourself on the already written code
-* The indentation depth (not including continued statements that exceeded the character line limit) is 2 spaces
-* No tabs are used, only spaces (in Eclipse CDT, you can adjust this in the Coding Style)
-* CamelCase notation is used, no underlines please!
