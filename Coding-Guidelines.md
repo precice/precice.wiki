@@ -1,4 +1,6 @@
 ### General
+* Main rule: orient yourself on the already written code
+* CamelCase notation is used, no underlines please
 * Use `std::vector::empty()` to check for emptiness, not `vector.size() == 0`. `empty()` is guaranteed to be O(1) for all STL container classes. Furthermore, it says what you are actually doing.
 * Use `#pragma once` as an include guard.
 * Use ```std::make_shared``` for creating smart pointers? Why: [Difference in make_shared and normal shared_ptr in C++](http://stackoverflow.com/questions/18301511/stdshared-ptr-initialization-make-sharedfoo-vs-shared-ptrtnew-foo)
