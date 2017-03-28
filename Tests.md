@@ -1,0 +1,48 @@
+# Tests
+The tests are implemented using the Boost Test unit testing framework.
+
+## Running
+**Currently boost tests MUST be run from ./tests directory!** More exactly: A directory that is a sibling to `./src`.
+
+`./tools/compileAndTest.py -b` runs all boost tests on 4 MPI ranks. Add `-u -i` to also run tarch unit and integration tests.
+
+`../build/last/testprecice -x` runs boost test with colored output.
+
+` ../build/last/testprecice -x -r detailed -t "*/*PetRadial*"` runs all PetRadial* tests from all test suites using colored output and detailed reporting.
+
+## Intro
+To learn, how to write new tests, have a look at `./src/mapping/boosttests/PetRadialBasisFctMappingTest.cpp`.
+
+Some essentials:
+```
+#include "testing/Testing.hpp" // Include that for some basic stuff
+
+// Properly sort your tests into the test tree
+BOOST_AUTO_TEST_SUITE(MappingTests)
+BOOST_AUTO_TEST_SUITE(PetRadialBasisFunctionMapping)
+
+BOOST_AUTO_TEST_CASE(ConsistentNonIncremental) // A standard test case, runs on all ranks
+{
+  // Always use BOOST_TEST unless you check for booleans, in that case BOOST_CHECK is also ok
+  BOOST_TEST(outValuesScalar(0) == inValuesScalar(0)); 
+}
+
+// That test cases only runs on master (rank == 0) and
+// uses a lower floating point precision for BOOST_CHECK
+BOOST_AUTO_TEST_CASE(PolynomialSwitch,
+                     * testing::OnMaster()
+                     * boost::unit_test::tolerance(1e-6))
+{...}
+
+// That test case runs on ranks 0, 1, 2 and 4.
+BOOST_AUTO_TEST_CASE(DistributedConsistent2DV2,
+                     * testing::OnRanks({0, 1, 2, 3}))
+{...}
+
+// Close your test suites
+BOOST_AUTO_TEST_SUITE_END()
+BOOST_AUTO_TEST_SUITE_END()
+```
+
+## FAQ
+* **How can I setup/tearDown a test case?** Use [fixtures](http://www.boost.org/doc/libs/1_63_0/libs/test/doc/html/boost_test/tests_organization/fixtures.html) and attach them to a test suite or case
