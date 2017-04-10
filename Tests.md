@@ -23,12 +23,14 @@ BOOST_AUTO_TEST_SUITE(PetRadialBasisFunctionMapping)
 
 BOOST_AUTO_TEST_CASE(ConsistentNonIncremental) // A standard test case, runs on all ranks
 {
-  // Always use BOOST_TEST unless you check for booleans, in that case BOOST_CHECK is also ok
-  BOOST_TEST(outValuesScalar(0) == inValuesScalar(0)); 
+  // Always use BOOST_TEST. If you check for boolean, BOOST_CHECK is also ok
+  BOOST_TEST(outValuesScalar(0) == inValuesScalar(0));
+
+  // Use testing::equals instead of math::equals. It prints the operands on failure
+  BOOST_TEST( testing::equals(values, Eigen::Vector4d(0.0, 2.0, 0.0, 1.0), tolerance) );
 }
 
-// That test cases only runs on master (rank == 0) and
-// uses a lower floating point precision for BOOST_CHECK
+// That test cases only runs on master (rank == 0) and uses a lower floating point precision for BOOST_CHECK
 BOOST_AUTO_TEST_CASE(PolynomialSwitch,
                      * testing::OnMaster()
                      * boost::unit_test::tolerance(1e-6))
