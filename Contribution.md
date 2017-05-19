@@ -21,4 +21,4 @@ To have some control on what goes into preCICE, the master branch and all releas
 * Merge the latest version of branch develop into your branch.
 * Tell Florian or Benjamin to merge your branch into the develop branch.
 
-Non-collaborators: simply fork and ask for a pull request (to the develop) branch. 
+Non-collaborators: simply fork and ask for a pull request (to the develop branch). 
