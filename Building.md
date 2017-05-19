@@ -1,7 +1,7 @@
 ### First Steps
 
 1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
-2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer). [Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.]
+2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer, also see below). [Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.] 
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
 4. Get SCons from http://www.scons.org/ or install it using your package manager.
 5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
@@ -40,8 +40,18 @@ scons petsc=no python=no
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
 
 ### Build time dependency: Eigen
-Precice uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
+preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
 If it's not installed you can simply download and extract the ```Eigen``` folder into Precice ```src/``` directory.
+
+### Build time dependency: Boost
+preCICE currently needs the following boost libraries. If you install boost from scratch, you might save some time by restricting the building to these ones:
+ * `boost_log`
+ * `boost_log_setup`
+ * `boost_thread` 
+ * `boost_system` 
+ * `boost_filesystem` 
+ * `boost_program_options` 
+ * `boost_unit_test_framework`
 
 ### Optional dependency: PETSc
 You need PETSc if you want to use parallel RBF mappings. 
