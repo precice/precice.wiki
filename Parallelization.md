@@ -43,15 +43,10 @@ This page documents the status quo of the parallelization of preCICE.
 <m2n:mpi from="NASTIN" to="SOLIDZ" exchange-directory="../"/>
 ```
 
-### Supported Features (recently added) ###
-* Quasi-Newton post processing methods, i.e., IQN-ILS and IQN-IMVJ
-
 ### Non-supported Features (Error messages should appear) ###
-* mapping combinations read-conservative and write-consistent
-* RBF mapping 
+* mapping combinations read-conservative and write-consistent 
 * restart mode, exports, checkpointing
 * balance vertex position action
-* MultiCouplingScheme (still need to test this)
 * built-in as well as loaded geometries
 * geometry-mode might not be 100% functional 
 * geometry offsets
