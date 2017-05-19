@@ -1,4 +1,4 @@
-### Building preCICE
+### First Steps
 
 1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
 2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer). [Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.]
@@ -7,8 +7,20 @@
 5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
 6. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-8. Again, call ```scons``` with desired options and exported environment variables. For building as a shared library use ```scons solib```.
-9. When the build finishes without errors, an executable ```binprecice```, and a library ```libprecice.a``` are available in the build folder.
+8. Again, call ```scons``` with desired options and exported environment variables. 
+
+### Targets
+preCICE builds four different targets. 
+
+|Name | Abbreviation | Meaning |
+|---|---|---|
+|libprecice.a |staticlib| static preCICE library|
+|libprecice.so|solib| dynamic preCICE library|
+|binprecice|bin| preCICE binary to run T-ARCH tests (deprecated), generate xml reference, run coupling server (deprecated)|
+|testprecice|tests| test binary to run BOOST tests|
+
+Furthermore, preCICE creates a symbolic link `build/last` that always points to the latest build. 
+You can only build specific targets (to save time) by calling e.g. `scons solib` or `scons bin tests`.  
 
 ### Using SCons
 When typing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
