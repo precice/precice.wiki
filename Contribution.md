@@ -13,7 +13,7 @@ SSH protocoll:
 * You will need an RSA key pair, where you give Gitlab your public key in order to make this work.
 
 #### Contribution workflow
-To have some control on what goes into preCICE, the master branch is only writeable by project members with status master. The contribution workflow for a project member with status developer is given in the following:
+To have some control on what goes into preCICE, the master branch and all release branches are only writeable by organization members. The contribution workflow for a collaborator is the following:
 
 * Create an issue describing the feature/bugfix/... to be contributed.
 * Create your own branch (from develop) named according to the feature you want to add and ending with "_i#", where # is replaced with the number of the issue just created.
@@ -21,3 +21,4 @@ To have some control on what goes into preCICE, the master branch is only writea
 * Merge the latest version of branch develop into your branch.
 * Tell Florian or Benjamin to merge your branch into the develop branch.
 
+Non-collaborators: simply fork and ask for a pull request (to the develop) branch. 
