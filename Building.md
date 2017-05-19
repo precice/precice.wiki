@@ -20,8 +20,10 @@ preCICE builds four different targets.
 |testprecice|tests| test binary to run BOOST tests|
 
 Furthermore, preCICE creates a symbolic link `build/last` that always points to the latest build. 
-You can only build specific targets (to save time) by calling e.g. `scons solib` or `scons bin tests`.  
-
+You can only build specific targets (to save time) by calling e.g. 
+```
+scons solib   
+```
 ### Using SCons
 When typing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
 
@@ -61,6 +63,10 @@ If you do not want to use petsc, use ```petsc=off``` as argument to SCons when c
 
 ### Linking preCICE ###
 If you use preCICE as a dynamic library, be sure to add the library location to your dynamic library path: 
-`export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PRECICE_ROOT/build/last/`
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
+```
 If you use preCICE as a static library, be sure to further link all preCICE dependencies to your code. For a Fortran code, you might need e.g.
-`-lprecice -lpetsc -lstdc++ -lmpi_cxx -L -lrt -lboost_log -lboost_log_setup -lboost_thread -lboost_system -lboost_filesystem -lboost_program_options -lpthread -lpython2.7`
+```
+-lprecice -lpetsc -lstdc++ -lmpi_cxx -L -lrt -lboost_log -lboost_log_setup -lboost_thread -lboost_system -lboost_filesystem -lboost_program_options -lpthread -lpython2.7
+```
