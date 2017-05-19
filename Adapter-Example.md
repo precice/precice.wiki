@@ -1,3 +1,5 @@
+This adapter example should give you a first applied step on how to you use preCICE preparing a fluid solver for fluid-structure interaction. The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf), where you find more detailed information. Please note that the API of preCICE is also available in plain `C`, `Fortran 90/95`, `Fortran 2003`, and `Python`. 
+
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh
 precice::SolverInterface precice("FluidSolver",rank,size);
