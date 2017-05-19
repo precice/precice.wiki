@@ -1,4 +1,4 @@
-This page gives a brief overview on the parallelization concept of preCICE. For more details, please consult the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf)).
+This page gives a brief overview on the parallelization concept of preCICE. For more details, please consult the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf).
 
 ### Algorithmic Level, Big Picture ###
 * solver process with rank 0 runs in `master_mode`, all others in `slave_mode` 
