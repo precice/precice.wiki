@@ -34,21 +34,18 @@ scons compiler=mpicxx
 You can set boolean options (e.g. PETSc, Python) like this:
 
 ```
-scons petsc=no python=no
-```
+scons petsc=no python=no 
+``` 
 
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
-
-### Configuring the environment variables
-
-In build step 6 the environment variables should be adapted if needed. Here is a short guide on that: 
-* The other variables are include and library search pathes, as well as library names (without the initial lib and the suffix .a or .so)
 
 ### Build time dependency: Eigen
 Precice uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
 If it's not installed you can simply download and extract the ```Eigen``` folder into Precice ```src/``` directory.
 
 ### Optional dependency: PETSc
+You need PETSc if you want to use parallel RBF mappings. 
+
 1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
 2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
 3. Use the make command like the configure script proposes, e.g.
@@ -60,6 +57,10 @@ where you may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
 If you do not want to use petsc, use ```petsc=off``` as argument to SCons when compiling precice.
+
+### Further optional dependency: 
+* *Python*: You only need Python if you want to use the Python action interface (only used for rare applications). 
+* *MPI*: You can build preCICE without MPI in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version or running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, lower performance and is, therefore, not recommended if not necessary.   
 
 ### Linking preCICE ###
 If you use preCICE as a dynamic library, be sure to add the library location to your dynamic library path: 
