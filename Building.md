@@ -58,3 +58,9 @@ where you may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
 If you do not want to use petsc, use ```petsc=off``` as argument to SCons when compiling precice.
+
+### Linking preCICE ###
+If you use preCICE as a dynamic library, be sure to add the library location to your dynamic library path: 
+`export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PRECICE_ROOT/build/last/`
+If you use preCICE as a static library, be sure to further link all preCICE dependencies to your code. For a Fortran code, you might need e.g.
+`-lprecice -lpetsc -lstdc++ -lmpi_cxx -L -lrt -lboost_log -lboost_log_setup -lboost_thread -lboost_system -lboost_filesystem -lboost_program_options -lpthread -lpython2.7`
