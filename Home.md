@@ -8,7 +8,7 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 * [Contributing to the Project](Contribution)
 * [Coding Guidelines](Coding-Guidelines)
 * [Tools](Tools-included-in-preCICE)
-* [Third Party Adapters for preCICE](Third Party Adapters for preCICE)
+* [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
 
 ## Building and Platforms
 * [Building preCICE](Building)
