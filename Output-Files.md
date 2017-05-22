@@ -1,0 +1,6 @@
+During runtime, preCICE writes different output files, which we briefly explain here. If the participant's name is _MySolver_, preCICE will create the following files:
+* `iterations-MySolver.txt`: Information per timestep with number of iterations etc.
+* `convergence-MySolver.txt`: Information per iteration with current residuals
+* `EventTimings-MySolver.log`: Time measurements for preCICE routines, collected over multiple runs
+
+ 
