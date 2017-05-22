@@ -2,10 +2,10 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 
 ## Tutorials and Examples
 * [1D Example](1D-Example)
-* [Adapter example](Adapter-Example)
+* [Adapter Example](Adapter-Example)
 
 ## General
-* [Contributing to the project](Contribution)
+* [Contributing to the Project](Contribution)
 * [Coding Guidelines](Coding-Guidelines)
 * [Tools](Tools-included-in-preCICE)
 * [Projects using preCICE](Projects-using-preCICE)
@@ -23,5 +23,5 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 * [Parallelization](Parallelization)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
 * [Logging Configuration](LoggingConfiguration)
-* [Using and writing tests](Tests)
+* [Using and Writing Tests](Tests)
 
