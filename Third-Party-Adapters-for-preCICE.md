@@ -2,7 +2,7 @@ Besides the official adapters published under the [preCICE organization](https:/
 Currently all adapters for in-house codes are private. If you want access to these codes, we are happy to establish contact to the codes' developers.
 
 ### Alya
-* old test version: private repository on [gitlab](http://vmbungartz6.informatik.tu-muenchen.de/uekerman/alya_small)
+* old test version: private repository on [gitlab](https://gitlab.lrz.de/ne87bul/alya_small)
 * corresponding [publication](http://wccm-eccm-ecfd2014.org/admin/files/filePaper/p852.pdf)
 * current adapter: private repository at the Barcelona Supercomputing Center
 
