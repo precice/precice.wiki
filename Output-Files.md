@@ -2,5 +2,6 @@ During runtime, preCICE writes different output files, which we briefly explain 
 * `iterations-MySolver.txt`: Information per timestep with number of iterations etc.
 * `convergence-MySolver.txt`: Information per iteration with current residuals
 * `EventTimings-MySolver.log`: Time measurements for preCICE routines, collected over multiple runs
+* `postProcessingInfo.txt`: Advanced information on the numerical performance of the Quasi-Newton coupling (if used) 
 
  
