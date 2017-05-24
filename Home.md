@@ -12,7 +12,7 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 * [Hazel Hen](Hazel-Hen)
 
 ## General
-* [Contributing to the Project](Contribution)
+* [Contributing to preCICE](Contribution)
 * [Coding Guidelines](Coding-Guidelines)
 * [Tools](Tools-included-in-preCICE)
 * [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
