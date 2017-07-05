@@ -22,7 +22,7 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 * [Manifold Mapping](Manifold-Mapping)
 * [Parallelization](Parallelization)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
-* [Logging Configuration](LoggingConfiguration)
+* [Logging](Logging)
 * [Using and Writing Tests](Tests)
 * [Output Files](Output-Files)
 
