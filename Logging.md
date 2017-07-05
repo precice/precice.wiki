@@ -31,25 +31,25 @@ The ```<log>``` tag is optional. If it is ommitted, default values are used.
 ## Examples
 * All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if your code crashes in preCICE or in your solver. 
 ```
-   <log>
+<log>
     <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% contains SolverInterfaceImpl)"  enabled="true" />	
-  </log> 
+</log> 
 ```
 * The standard preCICE info output, but in a more compact format. This can be useful if preCICE works fine and you simply want to focus on your solver's output.
 ```
-   <log>
+<log>
     <sink type="stream" output="stdout"  filter= "%Severity% > debug" format="preCICE: %ColorizedSeverity% %Message%" enabled="true" />	
-  </log> 
+</log> 
 ```
 * You want to look at your output in an editor and the colors destroy the formatting. 
 ```   
 <log>
     <sink type="stream" output="precice.log"  filter= "%Severity% > debug" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
-  </log> 
+</log> 
 ```
-* You develop in preCICE and want also trace about for ```PetRadialBasisFctMapping```.
+* You develop in preCICE and want also trace output for ```PetRadialBasisFctMapping```.
 ```
 <log>
     <sink type="stream" output="precice.log"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")" enabled="true" />	
-  </log> 
+</log> 
 ```
