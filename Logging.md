@@ -1,10 +1,15 @@
-Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html) and uses the XML configuration file:
+Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE povides a meaningful logging output to stdout. In case, you want to modify the default logging, this page explains you how to do this. 
+
+In principle, to modify the logging, you simply define your own logging. This, of course happens in the preCICE configuration file. We start with a dummy example. Further below you find useful examples for certain use cases: 
 
 ```
+<precice-configuration>
   <log enabled="true">
     <sink type="stream" output="stdout" format="Hallo %Message%" filter="%Severity% > debug"  enabled="true" />
     <sink type="file" output="debug.log" filter="" enabled="false" />
   </log>
+  <solver-interface dimensions="3">
+... 
 ```
 This configures two sinks, the first one logs to stdout, uses a somehow absurd logging format and filters, so that the messages with a severity higher then debug are printed. The other, disabled one, uses an empty filter, thus printing all messages and writes them to a file. Beware, because of trace messages this file might become huge.
 
@@ -20,12 +25,31 @@ Each sink has these attributes:
 
 The ```<log>``` tag is optional. If it is ommitted, default values are used.
 ```type``` and ```output``` are mandatory, all others attributes are optional.
-Some more examples can be found in the file ```src/logging/log.conf.example```
 
 ```binprecice``` has been enhanced by an additional positional argument, so that log configuration can also be put in a seperate file, see the beforementioned ```log.conf```
 
 ## Examples
-* All info messages, except for module ```precice::mapping::PetRadialBasisFctMapping``` for which also trace is printed:
+* All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if your code crashes in preCICE or in your solver. 
 ```
-Filter = (%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")
+   <log>
+    <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% contains SolverInterfaceImpl)"  enabled="true" />	
+  </log> 
+```
+* The standard preCICE info output, but in a more compact format. This can be useful if preCICE works fine and you simply want to focus on your solver's output.
+```
+   <log>
+    <sink type="stream" output="stdout"  filter= "%Severity% > debug" format="preCICE: %ColorizedSeverity% %Message%" enabled="true" />	
+  </log> 
+```
+* You want to look at your output in an editor and the colors destroy the formatting. 
+```   
+<log>
+    <sink type="stream" output="precice.log"  filter= "%Severity% > debug" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
+  </log> 
+```
+* You develop in preCICE and want also trace about for ```PetRadialBasisFctMapping```.
+```
+<log>
+    <sink type="stream" output="precice.log"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")" enabled="true" />	
+  </log> 
 ```
