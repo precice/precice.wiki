@@ -44,12 +44,12 @@ The ```<log>``` tag is optional. If it is ommitted, default values are used.
 * You want to look at your output in an editor and the colors destroy the formatting. 
 ```   
 <log>
-    <sink type="stream" output="precice.log"  filter= "%Severity% > debug" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
+    <sink type="file" output="precice.log"  filter= "%Severity% > debug" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
 </log> 
 ```
 * You develop in preCICE and want also trace output for ```PetRadialBasisFctMapping```.
 ```
 <log>
-    <sink type="stream" output="precice.log"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")" enabled="true" />	
+    <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")" enabled="true" />	
 </log> 
 ```
