@@ -43,12 +43,12 @@ They make the communication between the solvers and the coupling library possibl
 ## Step 2: Setup solvers 
 
 * [Fluid simulation with SU2](SU2_setup)
-* [FEM simulation with CalculiX](https://github.com/sltmyr/precice/wiki/CalculiX-setup)
-* [Coupled simulation with preCICE](https://github.com/sltmyr/precice/wiki/preCICE-Setup)
+* [FEM simulation with CalculiX](CalculiX_setup)
+* [Coupled simulation with preCICE](preCICE_setup)
 
 ## Step 3: Simulate
 
-[Coupled simulation](https://github.com/sltmyr/precice/wiki/Simulation)
+[Coupled simulation](simulation)
 
 ## Step 4: Visualize
-[Visualizing the results](https://github.com/sltmyr/precice/wiki/Visualization)
+[Visualizing the results](Visualization)
