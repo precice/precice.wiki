@@ -3,6 +3,7 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 ## Tutorials and Examples
 * [1D Example](1D-Example)
 * [Adapter Example](Adapter-Example)
+* [FSI with SU2 and CalculiX](FSI tutorial)
 
 ## Building and Platforms
 * [Building preCICE](Building)
