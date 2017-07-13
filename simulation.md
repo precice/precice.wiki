@@ -1,6 +1,6 @@
 # Running the Simulation
 
-After the [setup](https://github.com/sltmyr/precice/wiki/preCICE-Setup) is complete, we are ready to run the coupled simulation.
+After the [setup](preCICE_Setup) is complete, we are ready to run the coupled simulation.
 We need to start two terminals, one for each solver that we use — in our case SU2 for the fluid simulation and CalculiX for simulating the solid flap.
 In each terminal we start a simulation, the order in which they are started is not important.
 The solver we start first will run until it needs to communicate with the other one and wait until it receives the required data.
