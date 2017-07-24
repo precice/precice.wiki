@@ -2,7 +2,7 @@
 * [1D Example](1D-Example)
   * [Case description](Case-Description)
   * [Serial configuration File](Configuration-File-Serial)
-    * [XML Reference](https://github.com/precice/precice/wiki/XML-Reference)
+    * [XML Rrference](XML-Reference)
   * [Fluid solver API](Fluid-Solver-Serial-API)
   * [Changes for parallel solvers](Changes-for-Parallel-Solvers)
 * [Adapter Example](Adapter-Example)
