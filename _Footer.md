@@ -1,1 +1,1 @@
-More information on (precice.org)[http://www.precice.org/]
+More information on [precice.org](http://www.precice.org/).
