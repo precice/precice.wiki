@@ -1,11 +1,17 @@
 ## Tutorials and Examples
 * [1D Example](1D-Example)
-  * [Case Description](Case-Description)
-  * [Serial Configuration File](Configuration-File-Serial)
-  * [Fluid Solver API](Fluid-Solver-Serial-API)
-  * [Changes for Parallel Solvers](Changes-for-Parallel-Solvers)
+  * [Case description](Case-Description)
+  * [Serial configuration File](Configuration-File-Serial)
+    * [XML Reference](https://github.com/precice/precice/wiki/XML-Reference)
+  * [Fluid solver API](Fluid-Solver-Serial-API)
+  * [Changes for parallel solvers](Changes-for-Parallel-Solvers)
 * [Adapter Example](Adapter-Example)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
+  * [Setup of fluid simulation with SU2](SU2_setup)
+  * [Setup of FEM simulation with CalculiX](CalculiX_setup)
+  * [Setup of coupled simulation with preCICE](preCICE_setup)
+  * [Running the coupled simulation](simulation)
+  * [Visualizing the results](Visualization)
 
 ## Building and Platforms
 * [Building preCICE](Building)
