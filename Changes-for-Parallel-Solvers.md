@@ -92,4 +92,4 @@ SolverInterface interface(solverName, rank, size);
 
 ***
 
-For the parallelization of the fluid solver itself, you may have a look [here](Parallel Solver API (other details)). 
+For the parallelization of the fluid solver itself, you may have a look [here](Parallel-Solver-API-other-details). 
