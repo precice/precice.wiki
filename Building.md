@@ -15,7 +15,7 @@ preCICE builds four different targets.
 |Name | Abbreviation | Meaning |
 |---|---|---|
 |libprecice.a |staticlib| static preCICE library|
-|libprecice.so|solib| dynamic preCICE library|
+|libprecice.so (or libprecice.dylib on Mac)|solib| dynamic preCICE library|
 |binprecice|bin| preCICE binary to run T-ARCH tests (deprecated), generate xml reference, run coupling server (deprecated)|
 |testprecice|tests| test binary to run BOOST tests|
 
