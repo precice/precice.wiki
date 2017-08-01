@@ -76,6 +76,10 @@ If you use preCICE as a dynamic library, be sure to add the library location to 
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
 ```
+On Mac:
+```
+export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
+```
 If you use preCICE as a static library, be sure to further link all preCICE dependencies to your code. For a Fortran code, you might need e.g.
 ```
 -lprecice -lpetsc -lstdc++ -lmpi_cxx -L -lrt -lboost_log -lboost_log_setup -lboost_thread -lboost_system -lboost_filesystem -lboost_program_options -lpthread -lpython2.7
