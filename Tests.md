@@ -36,7 +36,7 @@ BOOST_AUTO_TEST_CASE(PolynomialSwitch,
                      * boost::unit_test::tolerance(1e-6))
 {...}
 
-// That test case runs on ranks 0, 1, 2 and 4.
+// That test case runs on ranks 0, 1, 2 and 3.
 BOOST_AUTO_TEST_CASE(DistributedConsistent2DV2,
                      * testing::OnRanks({0, 1, 2, 3}))
 {...}
