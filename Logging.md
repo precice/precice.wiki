@@ -1,4 +1,4 @@
-Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE povides a meaningful logging output to stdout. In case, you want to modify the default logging, this page explains you how to do this. 
+Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE plog.ovides a meaningful logging output to stdout. In case, you want to modify the default logging, this page explains you how to do this. 
 
 In principle, to modify the logging, you simply define your own logging. This, of course happens in the preCICE configuration file. We start with a dummy example. Further below you find useful examples for certain use cases: 
 
@@ -26,7 +26,21 @@ Each sink has these attributes:
 The ```<log>``` tag is optional. If it is ommitted, default values are used.
 ```type``` and ```output``` are mandatory, all others attributes are optional.
 
-```binprecice``` has been enhanced by an additional positional argument, so that log configuration can also be put in a seperate file, see the beforementioned ```log.conf```
+```binprecice``` has been enhanced by an additional positional argument, so that log configuration can also be put in a seperate file, see the following section ```log.conf```
+
+## log.conf
+Logging can also be configured using a file ```log.conf``` in the current working directory
+```
+[Debug]
+Filter = (%Severity% > debug) or (%Module% contains "PetRadialBasisFctMapping")
+Format = %Message%
+
+[EverythingToFile]
+Filter = 
+Type = file
+output = precice.log
+```
+The ```[SectionHeaders]``` are just for distingushing the sections, the names are not used. This is way to configure logging when working with ```binprecice``` or ```testprecice```.
 
 ## Examples
 * All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if your code crashes in preCICE or in your solver. 
