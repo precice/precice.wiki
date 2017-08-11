@@ -7,7 +7,7 @@
 5. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
 6. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-8. You can switch off dependencies if you do not need certain functionality, such as PETSc or Python (see below). 
+8. You can switch off dependencies if you do not need certain functionality, such as PETSc or Python, see below. 
 9. Again, call ```scons``` with desired options and exported environment variables. If you keep struggling, you may ask for help on the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
 10. Once compilation was successful, try to run the tests `mkdir test_tmp && cd test_tmp && mpiexec -np 4 ../build/last/testprecice -x`. You can find more information about tests [here](Tests).
 
