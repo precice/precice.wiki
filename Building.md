@@ -1,14 +1,15 @@
-### First Steps
+### Main Steps
 
 1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
-2. Install [Boost](http://www.boost.org/) (v.1.60.0 or newer, also see below). [Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.] 
+2. Install [Boost](http://www.boost.org/), see below.
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
 4. Get SCons from http://www.scons.org/ or install it using your package manager.
-5. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
-6. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
+5. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
+6. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-8. Again, call ```scons``` with desired options and exported environment variables. 
-9. Once compilation was successful, try to run the tests `mkdir test_tmp && cd test_tmp && mpiexec -np 4 ../build/last/testprecice -x`. You can find more information about tests [here](Tests).
+8. You can switch off dependencies if you do not need certain functionality, such as PETSc or Python (see below). 
+9. Again, call ```scons``` with desired options and exported environment variables. If you keep struggling, you may ask for help on the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
+10. Once compilation was successful, try to run the tests `mkdir test_tmp && cd test_tmp && mpiexec -np 4 ../build/last/testprecice -x`. You can find more information about tests [here](Tests).
 
 ### Targets
 preCICE builds four different targets. 
@@ -41,11 +42,11 @@ scons petsc=no python=no
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
 
 ### Build time dependency: Eigen
-preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into Precice. Usually it's available in distributions package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
-If it's not installed you can simply download and extract the ```Eigen``` folder into Precice ```src/``` directory.
+preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into preCICE. Usually it's available in your distribution's package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
+If it's not installed you can simply download and extract the ```Eigen``` subfolder into Precice ```src/``` directory.
 
 ### Build time dependency: Boost
-At least version 1.60 is needed. If you use at least Ubuntu 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. If you install boost from scratch, you might save some time by restricting the building to the libraries preCICE actually needs:
+At least version 1.60.0 is needed. If you use at least Ubuntu 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. If you install boost from scratch, you might save some time by restricting the building to the libraries preCICE actually needs:
  * `boost_log`
  * `boost_log_setup`
  * `boost_thread` 
@@ -53,6 +54,8 @@ At least version 1.60 is needed. If you use at least Ubuntu 16.10, you get a sui
  * `boost_filesystem` 
  * `boost_program_options` 
  * `boost_unit_test_framework`
+
+Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
 
 ### Optional dependency: PETSc
 You need PETSc if you want to use parallel RBF mappings. 
