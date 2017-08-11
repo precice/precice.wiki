@@ -8,6 +8,7 @@
 6. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
 8. Again, call ```scons``` with desired options and exported environment variables. 
+9. Once compilation was successful, try to run the test `mkdir test_tmp && cd test_tmp && mpiexec -np ../build/last/testprecice -x`, more information about [tests](Tests).
 
 ### Targets
 preCICE builds four different targets. 
