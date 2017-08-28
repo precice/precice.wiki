@@ -21,10 +21,10 @@ preCICE builds four different targets.
 |binprecice|bin| preCICE binary to run T-ARCH tests (deprecated), generate xml reference, run coupling server (deprecated)|
 |testprecice|tests| test binary to run BOOST tests|
 
-Furthermore, preCICE creates a symbolic link `build/last` that always points to the latest build. 
+Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`). 
 You can only build specific targets (to save time) by calling e.g. 
 ```
-scons solib   
+scons solib symlink  
 ```
 ### Using SCons
 When typing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
