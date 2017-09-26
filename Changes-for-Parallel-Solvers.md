@@ -78,6 +78,8 @@ preCICE's parallel version supports the consistent mapping only in a `read` sens
 </coupling-scheme:serial-implicit>
 ```
 
+_Note:_ Similarly, preCICE's parallel version supports the conservative mapping only in a `write` sense, i.e. when writing to another solver's mesh. No changes are required here.
+
 ***
 
 In the source code, you simply have to give the correct rank and size to preCICE. This is the only necessary change.
