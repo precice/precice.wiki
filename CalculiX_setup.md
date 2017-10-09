@@ -50,6 +50,8 @@ The second file, `flap.inp`, is used to configure the CalculiX solver:
  Nfix3, 1, 3, 0
 *CLOAD
  Ninterface, 1, 0.0
+ Ninterface, 2, 0.0
+ Ninterface, 3, 0.0
 *NODE FILE
  U
 *EL FILE
