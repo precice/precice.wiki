@@ -14,7 +14,6 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 
 ## General
 * [Contributing to preCICE](Contribution)
-* [Coding Guidelines](Coding-Guidelines)
 * [Tools](Tools-included-in-preCICE)
 * [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
 
@@ -24,6 +23,6 @@ If you are new to preCICE, we recommend to work through the 1D tutorial.
 * [Parallelization](Parallelization)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
 * [Logging](Logging)
-* [Using and Writing Tests](Tests)
+* [Using Tests](Tests)
 * [Output Files](Output-Files)
 
