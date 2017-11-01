@@ -9,7 +9,8 @@
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
 8. You can switch off dependencies if you do not need certain functionality, such as PETSc or Python, see below. 
 9. Again, call ```scons``` with desired options and exported environment variables. If you keep struggling, you may ask for help on the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
-10. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. You can find more information about tests [here](Tests).
+10. Set the `PRECICE_ROOT` environment variable to point to the path of the cloned repository (e.g. add `export PRECICE_ROOT="/path/to/precice"` in your `~/.bashrc` and then run `source ~/.bashrc`).
+11. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. You can find more information about tests [here](Tests).
 
 ### Targets
 preCICE builds four different targets. 
