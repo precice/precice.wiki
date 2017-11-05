@@ -10,7 +10,6 @@
 * [1D Example](1D-Example)
   * [Case description](Case-Description)
   * [Serial configuration File](Configuration-File-Serial)
-    * [XML reference](XML-Reference)
   * [Fluid solver API](Fluid-Solver-Serial-API)
   * [Changes for parallel solvers](Changes-for-Parallel-Solvers)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
@@ -21,6 +20,8 @@
   * [Visualizing the results](Visualization)
 
 ## 3. Using preCICE
+* [Configuration of preCICE](Configuration)
+    * [XML reference](XML-Reference)
 * [Logging](Logging)
 * [Using tests](Tests)
 * [Output files](Output-Files)
