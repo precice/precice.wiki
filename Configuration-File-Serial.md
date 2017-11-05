@@ -1,6 +1,8 @@
 
 preCICE needs to be configured at runtime. Let's have a look at the configuration file of the 1D case `precice-config.xml`.
 
+***
+
 
 ```xml
 <precice-configuration>
