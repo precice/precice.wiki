@@ -1,28 +1,53 @@
-If you are new to preCICE, we recommend to work through the 1D tutorial. 
+Welcome to the preCICE Wiki! Here, we collect information for users. Information only relevant for developers is given in our [Doxygen documentation](https://ipvs.informatik.uni-stuttgart.de/sgs/precice/doc/). If you want to contact us or if have any questions, please write to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
 
-## Tutorials and Examples
-* [1D Example](1D-Example)
-* [Adapter Example](Adapter-Example)
-* [FSI with SU2 and CalculiX](FSI-tutorial)
+You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974). 
 
-## Building and Platforms
-* [Building preCICE](Building)
+***
+
+## Bulding preCICE
+
+If you want to use preCICE, you are currently required to build preCICE yourself. To do this, please follow our [general building guidelines](Building). Most users and also most developers use preCICE under Linux. Some also use MAC. Both systems are, therefore, actively tested and should work smoothly. We also had already Windows users. Building on Windows is possible, but requires a little bit more effort.    
+
+If you are still a Linux noob, building preCICE might take some time. Please be patient, it's worth the trouble! If you have consistent problems, please [let us know](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). Nevertheless, you might be keen to hear that we are currently working on binary distributions of preCICE. 
+
+For specific supercomputing platforms, we give special guidelines:
 * [MAC-Cluster](mac_cluster)
 * [SuperMUC](SuperMUC)
 * [MareNostrum](MareNostrum)
 * [Hazel Hen](Hazel-Hen)
+ 
+## Getting started with preCICE
+If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation. 
 
-## General
-* [Contributing to preCICE](Contribution)
-* [Tools](Tools-included-in-preCICE)
-* [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
+Afterwards, you can work through real scenarios using well-known open-source solvers:
+* [FSI with SU2 and CalculiX](FSI-tutorial)
+* Coming soon: CHT with OpenFOAM
 
-## Details on Specific Features
-* [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
-* [Manifold Mapping](Manifold-Mapping)
-* [Parallelization](Parallelization)
-* [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
+## Using preCICE
+If you want to set up your own coupled case, you should know about these basic features. 
+* Coming soon: configuration
 * [Logging](Logging)
 * [Using Tests](Tests)
 * [Output Files](Output-Files)
+* [Tools](Tools-included-in-preCICE)
+
+## Trouble shooting
+* Coming soon: Problems with the communication
+* Coming soon: Error messages and what they mean 
+
+## How to couple codes with preCICE
+* [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
+* [Adapter Example](Adapter-Example)
+
+## Information on numerical methods
+For specific methods, we collected information here in the wiki. Nevertheless, we also recommend on preCICE-related [publications](http://www.precice.org/publications/). 
+* [Manifold Mapping](Manifold-Mapping)
+* [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
+
+## Deprecated pages
+* [Contributing to preCICE](Contribution)
+* [Parallelization](Parallelization)
+* [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
+
+
 
