@@ -31,3 +31,74 @@ Once you have defined these fields, you can use the preCICE API to access them:
 ```c++
 int temperatureID = precice.getDataID("Temperature", meshID);
 ``` 
+
+## 2. Coupling meshes
+
+Next, you can define the interface coupling meshes.
+```xml
+<mesh name="MyMesh"> 
+    <use-data name="Temperature"/> 
+    <use-data name="Forces"/> 
+</mesh> 
+```
+With the preCICE API, you get an ID for each mesh:
+```c++
+int meshID = precice.getMeshID("MyMesh");
+```
+
+## 3. Coupling Participant
+
+Each solver that participates in the coupled simulation needs a participant definition. It is obvious that you need to define at least two participants.
+```xml
+<participant name="MySolver"> 
+    <use-mesh name="MyMesh" provide="yes"/> 
+    <write-data name="Temperature" mesh="MyMesh"/> 
+    <read-data name="Forces" mesh="MyMesh"/> 
+...
+</participant>
+```
+If name of the participant has to coincide with the name you give when creating the preCICE interface object:
+```c++
+precice::SolverInterface precice("MySolver",rank,size);
+```
+The participant _provides_ the mesh. This means, you have to define the coordinates:
+```c++
+precice.setMeshVertices(meshID, vertexSize, coords, vertexIDs);
+```
+The other option is to receive the mesh coordinates from another participant (who defines them):
+```xml
+    <use-mesh name="MyMesh2" from="MySolver2"/> 
+```
+If a participant uses at least two meshes, you can define a data mapping between both:
+```xml
+    <mapping:nearest-neighbor direction="write" from="MyMesh1" to="MyMesh2" constraint="consistent"/> 
+```
+
+## 4. Communication
+
+If two participants should exchange data, they need a communication channel.
+```xml
+<m2n:sockets from="MySolver" to="MySolver2" />   
+```
+Which solver is _from_ and which is _to_ makes only a minor performance difference at initialization. Normally nothing to worry about. 
+
+## 5. Coupling Scheme
+
+At last, you need to define how the two participants exchange data. If want an explicit coupling scheme (no coupling subiteration), you can use:
+
+```xml
+<coupling-scheme:parallel-explicit> 
+    <participants first="MySolver1" second="MySolver2"/> #
+    <max-time value="1.0"/> 
+    <timestep-length value="1e-2"/> 
+</coupling-scheme:parallel-explicit>    
+```
+
+_parallel_ means here that both solver run at the same time. In this case, who is _first_ and _second_ only plays a minor role. _max-time_ is the complete simulation time. Afterwards 
+```c++
+precice.isCouplingOngoing()
+```
+will return `false`. The _timestep-length_, is the coupling timestep length. This means if a solver uses a smaller timestep size, he subcycles, i.e. needs more smaller timesteps untill data is exchanged.
+
+For implicit coupling, i.e. both solver subiterate in every timestep until convergence, the configuration looks a bit more complicated. Please simply refer to the given examples, e.g. the [1D Tutorial](Configuration-File-Serial).
+
