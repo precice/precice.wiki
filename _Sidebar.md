@@ -1,3 +1,4 @@
+[Wiki home](Home)
 
 ## 1. Building preCICE
 * [General building guidelines](Building)
