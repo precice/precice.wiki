@@ -27,8 +27,10 @@
 * [Using tests](Tests)
 * [Output files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
+* [Restart](Restarting-a-Coupled-Simulation)
 
 ## 4. Trouble shooting
+* [Problems with communication](Problems-with-Establishing-the-Communication)
 
 ## 5. How to couple codes with preCICE
 * [Third party adapters for preCICE](Third-Party-Adapters-for-preCICE)
