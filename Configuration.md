@@ -32,6 +32,8 @@ Once you have defined these fields, you can use the preCICE API to access them:
 int temperatureID = precice.getDataID("Temperature", meshID);
 ``` 
 
+***
+
 ## 2. Coupling meshes
 
 Next, you can define the interface coupling meshes.
@@ -46,7 +48,9 @@ With the preCICE API, you get an ID for each mesh:
 int meshID = precice.getMeshID("MyMesh");
 ```
 
-## 3. Coupling Participant
+***
+
+## 3. Coupling participants
 
 Each solver that participates in the coupled simulation needs a participant definition. It is obvious that you need to define at least two participants.
 ```xml
@@ -74,6 +78,8 @@ If a participant uses at least two meshes, you can define a data mapping between
     <mapping:nearest-neighbor direction="write" from="MyMesh1" to="MyMesh2" constraint="consistent"/> 
 ```
 
+***
+
 ## 4. Communication
 
 If two participants should exchange data, they need a communication channel.
@@ -81,6 +87,8 @@ If two participants should exchange data, they need a communication channel.
 <m2n:sockets from="MySolver" to="MySolver2" />   
 ```
 Which solver is _from_ and which is _to_ makes only a minor performance difference at initialization. Normally nothing to worry about. 
+
+***
 
 ## 5. Coupling Scheme
 
