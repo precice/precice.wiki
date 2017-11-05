@@ -19,3 +19,15 @@ The configuration consists, in general, of five parts.
         </solverInterface>
      </precice-configuration>
 ```
+
+## 1. Coupling data
+
+You need to define which data values the coupled solvers want exchange, e.g. displacements, forces, velocities, or temperature. 
+```xml
+<data:scalar name="Temperature"/>
+<data:vector name="Forces"/>
+```
+Once you have defined these fields, you can use the preCICE API to access them: 
+```c++
+int temperatureID = precice.getDataID("Temperature", meshID);
+``` 
