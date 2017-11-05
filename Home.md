@@ -29,7 +29,7 @@ Afterwards, you can work through real scenarios using well-known open-source sol
 
 ## 3. Using preCICE
 If you want to set up your own coupled case, you should know about these basic features. 
-* Coming soon: configuration
+* [Configuration of preCICE](Configuration)
 * [Logging](Logging)
 * [Using Tests](Tests)
 * [Output Files](Output-Files)
