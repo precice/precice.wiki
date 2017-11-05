@@ -2,7 +2,7 @@ This is a standard issue that many users face. You start both solver of your cou
 ```
 (0) 18:57:09 [impl::SolverInterfaceImpl]:253 in initialize: Setting up master communication to coupling partner/s
 ```
-What could be the problem? Let's take one step back and have a look how preCICE sets up the communication. In order to establish the communication between the master ranks of both solvers, preCICE exchanges initial communication data by writing it to a hidden file called `.MySolver1-MySolver2.address`. You can define the location where this file is written and read in the configuration (_exchange-directory_). 
+What could be the problem? Let's take one step back and have a look how preCICE sets up the communication. In order to establish the communication between the master ranks of both solvers, preCICE exchanges initial communication data by writing it to a hidden file called something like `.MySolver1-MySolver2.address`. You can define the location where this file is written and read in the configuration (_exchange-directory_). 
 Several things can go wrong now: 
 
 ## Problem 1: Wrong relative folders
