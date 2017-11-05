@@ -1,4 +1,4 @@
-Welcome to the preCICE Wiki! Here, we collect information for users. Information only relevant for developers is given in our [Doxygen documentation](https://ipvs.informatik.uni-stuttgart.de/sgs/precice/doc/). If you want to contact us or if have any questions, please write to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
+Welcome to the preCICE Wiki! Here, we collect information for users. Information only relevant for developers is given in our [Doxygen documentation](https://ipvs.informatik.uni-stuttgart.de/sgs/precice/doc/). If you want to contact us or if have any question, please write to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
 
 You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974). 
 
