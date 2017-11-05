@@ -90,7 +90,7 @@ Which solver is _from_ and which is _to_ makes only a minor performance differen
 
 ***
 
-## 5. Coupling Scheme
+## 5. Coupling scheme
 
 At last, you need to define how the two participants exchange data. If want an explicit coupling scheme (no coupling subiteration), you can use:
 
