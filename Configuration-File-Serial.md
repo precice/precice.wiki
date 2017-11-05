@@ -1,13 +1,6 @@
-The configuration file, as the name suggests, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the serial 1D case [`precice-config.xml`](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config.xml).
-You can always generate a complete reference for all allowed options by
-```
-./binprecice xml 100 > manual.xml
-```
-where `100` is the desired line length in the output file `manual.xml`. A copy of this can be found in the [XML Reference](https://github.com/precice/precice/wiki/XML-Reference) page.
 
-Let's dive into the file and discuss the individual options.
+preCICE needs to be configured at runtime. Let's have a look at the configuration file of the 1D case `precice-config.xml`.
 
-***
 
 ```xml
 <precice-configuration>
