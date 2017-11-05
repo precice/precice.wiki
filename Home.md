@@ -34,6 +34,7 @@ If you want to set up your own coupled case, you should know about these basic f
 * [Using Tests](Tests)
 * [Output Files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
+* [Restart](Restarting-a-Coupled-Simulation)
 
 ***
 
