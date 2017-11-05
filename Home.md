@@ -38,7 +38,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 4. Trouble shooting
-* Coming soon: Problems with the communication
+* [Problems with communication](Problems-Communication)
 * Coming soon: Error messages and what they mean 
 
 ***
