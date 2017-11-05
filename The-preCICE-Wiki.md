@@ -4,7 +4,7 @@ You don't know yet what preCICE is? Have a look at our [website](http://www.prec
 
 ***
 
-## Bulding preCICE
+## 1. Bulding preCICE
 
 If you want to use preCICE, you are currently required to build preCICE yourself. To do this, please follow our [general building guidelines](Building). Most users and also most developers use preCICE under Linux. Some also use MAC. Both systems are, therefore, actively tested and should work smoothly. We also had already Windows users. Building on Windows is possible, but requires a little bit more effort.    
 
@@ -15,15 +15,19 @@ For specific supercomputing platforms, we give special guidelines:
 * [SuperMUC](SuperMUC)
 * [MareNostrum](MareNostrum)
 * [Hazel Hen](Hazel-Hen)
+
+***
  
-## Getting started with preCICE
+## 2. Getting started with preCICE
 If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation. 
 
 Afterwards, you can work through real scenarios using well-known open-source solvers:
 * [FSI with SU2 and CalculiX](FSI-tutorial)
 * Coming soon: CHT with OpenFOAM
 
-## Using preCICE
+***
+
+## 3. Using preCICE
 If you want to set up your own coupled case, you should know about these basic features. 
 * Coming soon: configuration
 * [Logging](Logging)
@@ -31,18 +35,26 @@ If you want to set up your own coupled case, you should know about these basic f
 * [Output Files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
 
-## Trouble shooting
+***
+
+## 4. Trouble shooting
 * Coming soon: Problems with the communication
 * Coming soon: Error messages and what they mean 
 
-## How to couple codes with preCICE
+***
+
+## 5. How to couple codes with preCICE
 * [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
 * [Adapter Example](Adapter-Example)
 
-## Information on numerical methods
+***
+
+## 6. Information on numerical methods
 For specific methods, we collected information here in the wiki. Nevertheless, we also recommend on preCICE-related [publications](http://www.precice.org/publications/). 
 * [Manifold Mapping](Manifold-Mapping)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
+
+***
 
 ## Deprecated pages
 * [Contributing to preCICE](Contribution)
