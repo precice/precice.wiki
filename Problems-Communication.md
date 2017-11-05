@@ -22,5 +22,5 @@ If your simulation crashes during initialization, there might leftover address f
 
 ***
 
-All that does not help? Do the [tests](Tests) work for you? Changing from 'sockets' to 'mpi' and vice-versa might give more insight. [Let is know!](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice)  
+All that does not help? Do the [tests](Tests) work for you? Changing from _sockets_ to _mpi_ and vice versa might give more insight. [Let us know!](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice)  
 
