@@ -12,6 +12,8 @@
 10. Set the `PRECICE_ROOT` environment variable to point to the path of the cloned repository (e.g. add `export PRECICE_ROOT="/path/to/precice"` in your `~/.bashrc` and then run `source ~/.bashrc`).
 11. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. You can find more information about tests [here](Tests).
 
+In order to **upgrade** preCICE to a newer version, run `git pull` and then execute `scons` with your preferred options. You may also run the tests again.
+
 ### Targets
 preCICE builds four different targets. 
 
