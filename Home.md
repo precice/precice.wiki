@@ -51,7 +51,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 6. Information on numerical methods
-For specific methods, we collected information here in the wiki. Nevertheless, we also recommend on preCICE-related [publications](http://www.precice.org/publications/). 
+For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](http://www.precice.org/publications/). 
 * [Manifold Mapping](Manifold-Mapping)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
 
