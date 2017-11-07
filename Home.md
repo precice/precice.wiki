@@ -4,7 +4,7 @@ You don't know yet what preCICE is? Have a look at our [website](http://www.prec
 
 ***
 
-## 1. Bulding preCICE
+## 1. Building preCICE
 
 If you want to use preCICE, you are currently required to build preCICE yourself. To do this, please follow our [general building guidelines](Building). Most users and also most developers use preCICE under Linux. Some also use macOS. Both systems are, therefore, actively tested and should work smoothly. We also had already Windows users. Building on Windows is possible, but requires a little bit more effort.    
 
