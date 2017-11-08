@@ -58,7 +58,6 @@ For specific methods, we collected information here in the wiki. Nevertheless, w
 ***
 
 ## Deprecated pages
-* [Contributing to preCICE](Contribution)
 * [Parallelization](Parallelization)
 * [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
 
