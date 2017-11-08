@@ -61,7 +61,7 @@ At least version 1.60.0 is needed. If you use at least Ubuntu 16.10, you get a s
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
 
 ### Optional dependency: PETSc
-You need PETSc if you want to use parallel RBF mappings. 
+You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6 . For the most recent version, do the following:
 
 1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
 2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
@@ -72,7 +72,7 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 ```export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` (or ```DYLD_LIBRARY_PATH="$DYLD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` on macOS). You may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
-If you do not want to use petsc, use ```petsc=off``` as argument to SCons when compiling precice.
+If you do not want to use petsc, use ```petsc=off``` as argument to SCons when compiling precice. 
 
 ### Further optional dependency: 
 * *Python*: You only need Python if you want to use the Python action interface (only used for rare applications). 
