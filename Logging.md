@@ -64,6 +64,6 @@ The ```[SectionHeaders]``` are just for distingushing the sections, the names ar
 * You develop in preCICE and want also trace output for ```PetRadialBasisFctMapping```.
 ```
 <log>
-    <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% = "precice::mapping::PetRadialBasisFctMapping")" enabled="true" />	
+    <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% contains PetRadialBasisFctMapping)" enabled="true" />	
 </log> 
 ```
