@@ -6,7 +6,7 @@ This way, we obtain an approximation for velocity and pressure fields and can us
 To run the simulation with SU2, configuration file `euler_config_coupled.cfg` and mesh `fluidMesh.su2` are needed. 
 The following mesh is used:
 
-[[images/geometry.png]]
+[[images/su2mesh.png]]
 
 In this tutorial, we limit our discussion to the parts of the configuration file that are related to preCICE.
 A detailed description of simulating with SU2 with multiple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
