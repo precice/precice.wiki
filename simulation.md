@@ -22,3 +22,5 @@ We can now start SU2 in another terminal by typing:
 ```
 
 and the coupled simulation starts to run.
+
+For the convenience of the user, we also provide simple bash script, which can be used automate the running of different cases. After running the script and entering the name of the cases, [tmux](https://github.com/tmux/tmux) will be used for multiplexing the terminal. After detaching from the tmux results will be copied to Output/$CASENAME folder. The scripts assumes SU_CFD and cxx_precice being accessible and tmux instabled. 
