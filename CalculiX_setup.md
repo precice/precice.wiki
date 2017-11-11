@@ -9,7 +9,7 @@ Mesh is provided through files `all.msh`, `fix1_beam.nam`, and `interface_beam.n
 Finally, `interface.nam` defines the set of nodes that lie on the wet surface -- i.e. the part exposed to the fluid flow. Data between both solvers is exchanged at these nodes during the coupled simulation.
 
 The first configuration file, `config.yml`, provides input to preCICE adapter for CalculiX:
-```matlab
+```js
 participants:
     Calculix:
         interfaces:
