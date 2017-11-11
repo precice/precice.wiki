@@ -8,7 +8,7 @@ A solid, elastic flap is fixed to the floor of this channel.
 This flap oscillates due to the fluid pressure building up on its surface.
 The setup is shown schematically here:
 
-[[images/geometry.png]]
+[[images/setupDrawing.png]]
 
 This test case is two-dimensional, but because CalculiX is written for three-dimensional simulations, we run a quasi-2D simulation with three dimensional meshes with only one cell in y-direction.
 The fluid flow is simulated by solving the Euler equations with SU2 and for the displacement of the flap we use the Finite-Element solver CalculiX.
