@@ -18,7 +18,7 @@ We see this output while CalculiX waits for SU2 to start
 
 We can now start SU2 in another terminal by typing:
 ```
-./SU2_CFD su2-config.cfg
+SU2_CFD su2-config.cfg
 ```
 
 and the coupled simulation starts to run.
