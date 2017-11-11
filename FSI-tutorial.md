@@ -3,18 +3,18 @@ This tutorial describes how to run a fluid-structure interaction simulation with
 The files for this tutorial are located in [this repository](https://github.com/precice/tutorials).
 
 ## Case setup
-In the following tutorial we model a compressible fluid flowing through a channel. 
-In the channel, an elastic flap is fixed to the floor.
+In the following tutorial we model a fluid flowing through a channel. 
+A solid, elastic flap is fixed to the floor of this channel.
 This flap oscillates due to the fluid pressure building up on its surface.
 The setup is shown schematically here:
 
 [[images/geometry.png]]
 
-This test case is two-dimensional, but because CalculiX is written for three-dimensional simulations, we run a quasi-2D simulation with a constant width and only one cell in y-direction.
-The fluid flow is simulated by solving the compressible Navier- Stokes equations for laminar viscous flow.
-A constant velocity profile is assumed on the input on the left of the channel and on the walls no-slip conditions are prescribed.
-More on the definition of the case and its parameters can be found in 
-[Rusch2016](https://www5.in.tum.de/pub/Rusch2016_BA.pdf).
+This test case is two-dimensional, but because CalculiX is written for three-dimensional simulations, we run a quasi-2D simulation with three dimensional meshes with only one cell in y-direction.
+The fluid flow is simulated by solving the Euler equations with SU2 and for the displacement of the flap we use the Finite-Element solver CalculiX.
+The flow is driven by a prescribed pressure difference from the inlet on the left to the outlet on the right.
+On the walls and the surface of the flap Euler boundary conditions are set.
+
 
 ## Used Solvers
 Flap deformation: **CalculiX**, a free three-dimensional finite element solver
@@ -45,13 +45,19 @@ They make the communication between the solvers and the coupling library possibl
 
 ## Step 2: Setup solvers 
 
+The simulation setup is done by setting the configuration parameters for the fluid and the solid solver
+
 * [Fluid simulation with SU2](SU2_setup)
-* [FEM simulation with CalculiX](CalculiX_setup)
-* [Coupled simulation with preCICE](preCICE_setup)
+* [FEM simulation with CalculiX](CalculiX_setup),
+
+and afterwards set the coupling parameters for preCICE
+
+* [Coupled simulation with preCICE](preCICE_setup).
 
 ## Step 3: Simulate
 
-[Coupled simulation](simulation)
+After everything is set up we can start the 
+[coupled simulation](simulation).
 
 ## Step 4: Visualize
-[Visualizing the results](Visualization)
+As a post processing step we [visualize](Visualization) the flow output and plot the flap displacement over time.
