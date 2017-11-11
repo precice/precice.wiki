@@ -73,10 +73,9 @@ The communication between the two solvers is done via TCP/IP socket communicatio
            </post-processing:aitken>
       </coupling-scheme:serial-implicit>
 ```
-The coupling between the above specified participants is done in an implicit fashion. We set the timestep-length and the number of timesteps to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the timestep length. The implicit coupling is solved via a fixed-point iteration and the aitken relaxation is used. We need to specify the convergence criterion, a maximum number of iterations and the fixed-point iteration method. 
- Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
-In order to improve the convergence rate we use [aitken relaxation method](http://onlinelibrary.wiley.com/doi/10.1002/nme.1620010306/abstract) which adapts the relaxation factor  in each iteration based on the previous iterations. 
-
+The coupling between the above specified participants is done in an implicit fashion. We set the timestep-length and the number of timesteps to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the timestep length. The implicit coupling is solved via a fixed-point iteration. 
+Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
+In order to improve the convergence rate we use [aitken relaxation method](http://onlinelibrary.wiley.com/doi/10.1002/nme.1620010306/abstract) which adapts the relaxation factor  in each iteration based on the previous iterations. We need to specify the convergence criterion, a maximum number of iterations and the fixed-point iteration method. 
  ```xml
    </solver-interface>
 </precice-configuration>
