@@ -9,7 +9,7 @@ Mesh is provided through files `all.msh`, `fix1_beam.nam`, and `interface_beam.n
 Finally, `interface.nam` defines the set of nodes that lie on the wet surface -- i.e. the part exposed to the fluid flow. Data between both solvers is exchanged at these nodes during the coupled simulation.
 
 The first configuration file, `config.yml`, provides input to preCICE adapter for CalculiX:
-```
+```js
 participants:
     Calculix:
         interfaces:
@@ -26,37 +26,19 @@ In our example of fluid-structure interaction, CalculiX gets forces as input -- 
 Note that the names of `participants`, `nodes-mesh`, `read-data` and `write-data` must match the names given in the `precice-config.xml` file, the path to which is provided in the last line. 
 Contents of this preCICE configuration file are described in the [next section](https://github.com/sltmyr/precice/wiki/preCICE-Setup).
 
-The second file, `flap.inp`, is used to configure the CalculiX solver:
-```
-*INCLUDE, INPUT=all.msh
-*INCLUDE, INPUT=fix1.nam
-*INCLUDE, INPUT=fix2.nam
-*INCLUDE, INPUT=fix3.nam
-*INCLUDE, INPUT=interface.nam
-*MATERIAL, Name=EL
-*ELASTIC
- 100000000, 0.3
-*DENSITY
- 10000.0
-*SOLID SECTION, Elset=Eall, Material=EL
-*STEP, NLGEOM, INC=1000000
-*DYNAMIC
-0.01, 5.0
-*BOUNDARY
- Nfix1, 3, 3, 0
- Nfix2, 1, 1, 0
- Nfix2, 3, 3, 0
- Nfix3, 1, 3, 0
-*CLOAD
- Ninterface, 1, 0.0
- Ninterface, 2, 0.0
- Ninterface, 3, 0.0
-*NODE FILE
- U
-*EL FILE
- S, E
-*END STEP
-``` 
-The content of this file barely differs from configuration files that are used in CalculiX for FEM simulations without coupling and is explained on the [developers' website](http://www.dhondt.de). Note that, as mentioned in the description of the [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter), we can only couple the non-linear CalculiX solver (keyword "NLGEOM") and have to provide artificial load of zero magnitude at the interface nodes ("CLOAD") to initialize the data structure used by CalculiX.
+The second file, `flap.inp`, is used to configure the CalculiX solver. Its content only slightly differs from configuration files that are used in CalculiX for FEM simulations without coupling and is explained on the [developers' website](http://www.dhondt.de). Here, we only discuss the parts that are relevant for preCICE usage.
 
-With the described files in the working directory, the adapted version of CalculiX can be used in the coupled setup.
+As mentioned in the description of the [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter), we can only couple the non-linear CalculiX solver (keyword "NLGEOM"):
+```is
+*STEP, NLGEOM, INC=1000000
+```
+Remember that CalculiX is implemented for three-dimensional simulations. To run a quasi 2D simulation, we set the out-of-plane displacement to zero on all nodes: 
+```js
+*BOUNDARY
+Nall, 2, 2 
+```
+Finally, to initialize the data structure for CalculiX, we have to provide artificial load of zero magnitude at the interface nodes:
+*CLOAD
+ Nsurface, 1, 0.0
+
+With the described files in the working directory, the adapted version of CalculiX can be used for the coupled simulation.
