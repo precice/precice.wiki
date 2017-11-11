@@ -38,7 +38,9 @@ Remember that CalculiX is implemented for three-dimensional simulations. To run 
 Nall, 2, 2 
 ```
 Finally, to initialize the data structure for CalculiX, we have to provide artificial load of zero magnitude at the interface nodes:
+```js
 *CLOAD
  Nsurface, 1, 0.0
+```
 
 With the described files in the working directory, the adapted version of CalculiX can be used for the coupled simulation.
