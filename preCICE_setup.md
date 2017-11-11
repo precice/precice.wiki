@@ -3,16 +3,18 @@
 preCICE is set up via a `precice-config.xml` file. 
 It contains all the settings preCICE needs to run the coupled simulation.
 For example, we need to specify the participants of the simulation, and if the coupling should be done implicitly or explicitly.
-The configuration for the test case takes the following form:
+The configuration for our test case is described in the following:
 ```xml
-<?xml version="1.0" encoding='UTF-8'?>
-
 <precice-configuration>
-
    <solver-interface dimensions="3">
+```
+All of the following settings are set in the `<solver-interface>` element. We specify that we do a three-dimensional simulation.
+ ```xml
       <data:vector name="Forces0"/>
       <data:vector name="DisplacementDeltas0"/>
-
+```
+The vectors for the transferred data are initialized here. We want to send the forces from the fluid to the solid part and in return get the mesh displacement. The names "Forces0" and "DisplacementDeltas0" are default values and fixed in the SU2-adapter. They can not be changed by the user. The names should also be set accordingly in the `config.yml` as explained [here](https://github.com/precice/precice/wiki/CalculiX_setup).
+ ```xml
       <mesh name="SU2_Mesh0">
          <use-data name="Forces0"/>
          <use-data name="DisplacementDeltas0"/>
@@ -22,7 +24,9 @@ The configuration for the test case takes the following form:
          <use-data name="DisplacementDeltas0"/>
          <use-data name="Forces0"/>
       </mesh>
-
+```
+In this section we specify the mesh names. The name of the SU2 mesh is again fixed to "SU2_Mesh0" and can not be changed. The name of the CalculiX mesh has to match the one specified in the `config.yml`.
+ ```xml
       <participant name="SU2_CFD">
          <use-mesh name="Calculix_Mesh" from="Calculix"/>
          <use-mesh name="SU2_Mesh0" provide="yes"/>
@@ -34,21 +38,28 @@ The configuration for the test case takes the following form:
          <mapping:nearest-neighbor
                 direction="read" from="Calculix_Mesh" to="SU2_Mesh0"
             constraint="consistent" timing="initial"/>
-        <!--watch-point mesh="SU2_Mesh0" name="point1" coordinate="0.1; 0.5; 1.6"-->
       </participant>
-
+```
+Here, the information about the communication to and from the SU2 solver is given. We specify that the forces on the interface are written and the displacements are read. The mapping of the forces and displacements between the two meshes is done by finding the nearest neighbor.
+ ```xml
       <participant name="Calculix">
          <use-mesh name="Calculix_Mesh" provide="yes"/>
          <write-data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
-         <read-data  name="Forces0"      mesh="Calculix_Mesh"/>
-        <watch-point mesh="Calculix_Mesh" name="point1" coordinate="-0.05;0.01;1">
+         <read-data  name="Forces0" mesh="Calculix_Mesh"/>
+         <watch-point mesh="Calculix_Mesh" name="point1" coordinate="-0.05;0.01;1">
       </participant>
       
+```
+Similar settings are chosen for CalculiX. The displacements are written and the forces are read.
+The watch-point is added so that preCICE outputs displacement information at the given point -- the top of the flap. This is helpful for [visualizing] (https://github.com/precice/precice/wiki/Visualization) the flap oscillation.
+```xml
       <m2n:sockets from="SU2_CFD" to="Calculix"  exchange-directory="../" distribution-type="gather-scatter"/>
-      
+```
+The communication between the two solvers is done via TCP/IP socket communication in a gather-scatter manner.
+```xml
       <coupling-scheme:serial-implicit>
            <participants first="SU2_CFD" second="Calculix"/>
-           <max-timesteps value="200"/>
+           <max-timesteps value="160"/>
            <timestep-length value="3e-2" />
            <exchange data="Forces0" mesh="Calculix_Mesh" from="SU2_CFD" to="Calculix"/>
            <exchange data="DisplacementDeltas0" mesh="Calculix_Mesh" from="Calculix" to="SU2_CFD" />
@@ -61,8 +72,11 @@ The configuration for the test case takes the following form:
               <initial-relaxation value="0.9"/>
            </post-processing:aitken>
       </coupling-scheme:serial-implicit>
-
+```
+The coupling between the above specified participants is done in an implicit fashion. We set the timestep-length and the number of timesteps to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the timestep length. The implicit coupling is solved via a fixed-point iteration. 
+Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
+In order to improve the convergence rate we use [aitken relaxation method](http://onlinelibrary.wiley.com/doi/10.1002/nme.1620010306/abstract) which adapts the relaxation factor  in each iteration based on the previous iterations. We need to specify the convergence criterion, a maximum number of iterations and the fixed-point iteration method. 
+ ```xml
    </solver-interface>
-
 </precice-configuration>
 ```

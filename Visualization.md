@@ -1,9 +1,14 @@
 # Visualizing the results
 
 Both solvers and preCICE itself output .vtk files which can be visualized in [paraView](https://www.paraview.org/).
-The SU2 output of this tutorial looks like this:
+The SU2 output below provides visualization of horizontal velocity profile, during right most bending of the flap, left most of the flap, and the condition of the flap on the last iteration, after 4.6 seconds or 160 iterations.
 
-[[images/coupledSol.png]]
+[[images/right.png]]
 
-The SU2 output files are called `flow_*****.vtk` where `*****` shows the time step.
-We see that the flap is bending under the pressure that builds up on its surface.
+[[images/left.png]]
+
+[[images/last.png]]
+
+The SU2 output files are called `flow_*****.vtk` where `*****` shows the time step. 
+We see that the flap is bending under the pressure that builds up on its surface and fluctuates accordingly, demonstrating reasonable physical behaviour. 
+Visualization of displacement on the top of the flap can be done with plotDisplacement.sh. 

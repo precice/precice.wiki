@@ -11,7 +11,7 @@ The setup is shown schematically here:
 [[images/setupDrawing.png]]
 
 This test case is two-dimensional, but because CalculiX is written for three-dimensional simulations, we run a quasi-2D simulation with three dimensional meshes with only one cell in y-direction.
-The fluid flow is simulated by solving the Euler equations with SU2 and for the displacement of the flap we use the Finite-Element solver CalculiX.
+The fluid flow is simulated by solving the Euler equations with SU2 and for the displacement of the flap we use the Finite Element solver CalculiX.
 The flow is driven by a prescribed pressure difference from the inlet on the left to the outlet on the right.
 On the walls and the surface of the flap Euler boundary conditions are set.
 
