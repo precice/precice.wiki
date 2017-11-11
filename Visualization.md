@@ -11,3 +11,4 @@ The SU2 output below provides visualization of horizontal velocity profile, duri
 
 The SU2 output files are called `flow_*****.vtk` where `*****` shows the time step. 
 We see that the flap is bending under the pressure that builds up on its surface and fluctuates accordingly, demonstrating reasonable physical behaviour. 
+Visualization of displacement on the top of the flap can be done with plotDisplacement.sh. 
