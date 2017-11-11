@@ -66,7 +66,7 @@ The configuration for the test case takes the following form:
 ```
 
 
-
+'''
 <?xml version="1.0" encoding='UTF-8'?>
 
 <precice-configuration>
@@ -127,4 +127,4 @@ The configuration for the test case takes the following form:
    </solver-interface>
 
 </precice-configuration>
-
+'''
