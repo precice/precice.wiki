@@ -29,7 +29,7 @@ Contents of this preCICE configuration file are described in the [next section](
 The second file, `flap.inp`, is used to configure the CalculiX solver. Its content only slightly differs from configuration files that are used in CalculiX for FEM simulations without coupling and is explained on the [developers' website](http://www.dhondt.de). Here, we only discuss the parts that are relevant for preCICE usage.
 
 As mentioned in the description of the [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter), we can only couple the non-linear CalculiX solver (keyword "NLGEOM"):
-```is
+```js
 *STEP, NLGEOM, INC=1000000
 ```
 Remember that CalculiX is implemented for three-dimensional simulations. To run a quasi 2D simulation, we set the out-of-plane displacement to zero on all nodes: 
