@@ -3,7 +3,12 @@
 Before starting the coupled simulation, a single physics -- not coupled -- fluid simulation with SU2 is run. 
 This way, we obtain an approximation for velocity and pressure fields and can use it as initial condition for the coupled simulation. The output of the single physics simulation is stored in 'initial_flow_000000.dat' and is provided together with other files on ...
 
-To run the simulation with SU2, configuration file `euler_config_coupled.cfg` and mesh `fluidMesh.su2` are needed. In this tutorial, we limit our discussion to the parts of the configuration file that are related to preCICE.
+To run the simulation with SU2, configuration file `euler_config_coupled.cfg` and mesh `fluidMesh.su2` are needed. 
+The following mesh is used:
+
+[[images/geometry.png]]
+
+In this tutorial, we limit our discussion to the parts of the configuration file that are related to preCICE.
 A detailed description of simulating with SU2 with multiple examples can be found in the [SU2 repository](https://github.com/su2code/SU2/tree/master/TestCases).
 
 The first part of the configuration file sets the options for coupling SU2 with preCICE. 
