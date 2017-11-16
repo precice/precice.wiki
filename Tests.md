@@ -2,7 +2,7 @@
 The tests are implemented using the Boost Test unit testing framework.
 
 ## Running
-**Currently boost tests MUST be run from ./tests directory!** More exactly: A directory that is a sibling to `./src`.
+Prerequisite: The environment variable `PRECICE_ROOT` needs to point to the preCICE root directory. 
 
 `python ../tools/compileAndTest.py -b` runs all boost tests on 4 MPI ranks. Add `-u -i` to also run tarch unit and integration tests.
 
