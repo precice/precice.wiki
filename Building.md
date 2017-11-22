@@ -61,7 +61,7 @@ At least version 1.60.0 is needed. If you use at least Ubuntu 16.10, you get a s
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
 
 ### Optional dependency: PETSc
-You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6 . For the most recent version, do the following:
+You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6. To install the most recent version, do the following:
 
 1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
 2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
@@ -76,7 +76,7 @@ If you do not want to use petsc, use ```petsc=off``` as argument to SCons when c
 
 ### Further optional dependency: 
 * *Python*: You only need Python if you want to use the Python action interface (only used for rare applications). 
-* *MPI*: You can build preCICE without MPI in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version or running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, results in lower performance and is, therefore, not recommended if not necessary. Please note that OpenMPI does not fully support the MPI ports functionality. In case, you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE.    
+* *MPI*: You can build preCICE without MPI in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version or running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE.    
 
 ### Linking preCICE ###
 If you use preCICE as a dynamic library, be sure to add the library location to your dynamic library path: 
