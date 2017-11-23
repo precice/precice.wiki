@@ -59,6 +59,12 @@ At least version 1.60.0 is needed. If you use at least Ubuntu 16.10, you get a s
  * `boost_program_options` 
  * `boost_unit_test_framework`
 
+Here is an example for Ubuntu 16.04 and Boost 1.65:
+1. [Download](http://www.boost.org/users/download/) and extract Boost into any directory. Switch to that directory.
+2. Prepare the installation, selecting only the libraries that need to be built. We will later move these files to the system directory `/usr/local`. Execute: `./bootstrap --with-libraries=log,thread,system,filesystem,program_options,test --prefix=/usr/local`.
+3. Install the libraries. Since `/usr/local` is a system directory, we need root access: `sudo ./b2 install`. This will copy the libraries to `/usr/local/lib` and the headers to `/usr/local/include`.
+For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_65_1/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
+
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
 
 ### Optional dependency: PETSc
