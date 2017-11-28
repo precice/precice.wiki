@@ -3,7 +3,7 @@ After installing and configuring CalculiX, we can use it to run the coupled simu
 Similar to SU2, CalculiX requires mesh and configuration files. These files should be placed in the working directory. In the following, we briefly describe the files used for our example.
 The general layout of configuration files is described in the tutorial for the [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter).
 
-Mesh is provided through files `all.msh`, `fix1_beam.nam`, and `interface_beam.nam`. The actual mesh with node coordinates and definition of elements is given in `all.msh`. We use 68 nodes to define five brick elements with high-order shape functions ([C3D20 elements](http://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node29.html)):
+Mesh is provided through files `all.msh`, `fix1_beam.nam`, and `interface_beam.nam`. The actual mesh with node coordinates and definition of elements is given in `all.msh`. We use 68 nodes to define five brick elements with high-order shape functions ([C3D20 elements](http://web.mit.edu/calculix_v2.7/CalculiX/ccx_2.7/doc/ccx/node29.html)).
 
 `fix1_beam.nam` contains indices of boundary nodes where displacement is set to zero (bottom surface).
 Finally, `interface.nam` defines the set of nodes that lie on the wet surface -- i.e. the part exposed to the fluid flow. Data between both solvers is exchanged at these nodes during the coupled simulation.
