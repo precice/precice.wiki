@@ -23,7 +23,7 @@ If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which 
 
 Afterwards, you can work through real scenarios using well-known open-source solvers:
 * [FSI with SU2 and CalculiX](FSI-tutorial)
-* Coming soon: CHT with OpenFOAM
+* [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
 
 ***
 
