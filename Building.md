@@ -45,11 +45,11 @@ scons petsc=no python=no
 
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
 
-### Build time dependency: Eigen
+### Dependency: Eigen
 preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations. Eigen is a header-only library, i.e. it's completely being compiled into preCICE. Usually it's available in your distribution's package managers. If it's installed you may need to set the ```CPLUS_INCLUDE_PATH``` environment variable for compilation, like that: ```CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]```.
 If it's not installed you can simply download and extract the ```Eigen``` subfolder into Precice ```src/``` directory.
 
-### Build time dependency: Boost
+### Dependency: Boost
 At least version 1.60.0 is needed. If you use at least Ubuntu 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. If you install boost from scratch, you might save some time by restricting the building to the libraries preCICE actually needs:
  * `boost_log`
  * `boost_log_setup`
@@ -66,6 +66,9 @@ Here is an example for Ubuntu 16.04 and Boost 1.65:
 For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_65_1/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
 
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
+
+### Dependency: libxml2
+preCICE uses libxml2 for parsing the configuration file. Most likely, the library is already installed. If you compile preCICE, you also need the development package (```libxml2-dev``` on Debian/Ubuntu).
 
 ### Optional dependency: PETSc
 You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6. To install the most recent version, do the following:
