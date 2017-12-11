@@ -53,7 +53,7 @@ Here, the information about the communication to and from the SU2 solver is give
 Similar settings are chosen for CalculiX. The displacements are written and the forces are read.
 The watch-point is added so that preCICE outputs displacement information at the given point -- the top of the flap. This is helpful for [visualizing] (https://github.com/precice/precice/wiki/Visualization) the flap oscillation.
 ```xml
-      <m2n:sockets from="SU2_CFD" to="Calculix"  exchange-directory="../" distribution-type="gather-scatter"/>
+      <m2n:sockets from="SU2_CFD" to="Calculix" distribution-type="gather-scatter"/>
 ```
 The communication between the two solvers is done via TCP/IP socket communication in a gather-scatter manner.
 ```xml
