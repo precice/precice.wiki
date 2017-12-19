@@ -1,5 +1,5 @@
 
-preCICE needs to be configured at runtime. Let's have a look at the configuration file of the 1D case `precice-config.xml`.
+preCICE needs to be configured at runtime. Let's have a look at the configuration file of the [1D example](https://github.com/precice/precice/wiki/1D-Example), [precice-config.xml](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config.xml).
 
 ***
 
