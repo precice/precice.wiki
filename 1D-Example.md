@@ -1,3 +1,5 @@
+![Overview of the example]( https://github.com/precice/precice.github.io/raw/master/assets/tutorials/FSI_1D_example.png )
+
 ## Introduction
 
 This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. Read more details in the [case decsription](Case-Description) page.
