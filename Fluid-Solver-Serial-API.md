@@ -71,7 +71,7 @@ for (int i = 0; i <= N; i++)
 }
 ```
 
-This section of the API declares and initializes all variables used in the fluid solver and their temporary buffers, namely `velocity`, `pressure` and `crossSectionLength`. Here, we also create the `grid`, which has to be 2-dimensional - we defined it this way in the configuration file (as preCICE does not yet fully support 1D solvers). 
+This section of the solver's code declares and initializes all variables used in the fluid solver and their temporary buffers, namely `velocity`, `pressure` and `crossSectionLength`. Here, we also create the `grid`, which has to be 2-dimensional - we defined it this way in the configuration file (as preCICE does not yet fully support 1D solvers). 
 
 ***
 
