@@ -1,4 +1,4 @@
-The configuration file, as seen already in the serial version, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel 1D case [`precice-config-parallel.xml`](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config-parallel.xml).
+The configuration file, as seen already in the serial version, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel [1D example](https://github.com/precice/precice/wiki/1D-Example), [precice-config-parallel.xml](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config-parallel.xml).
 
 ```xml
 <participant name="FLUID"> 
@@ -94,4 +94,4 @@ SolverInterface interface(solverName, rank, size);
 
 ***
 
-For the parallelization of the fluid solver itself, you may have a look [here](Parallel-Solver-API-other-details). 
+Read more details for the [parallelization of the fluid solver](Parallel-Solver-API-other-details) itself.
