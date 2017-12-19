@@ -1,8 +1,8 @@
 ## Introduction
 
-This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. [Click here](Case-Description) for a detailed description of the case.
+This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. The test case is a simple one-dimensional flow through a deformable artery. Read more details in the [case decsription](Case-Description) page.
 
-The code for the tutorial is hosted [here](https://github.com/precice/elastictube1d). Please clone and follow the build descriptions as written in the readme. 
+The [tutorial source code](https://github.com/precice/elastictube1d) is hosted in a separate repository. Please clone and follow the build descriptions as written in the readme. 
 
 ## Serial Implementation
 
@@ -10,13 +10,13 @@ This section describes how preCICE can be used to couple two serial solvers. We 
 
 ### Configuration File
 
-With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using preCICE. The details of this coupling are specified to preCICE through a Configuration File. [Click here](Configuration-File-Serial) for a detailed explanation of this configuration file.
+With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using preCICE. The details of this coupling are specified to preCICE through a configuration file:  [Description of the configuration file (serial)](Configuration-File-Serial).
 
 ### Solver APIs
 
 We saw that the configuration file is responsible for defining how the two solvers interact with one another. Now, each solver has to incorporate the Application Programming Interface (API) of preCICE.
 
-* [Click here](Fluid-Solver-Serial-API) for the Fluid Solver API explanation.
+* [Fluid Solver API explanation](Fluid-Solver-Serial-API)
 * The Structure Solver API is very similar to the other, the main difference being in the solver.
 
 ## Parallel Implementation
@@ -25,12 +25,12 @@ This section describes how preCICE can be used to couple two parallel solvers, r
 
 The structure solver has no inherent nonlinearity in its equations. Since it doesn't solve a system of equations, each processor works on its section of the domain, and there is no communication required between processors. The fluid solver however, solves a system of equations and requires data to be communicated between processors. Here, the parallelization is trivial in the sense that, one "Master" process (#0) receives data from all processes, calls the nonlinear solver on the data, and sends the results back to the respective processes.
 
-All necessary changes in the configuration file and in the preCICE API, are described [here](Changes-for-Parallel-Solvers).
+All necessary changes in the configuration file and in the preCICE API, are described in the page [Changes for Parallel Solvers](Changes-for-Parallel-Solvers).
 
 ## Running the tutorial on SuperMUC
 
 In order to compile the tutorial on SuperMUC, please follow these steps: 
-* Install preCICE on SuperMUC. Follow the instructions given [here](SuperMUC).
+* Install preCICE on SuperMUC. Follow the [preCICE build instructions for SuperMUC](SuperMUC).
 * Run the following bash commands:
 
 ```cpp
