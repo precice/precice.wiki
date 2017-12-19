@@ -28,24 +28,3 @@ This section describes how preCICE can be used to couple two parallel solvers, r
 The structure solver has no inherent nonlinearity in its equations. Since it doesn't solve a system of equations, each processor works on its section of the domain, and there is no communication required between processors. The fluid solver however, solves a system of equations and requires data to be communicated between processors. Here, the parallelization is trivial in the sense that, one "Master" process (#0) receives data from all processes, calls the nonlinear solver on the data, and sends the results back to the respective processes.
 
 All necessary changes in the configuration file and in the solver/adapter's source code, are described in the page [Changes for Parallel Solvers](Changes-for-Parallel-Solvers).
-
-## Running the tutorial on SuperMUC
-
-In order to compile the tutorial on SuperMUC, please follow these steps: 
-* Install preCICE on SuperMUC. Follow the [preCICE build instructions for SuperMUC](SuperMUC).
-* Run the following bash commands:
-
-```cpp
-module unload poe
-module unload mpi.ibm
-module load boost/1.58_gcc
-module load python
-module load mpi.intel
-module load gcc/4.8
-module load scons
-module load mkl
-```
-
-* Edit the `PRECICE_ROOT` environment variable to the preCICE root directory.
-* Run the `scons` command with the tag `supermuc=on`, and with other options as explained before.
-* Change the `network` option in the config files to `ib0` before running the case.
