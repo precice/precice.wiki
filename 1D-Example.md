@@ -14,12 +14,12 @@ This section describes how preCICE can be used to couple two serial solvers. We 
 
 With the problem statement defined, the next task is to pick solvers for the solid and fluid domains, and couple them using preCICE. The details of this coupling are specified to preCICE through a configuration file:  [Description of the configuration file (serial)](Configuration-File-Serial).
 
-### Solver APIs
+### Solver source code and preCICE API
 
-We saw that the configuration file is responsible for defining how the two solvers interact with one another. Now, each solver has to incorporate the Application Programming Interface (API) of preCICE.
+We saw that the configuration file is responsible for defining how the two solvers interact with one another. Now, each solver has to incorporate a few calls to the Application Programming Interface (API) of preCICE.
 
-* [Fluid Solver API explanation](Fluid-Solver-Serial-API)
-* The Structure Solver API is very similar to the other, the main difference being in the solver.
+* [Fluid Solver source code explanation](Fluid-Solver-Serial-API): using the preCICE API for serial solvers
+* The way that the Structure Solver uses the preCICE API is very similar to the one of the Fluid Solver.
 
 ## Parallel Implementation
 
@@ -27,7 +27,7 @@ This section describes how preCICE can be used to couple two parallel solvers, r
 
 The structure solver has no inherent nonlinearity in its equations. Since it doesn't solve a system of equations, each processor works on its section of the domain, and there is no communication required between processors. The fluid solver however, solves a system of equations and requires data to be communicated between processors. Here, the parallelization is trivial in the sense that, one "Master" process (#0) receives data from all processes, calls the nonlinear solver on the data, and sends the results back to the respective processes.
 
-All necessary changes in the configuration file and in the preCICE API, are described in the page [Changes for Parallel Solvers](Changes-for-Parallel-Solvers).
+All necessary changes in the configuration file and in the solver/adapter's source code, are described in the page [Changes for Parallel Solvers](Changes-for-Parallel-Solvers).
 
 ## Running the tutorial on SuperMUC
 
