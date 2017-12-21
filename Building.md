@@ -7,7 +7,7 @@
 5. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
 6. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
-8. You can switch off dependencies if you do not need certain functionality, such as PETSc or Python (see below).
+8. You can switch off dependencies if you do not need certain functionality, such as [PETSc](https://www.mcs.anl.gov/petsc/) or Python (see below).
 9. Again, call ```scons``` with desired options and exported environment variables. If you keep struggling, you may ask for help on the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
 10. Set the `PRECICE_ROOT` environment variable to point to the path of the cloned repository (e.g. add `export PRECICE_ROOT="/path/to/precice"` in your `~/.bashrc` and then run `source ~/.bashrc`).
 11. Add `/path/to/precice/build/last` to your dynamic library path, if needed (see below).
@@ -71,8 +71,17 @@ Note: You may already have an older version, e.g. as part of a solver installati
 preCICE uses libxml2 for parsing the configuration file. Most likely, the library is already installed. If you compile preCICE, you also need the development package (```libxml2-dev``` on Debian/Ubuntu).
 
 ### Optional dependency: PETSc
-You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6 (`libpetsc3.6` on Debian/Ubuntu). 
+You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. We require at least version 3.6.
 
+#### Option 1: Install PETSc from your package manager
+1. Install PETSc: in Debian/Ubuntu, install the packages `libpetsc3.6` and `petsc-dev`.
+2. Set the environment variables `PETSC_DIR` and `PETSC_ARCH` in your `~/.bashrc`. For *example*:
+```
+export PETSC_DIR=/usr/lib/petscdir/3.6.2/
+export PETSC_ARCH=x86_64-linux-gnu-real
+```
+
+#### Option 2: Install PETSc from source
 If you prefer to install the most recent version from source, do the following:
 
 1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
@@ -84,7 +93,8 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 ```export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` (or ```DYLD_LIBRARY_PATH="$DYLD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` on macOS). You may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
-If you do not want to use petsc, use ```petsc=off``` as argument to SCons when compiling precice. 
+#### Option 3: Compile preCICE without PETSc
+If you do not want to use PETSc, use ```petsc=off``` as argument to SCons when compiling precice.
 
 ### Further optional dependency: 
 * *Python*: You only need Python if you want to use the Python action interface (only used for rare applications). 
