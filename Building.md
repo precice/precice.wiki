@@ -71,7 +71,9 @@ Note: You may already have an older version, e.g. as part of a solver installati
 preCICE uses libxml2 for parsing the configuration file. Most likely, the library is already installed. If you compile preCICE, you also need the development package (```libxml2-dev``` on Debian/Ubuntu).
 
 ### Optional dependency: PETSc
-You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6. To install the most recent version, do the following:
+You need PETSc if you want to use parallel RBF mappings. We require at least version 3.6 (`libpetsc3.6` on Debian/Ubuntu). 
+
+If you prefer to install the most recent version from source, do the following:
 
 1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
 2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
