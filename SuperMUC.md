@@ -15,6 +15,7 @@ module unload mpi.ibm
 # module unload mkl # Probably not needed to unload anymore
 module load mpi.intel
 module load gcc/4.8  # This is needed even if you use the icc to switch the icc into gcc 4.8.1 compatibility mode
+module load binutils # This is needed to use a newer assembler. Without it, you may run into compatibility errors between the compiler and the assembler.
 ```
 * `mkdir software; cd software; mkdir src; cd src`
 * copy precice here (you cannot reach gitlab from supermuc)
