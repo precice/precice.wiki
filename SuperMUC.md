@@ -1,5 +1,11 @@
 ## Build
 
+Building preCICE on SuperMUC or other LRZ systems is very similar to building it locally. The main differences are that we can easily get most of the dependencies through the module system and that we need to specify `platform=supermuc` in the scons.
+
+You may build preCICE without PETSc or Python and still use most of its features.
+
+### Basic building (without PETSc or Python)
+
 See also the [general build instructions](Building).
 
 * To be put in your .bashrc: 
@@ -21,7 +27,7 @@ module load binutils # This is needed to use a newer assembler. Without it, you 
 * `mkdir software; cd software; mkdir src; cd src`
 * copy precice here (you cannot reach gitlab from supermuc)
 * `cd precice`
-* `scons python=off compiler=mpicxx build=release platform=supermuc`
+* `scons python=off petsc=off compiler=mpicxx build=release platform=supermuc`
 
 When running a test case with a large number of cores on the $WORK disk you should use the scons option ```platform=supermuc``` in order to create `.address` files in separate folders instead of files.
 
