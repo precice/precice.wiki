@@ -65,6 +65,15 @@ Here is an example for Ubuntu 16.04 and Boost 1.65:
 3. Install the libraries. Since `/usr/local` is a system directory, we need root access: `sudo ./b2 install`. This will copy the libraries to `/usr/local/lib` and the headers to `/usr/local/include`.
 For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_65_1/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
 
+If you do not have root access, choose another prefix and set the appropriate environment variables:
+```
+# ==== boost ====
+BOOST_ROOT=$HOME/software/boost
+export LIBRARY_PATH=$BOOST_ROOT/lib:$LIBRARY_PATH
+export LD_LIBRARY_PATH=$BOOST_ROOT/lib:$LD_LIBRARY_PATH
+export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
+```
+
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
 
 ### Dependency: libxml2
