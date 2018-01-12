@@ -1,4 +1,4 @@
-Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE plog.ovides a meaningful logging output to stdout. In case, you want to modify the default logging, this page explains you how to do this. 
+Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE plog.ovides a meaningful logging output to stdout. In case you want to modify the default logging, this page explains you how to do this. 
 
 In principle, to modify the logging, you simply define your own logging. This, of course happens in the preCICE configuration file. We start with a dummy example. Further below you find useful examples for certain use cases: 
 
