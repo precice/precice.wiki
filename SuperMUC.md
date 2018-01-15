@@ -9,8 +9,8 @@ You may build preCICE without PETSc or Python and still use most of its features
 * To be put in your .bashrc: 
 
 ```
-# Boost (preCICE dependency, we need at least version 1.60)
-module load boost/1.61_gcc
+# Boost (preCICE dependency, we need at least version 1.60, the default will do)
+module load boost
 export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
 export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
 
