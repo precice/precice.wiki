@@ -9,24 +9,28 @@ You may build preCICE without PETSc or Python and still use most of its features
 * To be put in your .bashrc: 
 
 ```
-# Boost (preCICE dependency)
-module load boost
-export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
-export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
+# Needed for building:
 
-# Python 2.x (needed for building)
+# Python 2.x
 module load python
 
-# SCons (needed for building)
+# SCons
 module load scons
-
-# MPI (preCICE dependency)
-module unload mpi.ibm # In some older cases we also needed to unload mkl.
-module load mpi.intel
 
 # Compiler
 module load gcc
 module load binutils # This is needed to use a newer assembler. Without it, you may run into compatibility errors between the compiler and the assembler.
+
+# preCICE dependencies:
+
+# Boost
+module load boost
+export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
+export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
+
+# MPI
+module unload mpi.ibm # In some older cases we also needed to unload mkl.
+module load mpi.intel
 ```
 * get any other dependencies needed, which are not available through modules (e.g. Eigen).
 * `mkdir software; cd software; mkdir src; cd src`
