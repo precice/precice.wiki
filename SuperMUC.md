@@ -48,3 +48,24 @@ export PRECICE_NUMPY_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib64/pyt
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lrz/sys/tools/python/2.7_anaconda_nompi/lib64
 ```
+
+## Run the tests
+
+The `compileAndTest.py` script requires Python 3. Since the default python module is `python/2.7_anaconda_nompi`, we will also load the `python/3.3_anaconda_nompi`, but we need to unload the old one, before that.
+
+Additionally, keep in mind that the environment that the Anaconda modules load conflicts with gcc. Therefore, do the following, only for the tests:
+
+```
+module unload python
+module unload gcc
+module load python/3.3_anaconda_nompi
+module load gcc
+```
+
+The tests run in parallel, using 4 MPI processes. Therefore, we need to run the tests on a compute node:
+
+```
+salloc --partition=snb --ntasks=1 --cpus-per-task=32
+srun ./tools/compileAndTest.py -b
+exit
+```
