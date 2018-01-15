@@ -29,6 +29,7 @@ export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
 export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
 
 # MPI
+# You may want to change the default IBM MPI to the Intel MPI. However, preCICE works with both.
 module unload mpi.ibm # In some older cases we also needed to unload mkl.
 module load mpi.intel
 ```
