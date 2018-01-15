@@ -21,8 +21,7 @@ module load python
 module load scons
 
 # MPI (preCICE dependency)
-module unload mpi.ibm
-# module unload mkl # Probably not needed to unload anymore
+module unload mpi.ibm # In some older cases we also needed to unload mkl.
 module load mpi.intel
 
 # Compiler
