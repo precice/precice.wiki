@@ -1,12 +1,10 @@
 ## Build
 
-Building preCICE on SuperMUC or other LRZ systems is very similar to building it locally. The main differences are that we can easily get most of the dependencies through the module system and that we need to specify `platform=supermuc` in the scons.
-
-You may build preCICE without PETSc or Python and still use most of its features.
+Building preCICE on SuperMUC or other LRZ systems is very similar to building it locally. The main differences are that we can easily get most of the dependencies through the module system and that we need to specify `platform=supermuc` in the SCons.
 
 ### Basic building (without PETSc or Python)
 
-See also the [general build instructions](Building).
+You may build preCICE without PETSc or Python and still use most of its features. See also the [general build instructions](Building).
 
 * To be put in your .bashrc: 
 
@@ -41,8 +39,7 @@ When running a test case with a large number of cores on the $WORK disk you shou
 
 ### PETSc
 
-* Use the petsc version provided from the LRZ: https://www.lrz.de/services/software/parallel/petsc/
-* ```module load petsc/3.7```
+* Use the [PETSc version provided from the LRZ](https://www.lrz.de/services/software/parallel/petsc/): `module load petsc/3.7`
 * Compile as usual with petsc=on.
 
 ### Python
