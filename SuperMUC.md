@@ -11,15 +11,23 @@ See also the [general build instructions](Building).
 * To be put in your .bashrc: 
 
 ```
+# Boost (preCICE dependency, we need at least version 1.60)
 module load boost/1.61_gcc
 export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
 export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
 
+# Python 2.x (needed for building)
 module load python
+
+# SCons (needed for building)
 module load scons
+
+# MPI (preCICE dependency)
 module unload mpi.ibm
 # module unload mkl # Probably not needed to unload anymore
 module load mpi.intel
+
+# Compiler
 module load gcc
 module load binutils # This is needed to use a newer assembler. Without it, you may run into compatibility errors between the compiler and the assembler.
 ```
