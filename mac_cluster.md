@@ -15,5 +15,5 @@ Note that each node has 16 physical resp. 32 virtual cores. This means that the 
 To build preCICE on the MAC Cluster you may follow the same [instructions for building for SuperMUC](SuperMUC).
 In SCons you need to set `platform=supermuc` also in the case of the MAC Cluster. Note that, in contrast to SuperMUC, you can access GitHub from the MAC Cluster.
 
-You should build preCICE on the login node of the MAC Cluster partition that you are going to use it.
+You should build preCICE on the login node of the MAC Cluster partition that you are going to use.
 
