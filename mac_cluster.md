@@ -17,3 +17,11 @@ In SCons you need to set `platform=supermuc` also in the case of the MAC Cluster
 
 You should build preCICE on the login node of the MAC Cluster partition that you are going to use.
 
+## Running the tests
+In order to run the tests, [the same instructions as for SuperMUC](SuperMUC) apply. After you load the correct modules, you may execute the tests in a compute node, from your `PRECICE_ROOT` directory:
+
+```
+salloc --partition=snb --ntasks=1 --cpus-per-task=32
+srun ./tools/compileAndTest.py -b
+exit
+```
