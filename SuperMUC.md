@@ -71,10 +71,4 @@ module load python/3.3_anaconda_nompi
 module load gcc
 ```
 
-The tests run in parallel, using 4 MPI processes. Therefore, we need to run the tests on a compute node:
-
-```
-salloc --partition=snb --ntasks=1 --cpus-per-task=32
-srun ./tools/compileAndTest.py -b
-exit
-```
+The tests run in parallel, using 4 MPI processes. Therefore, we need to run the tests on a compute node.
