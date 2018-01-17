@@ -10,7 +10,7 @@ Prerequisite: The environment variable `PRECICE_ROOT` needs to point to the preC
 $PRECICE_ROOT/tools/compileAndTest.py -b
 ``` 
 
-This executes all the boost tests on 4 MPI ranks. Add `-u -i` to also run tarch unit and integration tests.
+This executes all the boost tests on 4 MPI ranks. 
 
 Apart from the screen output, this script will try to create the `$PRECICE_ROOT/tests/` directory with several output files.
 
