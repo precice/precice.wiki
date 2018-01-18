@@ -57,7 +57,8 @@ The watch-point is added so that preCICE outputs displacement information at the
 ```
 The communication between the two solvers is done via TCP/IP socket communication in a gather-scatter manner.
 ```xml
-     <coupling-scheme:serial-implicit>
+      <coupling-scheme:serial-implicit>
+        <!--<coupling-scheme:parallel-implicit>-->
              <participants first="SU2_CFD" second="Calculix"/>
              <max-timesteps value="400"/>
              <timestep-length value="1e-2" />
@@ -67,11 +68,24 @@ The communication between the two solvers is done via TCP/IP socket communicatio
              <relative-convergence-measure limit="1e-3" data="DisplacementDeltas0" mesh="Calculix_Mesh"/>
              <relative-convergence-measure limit="1e-3" data="Forces0" mesh="Calculix_Mesh"/>
              <extrapolation-order value="2"/>
+             
              <post-processing:aitken>
                 <data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
                 <initial-relaxation value="0.8"/>
-             </post-processing:aitken>
-       </coupling-scheme:serial-implicit>
+            </post-processing:aitken>
+              
+            <!--<post-processing:IQN-ILS>
+                <data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
+                <data name="Forces0" mesh="Calculix_Mesh"/>
+                <preconditioner type="residual-sum"/>
+                <filter type="QR1" limit="1e-6"/>
+                <initial-relaxation value="0.5"/>
+                <max-used-iterations value="40"/>
+                <timesteps-reused value="10"/>
+            </post-processing:IQN-ILS>-->
+  
+        </coupling-scheme:serial-implicit>
+        <!--</coupling-scheme:parallel-implicit>-->
 ```
 The coupling between the above specified participants is done in an implicit fashion. We set the timestep-length and the number of timesteps to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the timestep length. The implicit coupling is solved via a fixed-point iteration. 
 Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
