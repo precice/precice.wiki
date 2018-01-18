@@ -51,27 +51,27 @@ Here, the information about the communication to and from the SU2 solver is give
       
 ```
 Similar settings are chosen for CalculiX. The displacements are written and the forces are read.
-The watch-point is added so that preCICE outputs displacement information at the given point -- the top of the flap. This is helpful for [visualizing] (https://github.com/precice/precice/wiki/Visualization) the flap oscillation.
+The watch-point is added so that preCICE outputs displacement information at the given point -- the top of the flap. This is helpful for [visualizing](https://github.com/precice/precice/wiki/Visualization) the flap oscillation.
 ```xml
       <m2n:sockets from="SU2_CFD" to="Calculix" distribution-type="gather-scatter"/>
 ```
 The communication between the two solvers is done via TCP/IP socket communication in a gather-scatter manner.
 ```xml
-      <coupling-scheme:serial-implicit>
-           <participants first="SU2_CFD" second="Calculix"/>
-           <max-timesteps value="160"/>
-           <timestep-length value="3e-2" />
-           <exchange data="Forces0" mesh="Calculix_Mesh" from="SU2_CFD" to="Calculix"/>
-           <exchange data="DisplacementDeltas0" mesh="Calculix_Mesh" from="Calculix" to="SU2_CFD" />
-           <max-iterations value="50"/>
-           <relative-convergence-measure limit="1e-1" data="DisplacementDeltas0" mesh="Calculix_Mesh"/>
-           <relative-convergence-measure limit="1e-1" data="Forces0" mesh="Calculix_Mesh"/>
-           <extrapolation-order value="2"/>
-           <post-processing:aitken>
-              <data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
-              <initial-relaxation value="0.9"/>
-           </post-processing:aitken>
-      </coupling-scheme:serial-implicit>
+     <coupling-scheme:serial-implicit>
+             <participants first="SU2_CFD" second="Calculix"/>
+             <max-timesteps value="400"/>
+             <timestep-length value="1e-2" />
+             <exchange data="Forces0" mesh="Calculix_Mesh" from="SU2_CFD" to="Calculix"/>
+             <exchange data="DisplacementDeltas0" mesh="Calculix_Mesh" from="Calculix" to="SU2_CFD" />
+             <max-iterations value="50"/>
+             <relative-convergence-measure limit="1e-3" data="DisplacementDeltas0" mesh="Calculix_Mesh"/>
+             <relative-convergence-measure limit="1e-3" data="Forces0" mesh="Calculix_Mesh"/>
+             <extrapolation-order value="2"/>
+             <post-processing:aitken>
+                <data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
+                <initial-relaxation value="0.8"/>
+             </post-processing:aitken>
+       </coupling-scheme:serial-implicit>
 ```
 The coupling between the above specified participants is done in an implicit fashion. We set the timestep-length and the number of timesteps to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the timestep length. The implicit coupling is solved via a fixed-point iteration. 
 Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
