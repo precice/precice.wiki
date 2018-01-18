@@ -6,7 +6,7 @@ This way, we obtain an approximation for velocity and pressure fields and can us
 To run the simulation with SU2, a configuration `euler_config_coupled.cfg` and a mesh file `fluidMesh.su2` are needed. 
 The following mesh is used:
 
-[[images/su2mesh.png]]
+[[images/mesh.png]]
 
 In addition to geometrical information about nodes and elements, the mesh file contains definition of inlet, outlet, channel walls and flap surface.
 
