@@ -18,12 +18,12 @@ For specific supercomputing platforms, we give special guidelines:
 
 ***
  
-## 2. Getting started with preCICE
+## 2. Getting started - Tutorials
 If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation. 
 
 Afterwards, you can work through real scenarios using well-known open-source solvers:
-* [FSI with SU2 and CalculiX](FSI-tutorial)
-* [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
+* [FSI with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap
+* [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
 
 ***
 
