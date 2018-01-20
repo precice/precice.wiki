@@ -6,6 +6,8 @@ This tutorial explains the basic concepts of using preCICE to couple two functio
 
 Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the build instructions in the README.
 
+You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
+
 ## Serial implementation
 
 This section describes how preCICE can be used to couple two serial solvers. We start off by understanding the configuration file and then we describe how the solvers can access preCICE.
