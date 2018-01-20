@@ -2,6 +2,8 @@
 This tutorial describes how to run a fluid-structure interaction simulation with SU2 and CalculiX. 
 The files for this tutorial are located in [this repository](https://github.com/precice/tutorials).
 
+You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
+
 ## Case setup
 In the following tutorial we model a fluid flowing through a channel. 
 A solid, elastic flap is fixed to the floor of this channel.
