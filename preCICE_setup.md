@@ -46,7 +46,7 @@ Here, the information about the communication to and from the SU2 solver is give
          <use-mesh name="Calculix_Mesh" provide="yes"/>
          <write-data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
          <read-data  name="Forces0" mesh="Calculix_Mesh"/>
-         <watch-point mesh="Calculix_Mesh" name="point1" coordinate="-0.05;0.01;1">
+         <watch-point mesh="Calculix_Mesh" name="point1" coordinate="-0.05;0.01;1"/>
       </participant>
       
 ```
