@@ -65,7 +65,7 @@ _Consistent mapping_: For quantities that are normalized (for example, pressure,
 preCICE's parallel version supports the consistent mapping only in a `read` sense, i.e. when reading from another solver's mesh. Thus: 
 * We need to remove the `write` mapping from the `FLUID` solver, and change it to a `read` mapping in the `STRUCTURE` solver.
 * The participant `STRUCTURE` needs to `use` the mesh `Fluid_Nodes` (in order to define the mapping).
-* Data exchange of the `Stresses` must be executed over the mesh `Fluid_Nodes`, see just next.
+* Data exchange of the `Stresses` must be executed over the mesh `Fluid_Nodes`. Therefore, we need to modify the coupling scheme for `exchange` and `relative-convergence-measure`:
 
 ```xml
 <coupling-scheme:serial-implicit>
