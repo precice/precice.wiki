@@ -49,11 +49,7 @@ After installing both solvers and preCICE, you need to [build the OpenFOAM adapt
 
 As described in the beginning, after you download the tutorial files from the repository, you need to execute the script `./Download_meshes` to download some missing, bigger files. This needs to be done only once.
 
-All the cases are already configured. If you want to learn more about the configuration, you may read the following pages:
-
-* OpenFOAM setup (inner fluid) [coming soon]
-* OpenFOAM setup (outer fluid) [coming soon]
-* CalculiX setup (solid) [coming soon]
+All the cases are already configured. If you want to learn more about the configuration, you may read the page [Solver configuration for CHT with OpenFOAM and CalculiX](https://github.com/precice/precice/wiki/Solver-configuration-for-CHT-with-OpenFOAM-and-CalculiX).
 
 You may also refer to our [other tutorials](https://github.com/precice/precice/wiki) for more information.
 
