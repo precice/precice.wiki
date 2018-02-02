@@ -10,13 +10,11 @@ You may also find [more tutorials on the wiki homepage](https://github.com/preci
 
 This scenario consists of two fluid and one solid participant and represents a [shell-and-tube heat exchanger](https://en.wikipedia.org/wiki/Shell_and_tube_heat_exchanger). The geometry includes an (adiabatic) shell, in which an "inner fluid" flows. It enters from the top-right inlet and exits from the bottom-left, after getting redirected several times by baffles. The geometry also includes a set of tubes, in which an "outer fluid" flows from left to right. The two fluids enter in different temperatures and exchange heat through the (thick) solid walls of the tubes. This is a steady-state simulation and the flow is considered laminar.
 
-(an image of the geometry will soon be inserted here)
-
-(an overview image will soon be inserted here)
+![Shell-and-tube heat exchanger geometry](https://syncandshare.lrz.de/dl/fiUx9rkuDxYZRtVee4vQHRyr/heat_exchanger_geometry.png?inline)
 
 We define the participants `Inner-Fluid`, `Solid`, and `Outer-Fluid` and two interfaces: one between the `Inner-Fluid` and `Solid` and one between the `Solid` and `Outer-Fluid`. Parallel-explicit coupling is used on both interfaces, with nearest-neighbor mapping. The participants can either be executed in serial, or in parallel.
 
-(an image showing the three participants and the interfaces will soon be inserted here)
+![Heat exchanger: three participants](https://syncandshare.lrz.de/dl/fi2iwbpUMTK2ezcbFvbn5ahU/heat-exchanger_participants.png?inline)
 
 ## Used solvers
 
@@ -79,3 +77,5 @@ For the OpenFOAM results, you can use ParaView and open the allready-provided `I
 In case you run the fluid cases in parallel, you need to reconstruct them before being able to visualize them in ParaView. This can be done with the command `reconstructPar`, which is automatically executed at the end of the `Allrun_parallel`, if the simulation completed successfully.
 
 Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
+
+![The heat exchanger with streamlines](https://syncandshare.lrz.de/dl/fi24QtGXwCtp3empnbh1sAkV/heat-exchanger_visualization.png?inline)
