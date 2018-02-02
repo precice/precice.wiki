@@ -44,11 +44,11 @@ boundaryField
 
 Refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/boundaries/) for more information. The boundary values will be overwritten by preCICE.
 
-## Model properties
+### Model properties
 
 Similarly to the [Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid)), the viscosity and the Prandtl number need to be defined in the `constant/thermophysicalProperties` file.
 
-## Control of the simulation
+### Control of the simulation
 
 This tutorial is expected to take approximately one hour to complete 500 iterations. You can adjust the end time in the `precice-config_serial.xml` file (or the parallel equivalent), as preCICE controls the end of the simulation.
 
@@ -65,7 +65,7 @@ functions
 }
 ```
 
-## The adapter's configuration file
+### The OpenFOAM adapter's configuration file
 
 Each OpenFOAM case needs to have its own adapter configuration file in its case directory, named `precice-adapter-config.xml`. In this case, it contains the following:
 
