@@ -86,3 +86,39 @@ Notice the following:
 * The `read-data` and `write-data` contain two entries, as both the Sink Temperature and the Heat Transfer Coefficient are needed for both the participants.
 * We define a different set of coupled variables for the two participants (`*-Solid` and `*-Inner-Fluid`). Read more in the [OpenFOAM adapter configuration page](https://github.com/precice/openfoam-adapter/wiki/Configuration).
 * All the information (apart from the `patches`) needs to be in accordance to the `precice-config.xml`.
+
+## Solid (CalculiX)
+
+### Solver configuration
+
+The Solid case contains the following files:
+* `solid.inp`: The main case configuration file. In this, several other files are included.
+* `all.msh`: The mesh file.
+* `inner-interface.flm`, `outer-interface.flm`: Films
+* `inner-interface.nam`, `outer-interface.nam`: Names
+* `inner-interface.sur`, `outer-interface.sur`: Surfaces
+* `adiabatic.dfl`: DFlux
+(better descriptions will be added soon)
+
+### The CalculiX adapter's configuration file
+
+The CalculiX adapter expects a configuration file `config.yml` to be present in the same directory with the `precice-config.xml`. In it, it expects to find an entry with its participant name. Apart from this, this file has the same structure with the one for the OpenFOAM adapter:
+
+```yml
+participants:
+  Solid:
+    interfaces:
+    - mesh: Solid-to-Inner-Fluid
+      patch: inner-interface
+      read-data: [Sink-Temperature-Inner-Fluid, Heat-Transfer-Coefficient-Inner-Fluid]
+      write-data: [Sink-Temperature-Solid, Heat-Transfer-Coefficient-Solid]
+    - mesh: Solid-to-Outer-Fluid
+      patch: outer-interface
+      read-data: [Sink-Temperature-Outer-Fluid, Heat-Transfer-Coefficient-Outer-Fluid]
+      write-data: [Sink-Temperature-Solid, Heat-Transfer-Coefficient-Solid]
+precice-config-file: precice-config.xml
+```
+
+Notice that:
+* The Solid participant *reads* what the Inner-Fluid and the Outer-Fluid participants *write*. 
+* The Solid participant needs configuration for both meshes (interfaces). If the syntax confuses you, have a look at the [YAML page on Wikipedia](https://en.wikipedia.org/wiki/YAML).
