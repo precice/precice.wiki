@@ -34,6 +34,17 @@ This tutorial is prepared for OpenFOAM 5.0 and CalculiX 2.12. OpenFOAM v1706 is 
 
 ## Step 1: Install required software
 
+
+For simulating the described case, the following software is necessary:
+
+* [OpenFOAM](https://openfoam.org/version/5-0/): the package that provides the fluid solver. If you are using Ubuntu, [precompiled packages](https://openfoam.org/download/5-0-ubuntu/) are available.
+
+* [CalculiX](http://www.dhondt.de/cgx_2.12.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.12.INSTALL).
+
+* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library.
+
+After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.12](https://github.com/precice/calculix-adapter/tree/v2.12).
+
 ## Step 2: Setup solvers
 
 ## Step 3: Simulate
