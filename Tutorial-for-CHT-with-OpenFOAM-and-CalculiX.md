@@ -59,10 +59,23 @@ All the participants require the `precice-config.xml` file. Since we provide bot
 
 ## Step 3: Simulate
 
-Run the coupled simulation [comin soon]
+In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. Remember that before the first time you run the simulation, you need to download a few extra files using `./Download_meshes`.
+
+The parallel version differs in the following way:
+* It uses the `precice-config_parallel.xml` instead of the `precice-config_serial.xml`
+* It decomposes the OpenFOAM cases before the run and reconstructs them after it
+* It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
+
+The simulation will need approximately one hour on a modern laptop to end (t=500). All the solvers' output is redirected to log files. In order to watch the progress of the simulation, you can use e.g. `tail -f Inner-Fluid.log` in another terminal.
+
+Before repeating the simulation, you can use the `Allclean` script to clean-up any previous results and log files.
 
 ## Step 4: Visualize
 
-After the first results are written (a new time directory will be created), you may visualize the results [coming soon].
+After the first results are written (a new time directory will be created), you may visualize the results.
+
+For the OpenFOAM results, you can use ParaView and open the allready-provided `Inner-Fluid.foam` and `Outer-Fluid.foam` files. If it is installed you may better use `paraFoam -case Inner-Fluid` and load the Outer-Fluid.foam through the ParaView menu. You can then group the two cases and visualize them together.
 
 In case you run the fluid cases in parallel, you need to reconstruct them before being able to visualize them in ParaView. This can be done with the command `reconstructPar`, which is automatically executed at the end of the `Allrun_parallel`, if the simulation completed successfully.
+
+Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
