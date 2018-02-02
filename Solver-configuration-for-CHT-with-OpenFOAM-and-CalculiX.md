@@ -1,12 +1,12 @@
 All the cases of the [CHT Tutorial with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX) are already set up. However, if you want to know some important details about them, keep reading.
 
-## Inner Fluid (OpenFOAM)
+## Inner and Outer Fluid (OpenFOAM)
 
-For both the Inner Fluid and the Outer Fluid we are using the buoyantSimpleFoam solver. This is the steady-state equivalent of the solver used in the [Tutorial for CHT: Flow over a heated plate](Tutorial-for-CHT:-Flow-over-a-heated-plate) and [the configuration is similar](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid)).
+For both the Inner Fluid and the Outer Fluid we are using the buoyantSimpleFoam solver. This is the steady-state equivalent of the solver used in the [Tutorial for CHT: Flow over a heated plate](Tutorial-for-CHT:-Flow-over-a-heated-plate) and [the configuration is similar](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid)). We present here the configuration for the Inner-Fluid; almost the same configuration applies for the Outer-Fluid.
 
 ### Mesh
 
-The mesh is already prepared by [SimScale](https://www.simscale.com/). We plan to extend the tutorial also to the mesh creation.
+The mesh is already prepared with [SimScale](https://www.simscale.com/). We plan to extend the tutorial also to the mesh creation soon.
 
 ### Boundary conditions
 
@@ -50,7 +50,7 @@ Similarly to the [Flow over a heated plate](https://github.com/precice/openfoam-
 
 ### Control of the simulation
 
-This tutorial is expected to take approximately one hour to complete 500 iterations. You can adjust the end time in the `precice-config_serial.xml` file (or the parallel equivalent), as preCICE controls the end of the simulation.
+This tutorial is expected to take approximately one hour to complete 500 iterations. You can adjust the end time in the `precice-config_serial.xml` file (or the parallel equivalent), since preCICE controls the end of the simulation.
 
 Notice that in the `system/controlDict` file the following lines are added, in order to load the adapter:
 
@@ -92,7 +92,7 @@ Notice the following:
 ### Solver configuration
 
 The Solid case contains the following files:
-* `solid.inp`: The main case configuration file. In this, several other files are included.
+* `solid.inp`: The main case configuration file. Through this, several other files are included.
 * `all.msh`: The mesh file.
 * `inner-interface.flm`, `outer-interface.flm`: Films
 * `inner-interface.nam`, `outer-interface.nam`: Names
