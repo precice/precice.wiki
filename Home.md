@@ -24,6 +24,7 @@ If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which 
 Afterwards, you can work through real scenarios using well-known open-source solvers:
 * [FSI with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap
 * [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
+* Coming soon: CHT with OpenFOAM and CalculiX: Flow in a shell-and-tube heat exchanger
 
 ***
 
