@@ -47,6 +47,26 @@ After installing both solvers and preCICE, you need to [build the OpenFOAM adapt
 
 ## Step 2: Setup solvers
 
+As described in the beginning, after you download the tutorial files from the repository, you need to execute the script `./Download_meshes` to download some missing, bigger files. This needs to be done only once.
+
+All the cases are already configured. If you want to learn more about the configuration, you may read the following pages:
+
+* OpenFOAM setup (inner fluid) [coming soon]
+* OpenFOAM setup (outer fluid) [coming soon]
+* CalculiX setup (solid) [coming soon]
+
+You may also refer to our [other tutorials](https://github.com/precice/precice/wiki) for more information.
+
+The OpenFOAM cases include a `precice-adapter-config.yml` file in their directories. The CalculiX case requires the file `config.yml`, located in the parent directory, in which the configuration for the adapter of the Solid participant is provided.
+
+All the participants require the `precice-config.xml` file. Since we provide both a serial and a parallel version of the tutorial, this is a link that points either to [precice-config_serial.xml](https://github.com/precice/tutorials/blob/master/CHT/heat_exchanger/buoyantSimpleFoam-CalculiX/precice-config_serial.xml) or to [precice-config_parallel.xml](https://github.com/precice/tutorials/blob/master/CHT/heat_exchanger/buoyantSimpleFoam-CalculiX/precice-config_parallel.xml), depending on which script is used to run the case. For more information about this file, see the [preCICE configuration page](https://github.com/precice/precice/wiki/Configuration).
+
 ## Step 3: Simulate
 
+Run the coupled simulation [comin soon]
+
 ## Step 4: Visualize
+
+After the first results are written (a new time directory will be created), you may visualize the results [coming soon].
+
+In case you run the fluid cases in parallel, you need to reconstruct them before being able to visualize them in ParaView. This can be done with the command `reconstructPar`, which is automatically executed at the end of the `Allrun_parallel`, if the simulation completed successfully.
