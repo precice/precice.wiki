@@ -13,6 +13,8 @@
 11. Add `/path/to/precice/build/last` to your dynamic library path, if needed (see below).
 12. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. You can find more information about tests [here](Tests).
 
+**Note:** If you are using the GCC compiler, at least version 5 is required to compile the latest versions of preCICE in the `develop` branch. For the releases you can still use older GCC versions.
+
 In order to **upgrade** preCICE to a newer version, run `git pull` and then execute `scons` with your preferred options. You may also run the tests again.
 
 ### Targets
