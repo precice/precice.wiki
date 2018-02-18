@@ -18,7 +18,7 @@ module load python
 module load scons
 
 # Compiler
-module load gcc
+module load gcc/5
 module load binutils # This is needed to use a newer assembler. Without it, you may run into compatibility errors between the compiler and the assembler.
 
 # preCICE dependencies:
@@ -68,7 +68,7 @@ Additionally, keep in mind that the environment that the Anaconda modules load c
 module unload python
 module unload gcc
 module load python/3.3_anaconda_nompi
-module load gcc
+module load gcc/5
 ```
 
 The tests run in parallel, using 4 MPI processes. Therefore, we need to run the tests on a compute node.
