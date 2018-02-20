@@ -22,6 +22,14 @@ or (the necessary part from base-devel)
 pacman -S autoconf
 pacman -S automake-wrapper
 ```
+
+Needed packages for solvers (CalculiX, SU2):
+```
+pacman -S mingw-w64-x86_64-cmake
+pacman -S mingw-w64-x86_64-perl
+pacman -S mingw-w64-x86_64-make
+```
+
 # 3. Download the source code into a directory within 
 ```
 msys64/mingw64/usr/local
