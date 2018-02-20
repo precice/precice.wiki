@@ -11,7 +11,6 @@ pacman -S mingw-w64-x86_64-boost
 pacman -S mingw-w64-x86_64-libxml2
 pacman -S mingw-w64-x86_64-eigen3
 pacman -S scons
-pacman -S mingw-w64-x86_64-yaml-cpp
 ```
 and 
 ```
@@ -28,6 +27,7 @@ Needed packages for solvers (CalculiX, SU2):
 pacman -S mingw-w64-x86_64-cmake
 pacman -S mingw-w64-x86_64-perl
 pacman -S mingw-w64-x86_64-make
+pacman -S mingw-w64-x86_64-yaml-cpp
 ```
 
 # 3. Download the source code into a directory within 
