@@ -35,7 +35,7 @@ pacman -S mingw-w64-x86_64-make
 msys64/mingw64/usr/local
 ```
 
-# 4. Build From Source
+# 4. Build from source
 
 ### Compilation preCICE (MPI disable)
 ```
