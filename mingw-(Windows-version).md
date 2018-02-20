@@ -1,7 +1,7 @@
 
 # 1. Download msys2 installer
 [msys2](http://www.msys2.org)
-# 2. Install msys, selecting the packages necessary to compile the source code:
+# 2. Install msys2, selecting the packages necessary to compile the source code
 
 Start mingw64 shell and use pacman package manager to download and install required packages:
 
