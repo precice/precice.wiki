@@ -72,3 +72,7 @@ module load gcc/5
 ```
 
 The tests run in parallel, using 4 MPI processes. Therefore, we need to run the tests on a compute node.
+
+## Run simulations
+
+For SuperMUC (as well as other LRZ clusters), it is important to specify in the [preCICE configuration file]() that the communication should happen through the Infiniband network (`network="ib0"`), instead of the local network (`network="lo"`). 
