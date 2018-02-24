@@ -50,9 +50,89 @@ Install Microsoft MPI (MS-MPI): [MS-MPI](http://www.math.ucla.edu/~wotaoyin/wind
 scons compiler=g++ petsc=no python=no build=release spirit2=no platform=mingw -j6
 ```
 
+***
+
 # 5. Depends
 * CalculiX Makefile:
+```
+# Specify the locations of: the original CCX source, SPOOLES and ARPACK
+CCX             = $(HOME)/PathTo/CalculiX/ccx_2.13/src
+SPOOLES         = $(HOME)/PathTo/SPOOLES
+ARPACK          = $(HOME)/PathTo/ARPACK
+PRECICE_ROOT    = $(HOME)/PathTo/preCICE
 
+# Specify where to store the generated .o files
+OBJDIR 		= bin
 
+# Includes and libs
+INCLUDES = \
+	-I./ \
+	-I./adapter \
+	-I$(CCX) \
+	-I$(SPOOLES) \
+	-I$(PRECICE_ROOT)/src \
+    	-I$(ARPACK)
 
+LIBS = \
+	$(SPOOLES)/MT/src/spoolesMT.a \
+	$(SPOOLES)/spooles.a \
+	$(ARPACK)/libarpack_x64.a \
+    	-L$(PRECICE_ROOT)/build/last -lprecice \
+    	-lboost_log-mt.dll \
+	-lboost_log_setup-mt.dll \
+	-lboost_thread-mt.dll \
+	-lboost_system-mt.dll \
+	-lboost_filesystem-mt.dll \
+	-lboost_program_options-mt.dll
 
+LIBS += -static -lstdc++ -lmsmpi -lyaml-cpp -lxml2 -liconv -lz -llzma -lws2_32
+
+CFLAGS = -Wall -O3 -fopenmp $(INCLUDES) -DARCH="Linux" -DSPOOLES -DARPACK -DMATRIXSTORAGE -DUSE_MT=1 -DNETWORKOUT
+FFLAGS = -Wall -O3 -fopenmp $(INCLUDES)
+
+CC = gcc 
+CXX = g++
+FC = gfortran
+
+# Include a list of all the source files
+include Makefile.inc
+SCCXMAIN = ccx_2.13.c
+
+# Append additional sources
+SCCXC += nonlingeo_precice.c CCXHelpers.c PreciceInterface.c
+SCCXF += getflux.f getkdeltatemp.f
+
+# Source files in this folder and in the adapter directory
+$(OBJDIR)/%.o : %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJDIR)/%.o : %.f
+	$(FC) $(FFLAGS) -c $< -o $@
+$(OBJDIR)/%.o : adapter/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJDIR)/%.o : adapter/%.cpp
+	$(CXX) $(CFLAGS) -c $< -o $@
+
+# Source files in the $(CCX) folder
+$(OBJDIR)/%.o : $(CCX)/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJDIR)/%.o : $(CCX)/%.f
+	$(FC) $(FFLAGS) -c $< -o $@
+
+# Generate list of object files from the source files, prepend $(OBJDIR)
+OCCXF = $(SCCXF:%.f=$(OBJDIR)/%.o)
+OCCXC = $(SCCXC:%.c=$(OBJDIR)/%.o)
+OCCXMAIN = $(SCCXMAIN:%.c=$(OBJDIR)/%.o)
+OCCXC += $(OBJDIR)/ConfigReader.o
+
+$(OBJDIR)/ccx_preCICE: $(OBJDIR) $(OCCXMAIN) $(OBJDIR)/ccx_2.13.a
+	$(FC) -fopenmp -Wall -O3 -o $@ $(OCCXMAIN) $(OBJDIR)/ccx_2.13.a $(LIBS)
+
+$(OBJDIR)/ccx_2.13.a: $(OCCXF) $(OCCXC)
+	ar vr $@ $?
+
+$(OBJDIR):
+	mkdir -p $(OBJDIR)
+
+clean:
+	rm -f $(OBJDIR)/*.o $(OBJDIR)/ccx_2.13.a $(OBJDIR)/ccx_preCICE
+```
