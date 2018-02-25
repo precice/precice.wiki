@@ -6,6 +6,7 @@
 * [SuperMUC](SuperMUC)
 * [MareNostrum](MareNostrum)
 * [Hazel Hen](Hazel-Hen)
+* [Experimental MinGW instructions](mingw-(Windows-version))
 
 ## 2. Getting started with preCICE
 * [1D Example](1D-Example)
