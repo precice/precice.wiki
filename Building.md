@@ -11,7 +11,7 @@
 9. Again, call ```scons``` with desired options and exported environment variables. If you keep struggling, you may ask for help on the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
 10. Set the `PRECICE_ROOT` environment variable to point to the path of the cloned repository (e.g. add `export PRECICE_ROOT="/path/to/precice"` in your `~/.bashrc` and then run `source ~/.bashrc`).
 11. Add `/path/to/precice/build/last` to your dynamic library path, if needed (see below).
-12. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. You can find more information about tests [here](Tests).
+12. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. Only for the tests you need Python 3 and you can find more information about them [here](Tests).
 
 **Note:** If you are using the GCC compiler, at least version 5 is required to compile the latest versions of preCICE in the `develop` branch. For the releases you can still use older GCC versions.
 
