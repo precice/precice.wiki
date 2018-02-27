@@ -25,3 +25,18 @@ If you are a preCICE developer, you may prefer to use the `testprecice` binary d
 
 ## FAQ
 * **How to configure logging for the tests?** Use a file ```log.conf``` as described in [[Logging]].
+
+## Troubleshooting
+
+### Invalid path argument
+If you get the following error:
+```
+Traceback (most recent call last):
+File "./compileAndTest.py", line 53, in <module>
+os.chdir(args.root)
+TypeError: chdir: can't specify None for path argument
+```
+then most probably the `$PRECICE_ROOT` is not specified correctly. See the instructions above.
+
+### Version-related Python errors
+If you get Python errors, make sure that you are using the correct python version. The tests require Python 3. Try running `python3 ./tools/compileAndTest -b`.
