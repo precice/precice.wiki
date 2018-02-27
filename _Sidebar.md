@@ -31,7 +31,7 @@
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
 
-## 4. Trouble shooting
+## 4. Troubleshooting
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 
 ## 5. How to couple codes with preCICE
