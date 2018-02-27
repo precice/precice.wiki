@@ -107,7 +107,7 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 #### Option 3: Compile preCICE without PETSc
 If you do not want to use PETSc, use ```petsc=off``` as argument to SCons when compiling precice.
 
-### Further optional dependency: 
+### Further optional dependencies: 
 * *Python*: You only need Python if you want to use the Python action interface (only used for rare applications). 
 * *MPI*: You can build preCICE without MPI in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version or running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE.    
 
