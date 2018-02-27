@@ -33,8 +33,9 @@
 * [Restart](Restarting-a-Coupled-Simulation)
 
 ## 4. Troubleshooting
+* [Problems running the tests](Tests#troubleshooting)
 * [Problems with communication](Problems-with-Establishing-the-Communication)
-* [Error while loading shared libraries: libprecice.so](https://github.com/precice/precice/wiki/Building#linking-precice)
+* [Error while loading shared libraries: libprecice.so](Building#linking-precice)
 
 ## 5. How to couple codes with preCICE
 * [Third party adapters for preCICE](Third-Party-Adapters-for-preCICE)
