@@ -40,6 +40,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 4. Troubleshooting
+* [Problems running the tests](Tests#troubleshooting)
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 * [Error while loading shared libraries: libprecice.so](https://github.com/precice/precice/wiki/Building#linking-precice)
 * Coming soon: Error messages and what they mean 
