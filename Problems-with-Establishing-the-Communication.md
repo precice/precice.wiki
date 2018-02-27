@@ -20,6 +20,12 @@ Do you have write and read permissions on the exchange directory? What does `ls 
 
 If your simulation crashes during initialization, there might leftover address files from the last run. We normally clean them up, but if your simulation just crashes at the wrong moment, we might have had no chance to do that for you. Go look for old address files and remove them. 
 
+## Problem 4: Network-related issues
+
+In case you are using a supercomputer / cluster, make sure that you are specifying the appropriate network interface in the configuration file (e.g. `ib0` for Infiniband instead of `lo` for local).
+
+There is currently an [issue](https://github.com/precice/precice/issues/45) preventing the communication of participants when there is no network connection (even when the communication is completely local). We are currently working on this issue.
+
 ***
 
 All that does not help? Do the [tests](Tests) work for you? Changing from _sockets_ to _mpi_ and vice versa might give more insight. [Let us know!](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice)  
