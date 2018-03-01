@@ -41,6 +41,7 @@
 * [Problems running the tests](Tests#troubleshooting)
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 * [Error while loading shared libraries: libprecice.so](Building#linking-precice)
+* [preCICE error messages](Error-Messages)
 
 ## 5. How to couple codes with preCICE
 * [Third party adapters for preCICE](Third-Party-Adapters-for-preCICE)
