@@ -1,0 +1,2 @@
+* `ERROR: Receive failed: read: End of file` This error means that the connection for communication crashed while you sent or received. Most probably it has crashed, because the the other participant, you couple to, has crashes. Thus, please look at the output of the other participant to see what goes wrong. 
+* More will follow soon
