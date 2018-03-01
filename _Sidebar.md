@@ -21,7 +21,12 @@
   * [Running the coupled simulation](simulation)
   * [Visualizing the results](Visualization)
 * [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
+  * [OpenFOAM setup (fluid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
+  * [OpenFOAM setup (solid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(solid))
+  * [Run the coupled simulation](https://github.com/precice/openfoam-adapter/wiki/Running-the-simulation)
+  * [Visualize the results](https://github.com/precice/openfoam-adapter/wiki/Visualization)
 * [CHT with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
+  * [Solver configuration](https://github.com/precice/precice/wiki/Solver-configuration-for-CHT-with-OpenFOAM-and-CalculiX)
 
 ## 3. Using preCICE
 * [Configuration of preCICE](Configuration)
