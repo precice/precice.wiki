@@ -1,6 +1,13 @@
 ### Main Steps
 
-1. Clone the project repository, e.g. ```git clone https://github.com/precice/precice.git```.
+1. Clone the preCICE [Git](https://git-scm.com/) repository and make sure you are in the master branch:
+   ```
+   git clone https://github.com/precice/precice.git
+   cd precice
+   git checkout master
+   ```
+   Alternatively, download and unpack the [latest release](https://github.com/precice/precice/releases/latest).
+
 2. Install [Boost](http://www.boost.org/) (see below).
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
 4. Get SCons from http://www.scons.org/ or install it using your package manager.
