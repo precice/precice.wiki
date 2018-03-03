@@ -14,4 +14,4 @@ We see that the flap is bending under the pressure that builds up on its surface
 
 The displacement of the top of the flap can be visualized by executing the script `plotDisplacement.sh`.
 It uses [gnuplot](http://www.gnuplot.info/) to produce the following figure from the data in the Output folder:
-[[images/displacement.eps]]
+[[images/displacement.pdf]]
