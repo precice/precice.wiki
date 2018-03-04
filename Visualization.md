@@ -9,6 +9,8 @@ The SU2 output below provides visualization of horizontal velocity profile, duri
 
 [[images/last.png]]
 
+[[images/animation.gif]]
+
 The SU2 output files are called `flow_*****.vtk` where `*****` shows the time step. 
 We see that the flap is bending under the pressure that builds up on its surface and fluctuates accordingly, demonstrating reasonable physical behaviour. 
 
