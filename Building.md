@@ -4,7 +4,7 @@
    ```
    git clone https://github.com/precice/precice.git
    cd precice
-   git checkout develop
+   git checkout master
    ```
    Alternatively, download and unpack the [latest release](https://github.com/precice/precice/releases/latest).
 
