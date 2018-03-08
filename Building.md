@@ -59,7 +59,7 @@ preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computation
 If it's not installed you can simply download and extract the ```Eigen``` subfolder into Precice ```src/``` directory.
 
 ### Dependency: Boost
-Boost versions from 1.60.0 to 1.65 are supported. If you use at least Ubuntu 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. If you install boost from scratch, you might save some time by restricting the building to the libraries preCICE actually needs:
+Boost 1.60.0 or higher is required. If you use at least Ubuntu 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. If you install boost from sources, you might save some time by restricting the building to the libraries preCICE actually needs:
  * `boost_log`
  * `boost_log_setup`
  * `boost_thread` 
