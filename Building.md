@@ -2,9 +2,7 @@
 
 1. Clone the preCICE [Git](https://git-scm.com/) repository and make sure you are in the master branch:
    ```
-   git clone https://github.com/precice/precice.git
-   cd precice
-   git checkout master
+   git clone https://github.com/precice/precice.git -b master precice
    ```
    Alternatively, download and unpack the [latest release](https://github.com/precice/precice/releases/latest).
 
