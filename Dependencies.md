@@ -1,7 +1,7 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
 ## Table of contents
-* [C++ compiler](Dependencies#c-compiler)
+* [C++ compiler](Dependencies#c-compiler) (with support for C++11)
 * [SCons](Dependencies#scons)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.60)
