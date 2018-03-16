@@ -1,5 +1,12 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
+## Table of contents
+* [Eigen](Dependencies#eigen)
+* [Boost](Dependencies#boost) (version >= 1.60)
+* [libxml2](Dependencies#libxml2)
+* [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
+* [Python (optional)](Dependencies#python-optional)
+* [MPI (optional)](Dependencies#mpi-optional)
 
 ## Eigen
 preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations and the latest version should work.
