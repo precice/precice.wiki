@@ -28,6 +28,21 @@
 
 For any problems, please write to our [mailing-list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) or in our [Gitter chat room](https://gitter.im/precice/Lobby).
 
+## Using SCons
+When executing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
+
+```
+scons compiler=mpicxx
+```
+
+You can set boolean options (e.g. PETSc, Python) like this:
+
+```
+scons petsc=no python=no 
+``` 
+
+In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`. You may also skip building some targets.
+
 ## Targets
 preCICE builds four different targets: 
 
@@ -44,24 +59,8 @@ You can only build specific targets (to save time) by calling e.g.:
 scons solib symlink  
 ```
 
-## Using SCons
-When executing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
-
-```
-scons compiler=mpicxx
-```
-
-You can set boolean options (e.g. PETSc, Python) like this:
-
-```
-scons petsc=no python=no 
-``` 
-
-In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`.
-   
-
 ## Linking preCICE
-If you are using preCICE as a dynamic library, be sure to add the library location to your dynamic library path.
+If you are using preCICE as a **dynamic library**, be sure to add the library location to your dynamic library path.
 
 On Linux:
 ```
@@ -73,7 +72,7 @@ On macOS:
 export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
 ```
 
-If you are using preCICE as a static library, make sure to further link all the [preCICE dependencies](Dependencies) to your code. A common case for this is Fortran codes. For example, you may need to add the following flags at compilation time:
+If you are using preCICE as a **static library**, make sure to further link all the [preCICE dependencies](Dependencies) to your code. A common case for this is Fortran codes. For example, you may need to add the following flags at compilation time:
 
 ```
 -lprecice -lpetsc -lstdc++ -lmpi_cxx -L -lrt -lboost_log -lboost_log_setup -lboost_thread -lboost_system -lboost_filesystem -lboost_program_options -lpthread -lpython2.7 -lxml2
