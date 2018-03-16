@@ -24,7 +24,7 @@ For specific supercomputing platforms, we give special guidelines:
 If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation. 
 
 Afterwards, you can work through real scenarios using well-known open-source solvers:
-* [FSI with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap
+* [FSI with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap. **New:** now also [in your browser](http://run.coplon.de/). Please give us your feedback!
 * [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
 * [CHT with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX): Flow in a shell-and-tube heat exchanger
 
