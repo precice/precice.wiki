@@ -57,7 +57,7 @@ preCICE builds four different targets:
 |libprecice.a |staticlib| static preCICE library|
 |libprecice.so (or libprecice.dylib on macOS)|solib| dynamic preCICE library|
 |binprecice|bin| preCICE binary to run T-ARCH tests (deprecated), generate xml reference, run coupling server (deprecated)|
-|testprecice|tests| test binary to run BOOST tests|
+|testprecice|tests| test binary to run Boost tests|
 
 Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`). 
 You can only build specific targets (to save time) by calling e.g.:
