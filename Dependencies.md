@@ -1,6 +1,7 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
 ## Table of contents
+* [C++ compiler](Dependencies#c-compiler)
 * [SCons](Dependencies#scons)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.60)
@@ -8,6 +9,13 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional)
 * [MPI (optional)](Dependencies#mpi-optional)
+
+## C++ compiler
+A C++ compiler with C++11 features is needed to build preCICE.
+
+If you are using the [GCC compiler](https://gcc.gnu.org/), at least version 5 is required to compile the latest versions of preCICE in the git `develop` branch. For the releases you can still use older GCC versions.
+
+If you are using Debian/Ubuntu, the `build-essential` package will install everything needed.
 
 ## SCons
 preCICE is built using [SCons](http://scons.org/) and the latest version should work.
