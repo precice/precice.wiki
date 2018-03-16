@@ -4,6 +4,8 @@
 * [Targets](Building#targets)
 * [Linking preCICE](Building#linking-precice)
 
+These are the building instructions for Linux and macOS. There are also some [instructions for Windows (experimental)](https://github.com/precice/precice/wiki/mingw-(Windows-version)).
+
 ## Main steps
 
 1. Install the required [dependencies](Dependencies).
