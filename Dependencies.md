@@ -40,7 +40,7 @@ CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
 ```
 
 ## Boost
-preCICE uses Boost for several features and at least version 1.60.0 or higher is required.
+preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.60.0 or higher is required.
 
 You might save some time and space by installing only the necessary libraries:
 * `boost_log`
@@ -73,7 +73,7 @@ export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
 
 ## libxml2
-preCICE uses libxml2 for parsing the configuration file and the latest version should work.
+preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration file and the latest version should work.
 
 Most likely, the library is already installed. In order to compile preCICE, you also need the development package (`libxml2-dev` on Debian/Ubuntu).
 
@@ -106,12 +106,12 @@ If you do not want to use PETSc, use ```petsc=off``` as argument to SCons when c
 
 ## Python (optional) 
 
-You only need Python if you want to use the Python action interface (only used for rare applications).
+You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications).
 
 Keep in mind that already [SCons](Dependencies#scons) should have installed Python.
 
 ## MPI (optional)
 
-You can build preCICE without MPI in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
+You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
 
 Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. 
