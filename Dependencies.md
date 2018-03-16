@@ -78,7 +78,9 @@ preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration fi
 Most likely, the library is already installed. In order to compile preCICE, you also need the development package (`libxml2-dev` on Debian/Ubuntu).
 
 ## PETSc (optional)
-You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. We require at least version 3.6.
+You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `petsc=off` when using SCons.
+
+We require at least version 3.6.
 
 ### Option 1: Install PETSc through your package manager
 In Debian/Ubuntu, install the packages `libpetsc3.6` and `petsc-dev`.
@@ -101,17 +103,14 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 ```export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` (or ```DYLD_LIBRARY_PATH="$DYLD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` on macOS). You may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
-### Option 3: Compile preCICE without PETSc
-If you do not want to use PETSc, use ```petsc=off``` as argument to SCons when compiling precice.
-
 ## Python (optional) 
 
-You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications).
+You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications). If you don't need this feature, you may specify `python=off` when using SCons.
 
 Keep in mind that already [SCons](Dependencies#scons) should have installed Python.
 
 ## MPI (optional)
 
-You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
+You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). To do so, specify `mpi=off` when using SCons. In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
 
 Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. 
