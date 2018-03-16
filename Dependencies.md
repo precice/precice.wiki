@@ -1,6 +1,7 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
 ## Table of contents
+* [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11)
 * [SCons](Dependencies#scons)
 * [Eigen](Dependencies#eigen)
@@ -9,6 +10,13 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional)
 * [MPI (optional)](Dependencies#mpi-optional)
+
+## The easy way
+Coming soon: install all the dependencies with a few commands.
+
+### Ubuntu (latest)
+
+### Ubuntu 16.04
 
 ## C++ compiler
 A C++ compiler with C++11 features is needed to build preCICE.
