@@ -1,3 +1,9 @@
+## Table of contents
+* [Main steps](Building#main-steps)
+* [Using SCons](Building#using-scons)
+* [Targets](Building#targets)
+* [Linking preCICE](Building#linking-precice)
+
 ## Main steps
 
 1. Install the required [dependencies](Dependencies).
