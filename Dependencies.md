@@ -1,0 +1,94 @@
+This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
+
+
+## Eigen
+preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations and the latest version should work.
+
+### Option 1: Download the Eigen headers
+
+Eigen is a header-only library, i.e. it's being compiled into preCICE. You can download the source and extract the `Eigen/` subfolder into the preCICE `src/` directory.
+
+### Option 2: Install Eigen through your package manager
+
+You may as well install Eigen through your package manager.
+
+If Eigen is installed but SCons cannot find it, you may need to set the `CPLUS_INCLUDE_PATH` environment variable for compilation, like this:
+
+```
+CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
+```
+
+## Boost
+preCICE uses Boost for several features and at least version 1.60.0 or higher is required.
+
+You might save some time and space by installing only the necessary libraries:
+* `boost_log`
+* `boost_log_setup`
+* `boost_thread` 
+* `boost_system` 
+* `boost_filesystem` 
+* `boost_program_options` 
+* `boost_unit_test_framework`
+
+### Option 1: Install Boost from your package manager
+If you use Ubuntu, at least version 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. 
+
+### Option 2: Build Boost from source
+If your distribution provides an older version of Boost, you need to build it from source. Here is an example for Ubuntu 16.04 and Boost 1.65:
+1. [Download](http://www.boost.org/users/download/) and extract Boost into any directory. Switch to that directory.
+2. Prepare the installation, selecting only the libraries that need to be built. We will later move these files to the system directory `/usr/local`. Execute: `./bootstrap --with-libraries=log,thread,system,filesystem,program_options,test --prefix=/usr/local`.
+3. Install the libraries. Since `/usr/local` is a system directory, we need root access: `sudo ./b2 install`. This will copy the libraries to `/usr/local/lib` and the headers to `/usr/local/include`.
+For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_65_1/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
+
+If you do not have root access, choose another prefix and set the appropriate environment variables:
+```
+# ==== boost ====
+BOOST_ROOT=$HOME/software/boost
+export LIBRARY_PATH=$BOOST_ROOT/lib:$LIBRARY_PATH
+export LD_LIBRARY_PATH=$BOOST_ROOT/lib:$LD_LIBRARY_PATH
+export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
+```
+
+Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
+
+## libxml2
+preCICE uses libxml2 for parsing the configuration file and the latest version should work.
+
+Most likely, the library is already installed. In order to compile preCICE, you also need the development package (`libxml2-dev` on Debian/Ubuntu).
+
+## PETSc (optional)
+You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. We require at least version 3.6.
+
+### Option 1: Install PETSc through your package manager
+In Debian/Ubuntu, install the packages `libpetsc3.6` and `petsc-dev`.
+
+Then set the environment variables `PETSC_DIR` and `PETSC_ARCH` in your `~/.bashrc`. For *example*:
+```
+export PETSC_DIR=/usr/lib/petscdir/3.6.2/
+export PETSC_ARCH=x86_64-linux-gnu-real
+```
+
+### Option 2: Build PETSc from source
+If you prefer to install the most recent version from source, do the following:
+
+1. Get it from http://www.mcs.anl.gov/petsc/download/index.html or using ```git clone -b maint https://bitbucket.org/petsc/petsc petsc```
+2. Change into that directory and compile with or without debugging: ```./configure --with-debugging=0``` (disable debugging for optimal performance)
+3. Use the make command like the configure script proposes, e.g.
+```make PETSC_DIR=/data2/scratch/lindner/petsc PETSC_ARCH=arch-linux2-c-opt all```
+Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installation.html
+4. Usage: You will need to add petsc to your dynamic linker search path:
+```export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` (or ```DYLD_LIBRARY_PATH="$DYLD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` on macOS). You may also need to first set the `$PETSC_ARCH`, e.g. with
+```export PETSC_ARCH=arch-linux2-c-opt```.
+
+### Option 3: Compile preCICE without PETSc
+If you do not want to use PETSc, use ```petsc=off``` as argument to SCons when compiling precice.
+
+## Python (optional) 
+
+You only need Python if you want to use the Python action interface (only used for rare applications). 
+
+## MPI (optional)
+
+You can build preCICE without MPI in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
+
+Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. 
