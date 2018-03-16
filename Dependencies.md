@@ -1,12 +1,18 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
 ## Table of contents
+* [SCons](Dependencies#scons)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.60)
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional)
 * [MPI (optional)](Dependencies#mpi-optional)
+
+## SCons
+preCICE is built using [SCons](http://scons.org/) and the latest version should work.
+
+It is usually available through your package manager (e.g. `scons` in Debian/Ubuntu).
 
 ## Eigen
 preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations and the latest version should work.
@@ -92,7 +98,9 @@ If you do not want to use PETSc, use ```petsc=off``` as argument to SCons when c
 
 ## Python (optional) 
 
-You only need Python if you want to use the Python action interface (only used for rare applications). 
+You only need Python if you want to use the Python action interface (only used for rare applications).
+
+Keep in mind that already [SCons](Dependencies#scons) should have installed Python.
 
 ## MPI (optional)
 
