@@ -1,16 +1,11 @@
 ### Main Steps
 
-1. Clone the preCICE [Git](https://git-scm.com/) repository and make sure you are in the master branch:
-   ```
-   git clone https://github.com/precice/precice.git -b master precice
-   ```
-   Alternatively, download and unpack the [latest release](https://github.com/precice/precice/releases/latest).
-
+1. Download and unpack the [latest release](https://github.com/precice/precice/releases/latest) of preCICE.
 2. Install [Boost](http://www.boost.org/) (see below).
 3. Get Python (2.x) with NumPy from http://www.python.org/ and http://www.numpy.org/ or install it using your package manager.
 4. Get SCons from http://www.scons.org/ or install it using your package manager.
 5. Install [Eigen](http://eigen.tuxfamily.org/), or download and include it in the preCICE source directory (see below).
-6. Go into the cloned repository and type ```scons```, this will start a first attempt to build which will probably fail.
+6. Go into the preCICE directory and type ```scons```, this will start a first attempt to build which will probably fail.
 7. Check whether the displayed build options and environment variables are suitable for your installation. Adapt them as needed, see also the next section.
 8. You can switch off dependencies if you do not need certain functionality, such as [PETSc](https://www.mcs.anl.gov/petsc/) or Python (see below).
 9. Again, call ```scons``` with desired options and exported environment variables. If you keep struggling, you may ask for help on the [preCICE mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
@@ -18,9 +13,7 @@
 11. Add `/path/to/precice/build/last` to your dynamic library path, if needed (see below).
 12. Once compilation was successful, try to run the tests `./tools/compileAndTest.py -b`. Only for the tests you need Python 3 and you can find more information about them [here](Tests).
 
-**Note:** If you are using the GCC compiler, at least version 5 is required to compile the latest versions of preCICE in the `develop` branch. For the releases you can still use older GCC versions.
-
-In order to **upgrade** preCICE to a newer version, run `git pull` and then execute `scons` with your preferred options. You may also run the tests again.
+**Note:** If you are using the GCC compiler, at least version 5 is required to compile the latest versions of preCICE in the git `develop` branch. For the releases you can still use older GCC versions.
 
 ### Targets
 preCICE builds four different targets. 
