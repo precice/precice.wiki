@@ -1,4 +1,7 @@
 # Tutorial for a coupled simulation with SU2 and CalculiX
+
+**New:** You may now [try this tutorial in your browser](http://run.coplon.de/). Please give us your feedback!
+
 This tutorial describes how to run a fluid-structure interaction simulation with SU2 and CalculiX. 
 The files for this tutorial are located in [this repository](https://github.com/precice/tutorials).
 
