@@ -1,12 +1,14 @@
 [Wiki home](Home)
 
 ## 1. Building preCICE
-* [General building guidelines](Building)
-* [MAC-Cluster](mac_cluster)
-* [SuperMUC](SuperMUC)
-* [MareNostrum](MareNostrum)
-* [Hazel Hen](Hazel-Hen)
-* [Experimental MinGW instructions](mingw-(Windows-version))
+* [Build the dependencies](Dependencies)
+* [Build preCICE](Building)
+* Special cases:
+   * [MAC-Cluster](mac_cluster)
+   * [SuperMUC](SuperMUC)
+   * [MareNostrum](MareNostrum)
+   * [Hazel Hen](Hazel-Hen)
+   * [Windows (experimental)](mingw-(Windows-version))
 
 ## 2. Getting started with preCICE
 * [1D Example](1D-Example)
