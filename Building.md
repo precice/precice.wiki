@@ -19,6 +19,7 @@ These are the building instructions for Linux and macOS. There are also some [in
 
    For example, edit your `~/.bashrc` file and add at the end:
    ```
+   # preCICE
    export PRECICE_ROOT="/path/to/precice"
    ```
    Afterwards, run `source ~/.bashrc` to reload it.
