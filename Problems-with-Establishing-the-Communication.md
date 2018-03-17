@@ -26,6 +26,15 @@ In case you are using a supercomputer / cluster, make sure that you are specifyi
 
 There is currently an [issue](https://github.com/precice/precice/issues/45) preventing the communication of participants when there is no network connection (even when the communication is completely local). We are currently working on this issue.
 
+## Problem 5: Starting a serial simulation with a parallel configuration file
+
+The simulation may pause with a similar message:
+```
+initializeMasterSlaveCommunication: Setting up communication to slaves
+```
+
+This may be caused because you are starting your solvers in serial, while you have specified MPI communication in the preCICE configuration file (e.g. `<master:mpi-single/>`). See [Changes for parallel solvers](Changes-for-Parallel-Solvers) for more.
+
 ***
 
 All that does not help? Do the [tests](Tests) work for you? Changing from _sockets_ to _mpi_ and vice versa might give more insight. [Let us know!](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice)  
