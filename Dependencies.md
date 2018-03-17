@@ -12,21 +12,36 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [MPI (optional)](Dependencies#mpi-optional)
 
 ## The easy way
-Coming soon: install all the dependencies with a few commands.
+If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
 
 ### Ubuntu (latest)
 
+(coming soon)
+
 ### Ubuntu 16.04
 
-1. Install all the available dependencies through APT (root access needed):
+In Ubuntu 16.04, almost everything is available through the distribution's repositories. Only the Boost VMD library is missing, but it can be added manually.
+
+1. Install all the available dependencies through APT:
    ```
+   sudo apt update
    sudo apt install build-essential scons libeigen3-dev libxml2-dev libpetsc3.6 petsc-dev
    ```
-2. [Build Boost from source](Dependencies#boost). (you know an easier way? [tell us](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice))!
+2. Install Boost using [option 3](Dependencies#boost):
+   ```
+   # Install the available Boost 1.58 libraries
+   sudo apt install libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
+
+   # Download, extract, and copy the missing VMD library
+   wget https://github.com/boostorg/vmd/archive/boost-1.60.0.tar.gz
+   tar -xzvf boost-1.60.0.tar.gz
+   cd vmd-boost-1.60.0/
+   sudo cp -r include/boost/vmd/ /usr/local/include/boost/vmd/
+   ```
 3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
    # Eigen
-   CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
+   export CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
    
    # PETSc
    export PETSC_DIR=/usr/lib/petscdir/3.6.2/
@@ -75,7 +90,11 @@ You might save some time and space by installing only the necessary libraries:
 * `boost_unit_test_framework`
 
 ### Option 1: Install Boost from your package manager
-If you use Ubuntu, at least version 16.10, you get a suitable version through your distribution: `apt-get install libboost-dev`. 
+If you use Ubuntu, at least version 16.10, you get a suitable version through your distribution:
+```
+sudo apt update 
+sudo apt install libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
+```
 
 ### Option 2: Build Boost from source
 If your distribution provides an older version of Boost, you need to build it from source. Here is an example for Ubuntu 16.04 and Boost 1.66:
@@ -89,7 +108,7 @@ If your distribution provides an older version of Boost, you need to build it fr
    sudo ./b2 install
    ```
    This will copy the libraries to `/usr/local/lib` and the headers to `/usr/local/include`. You may then remove the Boost directory.
-4. Update the dynamic linker's run-time bindins
+4. Update the dynamic linker's run-time bindings:
    ```
    sudo ldconfig
    ```
@@ -105,7 +124,26 @@ export LD_LIBRARY_PATH=$BOOST_ROOT/lib:$LD_LIBRARY_PATH
 export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
 ```
 
-Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver. 
+Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.
+
+### Option 3: Install an older Boost version and add any missing files manually
+
+If you want to avoid building Boost from source, you may still install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible.
+
+For example, Ubuntu 16.04 comes with Boost 1.58. The only feature that preCICE requires from the newer versions is the [VMD](http://www.boost.org/doc/libs/1_66_0/libs/vmd/doc/html/index.html) Boost library.
+
+1. Install the available Boost libraries and header files, as described in Option 1.
+2. Download and extract the [Boost VMD, version 1.60](https://github.com/boostorg/vmd/releases/tag/boost-1.60.0), since it is the closest to 1.58:
+   ```
+   wget https://github.com/boostorg/vmd/archive/boost-1.60.0.tar.gz
+   tar -xzvf boost-1.60.0.tar.gz
+   cd vmd-boost-1.60.0/
+   ```
+3. Copy the headers directory `include/boost/vmd` into the system directory `/usr/local/include/boost/`:
+   ```
+   sudo cp -r include/boost/vmd/ /usr/local/include/boost/vmd/
+   ```
+   You may delete the `boost-1.60.0.tar.gz` and `vmd-boost-1.60.0/` afterwards.
 
 ## libxml2
 preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration file and the latest version should work.
