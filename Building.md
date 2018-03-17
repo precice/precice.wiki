@@ -8,18 +8,20 @@ These are the building instructions for Linux and macOS. There are also some [in
 
 ## Main steps
 
-1. Install the required [dependencies](Dependencies).
+1. Install the required [dependencies](Dependencies) and make sure your environment is set appropriately (e.g. open a new terminal).
 2. Download and unpack the [latest release](https://github.com/precice/precice/releases/latest) of preCICE (replace `x.y.z` with the actual version):
    ```
    wget https://github.com/precice/precice/archive/vx.y.z.tar.gz
    tar -xzvf vx.y.z.tar.gz
    cd precice-x.y.z
    ```
-3. This directory is your `PRECICE_ROOT`. Add this in your environment, for example add
+3. This directory is your `PRECICE_ROOT`. Add this in your environment. 
+
+   For example, edit your `~/.bashrc` file and add at the end:
    ```
    export PRECICE_ROOT="/path/to/precice"
    ```
-   at the end of your `~/.bashrc` and then run `source ~/.bashrc`.
+   Afterwards, run `source ~/.bashrc` to reload it.
 4. Use SCons to build preCICE, for example ([see below for more](Building#using-scons)):
    ```
    scons compiler=mpicxx petsc=yes python=no -j 4
