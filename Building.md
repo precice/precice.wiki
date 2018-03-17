@@ -15,7 +15,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    tar -xzvf vx.y.z.tar.gz
    cd precice-x.y.z
    ```
-3. This directory is your `PRECICE_ROOT`. Add this in your environment. 
+3. This directory is your `PRECICE_ROOT`. Get the absolute path with `pwd` and add it in your environment. 
 
    For example, edit your `~/.bashrc` file and add at the end:
    ```
