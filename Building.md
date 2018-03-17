@@ -53,6 +53,8 @@ scons petsc=no python=no
 
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`. You may also skip building some targets.
 
+If you want to make a clean re-install, you may simply remove the `build` directory.
+
 ## Targets
 preCICE builds four different targets: 
 
