@@ -130,3 +130,5 @@ Keep in mind that already [SCons](Dependencies#scons) should have installed Pyth
 You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). To do so, specify `mpi=off` when using SCons. In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
 
 Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. 
+
+Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI.
