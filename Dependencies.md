@@ -18,6 +18,21 @@ Coming soon: install all the dependencies with a few commands.
 
 ### Ubuntu 16.04
 
+1. Install all the available dependencies through APT (root access needed):
+   ```
+   sudo apt install build-essential scons libeigen3-dev libxml2-dev libpetsc3.6 petsc-dev
+   ```
+2. [Build Boost from source](Dependencies#boost). (you know an easier way? [tell us](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice))!
+3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
+   ```
+   # Eigen
+   CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
+   
+   # PETSc
+   export PETSC_DIR=/usr/lib/petscdir/3.6.2/
+   export PETSC_ARCH=x86_64-linux-gnu-real
+   ```
+
 ## C++ compiler
 A C++ compiler with C++11 features is needed to build preCICE.
 
@@ -39,7 +54,7 @@ Eigen is a header-only library, i.e. it's being compiled into preCICE. You can d
 
 ### Option 2: Install Eigen through your package manager
 
-You may as well install Eigen through your package manager.
+You may as well install Eigen through your package manager (e.g. package `libeigen3-dev`).
 
 If Eigen is installed but SCons cannot find it, you may need to set the `CPLUS_INCLUDE_PATH` environment variable for compilation, like this:
 
@@ -74,6 +89,10 @@ If your distribution provides an older version of Boost, you need to build it fr
    sudo ./b2 install
    ```
    This will copy the libraries to `/usr/local/lib` and the headers to `/usr/local/include`. You may then remove the Boost directory.
+4. Update the dynamic linker's run-time bindins
+   ```
+   sudo ldconfig
+   ```
 
 For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_66_0/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
 
