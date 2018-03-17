@@ -20,7 +20,7 @@ If you want build preCICE on your own computer and you are using one of the foll
 
 ### Ubuntu 16.04
 
-In Ubuntu 16.04, almost everything is available through the distribution's repositories. Only the Boost VMD library is missing, but it can be added manually.
+In Ubuntu 16.04, almost everything is available through the distribution's repositories. Only the Boost VMD library is missing, but it can be added manually. However, building and running tests is not supported.
 
 1. Install all the available dependencies through APT:
    ```
@@ -38,6 +38,8 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    cd vmd-boost-1.60.0/
    sudo cp -r include/boost/vmd/ /usr/local/include/boost/vmd/
    ```
+   If you want all the features (tests), [build Boost from source](Dependencies#boost). It's easy!
+
 3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
    # Eigen
@@ -46,6 +48,10 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    # PETSc
    export PETSC_DIR=/usr/lib/petscdir/3.6.2/
    export PETSC_ARCH=x86_64-linux-gnu-real
+   ```
+4. When running SCons to build preCICE, don't build the `tests` target. For example, run it like this (specified [targets](Building#targets), but only `solib` and `symlink`):
+   ```
+   scons compiler=mpicxx petsc=yes python=no -j 4 solib symlink
    ```
 
 ## C++ compiler
@@ -128,7 +134,7 @@ Note: You may already have an older version, e.g. as part of a solver installati
 
 ### Option 3: Install an older Boost version and add any missing files manually
 
-If you want to avoid building Boost from source, you may still install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible.
+If you want to avoid building Boost from source, you may still try to install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible.
 
 For example, Ubuntu 16.04 comes with Boost 1.58. The only feature that preCICE requires from the newer versions is the [VMD](http://www.boost.org/doc/libs/1_66_0/libs/vmd/doc/html/index.html) Boost library.
 
@@ -144,6 +150,7 @@ For example, Ubuntu 16.04 comes with Boost 1.58. The only feature that preCICE r
    sudo cp -r include/boost/vmd/ /usr/local/include/boost/vmd/
    ```
    You may delete the `boost-1.60.0.tar.gz` and `vmd-boost-1.60.0/` afterwards.
+4. When running SCons to build preCICE, don't build the `tests` target (to be able to run the tests), since it is incompatible with Boost 1.58. Read more in [Targets](Building#targets).
 
 ## libxml2
 preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration file and the latest version should work.
