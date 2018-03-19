@@ -1,7 +1,7 @@
 [Wiki home](Home)
 
 ## 1. Building preCICE
-* [Build the dependencies](Dependencies)
+* [Dependencies](Dependencies)
 * [Build preCICE](Building)
 * Special cases:
    * [MAC-Cluster](mac_cluster)
