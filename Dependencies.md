@@ -23,13 +23,13 @@ sudo apt update && \
 sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
 ```
 
-You also need to add the following in your `~/.bashrc` file:
+You also need to add the following in your `~/.bashrc` file (modify the paths, if needed):
 
 ```
 # Eigen
 export CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
 
-# PETSc (modify if you have a different version)
+# PETSc
 export PETSC_DIR=/usr/lib/petscdir/3.7/
 export PETSC_ARCH=x86_64-linux-gnu-real
 ```
