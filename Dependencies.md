@@ -29,7 +29,7 @@ You also need to add the following in your `~/.bashrc` file:
 # Eigen
 export CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
 
-# PETSc
+# PETSc (modify if you have a different version)
 export PETSC_DIR=/usr/lib/petscdir/3.7/
 export PETSC_ARCH=x86_64-linux-gnu-real
 ```
