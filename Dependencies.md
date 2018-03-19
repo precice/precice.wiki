@@ -19,7 +19,7 @@ If you want build preCICE on your own computer and you are using one of the foll
 In Ubuntu 18.04 (or any other version, starting from 16.10), everything is available through the distribution's repositories:
 
 ```
-sudo apt update
+sudo apt update && \
 sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
 ```
 
@@ -40,7 +40,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 
 1. Install all the available dependencies through APT:
    ```
-   sudo apt update
+   sudo apt update && \
    sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev
    ```
 2. Install Boost using [option 3](Dependencies#boost):
@@ -114,7 +114,7 @@ You might save some time and space by installing only the necessary libraries:
 ### Option 1: Install Boost from your package manager
 If you use Ubuntu, at least version 16.10, you get a suitable version through your distribution:
 ```
-sudo apt update 
+sudo apt update && \
 sudo apt install libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
 ```
 
