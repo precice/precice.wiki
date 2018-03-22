@@ -8,7 +8,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [Boost](Dependencies#boost) (version >= 1.60)
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
-* [Python (optional)](Dependencies#python-optional)
+* [Python (optional)](Dependencies#python-optional) (with NumPy)
 * [MPI (optional)](Dependencies#mpi-optional)
 
 ## The easy way
