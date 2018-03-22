@@ -34,6 +34,8 @@ export PETSC_DIR=/usr/lib/petscdir/3.7/
 export PETSC_ARCH=x86_64-linux-gnu-real
 ```
 
+Note: We are currently investigating a problem with the RBF mapping in Ubuntu 18.04, using the proposed installation method. The instructions will be updated soon. (March 22, 2018).
+
 ### Ubuntu 16.04
 
 In Ubuntu 16.04, almost everything is available through the distribution's repositories. Only the Boost VMD library is missing, but it can be added manually. However, building and running tests is not supported.
