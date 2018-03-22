@@ -23,9 +23,9 @@ These are the building instructions for Linux and macOS. There are also some [in
    export PRECICE_ROOT="/path/to/precice"
    ```
    Afterwards, run `source ~/.bashrc` to reload it.
-4. Use SCons to build preCICE, for example ([see below for more](Building#using-scons)):
+4. Use SCons to build preCICE, for example ([see below for more](Building#using-scons)).
    ```
-   scons compiler=mpicxx petsc=yes python=no -j 4
+   scons compiler=mpicxx petsc=yes python=no -j 2
    ```
 5. After building successfully (optional but suggested):
 
@@ -52,7 +52,7 @@ You can set boolean options (e.g. PETSc, Python) like this:
 scons petsc=no python=no 
 ``` 
 
-In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`. This will use four threads for the compilation (and also more memory). You may also skip building some targets.
+In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`. This will use four threads for the compilation (and also more memory - monitor the memory usage!). You may also skip building some targets.
 
 If you want to make a clean re-install, you may simply remove the `build` directory.
 
