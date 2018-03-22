@@ -20,7 +20,7 @@ In Ubuntu 18.04 (or any other version, starting from 16.10), everything is avail
 
 ```
 sudo apt update && \
-sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
+sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev python-dev python-numpy
 ```
 
 You also need to add the following in your `~/.bashrc` file (modify the paths, if needed):
@@ -43,7 +43,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 1. Install all the available dependencies through APT:
    ```
    sudo apt update && \
-   sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev
+   sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
    ```
 2. Install Boost using [option 3](Dependencies#boost):
    ```
@@ -205,7 +205,7 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 
 You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications). If you don't need this feature, you may specify `python=off` when using SCons.
 
-[SCons](Dependencies#scons) should have installed Python. Howewer, in order to use the Python interface, you also need to install NumPy. On Debian/Ubuntu, install the package `python-numpy`. The package `python-dev` should already be installed.
+[SCons](Dependencies#scons) should have installed Python. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python. On Debian/Ubuntu, install the packages `python-numpy` and `python-dev`.
 
 ## MPI (optional)
 
