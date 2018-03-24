@@ -37,5 +37,5 @@ This may be caused because you are starting your solvers in serial, while you ha
 
 ***
 
-All that does not help? Do the [tests](Tests) work for you? Changing from _sockets_ to _mpi_ and vice versa might give more insight. [Let us know!](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice)  
+All that does not help? Do the [tests](Tests) work for you? Changing from _sockets_ to _mpi_ and vice versa might give more insight. [Let us know!](http://www.precice.org/resources/#contact)  
 
