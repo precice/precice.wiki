@@ -113,6 +113,8 @@ You might save some time and space by installing only the necessary libraries:
 * `boost_program_options` 
 * `boost_unit_test_framework`
 
+These libraries may also depend on other Boost libraries. Make sure that these get installed, too. This is usually done automatically.
+
 ### Option 1: Install Boost from your package manager
 If you use Ubuntu, at least version 16.10, you get a suitable version through your distribution:
 ```
