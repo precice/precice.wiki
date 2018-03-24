@@ -37,7 +37,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    
    5.2. Add `$PRECICE_ROOT/build/last` to your dynamic library path ([see below for more](Building#linking-precice)).
 
-For any problems, please write to our [mailing-list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) or in our [Gitter chat room](https://gitter.im/precice/Lobby).
+For any problems, [let us know](http://www.precice.org/resources/#contact)! Please provide us with exact error messages and information about your platform, how you built the dependencies, and the parameters that you are using with SCons.
 
 ## Using SCons
 When executing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
