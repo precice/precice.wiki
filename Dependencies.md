@@ -38,25 +38,16 @@ Note: We are currently investigating a problem with the RBF mapping in Ubuntu 18
 
 ### Ubuntu 16.04
 
-In Ubuntu 16.04, almost everything is available through the distribution's repositories. Only the Boost VMD library is missing, but it can be added manually. However, building and running tests is not supported.
+In Ubuntu 16.04, almost everything is available through the distribution's repositories. You only have to install Boost in another way, since only an older, incompatible version is available.
 
 1. Install all the available dependencies through APT:
    ```
    sudo apt update && \
    sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
    ```
-2. Install Boost using [option 3](Dependencies#boost):
-   ```
-   # Install the available Boost 1.58 libraries
-   sudo apt install libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
+2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, in which the VMD library is missing. This can be added manually, if you want to save the time of building Boost from source. However, because of changes in the Boost testing library, building and running tests is not supported if you install Boost in this way.
 
-   # Download, extract, and copy the missing VMD library
-   wget https://github.com/boostorg/vmd/archive/boost-1.60.0.tar.gz
-   tar -xzvf boost-1.60.0.tar.gz
-   cd vmd-boost-1.60.0/
-   sudo cp -r include/boost/vmd/ /usr/local/include/boost/vmd/
-   ```
-   If you want all the features (tests), [build Boost from source](Dependencies#boost). It's easy!
+   The easy and quick way (which does not support tests) is to install Boost using [option 3](Dependencies#boost). The longer but suggested way is to build Boost from source ([option 2](Dependencies#boost)).
 
 3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
@@ -154,7 +145,7 @@ Note: You may already have an older version, e.g. as part of a solver installati
 
 ### Option 3: Install an older Boost version and add any missing files manually
 
-If you want to avoid building Boost from source, you may still try to install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible.
+If you want to avoid building Boost from source, you may still try to install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible. *Keep in mind that this is a **workaround**!*
 
 For example, Ubuntu 16.04 comes with Boost 1.58. The only feature that preCICE requires from the newer versions is the [VMD](http://www.boost.org/doc/libs/1_66_0/libs/vmd/doc/html/index.html) Boost library.
 
