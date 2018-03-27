@@ -20,7 +20,7 @@ In Ubuntu 18.04 (or any other version, starting from 16.10), everything is avail
 
 ```
 sudo apt update && \
-sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev python-dev python-numpy
+sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python-dev python-numpy
 ```
 
 You also need to add the following in your `~/.bashrc` file (modify the paths, if needed):
@@ -112,6 +112,8 @@ If you use Ubuntu, at least version 16.10, you get a suitable version through yo
 sudo apt update && \
 sudo apt install libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
 ```
+
+If, for any reason, the dependencies of Boost on itself are not resolved correctly, try installing the complete colection: `libboost-all-dev`.
 
 ### Option 2: Build Boost from source
 If your distribution provides an older version of Boost, you need to build it from source. Here is an example for Ubuntu 16.04 and Boost 1.66:
