@@ -25,3 +25,5 @@ salloc --partition=snb --ntasks=1 --cpus-per-task=32
 srun ./tools/compileAndTest.py -b
 exit
 ```
+
+**Note:** In the `develop` branch of preCICE, the `-b` option has been changed to `-t`.
