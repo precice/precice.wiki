@@ -11,7 +11,7 @@ This error means that the connection for communication crashed while preCICE was
 ## Serial and parallel simulations
 
 ```
-you cannot use master with a serial participant
+ERROR: You cannot use a master with a serial participant.
 ```
 
 This error means that you have defined the `<master: ... />` tag in the `precice-config.xml` for a participant that you run in serial.
