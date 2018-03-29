@@ -16,4 +16,6 @@ ERROR: You cannot use a master with a serial participant.
 
 This error means that you have defined the `<master: ... />` tag in the `precice-config.xml` for a participant that you run in serial.
 
+Note: One user has reported falsely getting this error while using MPICH. We are investigating this.
+
 More will follow soon
