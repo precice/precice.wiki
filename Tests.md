@@ -12,6 +12,8 @@ $PRECICE_ROOT/tools/compileAndTest.py -b
 
 This executes all the boost tests on 4 MPI ranks. 
 
+**Note:** In the `develop` branch of preCICE, the `-b` option has now been changed to `-t`.
+
 Apart from the screen output, this script will try to create the `$PRECICE_ROOT/tests/` directory with several output files.
 
 ## Tests for preCICE developers
