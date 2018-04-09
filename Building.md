@@ -25,7 +25,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    Afterwards, run `source ~/.bashrc` to reload it.
 4. Use SCons to build preCICE, for example ([see below for more](Building#using-scons)).
    ```
-   scons compiler=mpicxx petsc=yes python=no -j 2
+   scons compiler=mpicxx petsc=yes python=no -j 1
    ```
 5. After building successfully (optional but suggested):
 
