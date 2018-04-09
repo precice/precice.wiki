@@ -139,3 +139,7 @@ $(OBJDIR):
 clean:
 	rm -f $(OBJDIR)/*.o $(OBJDIR)/ccx_2.13.a $(OBJDIR)/ccx_preCICE
 ```
+
+* CalculiX and results for Paraview:
+CalculiX Extras written by [Peter A. Gustafson](https://www.openaircraft.com/calculix-extras/), it extends CalculiX to write results into [ExodusII](https://gsjaardema.github.io/seacas/) format (.exo). Postprocessing can be accomplished with several readers. A recommended postprocessor is [Paraview](https://www.paraview.org/).
+
