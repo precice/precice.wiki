@@ -34,7 +34,7 @@ export PETSC_DIR=/usr/lib/petscdir/3.7/
 export PETSC_ARCH=x86_64-linux-gnu-real
 ```
 
-Note: We are currently investigating a problem with the RBF mapping in Ubuntu 18.04, using the proposed installation method. The instructions will be updated soon. (March 22, 2018).
+**Note:** We are currently investigating a [problem with the PETSc parallel RBF mapping]() in Ubuntu 17.10/18.04. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
 ### Ubuntu 16.04
 
@@ -206,6 +206,6 @@ You only need [Python](https://www.python.org/) if you want to use the Python ac
 
 You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). To do so, specify `mpi=off` when using SCons. In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
 
-Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. Additionally, the tests for MPI Ports will fail. You can ommit them by providing the option `--run_test="\!@MPI_Ports"` to the test script.
+Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. Additionally, the tests for MPI Ports will fail. Read more in the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
 Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI.
