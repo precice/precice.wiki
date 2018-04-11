@@ -1,5 +1,7 @@
 # Tests
-The tests are implemented using the Boost Test unit testing framework.
+The tests are implemented using the Boost Test unit testing framework. 
+
+You can filter the test cases that are executed using Boost's `--run_test=""` option. See, for example, the [documentation for Boost 1.66](https://www.boost.org/doc/libs/1_66_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/run_test.html).
 
 ## Tests for preCICE users
 After building preCICE, we strongly suggest that you test it. Fortunately, there is a python 3 script that does this automatically for you!
@@ -29,6 +31,23 @@ If you are a preCICE developer, you may prefer to use the `testprecice` binary d
 * **How to configure logging for the tests?** Use a file ```log.conf``` as described in [[Logging]].
 
 ## Troubleshooting
+
+### Known MPI Port test failures
+
+There is a known error triggered when using OpenMPI (and maybe other MPI implementations, inform us):
+
+```
+[cc2c128ff853:00009] PACK-PMIX-VALUE: UNSUPPORTED TYPE 0
+[cc2c128ff853:00009] PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
+```
+
+If you want to ignore this test case so that you can execute the rest of the tests, you can use the option `--run_test="!@MPI_Ports"`.
+
+### Known PETSc RBF test failures 
+
+We are [investigating an error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions.
+
+If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`. You can use multiple filters separated by `:`.
 
 ### Invalid path argument
 If you get the following error:
