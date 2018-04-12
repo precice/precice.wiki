@@ -46,6 +46,8 @@ When executing `scons`, the script `SConstruct` is executed, using the default c
 scons compiler=mpicxx
 ```
 
+In the `develop` branch of preCICE, `mpicxx` is set as the default compiler and is going to be the default in future releases.
+
 You can set boolean options (e.g. PETSc, Python) like this:
 
 ```
