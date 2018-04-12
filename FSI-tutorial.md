@@ -15,6 +15,8 @@ The setup is shown schematically here:
 
 [[images/setupDrawing.png]]
 
+The simulated flow domain is 6 units long (x) and 4 units tall (z). The flap is located at the center of the bottom (x=0, in contrast to the figure) and is 1 unit tall (x), 0.1 units long (z), and 0.3 units wide (y).
+
 This test case is two-dimensional, but because CalculiX is written for three-dimensional simulations, we run a quasi-2D simulation with three dimensional meshes with only one cell in y-direction.
 The fluid flow is simulated by solving the Euler equations with SU2 and for the displacement of the flap we use the Finite Element solver CalculiX.
 The flow is driven by a prescribed pressure difference from the inlet on the left to the outlet on the right.
