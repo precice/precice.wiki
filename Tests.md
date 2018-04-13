@@ -40,7 +40,7 @@ There is a known error triggered when using OpenMPI (and maybe other MPI impleme
 [cc2c128ff853:00009] PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
 ```
 
-If you want to ignore this test case so that you can execute the rest of the tests, you can use the option `--run_test="!@MPI_Ports"`.
+If you want to ignore this test case so that you can execute the rest of the tests, you can use the option `--run_test="\!@MPI_Ports"`.
 
 ### Known PETSc RBF test failures 
 
