@@ -31,7 +31,7 @@ Flap deformation: **CalculiX**, a free three-dimensional finite element solver
 
 Fluid flow: **SU2**, an open source  CFD solver developed at Stanford
 
-[SU2 website](http://su2.stanford.edu/)
+[SU2 website](https://su2code.github.io/)
 
 ## Step 1: Install required software
 
