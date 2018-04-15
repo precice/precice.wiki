@@ -8,7 +8,7 @@ or
 ```
 ln -sf precice-config-parallel.xml precice-config.xml
 ```
-to choose the serial or parallel configuration file. Note that the repo includes two bash scripts, which simplify the execution. They automatically set the above links appropriately.
+to choose the serial or parallel configuration file. Note that the repo includes two bash scripts, which simplify the execution. They automatically set the above link appropriately.
 
 A preCICE configuration file contains all the settings preCICE needs to run the coupled simulation.
 For example, we need to specify the participants of the simulation, and if the coupling should be done implicitly or explicitly.
