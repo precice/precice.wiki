@@ -35,7 +35,7 @@ As mentioned in the description of the [preCICE adapter for CaculiX](https://git
 Remember that CalculiX is inherently implemented for three-dimensional simulations. To run a quasi 2D simulation, we set the out-of-plane displacement to zero on all nodes: 
 ```js
 *BOUNDARY
-Nall, 2, 2 
+ Nall, 2, 2 
 ```
 Finally, to initialize the data structure for CalculiX, we have to provide artificial load of zero magnitude at the interface nodes:
 ```js
