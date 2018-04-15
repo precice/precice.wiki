@@ -64,7 +64,7 @@ and afterwards set the coupling parameters for preCICE
 ## Step 3: Simulate
 
 After everything is set up we can start the 
-[coupled simulation](simulation).
+[coupled simulation](simulation) either with SU2 being executed in serial (with one process) or in parallel (using several processes).
 
 ## Step 4: Visualize
 As a post processing step we [visualize](Visualization) the flow output and plot the flap displacement over time.
