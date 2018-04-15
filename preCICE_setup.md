@@ -25,13 +25,14 @@ The vectors for the transferred data are initialized here. We want to send the f
          <use-data name="Forces0"/>
       </mesh>
 ```
-In this section we specify the mesh names. The name of the SU2 mesh is again fixed to "SU2_Mesh0" and can not be changed. The name of the CalculiX mesh has to match the one specified in the `config.yml`.
+In this section we specify the mesh names. The name of the SU2 mesh is again fixed to "SU2_Mesh0" and can not be changed. The name of the CalculiX mesh has to match the one specified in the `config.yml`. The comment toggled around the second line needs to be removed, in case one wants to solve the fluid domain in parallel using SU2's intrinsic mesh decomposition procedure.
  ```xml
       <participant name="SU2_CFD">
+         <!-- <master:mpi-single/> -->
          <use-mesh name="Calculix_Mesh" from="Calculix"/>
          <use-mesh name="SU2_Mesh0" provide="yes"/>
          <write-data name="Forces0" mesh="SU2_Mesh0"/>
-         <read-data  name="DisplacementDeltas0" mesh="SU2_Mesh0"/>
+         <read-data name="DisplacementDeltas0" mesh="SU2_Mesh0"/>
          <mapping:nearest-neighbor
             direction="write" from="SU2_Mesh0" to="Calculix_Mesh"
             constraint="conservative" timing="initial"/>
