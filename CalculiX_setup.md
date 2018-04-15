@@ -32,7 +32,7 @@ As mentioned in the description of the [preCICE adapter for CaculiX](https://git
 ```js
 *STEP, NLGEOM, INC=1000000
 ```
-Remember that CalculiX is implemented for three-dimensional simulations. To run a quasi 2D simulation, we set the out-of-plane displacement to zero on all nodes: 
+Remember that CalculiX is inherently implemented for three-dimensional simulations. To run a quasi 2D simulation, we set the out-of-plane displacement to zero on all nodes: 
 ```js
 *BOUNDARY
 Nall, 2, 2 
@@ -41,6 +41,9 @@ Finally, to initialize the data structure for CalculiX, we have to provide artif
 ```js
 *CLOAD
  Nsurface, 1, 0.0
+ Nsurface, 2, 0.0
+ Nsurface, 3, 0.0
 ```
+It is strictly necessary to initialize the interface nodes with **(zero) forces in all spatial directions**, no matter whether the simulation has reduced dimensionality - as in this present case of a quasi 2D simulation.
 
 With the described files in the working directory, the adapted version of CalculiX can be used for the coupled simulation.
