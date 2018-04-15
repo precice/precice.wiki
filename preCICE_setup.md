@@ -1,7 +1,16 @@
 # Setup of preCICE
 
-preCICE is set up via a `precice-config.xml` file. 
-It contains all the settings preCICE needs to run the coupled simulation.
+preCICE is set up via a `precice-config.xml` file. There are two files available in the tutorial repo. `precice-config-serial.xml` and `precice-config-parallel.xml`. The first corresponds to a simulation using one process for the fluid domain, while the second file refers to a simulation setup, in which SU2 is executed with several processes. Use
+```
+ln -sf precice-config-serial.xml precice-config.xml
+```
+or
+```
+ln -sf precice-config-parallel.xml precice-config.xml
+```
+to choose the serial or parallel configuration file. Note that the repo includes two bash scripts, which simplify the execution. They automatically set the above links appropriately.
+
+A preCICE configuration file contains all the settings preCICE needs to run the coupled simulation.
 For example, we need to specify the participants of the simulation, and if the coupling should be done implicitly or explicitly.
 The configuration for our test case is described in the following:
 ```xml
