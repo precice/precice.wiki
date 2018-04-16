@@ -23,10 +23,11 @@ These are the building instructions for Linux and macOS. There are also some [in
    export PRECICE_ROOT="/path/to/precice"
    ```
    Afterwards, run `source ~/.bashrc` to reload it.
-4. Use SCons to build preCICE, for example ([see below for more](Building#using-scons)).
+4. Use SCons to build preCICE, for example:
    ```
-   scons compiler=mpicxx petsc=yes python=no -j 1
+   scons compiler=mpicxx petsc=yes python=no -j 1 solib tests
    ```
+   This will only build the (most commonly used) shared object and testing [targets](Building#targets), in order to reduce the building time and RAM/storage usage. You can further reduce the building time (but increase the RAM usage) by using more threads for the building ([see below for more](Building#using-scons)).
 5. After building successfully (optional but suggested):
 
    5.1. Run the tests: 
@@ -71,7 +72,7 @@ preCICE builds four different targets:
 Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`). 
 You can only build specific targets (to save time) by calling e.g.:
 ```
-scons solib symlink  
+scons solib tests  
 ```
 
 ## Linking preCICE
