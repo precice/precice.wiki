@@ -28,7 +28,7 @@ Contents of this preCICE configuration file are described in the [next section](
 
 The second file, `flap.inp`, is used to configure the CalculiX solver. Its content only slightly differs from configuration files that are used in CalculiX for FEM simulations without coupling and is explained on the [developers' website](http://www.dhondt.de). Here, we only discuss the parts that are relevant for preCICE usage.
 
-As mentioned in the description of the [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter), we can only couple the non-linear CalculiX solver (keyword "NLGEOM"):
+As described in the README of the [preCICE adapter for CaculiX](https://github.com/precice/calculix-adapter), we can couple either the linear or the non-linear CalculiX solver. Here we are using the non-linear one (keyword "NLGEOM"):
 ```js
 *STEP, NLGEOM, INC=1000000
 ```
