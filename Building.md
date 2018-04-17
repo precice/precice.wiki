@@ -41,7 +41,9 @@ These are the building instructions for Linux and macOS. There are also some [in
 For any problems, [let us know](http://www.precice.org/resources/#contact)! Please provide us with exact error messages and information about your platform, how you built the dependencies, and the parameters that you are using with SCons.
 
 ## Using SCons
-When executing `scons`, the script `SConstruct` is executed, using the default configuration. In order to change the options (e.g. the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
+When executing `scons`, the script `SConstruct` is executed, using the default configuration. A list of the available options is printed in the beginning of the output.
+
+In order to change the default options (e.g. to set the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
 
 ```
 scons compiler=mpicxx
@@ -56,6 +58,14 @@ scons petsc=no python=no
 ``` 
 
 In order to make the building faster on a multi-core system, you may also use the `-j` flag, as e.g. `scons -j 4`. This will use four threads for the compilation (and also more memory - monitor the memory usage!). You may also skip building some targets.
+
+An additional way to save storage is to disable the debuging functionality:
+
+```
+scons build=release
+```
+
+However, keep in mind that building preCICE with `build=debug` (default) is highly recommended in the prototyping phase of a simulation.
 
 If you want to make a clean re-install, you may simply remove the `build` directory.
 
@@ -76,7 +86,7 @@ By default, preCICE builds all the aforementioned targets. In most of the cases,
 scons solib tests  
 ```
 
-In the `develop` branch of preCICE, the `staticlib` target is ommited by default.
+In the `develop` branch of preCICE, the `staticlib` and the `bin` targets are ommited by default.
 
 ## Linking preCICE
 If you are using preCICE as a **dynamic library**, be sure to add the library location to your dynamic library path.
