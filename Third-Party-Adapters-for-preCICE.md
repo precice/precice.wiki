@@ -15,8 +15,8 @@ Currently all adapters for in-house codes are private. If you want access to the
 ### FASTEST
 * private repository in Darmstadt
 
-### OpenFOAM
-* for FSI, based on foam-extended: public repository on [github](https://github.com/davidsblom/FOAM-FSI)
+### foam-extend
+* for FSI: public repository on [github](https://github.com/davidsblom/FOAM-FSI)
 * there is also an [official adapter for OpenFOAM](https://github.com/precice/openfoam-adapter).
 
 
