@@ -28,7 +28,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    scons compiler=mpicxx petsc=yes python=no -j 1 solib tests
    ```
    This will only build the (most commonly used) shared object and testing [targets](Building#targets), in order to reduce the building time and RAM/storage usage. You can further reduce the building time (but increase the RAM usage) by using more threads for the building ([see below for more](Building#using-scons)).
-5. After building successfully (optional but suggested):
+5. After building successfully (optional but recommended):
 
    5.1. Run the tests: 
    ```
@@ -62,18 +62,21 @@ If you want to make a clean re-install, you may simply remove the `build` direct
 ## Targets
 preCICE builds four different targets: 
 
-|Name | Abbreviation | Meaning |
+|Target | Filename | Meaning |
 |---|---|---|
-|libprecice.a |staticlib| static preCICE library|
-|libprecice.so (or libprecice.dylib on macOS)|solib| dynamic preCICE library|
-|binprecice|bin| preCICE binary to run T-ARCH tests (deprecated), generate xml reference, run coupling server (deprecated)|
-|testprecice|tests| test binary to run Boost tests|
+|`solib`| `libprecice.so` (Linux) or `libprecice.dylib` (macOS)| shared/dynamic preCICE library|
+|`staticlib`| `libprecice.a` | static preCICE library|
+|`bin`| `binprecice`| preCICE binary to run T-ARCH tests (deprecated), generate the XML reference, run the coupling server (deprecated)|
+|`tests`| `testprecice`| test binary to run Boost tests|
 
-Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`). 
-You can only build specific targets (to save time) by calling e.g.:
+Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`).
+
+By default, preCICE builds all the aforementioned targets. In most of the cases, building only the shared library is enough, while building and running tests is recommended. To save time and storage, you can only build the targets you need by calling, for example:
 ```
 scons solib tests  
 ```
+
+In the `develop` branch of preCICE, the `staticlib` target is ommited by default.
 
 ## Linking preCICE
 If you are using preCICE as a **dynamic library**, be sure to add the library location to your dynamic library path.
