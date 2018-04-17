@@ -4,6 +4,8 @@ On this page, we give a brief introduction to the configuration file. We want to
 ```
 ./binprecice xml > manual.xml
 ``` 
+Note that in the `develop` branch (and the future preCICE releases) you need to explicitly specify that you want to build the `binprecice` target.
+
 A recent copy of the reference can be found [here](XML-Reference).
 
 ***
