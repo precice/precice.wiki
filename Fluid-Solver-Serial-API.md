@@ -187,7 +187,7 @@ Then, `interface.advance(dt);` triggers the actual coupling causes. Here, this m
 * Exchange of data between both solvers 
 * Mapping of exchanged data (read mapping)
 
-dt is the timestep by which the solvers advance in time. Finally, the solver reads the data `displacements`.
+dt is the timestep by which the solvers advance in time. Finally, the solver reads the displacements, i.e. `crossSectionLength`.
 
 ***
 
