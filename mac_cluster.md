@@ -22,8 +22,8 @@ In order to run the tests, [the same instructions as for SuperMUC](SuperMUC) app
 
 ```
 salloc --partition=snb --ntasks=1 --cpus-per-task=32
-srun ./tools/compileAndTest.py -b
+srun ./tools/compileAndTest.py -t
 exit
 ```
 
-**Note:** In the `develop` branch of preCICE, the `-b` option has been changed to `-t`.
+**Note:** Before preCICE v1.1.0, the `-t` option was named `-b`.
