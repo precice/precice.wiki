@@ -120,7 +120,7 @@ if (interface.isActionRequired(actionWriteInitialData())) {
 preCICE uses actions to check if a particular task needs to be done at that moment. It consists of the following steps: 
 * Provide a string that describes the action to be checked - in this case it is `actionWriteInitialData()` i.e., the action of writing initial data
 * This string is sent as argument to the funtion `isActionRequired(..)`. This function returns `true` if the action needs to be performed.
-* If `true`, we perform the necessary task(s) - here, the `stresses` data is written to `vertexIDs`.
+* If `true`, we perform the necessary task(s) - here, the stresses, i.e. `pressure`, data is written to `vertexIDs`.
 * preCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
 
 The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of vertices), `vertexIDs` (the vertex IDs), and `pressure` (the data source).
@@ -142,7 +142,7 @@ if (interface.isReadDataAvailable()) {
 }
 ```
 
-This action code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, `displacements` are read.
+This action code checks if there is initial data available to be read. If yes, it reads that data into the dataset with the appropriate ID. In our example, for the `FLUID` solver, displacements, i.e. `crossSectionLength`, are read.
 
 ***
 
