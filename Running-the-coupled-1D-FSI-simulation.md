@@ -46,7 +46,9 @@ For details on parameters see [Fluid Solver](Fluid-Solver-Serial-API) and [Struc
 
 ## Postprocessing / Visualization
 
-Postprocessing output is only created if the program is run in serial mode. Running the program like explained above creates ```.vtk``` output data in ```elastictube1d/Postproc```. The array pressure, velocity and diameter hold the respective quantities of the fluid. You can use the python script ```Postproc/fluid.py``` to visualize the data. **If you want to use this script you have to install the python packages vtk and numpy**. In the root directory of this project (```elastictube1d```) type
+Postprocessing output is only created if the program is run in serial mode. Running the program like explained above creates ```.vtk``` output data in ```elastictube1d/Postproc```. The arrays pressure, velocity and diameter hold the respective quantities of the fluid. You can use the python script ```Postproc/fluid.py``` to visualize the data. **If you want to use this script you have to install the python packages vtk and numpy**. 
+
+In the root directory of this project (```elastictube1d```) type
 
 ```
 $ python Postproc/fluid.py <quantity> Postproc/<prefix>
