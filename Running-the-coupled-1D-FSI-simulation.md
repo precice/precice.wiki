@@ -17,7 +17,10 @@ Execute *scons* on the command line in the root directory of this tutorial. Foll
 
 In case you link preCICE statically and you use Python or PETSC in preCICE, you can control linking of these libraries here similarly to preCICE with the option *python* (default off) and *petsc* (default on).
 
-Example: ```$ scons petsc=off python=on```
+**Example building command:**
+```
+$ scons petsc=off python=on
+```
 
 ## Execution
 Start the two solvers, preferably in two seperate shells for output monitoring
