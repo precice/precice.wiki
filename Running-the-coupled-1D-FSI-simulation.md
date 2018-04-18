@@ -58,3 +58,6 @@ To create a plot of the quantity ```<quantity>```(insert ```pressure```, ```velo
 ```
 $ python Postproc/fluid.py diameter Postproc/out_fluid_
 ```
+
+![](https://raw.githubusercontent.com/wiki/precice/precice/images/elastictube_diameter.png)  
+Diameter of tube over time and space
