@@ -15,6 +15,7 @@
   * [Case description](Case-Description)
   * [Serial configuration File](Configuration-File-Serial)
   * [Fluid solver API](Fluid-Solver-Serial-API)
+  * [Structure solver API](Structure-Solver-Serial-API)
   * [Changes for parallel solvers](Changes-for-Parallel-Solvers)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
   * [Setup of fluid simulation with SU2](SU2_setup)
