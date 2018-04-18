@@ -100,6 +100,7 @@ The main execution occurs in this block. Here the structure problem is solved.
 for (int i = 0; i <= N; i++) {
     crossSectionLength[i] = 4.0 / ((2.0 - pressure[i]) * (2.0 - pressure[i]));
 }
+```
 
 This is the actual solver step where the equations for the structure region are solved. The new displacement `crossSectionLength` is computed from the stresses `pressure`.
 
