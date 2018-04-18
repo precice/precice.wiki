@@ -25,14 +25,14 @@ These are the building instructions for Linux and macOS. There are also some [in
    Afterwards, run `source ~/.bashrc` to reload it.
 4. Use SCons to build preCICE, for example:
    ```
-   scons compiler=mpicxx petsc=yes python=no -j 1 solib tests
+   scons petsc=yes python=no -j 1
    ```
    This will only build the (most commonly used) shared object and testing [targets](Building#targets), in order to reduce the building time and RAM/storage usage. You can further reduce the building time (but increase the RAM usage) by using more threads for the building ([see below for more](Building#using-scons)).
 5. After building successfully (optional but recommended):
 
    5.1. Run the tests: 
    ```
-   ./tools/compileAndTest.py -b
+   ./tools/compileAndTest.py -t
    ```
    Only for the tests you need Python 3 and you can find [more information about Tests here](Tests).
    
@@ -43,13 +43,13 @@ For any problems, [let us know](http://www.precice.org/resources/#contact)! Plea
 ## Using SCons
 When executing `scons`, the script `SConstruct` is executed, using the default configuration. A list of the available options is printed in the beginning of the output.
 
-In order to change the default options (e.g. to set the compiler to mpicxx, in order to use the `mpi.h` library), you can call SCons like this:
+In order to change the default options (e.g. to change the compiler), you can call SCons like this:
 
 ```
 scons compiler=mpicxx
 ```
 
-In the `develop` branch of preCICE, `mpicxx` is set as the default compiler and is going to be the default in future releases.
+Since preCICE v1.1.0, `mpicxx` is set as the default compiler. In previous versions, it was `g++`.
 
 You can set boolean options (e.g. PETSc, Python) like this:
 
@@ -81,12 +81,10 @@ preCICE builds four different targets:
 
 Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`).
 
-By default, preCICE builds all the aforementioned targets. In most of the cases, building only the shared library is enough, while building and running tests is recommended. To save time and storage, you can only build the targets you need by calling, for example:
+Since preCICE v1.1.0, preCICE builds only `solib`, `tests`, and `symlink` by default. In most of the cases, building only the shared library is enough, while building and running tests is recommended. To save time and storage, you can only build the targets you need, by calling, for example:
 ```
-scons solib tests  
+scons solib 
 ```
-
-In the `develop` branch of preCICE, the `staticlib` and the `bin` targets are ommited by default.
 
 ## Linking preCICE
 If you are using preCICE as a **dynamic library**, be sure to add the library location to your dynamic library path.
