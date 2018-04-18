@@ -7,12 +7,12 @@ After building preCICE, we strongly suggest that you test it. Fortunately, there
 Prerequisite: The environment variable `PRECICE_ROOT` needs to point to the preCICE root directory. Then run:
 
 ```
-$PRECICE_ROOT/tools/compileAndTest.py -b
+$PRECICE_ROOT/tools/compileAndTest.py -t
 ``` 
 
 This executes all the boost tests on 4 MPI ranks. 
 
-**Note:** In the `develop` branch of preCICE, the `-b` option has now been changed to `-t`.
+**Note:** Before preCICE v1.1.0, the `-t` option was named `-b`.
 
 Apart from the screen output, this script will try to create the `$PRECICE_ROOT/tests/` directory with several output files.
 
