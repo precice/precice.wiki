@@ -180,8 +180,8 @@ interface.advance(dt);
 interface.readBlockScalarData(crossSectionLengthID, N+1, vertexIDs, crossSectionLength);
 ```
 
-The first line writes `stresses` to the preCICE data structures.
-Then, `interface.advance(0.01);` triggers the actual coupling causes. Here, this means
+The first line writes the stresses, i.e. ```pressure```, to the preCICE data structures.
+Then, `interface.advance(dt);` triggers the actual coupling causes. Here, this means
 * Mapping of written data (write mapping)
 * (The second participant, the structure solver computes the post-processing - the quasi-Newton update.)
 * Exchange of data between both solvers 
