@@ -46,7 +46,7 @@ If you want to ignore this test case so that you can execute the rest of the tes
 
 We are [investigating an error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions.
 
-If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`.
+If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`.
 
 ### Invalid path argument
 If you get the following error:
