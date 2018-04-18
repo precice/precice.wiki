@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. This example case is a simple one-dimensional flow through a deformable artery. Read more details in the [case decsription](Case-Description) page.
+This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. This example case is a simple one-dimensional flow through a deformable artery. Read more details in the [case description](Case-Description) page.
 
 Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the build instructions in the README.
 
@@ -18,7 +18,7 @@ Both solvers are using the same preCICE configuration file, which specifies the 
 
 ### Solvers' source code and preCICE API
 
-In this tutorial, we are using two example fluid and structure solvers. As we describe in the [Fluid Solver source code explanation](Fluid-Solver-Serial-API), only a few additional lines of code (calls to the preCICE API) are needed in order to prepare a solver for coupling. The Structure solver is very similar to the Fluid one.
+In this tutorial, we are using two example fluid and structure solvers. As we describe in the [Fluid Solver source code explanation](Fluid-Solver-Serial-API), only a few additional lines of code (calls to the preCICE API) are needed in order to prepare a solver for coupling. The [Structure solver](Structure-Solver-Serial-API) is very similar to the Fluid one.
 
 ## Parallel implementation
 
