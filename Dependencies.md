@@ -2,14 +2,14 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 
 ## Table of contents
 * [The easy way](Dependencies#the-easy-way)
-* [C++ compiler](Dependencies#c-compiler) (with support for C++11)
+* [C++ compiler](Dependencies#c-compiler) (with support for C++11, GCC version >= 5)
 * [SCons](Dependencies#scons)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.60)
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
-* [MPI (optional)](Dependencies#mpi-optional)
+* [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI >= 2)
 
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
@@ -34,7 +34,7 @@ export PETSC_DIR=/usr/lib/petscdir/3.7/
 export PETSC_ARCH=x86_64-linux-gnu-real
 ```
 
-**Note:** We are currently investigating a [problem with the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 17.10/18.04. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
+**Note:** We are currently investigating a [problem with the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 17.10/18.04. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting). There is also a problem with MPI_Ports when using OpenMPI 2 or newer. These issues are under investigation.
 
 ### Ubuntu 16.04
 
@@ -58,15 +58,15 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    export PETSC_DIR=/usr/lib/petscdir/3.6.2/
    export PETSC_ARCH=x86_64-linux-gnu-real
    ```
-4. When running SCons to build preCICE, don't build the `tests` target. For example, run it like this (specified [targets](Building#targets), but only `solib` and `symlink`):
+4. When running SCons to build preCICE, don't build the `tests` [target](Building#targets). For example, run it like this (specified targets, but only `solib` and `symlink`):
    ```
-   scons compiler=mpicxx petsc=yes python=no -j 4 solib symlink
+   scons petsc=yes python=no -j 4 solib symlink
    ```
 
 ## C++ compiler
 A C++ compiler with C++11 features is needed to build preCICE.
 
-If you are using the [GCC compiler](https://gcc.gnu.org/), at least version 5 is required to compile the latest versions of preCICE in the git `develop` branch. For the releases you can still use older GCC versions.
+If you are using the [GCC compiler](https://gcc.gnu.org/), at least version 5 is required.
 
 If you are using Debian/Ubuntu, the `build-essential` package will install everything needed.
 
