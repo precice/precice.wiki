@@ -18,6 +18,7 @@
   * [Structure solver API](Structure-Solver-Serial-API)
   * [Running the coupled simulation](Running-the-coupled-1D-FSI-simulation)
   * [Changes for parallel solvers](Changes-for-Parallel-Solvers)
+  * [[experimental] using the Python API](https://github.com/precice/precice/wiki/Using-the-Python-API)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
   * [Setup of fluid simulation with SU2](SU2_setup)
   * [Setup of FEM simulation with CalculiX](CalculiX_setup)
