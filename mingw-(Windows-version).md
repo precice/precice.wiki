@@ -1,6 +1,6 @@
 Using preCICE on Windows is considered experimental, as it is primarily used on Linux systems. Read the [building instructions for Linux/macOS](Building).
 
-See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip) or [v1.1.1](https://github.com/precice/precice/files/1929108/Patch_1.1.1.zip). Thanks, [Rafal](https://github.com/3rav), for providing this.
+See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip) or [v1.1.1](https://github.com/precice/precice/files/1929123/Patch_1.1.1.zip). Thanks, [Rafal](https://github.com/3rav), for providing this.
 
 # 1. Download msys2 installer
 * [msys2](http://www.msys2.org)
