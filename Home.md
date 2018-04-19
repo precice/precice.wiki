@@ -4,7 +4,7 @@ If you want to contact us or if have any question, please write to our [mailing 
 
 You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974).
 
-Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](http://www.precice.org/#contact)!
+Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](http://www.precice.org/resources/#contact)!
 
 ***
 
