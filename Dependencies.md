@@ -52,7 +52,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
    # Eigen
-   export CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
+   export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
    
    # PETSc
    export PETSC_DIR=/usr/lib/petscdir/3.6.2/
@@ -193,7 +193,7 @@ If you prefer to install the most recent version from source, do the following:
 ```make PETSC_DIR=/data2/scratch/lindner/petsc PETSC_ARCH=arch-linux2-c-opt all```
 Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installation.html
 4. Usage: You will need to add petsc to your dynamic linker search path:
-```export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` (or ```DYLD_LIBRARY_PATH="$DYLD_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib"``` on macOS). You may also need to first set the `$PETSC_ARCH`, e.g. with
+```export LD_LIBRARY_PATH="$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH"``` (or ```DYLD_LIBRARY_PATH="$PETSC_DIR/$PETSC_ARCH/lib:$DYLD_LIBRARY_PATH"``` on macOS). You may also need to first set the `$PETSC_ARCH`, e.g. with
 ```export PETSC_ARCH=arch-linux2-c-opt```.
 
 ## Python (optional) 
