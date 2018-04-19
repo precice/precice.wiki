@@ -44,7 +44,7 @@ msys64/mingw64/usr/local
 
 ### Compilation preCICE (MPI disable)
 ```
-scons compiler=g++ petsc=no python=no mpi=no build=release spirit2=no platform=mingw -j6
+scons compiler=g++ petsc=no python=no mpi=no build=Release spirit2=no platform=mingw -j6
 ```
 
 ### Compilation preCICE (MPI enable)
@@ -52,7 +52,7 @@ scons compiler=g++ petsc=no python=no mpi=no build=release spirit2=no platform=m
 Install Microsoft MPI (MS-MPI): [MS-MPI](http://www.math.ucla.edu/~wotaoyin/windows_coding.html)
 
 ```
-scons compiler=g++ petsc=no python=no build=release spirit2=no platform=mingw -j6
+scons compiler=g++ petsc=no python=no build=Release spirit2=no platform=mingw -j6
 ```
 
 ### 4.2 cmake:
