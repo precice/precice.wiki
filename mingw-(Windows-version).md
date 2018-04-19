@@ -40,6 +40,8 @@ msys64/mingw64/usr/local
 
 # 4. Build from source
 
+### 4.1 Scons:
+
 ### Compilation preCICE (MPI disable)
 ```
 scons compiler=g++ petsc=no python=no mpi=no build=release spirit2=no platform=mingw -j6
@@ -51,6 +53,11 @@ Install Microsoft MPI (MS-MPI): [MS-MPI](http://www.math.ucla.edu/~wotaoyin/wind
 
 ```
 scons compiler=g++ petsc=no python=no build=release spirit2=no platform=mingw -j6
+```
+
+### 4.2 cmake:
+```
+cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES:STRING=-lws2_32 -DCMAKE_BUILD_TYPE=release
 ```
 
 ***
