@@ -55,7 +55,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ## 5. How to couple codes with preCICE
 * [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
 * [Adapter Example](Adapter-Example)
-* [Adapter's Time Step Sizes](Adapter's-Time-Step-Sizes)
+* [Adapter's Time Step Sizes, coming soon](Adapter's-Time-Step-Sizes)
 
 ***
 
