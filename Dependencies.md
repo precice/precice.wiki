@@ -27,7 +27,7 @@ You also need to add the following in your `~/.bashrc` file (modify the paths, i
 
 ```
 # Eigen
-export CPLUS_INCLUDE_PATH="$CPLUS_INCLUDE_PATH:/usr/include/eigen3"
+export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
 
 # PETSc
 export PETSC_DIR=/usr/lib/petscdir/3.7/
