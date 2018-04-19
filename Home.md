@@ -2,7 +2,9 @@ Welcome to the preCICE Wiki! Here, we collect information for users. Information
 
 If you want to contact us or if have any question, please write to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) or in our [Gitter chat room](https://gitter.im/precice/Lobby). *Please include at least the `precice-config.xml` file whenever you ask for support!*
 
-You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974). 
+You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974).
+
+Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](http://www.precice.org/#contact)!
 
 ***
 
