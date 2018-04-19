@@ -37,7 +37,7 @@ module load mpi.intel
 * `mkdir software; cd software; mkdir src; cd src`
 * copy precice here (you cannot reach gitlab from supermuc)
 * `cd precice`
-* `scons python=off petsc=off compiler=mpicxx build=release platform=supermuc`
+* `scons python=off petsc=off compiler=mpicxx build=Release platform=supermuc` (note: `build=release` for preCICE older than v1.1.0)
 
 When running a test case with a large number of cores on the $WORK disk you should use the scons option ```platform=supermuc``` in order to create `.address` files in separate folders instead of files.
 
