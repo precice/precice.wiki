@@ -202,6 +202,13 @@ You only need [Python](https://www.python.org/) if you want to use the Python ac
 
 [SCons](Dependencies#scons) should have installed Python. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python. On Debian/Ubuntu, install the packages `python-numpy` and `python-dev`.
 
+**Note:** you may specify custom paths for Python and NumPy, although **this is normally _not_ needed**, like this:
+```
+export PRECICE_PYTHON_LIB="python2.7"
+export PRECICE_PYTHON_INC_PATH="/usr/include/python2.7/"
+export PRECICE_NUMPY_INC_PATH="/usr/include/python2.7/numpy/"
+```
+
 ## MPI (optional)
 
 You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). To do so, specify `mpi=off` when using SCons. In such a case, you can use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
