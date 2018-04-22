@@ -1,4 +1,4 @@
-![Overview of the example]( https://github.com/precice/precice.github.io/raw/master/assets/tutorials/FSI_1D_example.png )
+[[images/tubeModel.png]][[images/tube_cropped.gif]]
 
 ## Introduction
 
