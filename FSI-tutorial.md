@@ -43,7 +43,7 @@ For simulating the described case, the following software is necessary:
 
 * [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library
 
-After a successful installation of SU2, CalculiX, and preCICE, the following adapters need to be installed.
+Before installing SU2, CalculiX, and preCICE make sure that you also read the installation instructions of the respective adapters for SU2 and CalculiX, which are also needed.
 They make the communication between the solvers and the coupling library possible.
 
 * [SU2 adapter](https://github.com/precice/su2-adapter)

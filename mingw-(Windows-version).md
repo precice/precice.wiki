@@ -1,6 +1,6 @@
 Using preCICE on Windows is considered experimental, as it is primarily used on Linux systems. Read the [building instructions for Linux/macOS](Building).
 
-See also [this issue](https://github.com/precice/precice/issues/94) and [precice_changes.zip](https://github.com/precice/precice/files/1741552/precice_changes.zip). Thanks, [Rafal](https://github.com/3rav), for providing this.
+See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip) or [v1.1.1](https://github.com/precice/precice/files/1929123/Patch_1.1.1.zip). Thanks, [Rafal](https://github.com/3rav), for providing this.
 
 # 1. Download msys2 installer
 * [msys2](http://www.msys2.org)
@@ -40,9 +40,11 @@ msys64/mingw64/usr/local
 
 # 4. Build from source
 
+### 4.1 Scons:
+
 ### Compilation preCICE (MPI disable)
 ```
-scons compiler=g++ petsc=no python=no mpi=no build=release spirit2=no platform=mingw -j6
+scons compiler=g++ petsc=no python=no mpi=no build=Release spirit2=no platform=mingw -j6
 ```
 
 ### Compilation preCICE (MPI enable)
@@ -50,7 +52,12 @@ scons compiler=g++ petsc=no python=no mpi=no build=release spirit2=no platform=m
 Install Microsoft MPI (MS-MPI): [MS-MPI](http://www.math.ucla.edu/~wotaoyin/windows_coding.html)
 
 ```
-scons compiler=g++ petsc=no python=no build=release spirit2=no platform=mingw -j6
+scons compiler=g++ petsc=no python=no build=Release spirit2=no platform=mingw -j6
+```
+
+### 4.2 cmake:
+```
+cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES:STRING=-lws2_32 -DCMAKE_BUILD_TYPE=release
 ```
 
 ***

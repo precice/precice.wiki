@@ -2,7 +2,9 @@ Welcome to the preCICE Wiki! Here, we collect information for users. Information
 
 If you want to contact us or if have any question, please write to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) or in our [Gitter chat room](https://gitter.im/precice/Lobby). *Please include at least the `precice-config.xml` file whenever you ask for support!*
 
-You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974). 
+You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974).
+
+Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](http://www.precice.org/resources/#contact)!
 
 ***
 
@@ -55,7 +57,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ## 5. How to couple codes with preCICE
 * [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
 * [Adapter Example](Adapter-Example)
-* [Adapter's Time Step Sizes](Adapter's-Time-Step-Sizes)
+* [Adapter's Time Step Sizes, coming soon](Adapter's-Time-Step-Sizes)
 
 ***
 

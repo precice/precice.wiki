@@ -25,8 +25,8 @@ module load binutils # This is needed to use a newer assembler. Without it, you 
 
 # Boost
 module load boost
-export LIBRARY_PATH=$LIBRARY_PATH:$BOOST_LIBDIR
-export CPLUS_INCLUDE_PATH=$CPLUS_INCLUDE_PATH:$BOOST_INCDIR
+export LIBRARY_PATH=$BOOST_LIBDIR:$LIBRARY_PATH
+export CPLUS_INCLUDE_PATH=$BOOST_INCDIR:$CPLUS_INCLUDE_PATH
 
 # MPI
 # You may want to change the default IBM MPI to the Intel MPI. However, preCICE works with both.
@@ -37,7 +37,7 @@ module load mpi.intel
 * `mkdir software; cd software; mkdir src; cd src`
 * copy precice here (you cannot reach gitlab from supermuc)
 * `cd precice`
-* `scons python=off petsc=off compiler=mpicxx build=release platform=supermuc`
+* `scons python=off petsc=off compiler=mpicxx build=Release platform=supermuc` (note: `build=release` for preCICE older than v1.1.0)
 
 When running a test case with a large number of cores on the $WORK disk you should use the scons option ```platform=supermuc``` in order to create `.address` files in separate folders instead of files.
 
@@ -55,7 +55,7 @@ export PRECICE_NUMPY_INC_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib64/pyt
 ```
 * ... and I added the following in my job script. This is really hacky. If somebody comes up with a better solution let us know! (You cannot add this in your bash, since it conflicts with the module system. Furthermore, non of the modules does this for you) 
 ```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lrz/sys/tools/python/2.7_anaconda_nompi/lib64
+export LD_LIBRARY_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib64:$LD_LIBRARY_PATH
 ```
 
 ## Run the tests
