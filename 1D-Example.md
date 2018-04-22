@@ -1,4 +1,8 @@
-[[images/tubeModel.png]][[images/tube_cropped.gif]]
+[[images/tubeModel.png]]  
+Figure from *Mehl, M., Uekermann, B., Bijl, H., et al. (2016). Parallel coupling numerics for partitioned fluid-structure interaction simulations.*
+
+[[images/tube_cropped.gif]]  
+Visualization of elastic tube. Color indicates pressure. Displacements are scaled.
 
 ## Introduction
 
