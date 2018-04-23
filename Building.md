@@ -23,7 +23,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    export PRECICE_ROOT="/path/to/precice"
    ```
    Afterwards, run `source ~/.bashrc` to reload it.
-4. Use SCons to build preCICE, for example:
+4. Use SCons to build preCICE, for example run `scons` (default options) or explicitly specify what you need:
    ```
    scons petsc=yes python=no -j 1
    ```
