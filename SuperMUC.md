@@ -11,27 +11,22 @@ You may build preCICE without PETSc or Python and still use most of its features
 ```
 # Needed for building:
 
-# Python 2.x
-module load python
-
-# SCons
-module load scons
+module load python/2.7_intel # For precice's scons
+module load scons # For precice
 
 # Compiler
-module load gcc/5
-module load binutils # This is needed to use a newer assembler. Without it, you may run into compatibility errors between the compiler and the assembler.
-
-# preCICE dependencies:
+module swap gcc gcc/6
 
 # Boost
-module load boost
+module load boost/1.65_gcc
 export LIBRARY_PATH=$BOOST_LIBDIR:$LIBRARY_PATH
 export CPLUS_INCLUDE_PATH=$BOOST_INCDIR:$CPLUS_INCLUDE_PATH
+export BOOST_ROOT=$BOOST_BASE # for CMake
 
 # MPI
 # You may want to change the default IBM MPI to the Intel MPI. However, preCICE works with both.
-module unload mpi.ibm # In some older cases we also needed to unload mkl.
-module load mpi.intel
+module swap mpi.ibm mpi.intel
+
 ```
 * get any other dependencies needed, which are not available through modules (e.g. Eigen).
 * `mkdir software; cd software; mkdir src; cd src`
@@ -43,7 +38,7 @@ When running a test case with a large number of cores on the $WORK disk you shou
 
 ### PETSc
 
-* Use the [PETSc version provided from the LRZ](https://www.lrz.de/services/software/parallel/petsc/): `module load petsc/3.7`
+* Use the [PETSc version provided from the LRZ](https://www.lrz.de/services/software/parallel/petsc/): `module load petsc/3.8`
 * Compile as usual with petsc=on.
 
 ### Python
