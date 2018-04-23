@@ -200,7 +200,7 @@ Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installati
 
 You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications). If you don't need this feature, you may specify `python=off` when using SCons.
 
-[SCons](Dependencies#scons) should have installed Python. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python. On Debian/Ubuntu, install the packages `python-numpy` and `python-dev`.
+[SCons](Dependencies#scons) should have installed Python. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python and NumPy. On Debian/Ubuntu, install the packages `python-numpy` and `python-dev`.
 
 **Note:** you may specify custom paths for Python and NumPy, although **this is normally _not_ needed**, like this:
 ```
