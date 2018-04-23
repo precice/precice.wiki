@@ -69,7 +69,7 @@ However, keep in mind that building preCICE with `build=Debug` (default) is high
 
 **Note:** before preCICE v1.1.0, the `Release` and `Debug` were named `release` and `debug`. Now both variants are accepted, but the lowercase is deprecated.
 
-If you want to make a clean re-install, you may simply remove the `build` directory.
+If you want to make a clean re-install, you may simply remove the `build` directory. SCons also creates some temporary cache files and directories, such as `.sconf_temp/` and `.sconsign.dblite`.
 
 ## Targets
 preCICE builds four different targets: 
