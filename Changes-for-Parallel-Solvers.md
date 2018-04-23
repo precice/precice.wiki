@@ -34,7 +34,7 @@ Here we specify the behavior of the participant `FLUID`.
 
 **Important for parallel solvers** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, you have to use `binprecice` as a separately running server. Both `master` and `server` provide the following modes of communication:
 
-* `mpi`: The communication between Master and slaves is done by mpi with startup in separated communication spaces.
+* `mpi`: The communication between Master and slaves is done by mpi with startup in separated communication spaces. (uses MPI Ports)
 * `mpi-single`: The communication between Master and slaves is done by mpi with startup in one communication space.
 * `sockets`: The communication between Master and slaves is done by TCP/IP sockets.
 
