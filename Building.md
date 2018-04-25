@@ -40,6 +40,8 @@ These are the building instructions for Linux and macOS. There are also some [in
 
 For any problems, [let us know](http://www.precice.org/resources/#contact)! Please provide us with exact error messages and information about your platform, how you built the dependencies, and the parameters that you are using with SCons.
 
+We would also be very glad if you could [give us some feedback](https://precice.typeform.com/to/IeiyKF)!
+
 ## Using SCons
 When executing `scons`, the script `SConstruct` is executed, using the default configuration. A list of the available options is printed in the beginning of the output.
 
