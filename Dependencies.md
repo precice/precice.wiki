@@ -93,7 +93,7 @@ CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
 ```
 
 ## Boost
-preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.60.0 or higher is required.
+preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.60.0 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp.
 
 You might save some time and space by installing only the necessary libraries:
 * `boost_log`
