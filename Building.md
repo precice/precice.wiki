@@ -87,7 +87,7 @@ Furthermore, preCICE creates a symbolic link `build/last` that points to the lat
 
 Since preCICE v1.1.0, preCICE builds only `solib`, `tests`, and `symlink` by default. In most of the cases, building only the shared library is enough, while building and running tests is recommended. To save time and storage, you can only build the targets you need, by calling, for example:
 ```
-scons solib 
+scons solib symlink
 ```
 
 ## Linking preCICE
