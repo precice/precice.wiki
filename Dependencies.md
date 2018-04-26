@@ -215,4 +215,4 @@ You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passin
 
 Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. Additionally, the tests for MPI Ports will fail. Read more in the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
-Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI. **Make sure that PETSc and preCICE are compiled with the same MPI version!**
+Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI. **Make sure that PETSc, preCICE, and your solvers are all compiled with the same MPI version!**
