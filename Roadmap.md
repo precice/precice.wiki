@@ -10,5 +10,5 @@ If you are looking for features introduced already in the past, have a look at o
 * Fluid-fluid module for the OpenFOAM adapter. This will allow to couple different fluid solvers with each other. 
 
 ## Long-term (preCICE 2.x)
-* *3D-1D and 3D-2D data mapping*, e.g. to couple a 3D fluid solver with a 1D model.  
-* *Parallel Initialization* Currently, we perform the mesh initialization in preCICE in a gather-scatter approach: The communicated mesh is gathered on one side and scattered on the other. This limits the size of the coupling mesh and the scalability (for very large cases). We plan to replace this technique with a two-level approach: Exchanging bounding boxes first and do a parallel mesh initialization afterwards. Ultimately, this will also allow to handle dynamically changing meshes efficiently.    
+* **3D-1D and 3D-2D data mapping**, e.g. to couple a 3D fluid solver with a 1D model.  
+* **Parallel Initialization** Currently, we perform the mesh initialization in preCICE in a gather-scatter approach: The communicated mesh is gathered on one side and scattered on the other. This limits the size of the coupling mesh and the scalability (for very large cases). We plan to replace this technique with a two-level approach: Exchanging bounding boxes first and do a parallel mesh initialization afterwards. Ultimately, this will also allow to handle dynamically changing meshes efficiently.    
