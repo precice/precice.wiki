@@ -45,7 +45,7 @@ After installing both solvers and preCICE, you need to [build the OpenFOAM adapt
 
 ## Step 2: Setup solvers
 
-As described in the beginning, after you download the tutorial files from the repository, you need to execute the script `./Download_meshes` to download some missing, bigger files. This needs to be done only once.
+As described in the beginning, after you download the tutorial files from the repository, you need to execute the script `./Download_meshes` to download some missing, bigger files. This needs to be done only once and requires [curl](https://curl.haxx.se/) to be installed.
 
 All the cases are already configured. If you want to learn more about the configuration, you may read the page [Solver configuration for CHT with OpenFOAM and CalculiX](https://github.com/precice/precice/wiki/Solver-configuration-for-CHT-with-OpenFOAM-and-CalculiX).
 
@@ -57,7 +57,7 @@ All the participants require the `precice-config.xml` file. Since we provide bot
 
 ## Step 3: Simulate
 
-In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. Remember that before the first time you run the simulation, you need to download a few extra files using `./Download_meshes`.
+In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. Remember that before the first time you run the simulation, you need to download a few extra files using `./Download_meshes` (requires [curl](https://curl.haxx.se/) to be installed).
 
 The parallel version differs in the following way:
 * It uses the `precice-config_parallel.xml` instead of the `precice-config_serial.xml`
