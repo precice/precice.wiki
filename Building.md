@@ -38,7 +38,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    
    5.2. Add `$PRECICE_ROOT/build/last` to your dynamic library path ([see below for more](Building#linking-precice)).
 
-For any problems, [let us know](http://www.precice.org/resources/#contact)! Please provide us with exact error messages and information about your platform, how you built the dependencies, and the parameters that you are using with SCons.
+For any problems, [let us know](https://www.precice.org/resources/#contact)! Please provide us with exact error messages and information about your platform, how you built the dependencies, and the parameters that you are using with SCons.
 
 We would also be very glad if you could [give us some feedback](https://precice.typeform.com/to/IeiyKF)!
 

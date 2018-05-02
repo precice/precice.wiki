@@ -34,7 +34,7 @@ If you are a preCICE developer, you may prefer to use the `testprecice` binary d
 
 ### Known MPI Port test failures
 
-There is a known error triggered when using OpenMPI (and maybe other MPI implementations, please [inform us](http://www.precice.org/resources/#contact)):
+There is a known error triggered when using OpenMPI (and maybe other MPI implementations, please [inform us](https://www.precice.org/resources/#contact)):
 
 ```
 [cc2c128ff853:00009] PACK-PMIX-VALUE: UNSUPPORTED TYPE 0

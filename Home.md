@@ -2,9 +2,9 @@ Welcome to the preCICE Wiki! Here, we collect information for users. Information
 
 If you want to contact us or if have any question, please write to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) or in our [Gitter chat room](https://gitter.im/precice/Lobby). *Please include at least the `precice-config.xml` file whenever you ask for support!* Also, [give us some feedback](https://precice.typeform.com/to/IeiyKF)!
 
-You don't know yet what preCICE is? Have a look at our [website](http://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974).
+You don't know yet what preCICE is? Have a look at our [website](https://www.precice.org/) or [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974).
 
-Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](http://www.precice.org/resources/#contact)!
+Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](https://www.precice.org/resources/#contact)!
 
 ***
 
@@ -15,7 +15,7 @@ Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell 
 
 If you want to use preCICE, you are currently required to build preCICE yourself. To do this, please follow our [general building guidelines](Building). Most users and also most developers use preCICE under Linux. Some also use macOS. Both systems are, therefore, actively tested and should work smoothly. We also had already Windows users. Building on Windows is possible, but requires a little bit more effort. A successful Windows user documented his steps [here](mingw-(Windows-version)).     
 
-If you are still a Linux noob, building preCICE might take some time. Please be patient, it's worth the trouble! If you have consistent problems, please [let us know](http://www.precice.org/resources/#contact). Nevertheless, you might be keen to hear that we are currently working on binary distributions of preCICE. 
+If you are still a Linux noob, building preCICE might take some time. Please be patient, it's worth the trouble! If you have consistent problems, please [let us know](https://www.precice.org/resources/#contact). Nevertheless, you might be keen to hear that we are currently working on binary distributions of preCICE.
 
 For specific supercomputing platforms, we give special guidelines:
 * [MAC-Cluster](mac_cluster)
@@ -24,9 +24,9 @@ For specific supercomputing platforms, we give special guidelines:
 * [Hazel Hen](Hazel-Hen)
 
 ***
- 
+
 ## 2. Getting started - Tutorials
-If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation. 
+If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation.
 
 Afterwards, you can work through real scenarios using well-known open-source solvers:
 * [FSI with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap. **New:** now also [in your browser](http://run.coplon.de/). Please give us your feedback!
@@ -36,7 +36,7 @@ Afterwards, you can work through real scenarios using well-known open-source sol
 ***
 
 ## 3. Using preCICE
-If you want to set up your own coupled case, you should know about these basic features. 
+If you want to set up your own coupled case, you should know about these basic features.
 * [Configuration of preCICE](Configuration)
 * [Logging](Logging)
 * [Using Tests](Tests)
@@ -50,7 +50,7 @@ If you want to set up your own coupled case, you should know about these basic f
 * [Problems running the tests](Tests#troubleshooting)
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 * [Error while loading shared libraries: libprecice.so](https://github.com/precice/precice/wiki/Building#linking-precice)
-* [preCICE error messages](Error-Messages) 
+* [preCICE error messages](Error-Messages)
 
 ***
 
@@ -63,7 +63,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 6. Information on numerical methods
-For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](http://www.precice.org/publications/). 
+For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/).
 * [Manifold Mapping](Manifold-Mapping)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
 
@@ -72,6 +72,3 @@ For specific methods, we collected information here in the wiki. Nevertheless, w
 ## Deprecated pages
 * [Parallelization](Parallelization)
 * [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
-
-
-
