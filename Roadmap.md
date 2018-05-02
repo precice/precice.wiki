@@ -7,7 +7,8 @@ If you are looking for features introduced already in the past, have a look at o
 ## Mid-future (preCICE 1.x)
 * FSI module for the OpenFOAM adapter (scheduled for June 2018). For latest news, look at the [issue](https://github.com/precice/openfoam-adapter/issues/7). 
 * Structure-structure coupling with CalculiX, e.g. the linear with the non-linear solver. 
-* Fluid-fluid module for the OpenFOAM adapter. This will allow to couple different fluid solvers with each other. 
+* Fluid-fluid module for the OpenFOAM adapter. This will allow to couple different fluid solvers with each other.
+* Use single MPI inter-communicator, instead of multiple ones for communication between participants. 
 
 ## Long-term (preCICE 2.x)
 * **3D-1D and 3D-2D data mapping**, e.g. to couple a 3D fluid solver with a 1D model.  
