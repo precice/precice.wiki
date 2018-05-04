@@ -1,3 +1,5 @@
+**DEPRECATED: All the adapters are now listed on [precice.org/codes](https://www.precice.org/codes/)**
+
 Besides the official adapters published under the [preCICE organization](https://github.com/precice), we list here all further adapters that are out there and that we know of. If you want your code to be listed here, please let us know.  
 Currently all adapters for in-house codes are private. If you want access to these codes, we are happy to establish contact to the codes' developers.
 
