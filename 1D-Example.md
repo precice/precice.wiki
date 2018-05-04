@@ -8,7 +8,7 @@ Visualization of elastic tube. Color indicates pressure. Displacements are scale
 
 This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution to a Fluid-Structure Interaction problem. This example case is a simple one-dimensional flow through a deformable artery. Read more details in the [case description](Case-Description) page.
 
-Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the build instructions in the README.
+Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the [building instructions](https://github.com/precice/precice/wiki/Running-the-coupled-1D-FSI-simulation).
 
 You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
 
