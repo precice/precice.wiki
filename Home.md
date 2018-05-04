@@ -55,7 +55,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 5. How to couple codes with preCICE
-* [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
+* [Available adapters](https://www.precice.org/codes/)
 * [Adapter Example](Adapter-Example)
 * [Non-C++ APIs](Non–standard-APIs)
 * [Adapter's Time Step Sizes, coming soon](Adapter's-Time-Step-Sizes)
@@ -72,3 +72,4 @@ For specific methods, we collected information here in the wiki. Nevertheless, w
 ## Deprecated pages
 * [Parallelization](Parallelization)
 * [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
+* [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
