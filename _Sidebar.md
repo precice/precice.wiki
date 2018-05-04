@@ -51,6 +51,7 @@
 ## 5. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/)
 * [Adapter Example](Adapter-Example)
+* [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 
 ## 6. Information on numerical methods
 * [Manifold mapping](Manifold-Mapping)
