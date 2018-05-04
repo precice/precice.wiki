@@ -1,4 +1,4 @@
-Since we want to perform a fluid-structure interaction scenario we couple the Fluid Solver to a Structure Solver. Again, we try to keep the solver as simple as possible. The main difference with respect to preCICE API calls is that the Structure Solver uses a different model and writes and reads different data than the Fluid Solver. Generally, the preCICE API calls are very similar for both solvers. Therefore, refer to the explanation of the [Fluid Solver Serial API](https://github.com/precice/precice/wiki/Fluid-Solver-Serial-API) for a full explanation of the whole code. In the following, we only explain the parts of code that differ from the Fluid Solver.
+Since we want to perform a fluid-structure interaction scenario, we couple the Fluid Solver to a Structure Solver. Again, we try to keep the solver as simple as possible. The main difference with respect to the preCICE API calls is that the Structure Solver uses a different model and writes and reads different data than the Fluid Solver. Generally, the preCICE API calls are very similar for both solvers. Therefore, refer to the explanation of the [Fluid Solver Serial API](https://github.com/precice/precice/wiki/Fluid-Solver-Serial-API) for an explanation of the whole code. In the following, we only explain the parts of code that differ from the Fluid Solver.
 
 ***
 ```cpp
@@ -14,9 +14,9 @@ std::string configFileName(argv[1]);
 int N = atoi(argv[2]);
 ```
 
-After successful compilation, the structure_solver program requires as input 2 inputs:
+After successful compilation, the `structure_solver` program requires as input 2 elements:
 
-* **configFileName:** Name of the configuration file - this must be the same configuration file that was defined previously. You may, for example, use one of the configuration files provided at [elastictube1d/ConfigurationFiles](https://github.com/precice/elastictube1d/tree/master/ConfigurationFiles) for this purpose. **This configuration file has to be the same like used for the `FLUID` solver.**
+* **configFileName:** Name of the configuration file - this must be the same configuration file that was defined previously. You may, for example, use one of the configuration files provided at [elastictube1d/ConfigurationFiles](https://github.com/precice/elastictube1d/tree/master/ConfigurationFiles) for this purpose. **This configuration file has to be the same as the one used for the `FLUID` solver.**
 * **N:** The number of mesh elements, which in our example must be equal for both solvers (this is specific to this example only!).
 
 *example parameter set:* 
@@ -53,7 +53,7 @@ for (int i = 0; i <= N; i++) {
 
 This section of the solver's code declares and initializes all variables used in the solid solver and their temporary buffers, namely `pressure` and `crossSectionLength`. Here, we also create the `grid`, which has to be 2-dimensional - we defined it this way in the configuration file (as preCICE does not yet fully support 1D solvers). 
 
-This section is, again, very similar to the Fluid Solver. However, we can ignore the fluids velocity, since it irrelevant for the `STRUCTURE` solver.
+This section is, again, very similar to the Fluid Solver. However, we can ignore the fluids velocity, since it is irrelevant for the `STRUCTURE` solver.
 
 ***
 
