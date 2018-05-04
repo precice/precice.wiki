@@ -49,7 +49,7 @@
 * [preCICE error messages](Error-Messages)
 
 ## 5. How to couple codes with preCICE
-* [Third party adapters for preCICE](Third-Party-Adapters-for-preCICE)
+* [Available adapters](https://www.precice.org/codes/)
 * [Adapter Example](Adapter-Example)
 
 ## 6. Information on numerical methods
