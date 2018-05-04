@@ -1,6 +1,6 @@
 preCICE offers methods for communication, interpolation and numerical coupling between two separate solver implementations - each with its separate mesh, operations etc. As a user, our first job was to define the configuration file `precice_config.xml`. We now take a look at the implementations of the two participating solvers, starting with [`fluid_solver.cpp`](https://github.com/precice/elastictube1d/blob/master/FluidSolver_Serial/fluid_solver.cpp). 
 
-Note, that the purpose of the solvers shown here is to illustrate the positioning and functions of preCICE commands that are responsible for effective coupling; as a result, the solvers themselves are quite simple. Of course, actual programs could be much more complex. 
+Please note that the purpose of the solvers shown here is to illustrate the positioning and functions of preCICE commands that are responsible for effective coupling; as a result, the solvers themselves are quite simple. Of course, actual programs could be much more complex. 
 Okay, let's begin!
 
 ***
@@ -26,12 +26,10 @@ After successful compilation, the `fluid_solver` program requires as input 4 inp
 
 * **configFileName:** Name of the configuration file - this must be the same configuration file that was defined previously. You may, for example, use one of the configuration files provided at [elastictube1d/ConfigurationFiles](https://github.com/precice/elastictube1d/tree/master/ConfigurationFiles) for this purpose.
 * **N:** The number of mesh elements, which in our example must be equal for both solvers (this is specific to this example only!).
-* **tau:** The dimensionless time step-size (see the [problem definition document] (Case-Description)).
+* **tau:** The dimensionless time step-size (see the [problem definition document](Case-Description)).
 * **kappa:** The dimensionless structural stiffness.
 
-This snippet ensures, that the program terminates if the right number of arguments are not provided, else they are read into the respective variables.
-
-*example parameter set:* 
+This snippet ensures that the program terminates if the right number of arguments are not provided, else they are read into the respective variables.
 
 A set of values that is known to converge: N=100, tau=0.01, kappa=100
 
@@ -118,10 +116,10 @@ if (interface.isActionRequired(actionWriteInitialData())) {
 ```
 
 preCICE uses actions to check if a particular task needs to be done at that moment. It consists of the following steps: 
-* Provide a string that describes the action to be checked - in this case it is `actionWriteInitialData()` i.e., the action of writing initial data
+* Provide a string that describes the action to be checked - in this case it is `actionWriteInitialData()` i.e., the action of writing initial data.
 * This string is sent as argument to the funtion `isActionRequired(..)`. This function returns `true` if the action needs to be performed.
 * If `true`, we perform the necessary task(s) - here, the stresses, i.e. `pressure`, data is written to `vertexIDs`.
-* preCICE is then informed, that the action has been performed, using `fulfilledAction(..)`.
+* preCICE is then informed that the action has been performed, using `fulfilledAction(..)`.
 
 The function writeBlockScalarData(..) takes as input `pressureID` (ID of the data to be written), `N+1` (the number of vertices), `vertexIDs` (the vertex IDs), and `pressure` (the data source).
 
@@ -131,8 +129,8 @@ The function writeBlockScalarData(..) takes as input `pressureID` (ID of the dat
 interface.initializeData();
 ```
 
-In the previous step, the solvers had (if enabled) written the initial data. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that, `initialize()` must have been called successfully for this statement to be executed.
-Note, that although this function is optional, there is no harm in calling it even if it is not required - preCICE recognizes that there is no initialization required (from the XML configuration file).
+In the previous step, the solvers had (if enabled) written the initial data. Therefore, after successfully finishing that step, the solvers exchange this data and initialize their data values. Note that `initialize()` must have been called successfully for this statement to be executed.
+Note that, although this function is optional, there is no harm in calling it even if it is not required - preCICE recognizes that there is no initialization required (from the XML configuration file).
 
 ***
 
@@ -151,7 +149,7 @@ while (interface.isCouplingOngoing()){
 }
 ```
 
-The main execution occurs in this block. This statement allows the simulation to be stoped through preCICE (apart from, of course, through the participating solvers themselves).
+The main execution occurs in this block. This statement allows the simulation to be stopped through preCICE (apart from, of course, through the participating solvers themselves).
 
 ***
 
@@ -161,7 +159,7 @@ if (interface.isActionRequired(actionWriteIterationCheckpoint())){
 }
 ```
 
-For implicit coupling, it can be necessary to reload data in case of non-convergence in one iteration. Therefore, here, the user can store the current data, referred to as the iteration checkpoint. For our 1D example, however, this is not necessary. Still, the user needs to tell preCICE that the action is fulfilled.
+For implicit coupling, it may be necessary to reload data in case of non-convergence in one iteration. Therefore, here, the user can store the current data, referred to as the iteration checkpoint. For our 1D example, however, this is not necessary. Still, the user needs to tell preCICE that the action is fulfilled.
 
 ***
 
@@ -181,13 +179,13 @@ interface.readBlockScalarData(crossSectionLengthID, N+1, vertexIDs, crossSection
 ```
 
 The first line writes the stresses, i.e. ```pressure```, to the preCICE data structures.
-Then, `interface.advance(dt);` triggers the actual coupling causes. Here, this means
+Then, `interface.advance(dt)` triggers the actual coupling causes. Here, this means:
 * Mapping of written data (write mapping)
-* (The second participant, the structure solver computes the post-processing - the quasi-Newton update.)
+* Computation of the post-processing / quasi-Newton update step by the the second participant, i.e. the structure solver
 * Exchange of data between both solvers 
 * Mapping of exchanged data (read mapping)
 
-dt is the timestep by which the solvers advance in time. Finally, the solver reads the displacements, i.e. `crossSectionLength`.
+`dt` is the timestep by which the solvers advance in time. Finally, the solver reads the displacements, i.e. `crossSectionLength`.
 
 ***
 
@@ -207,7 +205,7 @@ else
     }
 }
 ```
-Here, the solver checks whether a reading of an iteration checkpoint is necessary or not. Such a re-start from a checkpoint is only necessary if the coupling sub-iteration has not converged. 
+Here, the solver checks whether a reading of an iteration checkpoint is necessary or not. Such a restart from a checkpoint is only necessary if the coupling sub-iteration has not converged. 
 If convergence has occurred, the time-counter is incremented, and the old datasets are replaced with the new results. 
 
 ***
@@ -216,8 +214,6 @@ If convergence has occurred, the time-counter is incremented, and the old datase
 interface.finalize();
 ```
 
-Finally, after end of the simulation, `interface.finalize()` is called, which ensures that
+Finally, after the end of the simulation, `interface.finalize()` is called, which ensures that
 * Communication channels are closed.
-* Meshes and data structures are deallocated
-
-***
+* Meshes and data structures are deallocated.
