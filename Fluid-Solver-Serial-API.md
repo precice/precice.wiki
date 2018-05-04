@@ -22,7 +22,7 @@ double tau   = atof(argv[3]);
 double kappa = atof(argv[4]);
 ```
 
-After successful compilation, the `fluid_solver` program requires as input 4 inputs:
+After successful compilation, the `fluid_solver` program requires as input 4 elements:
 
 * **configFileName:** Name of the configuration file - this must be the same configuration file that was defined previously. You may, for example, use one of the configuration files provided at [elastictube1d/ConfigurationFiles](https://github.com/precice/elastictube1d/tree/master/ConfigurationFiles) for this purpose.
 * **N:** The number of mesh elements, which in our example must be equal for both solvers (this is specific to this example only!).
