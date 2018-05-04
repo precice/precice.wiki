@@ -15,7 +15,7 @@ Execute *scons* on the command line in the root directory of this tutorial. Foll
 1) *parallel*: set to "on" to compile the parallel version of the tutorial
 2) *supermuc*: set to "on" if executing on SuperMUC (www.lrz.de)
 
-In case you link preCICE statically and you use Python or PETSc in preCICE, you can control linking of these libraries here similarly to preCICE with the option *python* (default off) and *petsc* (default on).
+In case you link preCICE statically and you use Python (action interface) or PETSc in preCICE, you can control linking of these libraries here similarly to preCICE with the option *python* (default off) and *petsc* (default on).
 
 **Example building command:**
 ```
