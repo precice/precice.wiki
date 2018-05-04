@@ -1,8 +1,8 @@
-The FSI scenario has been taken from [[1](http://www.sciencedirect.com/science/article/pii/S0045794908001466)], and consists of an internal flow in a flexible tube as shown in the figure shown below, where the flow is unsteady and incompressible. (Image courtesy [[2](http://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf)])
+The FSI scenario has been taken from [[1](http://www.sciencedirect.com/science/article/pii/S0045794908001466)], and consists of an internal flow in a flexible tube as shown in the figure below, where the flow is unsteady and incompressible. (image from [[2](http://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf)])
 
 ![schematic](http://i.imgur.com/M1PtLSe.png)
 
-Due to the axisymmetry, the flow can be described by quasi-two-dimensional continuity and momentum equations as:
+Due to the axisymmetry, the flow can be described by quasi-two-dimensional continuity and the momentum equations are written as:
 
 ![equations1](http://i.imgur.com/5OxxCwU.png)
 
