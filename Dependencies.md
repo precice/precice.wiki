@@ -104,7 +104,7 @@ You might save some time and space by installing only the necessary libraries:
 * `boost_program_options` 
 * `boost_unit_test_framework`
 
-These libraries may also depend on other Boost libraries. Make sure that these get installed, too. This is usually done automatically.
+These libraries may also depend on other Boost libraries. Make sure that these get installed, too.
 
 The following header-only Boost libraries are also needed: `vmd`, `geometry`, `signals2`.
 
@@ -120,7 +120,7 @@ If, for any reason, the dependencies of Boost on itself are not resolved correct
 ### Option 2: Build Boost from source
 If your distribution provides an older version of Boost, you need to build it from source. Here is an example for Ubuntu 16.04 and Boost 1.66:
 1. [Download](http://www.boost.org/users/download/) and extract Boost into any directory. Switch to that directory.
-2. Prepare the installation, selecting only the libraries that need to be built. We will later move these files to the system directory `/usr/local`. Execute: 
+2. Prepare the installation, selecting only the libraries that need to be built (this does not affect the header-only libraries). We will later move these files to the system directory `/usr/local`. Execute: 
    ```
    ./bootstrap.sh --with-libraries=log,thread,system,filesystem,program_options,test --prefix=/usr/local
    ```
@@ -128,7 +128,7 @@ If your distribution provides an older version of Boost, you need to build it fr
    ```
    sudo ./b2 install
    ```
-   This will copy the libraries to `/usr/local/lib` and the headers to `/usr/local/include`. You may then remove the Boost directory.
+   This will copy the libraries to `/usr/local/lib` and the all the Boost headers to `/usr/local/include`. You may then remove the Boost directory.
 4. Update the dynamic linker's run-time bindings:
    ```
    sudo ldconfig
