@@ -5,9 +5,9 @@
 ### Modules
 ```
 module swap PrgEnv-cray PrgEnv-gnu
-module load tools/scons
-module load tools/python/2.7.8
-module load tools/boost/1.60.0
+module load cray-python/3.6.1.1
+module load cray-petsc # if distributed RBF are used.
+module load tools/boost/1.66.0
 ```
 ### Other dependencies
 
