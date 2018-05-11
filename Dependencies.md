@@ -195,7 +195,9 @@ If you prefer to install the most recent version from source, do the following:
 ```make PETSC_DIR=/data2/scratch/lindner/petsc PETSC_ARCH=arch-linux2-c-opt all```
 Further documentation see: http://www.mcs.anl.gov/petsc/documentation/installation.html
 4. Usage: You will need to add petsc to your dynamic linker search path (`LD_LIBRARY_PATH` on Linux or `DYLD_LIBRARY_PATH` on macOS). You may also need to set the `$PETSC_ARCH`.
-   Finally, in some cases you may need to have PETSc in your `CPATH`, `LIBRARY_PATH`, or `PYTHONPATH`. Here is an *example*:
+
+
+Finally, in some cases you may need to have PETSc in your `CPATH`, `LIBRARY_PATH`, or `PYTHONPATH`. Here is an *example*:
    ```
    export PETSC_DIR=/path/to/petsc
    export PETSC_ARCH=arch-linux2-c-debug
