@@ -4,7 +4,7 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 [Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please let us know about your experience when your adapter is ready!
 
 ## Table of contents
-* Step 1: [Preparing your fluid solver](Adapter-example#preparing-your-fluid-solver)
+* Step 1: [Preparing your fluid solver](Adapter-example#step-1:-preparing-your-fluid-solver)
 * Step 2: [Using Scons](dd)
 * Step 3: [Coupling mesh and data](adap)
 * Step 4: [Implicit Coupling](adap)
