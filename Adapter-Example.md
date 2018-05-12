@@ -9,7 +9,7 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 * Step 3: [Coupling mesh and data](adap)
 * Step 4: [Implicit Coupling](adap)
 
-### Step 1: Preparing your fluid solver
+## Step 1: Preparing your fluid solver
 
 We will consider a fluid-structure interaction case. Note `solver` here refers to the simulation code and `participant` refers to the solver used for coupling.
 
@@ -17,10 +17,10 @@ The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de
 
 Generally you will be using at least two participants, but as a first step let's consider a single Physics solver. 
 
-#### Basic coupling interface
+### Basic coupling interface
 The API is located in `precice::SolverInterface`, and its constructor requires *solver name*, *rank*, and *size* of the current thread. The API function `configure` reads an xml file to configure the coupling features at run-time. 
 
-### Steering methods
+## Steering methods
 Once the basic preCICE interface is set up we can *steer* the behaviour of preCICE. The following APIs are introduced:
 
 ```cpp
@@ -60,7 +60,7 @@ turnOffSolver();
 ```
 Note that `turnOnSolver`, `simulationDone`, `beginTimeStep`, `computeTimeStep`, `endTimeStep`, and `turnOffSolver` are not part of preCICE API but are solver functions presented for convenience. 
 
-### Mesh and data access
+## Mesh and data access
 Once the preCICE coupling interface has been set up you must provide preCICE coupling mesh information. Coupling meshes and their data fields are defined in the configuration xml file. Here we will discuss the preCICE APIs for accessing these data structures from the coupling interface. Mesh and coupling data are considered. The following list of APIs for mesh data access are introduced:
 
 ```cpp
@@ -136,7 +136,7 @@ turnOffSolver();
 
 Note that `computeForces` and `setDisplacements` are solver functions, not part of preCICE API. Once your adapter reaches this point you may test your adapter against [proxy](link). Proxy test should also be possible after [Step 2](link).
 
-### Implicit coupling
+## Implicit coupling
 So far we've dealt with explicit coupling. Here we will move onto implicit coupling using auxiliary methods. preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. Using this auxiliary feature preCICE supports implicit coupling by reading and writing iteration checkpoints, and the solver(s) must provide methods for saving and loading checkpoints. The following APIs are introduced.
 
 ```cpp
