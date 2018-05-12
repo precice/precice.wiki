@@ -1,13 +1,13 @@
 ## Step by step tutorial for building adapters
-Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial we will try to build an example adapter going through all steps. If you find this redundant you may simply move on to [summary of how to build an adapter](lastPage).
+Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial we will try to build an example adapter going through all steps. If you find this redundant you may simply move on to [summary of how to build an adapter](Adapter-example#implicit-coupling).
 
 [Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please let us know about your experience when your adapter is ready!
 
 ## Table of contents
 * Step 1: [Preparing your fluid solver](Adapter-example#preparing-your-fluid-solver)
-* Step 2: [Using Scons](dd)
-* Step 3: [Coupling mesh and data](adap)
-* Step 4: [Implicit Coupling](adap)
+* Step 2: [Steering methods](Adapter-example#steering-methods)
+* Step 3: [Coupling mesh and data](Adapter-examples#coupling-mesh-and-data)
+* Step 4: [Implicit Coupling](Adapter-example#implicit-coupling)
 
 ## Preparing your fluid solver
 
