@@ -6,7 +6,7 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 ## Table of contents
 * Step 1: [Preparing your fluid solver](Adapter-example#preparing-your-fluid-solver)
 * Step 2: [Steering methods](Adapter-example#steering-methods)
-* Step 3: [Mesh and data access](Adapter-examples#Mesh and data access)
+* Step 3: [Mesh and data access](Adapter-examples#mesh-and-data-access)
 * Step 4: [Implicit Coupling](Adapter-example#implicit-coupling)
 
 ## Preparing your fluid solver
