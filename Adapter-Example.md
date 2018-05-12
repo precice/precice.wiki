@@ -13,7 +13,7 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 
 We will consider a fluid-structure interaction case. Note `solver` here refers to the simulation code and `participant` refers to the solver used for coupling.
 
-The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some of the preCICE API will be briefly described in each steps, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp) and [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf). The API of preCICE is available in all major scientific programming languages: `C++`, plain `C`, `Fortran 90/95`, `Fortran2003` and `Python`. In this tutorial, however, we will focus on `C++`. All the APIs reside in the namespace `precice`. For preCICE APIs in other languages please refer to this [link](dd)
+The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some of the preCICE API will be briefly described in each steps, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp) and [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf). The API of preCICE is available in all major scientific programming languages: `C++`, plain `C`, `Fortran 90/95`, `Fortran2003` and `Python`. In this tutorial, however, we will focus on `C++`. All the APIs reside in the namespace `precice`. For preCICE APIs in other languages please refer to this [link](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 
 Generally you will be using at least two participants, but as a first step let's consider a single Physics solver. 
 
@@ -134,7 +134,7 @@ delete[] vertexIDs, forces, displacements;
 turnOffSolver();
 ```
 
-Note that `computeForces` and `setDisplacements` are solver functions, not part of preCICE API. Once your adapter reaches this point you may test your adapter against [proxy](link). Proxy test should also be possible after [Step 2](link).
+Note that `computeForces` and `setDisplacements` are solver functions, not part of preCICE API. Once your adapter reaches this point you may test your adapter against [proxy](https://github.com/precice/precice/tree/develop/tools/solverproxies/c). Proxy test should also be possible after [Step 2](adapter-example#steering-methods).
 
 ## Implicit coupling
 So far we've dealt with explicit coupling. Here we will move onto implicit coupling using auxiliary methods. preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. Using this auxiliary feature preCICE supports implicit coupling by reading and writing iteration checkpoints, and the solver(s) must provide methods for saving and loading checkpoints. The following APIs are introduced.
