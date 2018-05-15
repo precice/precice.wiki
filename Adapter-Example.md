@@ -1,5 +1,5 @@
 ## Step by step tutorial for building adapters
-Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we will try to build an example adapter going through all steps. 
+Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. 
 
 [Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please [let us know about your experience when your adapter is ready](https://precice.typeform.com/to/IeiyKF)!
 
@@ -11,32 +11,43 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 
 ## Preparing your fluid solver
 
-We will prepare a fluid solver for fluid-structure interaction. Note that `solver` here refers to the complete simulation code (not the linear algebra solver). With `participant`, we refer to a solver in a coupled simulation.
+We prepare a fluid solver for fluid-structure interaction. Note that `solver` here refers to the complete simulation code (not the linear algebra solver). With `participant`, we refer to a solver in a coupled simulation.
 
-The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some of the preCICE API will be briefly described in each steps, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). The API of preCICE is available in all major scientific programming languages: `C++`, plain `C`, `Fortran 90/95`, `Fortran2003` and `Python`. In this tutorial, however, we will focus on `C++`. All the APIs reside in the namespace `precice`. For preCICE APIs in other languages, see [here](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs).
+The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some part of the preCICE API is briefly described in each steps, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). In this tutorial, we use the `C++` API of preCICE. The API is, however, also available in other scientific programming languages: plain `C`, `Fortran 90/95`, `Fortran2003` and `Python`, see [here](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs). All the API methods reside in the namespace `precice`. 
 
-Generally you will be using at least two participants, but as a first step let's consider a single Physics solver. 
+We assume that your fluid solver looks like this:
+```cpp
+turnOnSolver(); //e.g. setup and partition mesh 
 
-### Basic coupling interface
-The API is located in `precice::SolverInterface`, and its constructor requires *solver name*, *rank*, and *size* of the current thread. The API function `configure` reads an xml file to configure the coupling features at run-time. 
+double dt; // solver timestep size
+
+while (not simulationDone()){ // time loop
+	beginTimeStep(); // e.g. compute adaptive dt 
+	computeTimeStep();
+	endTimeStep(); // e.g. update variables, increment time
+}
+turnOffSolver();
+```
 
 ## Steering methods
-Once the basic preCICE interface is set up we can *steer* the behaviour of preCICE. The following APIs are introduced:
+The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, and the `rank` and `size` of the current thread. Once the basic preCICE interface is set up, we can *steer* the behaviour of preCICE. The following APIs are introduced:
 
 ```cpp
+SolverInterface( String participantName, int rank, int size );
+configure( String configuration );
 double initialize();
 double advance ( double computedTimestepLength ); 
 void finalize();
 ```
+`configure` reads an xml file to configure the coupling features at run-time. 
 
 `initialize` establishes communication channels, sets up data structures of preCICE, and returns the maximum timestep length the solver should compute next.
 
-`advance` needs to be called after the computation of every timestep and it indicates the computed timestep to preCICE. It returns, again, the next maximum timestep size. More importantly, it applies mapping schemes, communicates coupling data, and computes fixed-point acceleration techniques.
+`advance` needs to be called after the computation of every timestep. As argument, you have to indicate the computed timestep length to preCICE. It returns, the next maximum timestep size, you can use. More importantly, it applies mapping schemes, communicates coupling data, and computes the fixed-point acceleration.
 
 `finalize` frees the preCICE data structures and closes communication channels.
 
-
-The following code shows the most basic form of a coupling interface with steering methods.
+The following code shows your fluid solver extended with the preCICE steering methods.
 
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
@@ -58,10 +69,10 @@ while (not simulationDone()){ // time loop
 precice.finalize(); // frees data structures and closes communication channels
 turnOffSolver();
 ```
-Note that `turnOnSolver`, `simulationDone`, `beginTimeStep`, `computeTimeStep`, `endTimeStep`, and `turnOffSolver` are not part of preCICE API but are solver functions presented for convenience. 
+
 
 ## Mesh and data access
-Once the preCICE coupling interface has been set up you must provide preCICE coupling mesh information. Coupling meshes and their data fields are defined in the configuration xml file. Here we will discuss the preCICE APIs for accessing these data structures from the coupling interface. Mesh and coupling data are considered. The following list of APIs for mesh data access are introduced:
+Next, you should tell preCICE about your coupling mesh. Coupling meshes and associated data fields are defined in the configuration xml file, but the concrete values are accessed though the API:
 
 ```cpp
 int getMeshID (const std::string& meshName);
@@ -69,9 +80,9 @@ int setMeshVertex (int meshID, const double* position);
 void setMeshVertices (int meshID, int size, double* positions, int* ids);
 ```
 
-`getMeshID` returns the ID (or label) of participant's mesh.
+`getMeshID` returns the ID of the participant's mesh.
 
-`setMeshVertex` defines the actual vertex coordinate of a single mesh vertex and returns a vertex ID to reference this vertex.
+`setMeshVertex` defines the actual vertex coordinates of a single mesh vertex and returns a vertex ID to reference this vertex.
 
 `setMeshVertices` defines multiple vertices at once for performance reasons.
 
@@ -87,11 +98,12 @@ void writeBlockVectorData (int dataID, int size, int* vertexIDs, double* values)
 
 `writeVectorData` writes vector-valued data to the preCICE data structure.
 
-`writeBlockVectorData` writes multiple vector-valued data a once for performance reasons. There are also `readVectorData` and `readBlockVectorData` methods, and they require same arguments.
+`writeBlockVectorData` writes multiple vector-valued data a once for performance reasons. 
 
-preCICE distinguishes between scalar and vector valued data. For scalar valued data please refer to the [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp).
+Similarly, there are methods for reading coupling data: `readVectorData` and `readBlockVectorData`. Furthermore,
+preCICE distinguishes between scalar and vector valued data. For scalar valued data analogue methods exist, please refer to the [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp).
 
-The following code shows how the mesh & data access APIs are incorporated.
+The following code shows how the mesh & data access API is incorporated.
 
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
@@ -134,10 +146,12 @@ delete[] vertexIDs, forces, displacements;
 turnOffSolver();
 ```
 
-Note that `computeForces` and `setDisplacements` are solver functions, not part of preCICE API. Once your adapter reaches this point you may test your adapter against [proxy](https://github.com/precice/precice/tree/561f3657cf11029beab5aec41e5d350e6a141024/tools/solverproxies). Proxy test should also be possible after [Step 2](adapter-example#steering-methods).
+Note that your solver needs to provide `computeForces` and `setDisplacements` (or similar methods).  
+
+Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies). 
 
 ## Implicit coupling
-So far we've dealt with explicit coupling. Here we will move onto implicit coupling using auxiliary methods. preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. Using this auxiliary feature preCICE supports implicit coupling by reading and writing iteration checkpoints, and the solver(s) must provide methods for saving and loading checkpoints. The following APIs are introduced.
+So far, we've dealt with explicit coupling. Let's now move onto implicit coupling. To this end, preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. preCICE supports implicit coupling by reading and writing iteration checkpoints. The following APIs are introduced.
 
 ```cpp
 bool isActionRequired(const std::string& action)
@@ -211,4 +225,4 @@ delete[] vertexIDs, forces, displacements;
 turnOffSolver();
 ```
 
-Note that the methods `saveOldState` and `reloadOldState` need to be provided by the solvers. At each time step preCICE performs sub-iterations for implicit coupling, hence the solvers must be able to save the state at current time step and reload it.
+Note that the methods `saveOldState` and `reloadOldState` need to be provided by the solvers. At each time step preCICE performs sub-iterations for implicit coupling, hence the solvers must be able to save the state at the current time step and reload it. Which variables need to be stored in such a checkpoint depend highly on your solver. Storing complete volume data of all variables is the brute-force methods. Sometimes, however, it might be sufficient to only store boundary values.  
