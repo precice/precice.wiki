@@ -1,7 +1,7 @@
 ## Step by step tutorial for building adapters
-Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial we will try to build an example adapter going through all steps. If you find this redundant you may simply move on to [summary of how to build an adapter](Adapter-example#implicit-coupling).
+Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we will try to build an example adapter going through all steps. 
 
-[Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please let us know about your experience when your adapter is ready!
+[Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please [let us know about your experience when your adapter is ready](https://precice.typeform.com/to/IeiyKF)!
 
 ## Table of contents
 * Step 1: [Preparing your fluid solver](Adapter-example#preparing-your-fluid-solver)
@@ -11,9 +11,9 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 
 ## Preparing your fluid solver
 
-We will consider a fluid-structure interaction case. Note `solver` here refers to the simulation code and `participant` refers to the solver used for coupling.
+We will prepare a fluid solver for fluid-structure interaction. Note that `solver` here refers to the complete simulation code (not the linear algebra solver). With `participant`, we refer to a solver in a coupled simulation.
 
-The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some of the preCICE API will be briefly described in each steps, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp) and [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf). The API of preCICE is available in all major scientific programming languages: `C++`, plain `C`, `Fortran 90/95`, `Fortran2003` and `Python`. In this tutorial, however, we will focus on `C++`. All the APIs reside in the namespace `precice`. For preCICE APIs in other languages please refer to this [link](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
+The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some of the preCICE API will be briefly described in each steps, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). The API of preCICE is available in all major scientific programming languages: `C++`, plain `C`, `Fortran 90/95`, `Fortran2003` and `Python`. In this tutorial, however, we will focus on `C++`. All the APIs reside in the namespace `precice`. For preCICE APIs in other languages, see [here](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs).
 
 Generally you will be using at least two participants, but as a first step let's consider a single Physics solver. 
 
