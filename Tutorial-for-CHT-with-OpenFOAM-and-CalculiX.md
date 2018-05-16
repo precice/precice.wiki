@@ -22,7 +22,7 @@ Fluid flow (both participants): **OpenFOAM**, solver buoyantSimpleFoam. This is 
 
 Heat transfer on the solid: **CalculiX**. This is a free three-dimensional finite element solver.
 
-This tutorial is known to work with OpenFOAM 5.0 and CalculiX 2.13. OpenFOAM v1706 is also compatible.
+This tutorial is known to work with OpenFOAM 5.0 and CalculiX 2.13. OpenFOAM v1706 is also compatible, as well as CalculiX 2.12.
 
 [OpenFOAM website](https://openfoam.org/) (variant from The OpenFOAM Foundation)
 
