@@ -148,7 +148,7 @@ turnOffSolver();
 
 Note that your solver needs to provide `computeForces` and `setDisplacements` (or similar methods).  
 
-Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies). 
+Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies) with this [configuration file](https://github.com/precice/precice/blob/develop/tools/solverproxies/cpp/precice-config.xml).
 
 ## Implicit coupling
 So far, we've dealt with explicit coupling. Let's now move onto implicit coupling. To this end, preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. preCICE supports implicit coupling by reading and writing iteration checkpoints. The following APIs are introduced.
