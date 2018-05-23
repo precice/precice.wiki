@@ -148,7 +148,60 @@ turnOffSolver();
 
 Note that your solver needs to provide `computeForces` and `setDisplacements` (or similar methods).  
 
-Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies) with this [configuration file](https://github.com/precice/precice/blob/develop/tools/solverproxies/cpp/precice-config.xml).
+Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies) with the following configuration file.
+
+```xml
+<?xml version="1.0"?>
+
+<precice-configuration>
+
+  <solver-interface dimensions="3">
+
+    <data:vector name="force"  />
+    <data:vector name="displacement"  />
+
+    <mesh name="fluidSolver_Mesh">
+      <use-data name="force" />
+      <use-data name="displacement" />
+    </mesh>
+
+    <mesh name="structureSolver_Mesh">
+      <use-data name="force" />
+      <use-data name="displacement" />
+    </mesh>
+
+    <participant name="fluidSolver">
+      <use-mesh name="fluidSolver_Mesh" provide="yes" />
+      <use-mesh name="structureSolver_Mesh" from="structureSolver" />
+      <write-data name="force" mesh="fluidSolver_Mesh" />
+      <read-data  name="displacement" mesh="structureSolver_Mesh" />
+      <mapping:nearest-neighbor direction="write" from="fluidSolver_Mesh" to="structureSolver_Mesh"
+                                constraint="conservative" timing="initial"/>
+      <mapping:nearest-neighbor direction="read" from="structureSolver_Mesh" to="fluidSolver_Mesh"
+                                constraint="consistent" timing="initial" />
+    </participant>
+
+    <participant name="structureSolver">
+      <master:mpi-single />
+      <use-mesh name="structureSolver_Mesh" provide="yes"/>
+      <write-data name="displacement" mesh="structureSolver_Mesh" />
+      <read-data  name="force" mesh="structureSolver_Mesh" />
+    </participant>
+
+    <m2n:mpi distribution-type="point-to-point" from="fluidSolver" to="structureSolver" />
+
+    <coupling-scheme:serial-explicit>
+      <participants first="fluidSolver" second="structureSolver" />
+      <max-timesteps value="10" />
+      <timestep-length value="1.0" />
+      <exchange data="force" mesh="structureSolver_Mesh" from="fluidSolver" to="structureSolver" />
+      <exchange data="displacement" mesh="structureSolver_Mesh" from="structureSolver" to="fluidSolver"/>
+    </coupling-scheme:serial-explicit>
+
+  </solver-interface>
+
+</precice-configuration>
+```
 
 ## Implicit coupling
 So far, we've dealt with explicit coupling. Let's now move onto implicit coupling. To this end, preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. preCICE supports implicit coupling by reading and writing iteration checkpoints. The following APIs are introduced.
