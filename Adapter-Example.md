@@ -22,8 +22,8 @@ turnOnSolver(); //e.g. setup and partition mesh
 double dt; // solver timestep size
 
 while (not simulationDone()){ // time loop
-	beginTimeStep(); // e.g. compute adaptive dt 
-	computeTimeStep();
+	dt = beginTimeStep(); // e.g. compute adaptive dt 
+	computeTimeStep(dt);
 	endTimeStep(); // e.g. update variables, increment time
 }
 turnOffSolver();
@@ -60,9 +60,9 @@ double precice_dt; // maximum precice timestep size
 
 precice_dt = precice.initialize();
 while (not simulationDone()){ // time loop
-	beginTimeStep(); // e.g. compute adaptive dt 
+	dt = beginTimeStep(); // e.g. compute adaptive dt 
 	dt = min(precice_dt, dt);
-	computeTimeStep();
+	computeTimeStep(dt);
 	precice_dt = precice.advance(dt);
 	endTimeStep(); // e.g. update variables, increment time
 }
@@ -94,7 +94,7 @@ void writeVectorData (int dataID, int vertexID, const double* value);
 void writeBlockVectorData (int dataID, int size, int* vertexIDs, double* values);
 ```
 
-`getDataID` returns the data ID (e.g. displacement, force, etc).
+`getDataID` returns the data ID (e.g. for "Displacements", "Forces", etc).
 
 `writeVectorData` writes vector-valued data to the preCICE data structure.
 
@@ -131,9 +131,9 @@ double precice_dt; // maximum precice timestep size
 
 precice_dt = precice.initialize();
 while (not simulationDone()){ // time loop
-	beginTimeStep(); // e.g. compute adaptive dt 
+	dt = beginTimeStep(); // e.g. compute adaptive dt 
 	dt = min(precice_dt, dt);
-	computeTimeStep();
+	computeTimeStep(dt);
 	computeForces(forces);
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice_dt = precice.advance(dt);
@@ -189,7 +189,7 @@ Here, use the following `precice-config.xml`:
       <master:mpi-single />
       <use-mesh name="StructureMesh" provide="yes"/>
       <write-data name="Displacements" mesh="StructureMesh" />
-      <read-data  name="force" mesh="StructureMesh" />
+      <read-data  name="Forces" mesh="StructureMesh" />
     </participant>
 
     <m2n:sockets distribution-type="gather-scatter" from="fluidSolver" to="structureSolver" />
@@ -261,9 +261,9 @@ while (precice.isCouplingOngoing()){
 		saveOldState(); // save checkpoint
 		precice.fulfilledAction(cowic);
 	}
-	beginTimeStep(); // e.g. compute adaptive dt 
+	dt = beginTimeStep(); // e.g. compute adaptive dt 
 	dt = min(precice_dt, dt);
-	computeTimeStep();
+	computeTimeStep(dt);
 	computeForces(forces);
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice_dt = precice.advance(dt);
