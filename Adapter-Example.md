@@ -148,7 +148,7 @@ turnOffSolver();
 
 Note that your solver needs to provide `computeForces` and `setDisplacements` (or similar methods).  
 
-Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies) with the following configuration file.
+Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies), e.g. [the one in Fortran](https://github.com/precice/precice/tree/develop/tools/solverproxies/fortran), started with `./SolverProxy precice-config.xml StructureSolver StructureMesh`. Therefore, use the following `precice-config.xml`: 
 
 ```xml
 <?xml version="1.0"?>
@@ -157,45 +157,44 @@ Once your adapter reaches this point you may test your adapter against one of ou
 
   <solver-interface dimensions="3">
 
-    <data:vector name="force"  />
-    <data:vector name="displacement"  />
+    <data:vector name="Forces" />
+    <data:vector name="Displacements" />
 
-    <mesh name="fluidSolver_Mesh">
-      <use-data name="force" />
-      <use-data name="displacement" />
+    <mesh name="FluidMesh">
+      <use-data name="Forces" />
+      <use-data name="Displacements" />
     </mesh>
 
-    <mesh name="structureSolver_Mesh">
-      <use-data name="force" />
-      <use-data name="displacement" />
+    <mesh name="StructureMesh">
+      <use-data name="Forces" />
+      <use-data name="Displacements" />
     </mesh>
 
-    <participant name="fluidSolver">
-      <use-mesh name="fluidSolver_Mesh" provide="yes" />
-      <use-mesh name="structureSolver_Mesh" from="structureSolver" />
-      <write-data name="force" mesh="fluidSolver_Mesh" />
-      <read-data  name="displacement" mesh="structureSolver_Mesh" />
-      <mapping:nearest-neighbor direction="write" from="fluidSolver_Mesh" to="structureSolver_Mesh"
-                                constraint="conservative" timing="initial"/>
-      <mapping:nearest-neighbor direction="read" from="structureSolver_Mesh" to="fluidSolver_Mesh"
-                                constraint="consistent" timing="initial" />
-    </participant>
-
-    <participant name="structureSolver">
+    <participant name="FluidSolver">
       <master:mpi-single />
-      <use-mesh name="structureSolver_Mesh" provide="yes"/>
-      <write-data name="displacement" mesh="structureSolver_Mesh" />
-      <read-data  name="force" mesh="structureSolver_Mesh" />
+      <use-mesh name="FluidMesh" provide="yes" />
+      <use-mesh name="StructureMesh" from="StructureSolver" />
+      <write-data name="Forces" mesh="FluidMesh" />
+      <read-data  name="Displacements" mesh="FluidMesh" />
+      <mapping:nearest-neighbor direction="write" from="FluidMesh" to="StructureMesh" constraint="conservative" />
+      <mapping:nearest-neighbor direction="read" from="StructureMesh" to="FluidMesh" constraint="consistent"  />
     </participant>
 
-    <m2n:mpi distribution-type="point-to-point" from="fluidSolver" to="structureSolver" />
+    <participant name="StructureSolver">
+      <master:mpi-single />
+      <use-mesh name="StructureMesh" provide="yes"/>
+      <write-data name="Displacements" mesh="StructureMesh" />
+      <read-data  name="force" mesh="StructureMesh" />
+    </participant>
+
+    <m2n:sockets distribution-type="gather-scatter" from="fluidSolver" to="structureSolver" />
 
     <coupling-scheme:serial-explicit>
-      <participants first="fluidSolver" second="structureSolver" />
+      <participants first="FluidSolver" second="StructureSolver" />
       <max-timesteps value="10" />
       <timestep-length value="1.0" />
-      <exchange data="force" mesh="structureSolver_Mesh" from="fluidSolver" to="structureSolver" />
-      <exchange data="displacement" mesh="structureSolver_Mesh" from="structureSolver" to="fluidSolver"/>
+      <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
+      <exchange data="Displacements" mesh="StructureMesh" from="StructureSolver" to="FluidSolver"/>
     </coupling-scheme:serial-explicit>
 
   </solver-interface>
@@ -279,3 +278,20 @@ turnOffSolver();
 ```
 
 Note that the methods `saveOldState` and `reloadOldState` need to be provided by the solvers. At each time step preCICE performs sub-iterations for implicit coupling, hence the solvers must be able to save the state at the current time step and reload it. Which variables need to be stored in such a checkpoint depend highly on your solver. Storing complete volume data of all variables is the brute-force methods. Sometimes, however, it might be sufficient to only store boundary values.  
+
+At this state, you can again test your adapted solver against a proxy. Be sure to an implicit coupling scheme now:
+
+```xml
+[...]
+    <coupling-scheme:serial-implicit>
+      <participants first="FluidSolver" second="StructureSolver" />
+      <max-timesteps value="10" />
+      <timestep-length value="1.0" />
+      <max-iterations value="3" />
+      <min-iteration-convergence-measure min-iterations="5" data="Forces" mesh="StructureSolver"/>
+      <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
+      <exchange data="Displacements" mesh="StructureMesh" from="StructureSolver" to="FluidSolver"/>
+    </coupling-scheme:serial-implicit>
+[...]
+```
+
