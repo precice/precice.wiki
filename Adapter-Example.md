@@ -299,4 +299,6 @@ At this state, you can again test your adapted solver against a proxy. Be sure t
     </coupling-scheme:serial-implicit>
 [...]
 ```
+## Building an adapter in software development point of view
 
+As you might have noticed the example above is an intrusive way of writing an adapter. Depending on the participants' functionalities, you could either consider creating a separate class for preCICE adapter (e.g. SU2) or use callback (e.g. OpenFOAM). 
