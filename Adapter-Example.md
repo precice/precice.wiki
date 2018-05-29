@@ -176,7 +176,6 @@ Here, use the following `precice-config.xml`:
     </mesh>
 
     <participant name="FluidSolver">
-      <master:mpi-single />
       <use-mesh name="FluidMesh" provide="yes" />
       <use-mesh name="StructureMesh" from="StructureSolver" />
       <write-data name="Forces" mesh="FluidMesh" />
@@ -186,7 +185,6 @@ Here, use the following `precice-config.xml`:
     </participant>
 
     <participant name="StructureSolver">
-      <master:mpi-single />
       <use-mesh name="StructureMesh" provide="yes"/>
       <write-data name="Displacements" mesh="StructureMesh" />
       <read-data  name="Forces" mesh="StructureMesh" />
