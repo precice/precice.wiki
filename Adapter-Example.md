@@ -115,7 +115,7 @@ int dim = precice.getDimension();
 int meshID = precice.getMeshID("FluidMesh");
 int vertexSize; // number of vertices at wet surface 
 // determine vertexSize
-double* coords = new double[vertexSize]; // coords of vertices at wet surface 
+double* coords = new double[vertexSize*dim]; // coords of vertices at wet surface 
 // determine coordinates
 int* vertexIDs = new int[vertexSize];
 precice.setMeshVertices(meshID, vertexSize, coords, vertexIDs); 
