@@ -7,7 +7,8 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 * Step 1: [Preparing your fluid solver](#preparing-your-fluid-solver)
 * Step 2: [Steering methods](#steering-methods)
 * Step 3: [Mesh and data access](#mesh-and-data-access)
-* Step 4: [Implicit Coupling](#implicit-coupling)
+* Step 4: [Implicit coupling](#implicit-coupling)
+* Step 5: [Initializing coupling data](#initializing-coupling-data)
 
 ## Preparing your fluid solver
 
@@ -297,6 +298,49 @@ At this state, you can again test your adapted solver against a proxy. Make sure
     </coupling-scheme:serial-implicit>
 [...]
 ```
+## Initializing coupling data
+As default values, preCICE assumes that all coupling variables are zero initially. For fluid-structure interaction, for example, this means that the structure is in its reference state. Sometimes, you want to change this behavior -- for instance, we you try to restart your simulation. In this case, you can add the optional method: 
+```cpp
+void initializeData()
+```
+
+We extend our example as follows:
+```cpp
+[...]
+
+const std::string& cowid = precice::constants::actionWriteInitialData();
+
+[...]
+
+int displID = precice.getDataID("Displacements", meshID); 
+int forceID = precice.getDataID("Forces", meshID); 
+double* forces = new double[vertexSize*dim];
+double* displacements = new double[vertexSize*dim];
+
+[...]
+if(precice.isActionRequired(cowid)){
+	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
+	precice.fulfilledAction(cowid);
+}
+precice.initializeData();
+
+if(precice.isReadDataAvailable()){
+	precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
+}
+
+precice_dt = precice.initialize();
+while (precice.isCouplingOngoing()){
+  [...]
+``` 
+Also the configuration files needs to be updated, depending on which coupling data we want to initialize (here an initial displacement). Please note that if we don't specify any initialization, `initializeData()` simply returns without doing any harm. 
+```xml
+[...]
+    <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
+    <exchange data="Displacements" mesh="StructureMesh" from="StructureSolver" to="FluidSolver" initialize="yes"/>
+[...]
+```
+
+
 ## Building an adapter in software development point of view
 
 As you might have noticed the example above is an intrusive way of writing an adapter. Depending on the participants' functionalities, you could either consider creating a separate class for preCICE adapter (e.g. SU2) or use callback (e.g. OpenFOAM). 
