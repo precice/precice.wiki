@@ -209,7 +209,7 @@ Here, use the following `precice-config.xml`:
 ```
 
 ## Implicit coupling
-So far, we've dealt with explicit coupling. Let's now move onto implicit coupling. To this end, preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger certain events. preCICE supports implicit coupling by reading and writing iteration checkpoints. The following APIs are introduced.
+So far, we've dealt with explicit coupling. Let's now move onto implicit coupling. To this end, preCICE offers various auxiliary methods for specific solver needs. For example, actions allow to trigger events, such as reading and writing iteration checkpoints, necessary for the implicit coupling. The following API calls are introduced:
 
 ```cpp
 bool isActionRequired(const std::string& action)
@@ -227,7 +227,7 @@ bool isCouplingOngoing()
 
 Methods in `precice::constants` namespace return a string to reference a specific action for implicit coupling.
 
-The following code shows an example of an adapter with the steps above combined to enable implicit coupling.
+The following code shows an example of an adapter with the aforementioned steps combined to enable implicit coupling.
 
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
@@ -283,7 +283,7 @@ delete[] vertexIDs, forces, displacements;
 turnOffSolver();
 ```
 
-Note that the methods `saveOldState` and `reloadOldState` need to be provided by the solvers. At each time step preCICE performs sub-iterations for implicit coupling, hence the solvers must be able to save the state at the current time step and reload it. The variables that need to be stored in a checkpoint depend highly on your solver. Storing complete volume data of all variables is the brute-force methods. Sometimes, however, it might be sufficient to only store boundary values.  
+Note that the methods `saveOldState` and `reloadOldState` need to be provided by the solvers. At each time step, preCICE performs sub-iterations for implicit coupling, hence the solvers must be able to save the state at the current time step and reload it. The variables that need to be stored in a checkpoint depend highly on your solver. Storing complete volume data of all variables is the brute-force methods. Sometimes, however, it might be sufficient to only store boundary values.  
 
 At this state, you can again test your adapted solver against a proxy. Make sure to adjust the config file for implicit coupling scheme:
 
