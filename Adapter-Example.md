@@ -85,7 +85,7 @@ void setMeshVertices (int meshID, int size, double* positions, int* ids);
 
 `getMeshID` returns the ID of the participant's mesh.
 
-`setMeshVertex` defines the actual vertex coordinates of a single mesh vertex and returns a vertex ID to reference this vertex.
+`setMeshVertex` defines the vertex coordinates of a single mesh vertex and returns a vertex ID, which can be used to refer to this vertex.
 
 `setMeshVertices` defines multiple vertices at once for performance reasons.
 
