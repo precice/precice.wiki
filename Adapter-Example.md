@@ -14,8 +14,6 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 
 We prepare a fluid solver for fluid-structure interaction. Note that `solver` here refers to the complete simulation code (not the linear algebra solver). With `participant`, we refer to a solver in a coupled simulation.
 
-The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some part of the preCICE API is briefly described in each step, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). In this tutorial, we use the `C++` API of preCICE. The API is, however, also available in other scientific programming languages: plain `C`, `Fortran 90/95`, `Fortran 2003`, and `Python`, (see [non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)). All the API methods reside in the namespace `precice`. 
-
 We assume that your fluid solver looks like this:
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
@@ -29,6 +27,10 @@ while (not simulationDone()){ // time loop
 }
 turnOffSolver();
 ```
+
+The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some part of the preCICE API is briefly described in each step, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). In this tutorial, we use the `C++` API of preCICE. The API is, however, also available in other scientific programming languages: plain `C`, `Fortran 90/95`, `Fortran 2003`, and `Python`, (see [non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)). All the API methods reside in the namespace `precice`. 
+
+As a first preparation step, you need to include the preCICE library. In C++, you need to include the file [SolverInterface.hpp](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). Again, see also the [instructions for other programming languages](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs).
 
 ## Steering methods
 The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, and the `rank` and `size` of the current thread. Once the basic preCICE interface is set up, we can *steer* the behaviour of preCICE. The following APIs are introduced:
