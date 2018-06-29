@@ -301,7 +301,7 @@ At this state, you can again test your adapted solver against a proxy. Make sure
 [...]
 ```
 ## Initializing coupling data
-As default values, preCICE assumes that all coupling variables are zero initially. For fluid-structure interaction, for example, this means that the structure is in its reference state. Sometimes, you want to change this behavior -- for instance, we you try to restart your simulation. In this case, you can add the optional method: 
+As default values, preCICE assumes that all coupling variables are zero initially. For fluid-structure interaction, for example, this means that the structure is in its reference state. Sometimes, you want to change this behavior - for instance, you may want to restart your simulation. In this case, you can add the following optional method: 
 ```cpp
 void initializeData()
 ```
@@ -334,7 +334,7 @@ precice_dt = precice.initialize();
 while (precice.isCouplingOngoing()){
   [...]
 ``` 
-Also the configuration files needs to be updated, depending on which coupling data we want to initialize (here an initial displacement). Please note that if we don't specify any initialization, `initializeData()` simply returns without doing any harm. 
+Moreover, the configuration files need to be updated, depending on which coupling data we want to initialize (here an initial displacement). Please note that if we don't specify any initialization, `initializeData()` simply returns without doing any harm. 
 ```xml
 [...]
     <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
