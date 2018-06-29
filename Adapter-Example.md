@@ -75,7 +75,7 @@ turnOffSolver();
 
 
 ## Mesh and data access
-Next, you should tell preCICE about your coupling mesh. Coupling meshes and associated data fields are defined in the configuration xml file, but the concrete values are accessed though the API:
+Next, you should tell preCICE about your coupling mesh. Coupling meshes and associated data fields are defined in the configuration xml file and the concrete values are accessed though the API:
 
 ```cpp
 int getMeshID (const std::string& meshName);
