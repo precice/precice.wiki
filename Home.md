@@ -56,9 +56,9 @@ If you want to set up your own coupled case, you should know about these basic f
 
 ## 5. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/)
-* [Adapter Example](Adapter-Example)
+* [Adapter example](Adapter-Example)
 * [Non-C++ APIs](Non–standard-APIs)
-* [Adapter's Time Step Sizes, coming soon](Adapter's-Time-Step-Sizes)
+* [Managing timestep sizes](Adapter's-Time-Step-Sizes)
 
 ***
 
