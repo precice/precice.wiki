@@ -89,7 +89,7 @@ void setMeshVertices (int meshID, int size, double* positions, int* ids);
 
 `setMeshVertices` defines multiple vertices at once for performance reasons.
 
-The following list of APIs for coupling data access are introduced:
+For coupling data access, the following list of calls to the API are introduced:
 
 ```cpp
 int getDataID (const std::string& dataName, int meshID);
@@ -99,12 +99,12 @@ void writeBlockVectorData (int dataID, int size, int* vertexIDs, double* values)
 
 `getDataID` returns the data ID (e.g. for "Displacements", "Forces", etc).
 
-`writeVectorData` writes vector-valued data to the preCICE data structure.
+`writeVectorData` writes vector data to the preCICE data structure.
 
-`writeBlockVectorData` writes multiple vector-valued data a once for performance reasons. 
+`writeBlockVectorData` writes multiple vector data a once for performance reasons. 
 
 Similarly, there are methods for reading coupling data: `readVectorData` and `readBlockVectorData`. Furthermore,
-preCICE distinguishes between scalar and vector valued data. For scalar valued data analogue methods exist, please refer to the [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp).
+preCICE distinguishes between scalar and vector data. For scalar data, similar methods exist (please refer to the [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp)).
 
 The following code shows how the mesh & data access API is incorporated.
 
