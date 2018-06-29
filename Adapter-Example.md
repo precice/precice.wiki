@@ -33,7 +33,7 @@ The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de
 As a first preparation step, you need to include the preCICE library headers. In C++, you need to include the file [SolverInterface.hpp](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). Again, see also the [instructions for other programming languages](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs).
 
 ## Steering methods
-The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, and the `rank` and `size` of the current thread. Once the basic preCICE interface is set up, we can *steer* the behaviour of preCICE. The following APIs are introduced:
+The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, and the `rank` and `size` of the current thread. Once the basic preCICE interface is set up, we can *steer* the behaviour of preCICE. The following calls to the API are introduced:
 
 ```cpp
 SolverInterface( String participantName, int rank, int size );
@@ -46,7 +46,7 @@ void finalize();
 
 `initialize` establishes communication channels, sets up data structures of preCICE, and returns the maximum timestep length the solver should compute next.
 
-`advance` needs to be called after the computation of every timestep. As argument, you have to indicate the computed timestep length to preCICE. It returns, the next maximum timestep size, you can use. More importantly, it applies mapping schemes, communicates coupling data, and computes the fixed-point acceleration.
+`advance` needs to be called after the computation of every timestep. As an argument, you have to pass the solver's computed timestep length to preCICE. It returns the next maximum timestep size you can use. More importantly, it applies mapping schemes, communicates coupling data, and solves the fixed-point equation.
 
 `finalize` frees the preCICE data structures and closes communication channels.
 
