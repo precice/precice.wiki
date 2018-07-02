@@ -347,4 +347,4 @@ Moreover, the configuration files need to be updated, depending on which couplin
 
 As you might have noticed the example above is an intrusive way of writing an adapter. Depending on the participants' functionalities, you could either consider creating a separate class for preCICE adapter (e.g. SU2) or using a callback functionality provided by the solver (e.g. OpenFOAM). 
 
-[[images/adapterSoftwarePerspective.png]]
+[[images/adapterSoftwarePerspective.eps]]
