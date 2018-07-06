@@ -32,6 +32,10 @@ export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
 # PETSc
 export PETSC_DIR=/usr/lib/petscdir/3.7/
 export PETSC_ARCH=x86_64-linux-gnu-real
+export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
+export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
+export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBARY_PATH
+export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib
 ```
 
 **Note:** We are currently investigating a [problem with the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 17.10/18.04. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting). There is also a problem with MPI_Ports when using OpenMPI 2 or newer. These issues are under investigation.
@@ -57,6 +61,10 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    # PETSc
    export PETSC_DIR=/usr/lib/petscdir/3.6.2/
    export PETSC_ARCH=x86_64-linux-gnu-real
+   export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
+   export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
+   export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBARY_PATH
+   export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib
    ```
 4. When running SCons to build preCICE, don't build the `tests` [target](Building#targets). For example, run it like this (specified targets, but only `solib` and `symlink`):
    ```
