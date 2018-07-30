@@ -113,5 +113,4 @@ precice.isCouplingOngoing()
 ```
 will return `false`. The _timestep-length_, is the coupling timestep length. This means if a solver uses a smaller timestep size, he subcycles, i.e. needs more smaller timesteps untill data is exchanged.
 
-For implicit coupling, i.e. both solver subiterate in every timestep until convergence, the configuration looks a bit more complicated. Please simply refer to the given examples, e.g. the [1D Tutorial](Configuration-File-Serial).
-
+For implicit coupling, i.e. both solver subiterate in every timestep until convergence, the configuration looks a bit more complicated. Please refer to the [Coupling Scheme Configuration](Coupling-Scheme-Configuration).
