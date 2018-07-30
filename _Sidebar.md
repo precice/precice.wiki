@@ -33,16 +33,7 @@
 * [CHT with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
   * [Solver configuration](https://github.com/precice/precice/wiki/Solver-configuration-for-CHT-with-OpenFOAM-and-CalculiX)
 
-## 3. Using preCICE
-* [Configuration of preCICE](Configuration)
-    * [XML reference](XML-Reference)
-* [Logging](Logging)
-* [Using tests](Tests)
-* [Output files](Output-Files)
-* [Tools](Tools-included-in-preCICE)
-* [Restart](Restarting-a-Coupled-Simulation)
-
-## 4. Configuration of preCICE
+## 3. Configuration of preCICE
 * [Basics](Basic-Configuration)
 * [Mapping](Mapping-Configuration)
 * [Communication](Communication-Configuration)
@@ -51,6 +42,15 @@
 * [Logging](Logging-Configuration)
 * [Exports](Exports-Configuration)
 * [Action](Actions-Configuration)
+
+## 4. Using preCICE
+* [Configuration of preCICE](Configuration)
+    * [XML reference](XML-Reference)
+* [Logging](Logging)
+* [Using tests](Tests)
+* [Output files](Output-Files)
+* [Tools](Tools-included-in-preCICE)
+* [Restart](Restarting-a-Coupled-Simulation)
 
 ## 5. Troubleshooting
 * [Problems running the tests](Tests#troubleshooting)
