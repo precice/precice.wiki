@@ -1,6 +1,6 @@
 preCICE needs to be configured at runtime via an `xml` file, typically named `precice-config.xml`. Here, you specify which solvers participate in the coupled simulation, which coupling data values they exchange, which numerical methods are used for data mapping and fixed-point acceleration and many other things. 
 
-On this page, we give a brief introduction to the configuration file. We want to start with an example, the [1D FSI Example](1D-Example) explains its configuration file in [detail](Configuration-File-Serial). Besides this page, there is look-up reference for all valid configuration options. We recommend to only use the reference if you want to look-up a certain option, not as a configuration manual. You can auto-generate the reference like this:
+On this page, we give a brief introduction to the configuration file. Besides this page, there is look-up reference for all valid configuration options. We recommend to only use the reference if you want to look-up a certain option, not as a configuration manual. You can auto-generate the reference like this:
 ```
 ./binprecice xml > manual.xml
 ``` 
