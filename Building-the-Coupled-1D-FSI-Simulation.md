@@ -1,6 +1,6 @@
 First, clone the [elastictube1d repository](https://github.com/precice/elastictube1d).
 
-## Dependencies
+# Dependencies
 
 Additionally you have to take care of the following:
 
@@ -8,7 +8,7 @@ Additionally you have to take care of the following:
 
 * **LAPACK**. You have to install LAPACK. For linux you can simply use ```$ sudo apt-get install liblapack-dev``` to install lapack from the official repositories.
 
-## Compilation
+# Compilation
 
 Execute *scons* on the command line in the root directory of this tutorial. Follow the instructions on the screen to set boolean variables as required. The following boolean variables are of particular interest:
 
