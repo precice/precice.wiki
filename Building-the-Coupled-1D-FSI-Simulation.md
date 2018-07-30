@@ -1,0 +1,23 @@
+First, clone the [elastictube1d repository](https://github.com/precice/elastictube1d).
+
+## Dependencies
+
+Additionally you have to take care of the following:
+
+* **preCICE** See https://github.com/precice/precice for details. Building instructions for preCICE can be found under https://github.com/precice/precice/wiki/Building. Make sure that the environment variable *PRECICE_ROOT* points to the preCICE root directory.
+
+* **LAPACK**. You have to install LAPACK. For linux you can simply use ```$ sudo apt-get install liblapack-dev``` to install lapack from the official repositories.
+
+## Compilation
+
+Execute *scons* on the command line in the root directory of this tutorial. Follow the instructions on the screen to set boolean variables as required. The following boolean variables are of particular interest:
+
+1) *parallel*: set to "on" to compile the parallel version of the tutorial
+2) *supermuc*: set to "on" if executing on SuperMUC (www.lrz.de)
+
+In case you link preCICE statically and you use Python (action interface) or PETSc in preCICE, you can control linking of these libraries here similarly to preCICE with the option *python* (default off) and *petsc* (default on).
+
+**Example building command:**
+```
+$ scons petsc=off python=on
+```
