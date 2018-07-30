@@ -35,7 +35,7 @@ Afterwards, you can work through real scenarios using well-known open-source sol
 
 ***
 
-## 3. Configuration or preCICE
+## 3. Configuration of preCICE
 Find out more details on how to configure preCICE. 
 * [Basics](Basic-Configuration)
 * [Mapping](Mapping-Configuration)
@@ -45,6 +45,8 @@ Find out more details on how to configure preCICE.
 * [Logging](Logging-Configuration)
 * [Exports](Exports-Configuration)
 * [Actions](Actions-Configuration)
+
+For more information, have a look at our [literature guide](Literature-guide) and [publications](https://www.precice.org/publications/).
 
 ***
 
@@ -74,7 +76,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 7. Information on numerical methods
-For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/).
+For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/). Our [literature guide](Literature-guide) will help you start.
 * [Manifold Mapping](Manifold-Mapping)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
 
