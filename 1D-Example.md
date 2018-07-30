@@ -12,7 +12,7 @@ You can find [more tutorials on the wiki homepage](https://github.com/precice/pr
 
 ## Building
 
-Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the [building instructions](https://github.com/precice/precice/wiki/Running-the-coupled-1D-FSI-simulation).
+Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the [building instructions](https://github.com/precice/precice/wiki/Building-the-Coupled-1D-FSI-Simulation).
 
 ## Configuration file
 
