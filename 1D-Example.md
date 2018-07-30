@@ -14,4 +14,4 @@ You can find [more tutorials on the wiki homepage](https://github.com/precice/pr
 
 ## Configuration file
 
-There is one configuration file for serial runs and one configuration file for parallel execution. These configuration files specify the interfaces, the mapping, the coupling scheme and other details of the coupling. See the section on [Configuration of preCICE](Home##3-configuration-of-precice) to learn more about the preCICE configuration file.
+There is one configuration file for serial runs and one configuration file for parallel execution. These configuration files specify the interfaces, the mapping, the coupling scheme and other details of the coupling. See the section on [Configuration of preCICE](Home#3-configuration-of-precice) to learn more about the preCICE configuration file.
