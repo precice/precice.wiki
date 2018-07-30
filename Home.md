@@ -35,10 +35,21 @@ Afterwards, you can work through real scenarios using well-known open-source sol
 
 ***
 
-## 3. Using preCICE
+## 3. Configuration or preCICE
+Find out more details on how to configure preCICE. 
+* [Basics](Basic-Configuration)
+* [Mapping](Mapping-Configuration)
+* [Communication](Communication-Configuration)
+* [Coupling Scheme](Coupling-Scheme-Configuration)
+* [Post-Processing](Post-Processing-Configuration)
+* [Logging](Logging-Configuration)
+* [Exports](Exports-Configuration)
+* [Actions](Actions-Configuration)
+
+***
+
+## 4. Using preCICE
 If you want to set up your own coupled case, you should know about these basic features.
-* [Configuration of preCICE](Configuration)
-* [Logging](Logging)
 * [Using Tests](Tests)
 * [Output Files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
@@ -46,7 +57,7 @@ If you want to set up your own coupled case, you should know about these basic f
 
 ***
 
-## 4. Troubleshooting
+## 5. Troubleshooting
 * [Problems running the tests](Tests#troubleshooting)
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 * [Error while loading shared libraries: libprecice.so](https://github.com/precice/precice/wiki/Building#linking-precice)
@@ -54,7 +65,7 @@ If you want to set up your own coupled case, you should know about these basic f
 
 ***
 
-## 5. How to couple codes with preCICE
+## 6. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/)
 * [Adapter example](Adapter-Example)
 * [Non-C++ APIs](Non–standard-APIs)
@@ -62,7 +73,7 @@ If you want to set up your own coupled case, you should know about these basic f
 
 ***
 
-## 6. Information on numerical methods
+## 7. Information on numerical methods
 For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/).
 * [Manifold Mapping](Manifold-Mapping)
 * [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
