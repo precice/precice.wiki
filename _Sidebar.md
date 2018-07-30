@@ -42,19 +42,29 @@
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
 
-## 4. Troubleshooting
+## 4. Configuration of preCICE
+* [Basics](Basic-Configuration)
+* [Mapping](Mapping-Configuration)
+* [Communication](Communication-Configuration)
+* [Coupling Scheme](Coupling-Scheme-Configuration)
+* [Post-Processing](Post-Processing-Configuration)
+* [Logging](Logging-Configuration)
+* [Exports](Exports-Configuration)
+* [Action](Actions-Configuration)
+
+## 5. Troubleshooting
 * [Problems running the tests](Tests#troubleshooting)
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 * [Error while loading shared libraries: libprecice.so](Building#linking-precice)
 * [preCICE error messages](Error-Messages)
 
-## 5. How to couple codes with preCICE
+## 6. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/)
 * [Adapter Example](Adapter-Example)
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
 
-## 6. Information on numerical methods
+## 7. Information on numerical methods
 * [Manifold mapping](Manifold-Mapping)
 * [Quasi-Newton post-processing methods](Quasi-Newton-Post-Processing-Methods)
 
