@@ -14,12 +14,4 @@ You may also find [more tutorials on the wiki homepage](https://github.com/preci
 
 ### Configuration file
 
-Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. See the [section on configuration](home#3-configuration-of-precice) for more details.
-
-## Parallel implementation
-
-This section describes how preCICE can be used to couple two parallel solvers, running with MPI. The parallel solvers themselves are not of our interest - they are based on a trivial inefficient parallelization.  
-
-The structure solver has no inherent nonlinearity in its equations. Since it doesn't solve a system of equations, each processor works on its part of the domain, and there is no communication required between processors. The fluid solver however, solves a system of equations and requires data to be communicated between processors. Here, the parallelization is trivial in the sense that, one "Master" process (rank 0) receives data from all processes, calls the nonlinear solver on the data, and sends the results back to the respective processes.
-
-All the necessary changes in the configuration file and in the solver/adapter's source code, are described in the page [Changes for Parallel Solvers](Changes-for-Parallel-Solvers).
+Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. See the [section on configuration](home#3-configuration-of-precice) for more details. There is one configuration file for serial runs and one configuration file for parallel execution.
