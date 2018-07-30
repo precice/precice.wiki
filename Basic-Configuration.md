@@ -56,7 +56,7 @@ int meshID = precice.getMeshID("MyMesh");
 
 Each solver that participates in the coupled simulation needs a participant definition. It is obvious that you need to define at least two participants.
 ```xml
-<participant name="MySolver"> 
+<participant name="MySolver1"> 
     <use-mesh name="MyMesh" provide="yes"/> 
     <write-data name="Temperature" mesh="MyMesh"/> 
     <read-data name="Forces" mesh="MyMesh"/> 
@@ -65,7 +65,7 @@ Each solver that participates in the coupled simulation needs a participant defi
 ```
 If name of the participant has to coincide with the name you give when creating the preCICE interface object:
 ```c++
-precice::SolverInterface precice("MySolver",rank,size);
+precice::SolverInterface precice("MySolver1",rank,size);
 ```
 The participant _provides_ the mesh. This means, you have to define the coordinates:
 ```c++
@@ -89,7 +89,7 @@ _constraint_ accepts the values _consistent_ or _conservative_. Read more on thi
 
 If two participants should exchange data, they need a communication channel.
 ```xml
-<m2n:sockets from="MySolver" to="MySolver2" />   
+<m2n:sockets from="MySolver1" to="MySolver2" />   
 ```
 Which solver is _from_ and which is _to_ makes only a minor performance difference at initialization. Normally nothing to worry about. 
 
@@ -101,7 +101,7 @@ At last, you need to define how the two participants exchange data. If want an e
 
 ```xml
 <coupling-scheme:parallel-explicit> 
-    <participants first="MySolver1" second="MySolver2"/> #
+    <participants first="MySolver1" second="MySolver2"/> 
     <max-time value="1.0"/> 
     <timestep-length value="1e-2"/> 
 </coupling-scheme:parallel-explicit>    
