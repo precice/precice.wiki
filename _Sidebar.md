@@ -13,11 +13,7 @@
 ## 2. Getting started with preCICE
 * [1D Example](1D-Example)
   * [Case description](Case-Description)
-  * [Serial configuration File](Configuration-File-Serial)
-  * [Fluid solver API](Fluid-Solver-Serial-API)
-  * [Structure solver API](Structure-Solver-Serial-API)
   * [Running the coupled simulation](Running-the-coupled-1D-FSI-simulation)
-  * [Changes for parallel solvers](Changes-for-Parallel-Solvers)
   * [[experimental] using the Python API](https://github.com/precice/precice/wiki/Using-the-Python-API)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
   * [Setup of fluid simulation with SU2](SU2_setup)
