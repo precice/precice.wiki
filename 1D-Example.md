@@ -12,6 +12,6 @@ Get the [tutorial source code](https://github.com/precice/elastictube1d). Please
 
 You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
 
-### Configuration file
+## Configuration file
 
 Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. See the [section on configuration](home#3-configuration-of-precice) for more details. There is one configuration file for serial runs and one configuration file for parallel execution.
