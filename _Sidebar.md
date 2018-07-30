@@ -13,7 +13,8 @@
 ## 2. Getting started with preCICE
 * [1D Example](1D-Example)
   * [Case description](Case-Description)
-  * [Running the coupled simulation](Running-the-coupled-1D-FSI-simulation)
+  * [Building the Coupled 1D FSI Simulation](https://github.com/precice/precice/wiki/Building-the-Coupled-1D-FSI-Simulation) 
+  * [Running the Coupled Simulation](Running-the-coupled-1D-FSI-simulation)
   * [[experimental] using the Python API](https://github.com/precice/precice/wiki/Using-the-Python-API)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
   * [Setup of fluid simulation with SU2](SU2_setup)
@@ -61,5 +62,4 @@
 ## 7. Information on numerical methods
 * [Manifold mapping](Manifold-Mapping)
 * [Quasi-Newton post-processing methods](Quasi-Newton-Post-Processing-Methods)
-
 
