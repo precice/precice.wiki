@@ -14,7 +14,7 @@ You may also find [more tutorials on the wiki homepage](https://github.com/preci
 
 ### Configuration file
 
-Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. See the [section on configuration](wiki#3-configuration-of-precice) for more details.
+Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. See the [section on configuration](Home#3-configuration-of-precice) for more details.
 
 ## Parallel implementation
 
