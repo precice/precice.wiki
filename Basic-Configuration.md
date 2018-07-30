@@ -81,7 +81,7 @@ If a participant uses at least two meshes, you can define a data mapping between
 ```
 _nearest-neighbor_ means that the nearest-neighbor mapping method is used to map the points of _MyMesh1_ to _MyMesh2_. There are also options for a nearest-projection or for a Radial Basis Function mapping. Please refer to the [XML reference](https://github.com/precice/precice/wiki/Configuration/XML-Reference) and to [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974) for more details.
 
-_constraint_ accepts the values _consistent_ or _conservative_. Read more on this in the [Changes for Parallel Solvers](https://github.com/precice/precice/wiki/Changes-for-Parallel-Solvers).
+_constraint_ accepts the values _consistent_ or _conservative_.
 
 ***
 
