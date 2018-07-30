@@ -12,17 +12,9 @@ Get the [tutorial source code](https://github.com/precice/elastictube1d). Please
 
 You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
 
-## Serial implementation
-
-This section describes how preCICE can be used to couple two serial solvers. We start off by understanding the configuration file and then we describe how the solvers can access preCICE.
-
 ### Configuration file
 
-Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. Read the [description of the configuration file (serial)](Configuration-File-Serial) for more.
-
-### Solvers' source code and preCICE API
-
-In this tutorial, we are using two example fluid and structure solvers. As we describe in the [Fluid Solver source code explanation](Fluid-Solver-Serial-API), only a few additional lines of code (calls to the preCICE API) are needed in order to prepare a solver for coupling. The [Structure solver](Structure-Solver-Serial-API) is very similar to the Fluid one.
+Both solvers are using the same preCICE configuration file, which specifies the interfaces, the mapping, the coupling scheme and other details of the coupling. See the [section on configuration](Home#configuration-of-precice) for more details.
 
 ## Parallel implementation
 
