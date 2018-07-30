@@ -10,7 +10,7 @@ This tutorial explains the basic concepts of using preCICE to couple two functio
 
 Get the [tutorial source code](https://github.com/precice/elastictube1d). Please follow the [building instructions](https://github.com/precice/precice/wiki/Running-the-coupled-1D-FSI-simulation).
 
-You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
+You can find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
 
 ## Configuration file
 
