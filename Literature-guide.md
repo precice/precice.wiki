@@ -16,7 +16,7 @@ For an introduction to explicit and implicit coupling, as well as the various po
 
 ## Data Mapping
 
-For an introduction to the various techniques, have a look at the dissertations of Bernhardt Gatzhammer (Sections 2.4 and 4.2) and Benjamin Uekermann (Section 4.3).
+For an introduction to the various techniques, have a look at the dissertations of Bernhardt Gatzhammer (Sections 2.4 and 4.2) and Benjamin Uekermann (Section 4.3). For a more condensed overview of RBF mapping, see [Radial Basis Function Interpolation for Black-Box Multi-Physics Simulations](ftp://ftp.informatik.uni-stuttgart.de/pub/library/ncstrl.ustuttgart_fi/INPROC-2017-35/INPROC-2017-35.pdf)
 
 ## Communication
 
