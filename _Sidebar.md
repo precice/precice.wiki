@@ -35,6 +35,7 @@
 
 ## 3. Configuration of preCICE
 * [Basics](Basic-Configuration)
+    * [XML reference](XML-Reference)
 * [Mapping](Mapping-Configuration)
 * [Communication](Communication-Configuration)
 * [Coupling Scheme](Coupling-Scheme-Configuration)
@@ -44,9 +45,6 @@
 * [Action](Actions-Configuration)
 
 ## 4. Using preCICE
-* [Configuration of preCICE](Configuration)
-    * [XML reference](XML-Reference)
-* [Logging](Logging)
 * [Using tests](Tests)
 * [Output files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
