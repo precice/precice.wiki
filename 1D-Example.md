@@ -21,3 +21,7 @@ There is one configuration file for serial runs and one configuration file for p
 ## Running
 
 In order to run the case and visualize the results, see the instructions on [Running the coupled 1D FSI simulation](https://github.com/precice/precice/wiki/Running-the-coupled-1D-FSI-simulation).
+
+***
+
+If you prefer Python you can also try the [testcase in Python](Using-the-Python-API).
