@@ -9,6 +9,7 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 * Step 3: [Mesh and data access](#mesh-and-data-access)
 * Step 4: [Implicit coupling](#implicit-coupling)
 * Step 5: [Initializing coupling data](#initializing-coupling-data)
+* Step 6: [Building an adapter in software development point of view)
 
 ## Preparing your fluid solver
 
