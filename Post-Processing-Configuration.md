@@ -25,3 +25,5 @@ This new page with additional information on Post-Processing will become availab
   <timesteps-reused value="2"/>
 </post-processing:IQN-ILS>
 ```
+
+For details on the numerical methods, please have a look [here](Quasi-Newton-Post-Processing-Methods).
