@@ -37,7 +37,9 @@ The configuration for constant under-relaxation is straight-forward. The only pa
 **Specific configuration for Aitken under-relaxation**
 
 As Aitken under-relaxation adapts the under-relaxation factor in every iteration based on current residuals, we define an initial relaxation factor <tt>initial-relaxation</tt>, only.
-Specific configuration for quasi-Newton
+
+**Specific configuration for quasi-Newton**
+
 For quasi-Newton, the configuration is more involved and requires some attention to achieve good performance. In the following, we list the options and parameters to be chosen and give hints on good and bad combinations of choices:
 * Pick a quasi-Newton variant from the following choices: <tt>IQN-ILS</tt>, <tt>IQN-IMVJ</tt>
 * If parallel coupling is used and, thus, several physical fields are subject to post processing, an equal weighting in the resulting combined vector has to be ensured. This is done by defining a <tt>preconditioner</tt>. As a <tt>type</tt>, we recommend to use residual-sum.
