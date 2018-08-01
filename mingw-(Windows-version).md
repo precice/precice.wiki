@@ -1,6 +1,6 @@
 Using preCICE on Windows is considered experimental, as it is primarily used on Linux systems. Read the [building instructions for Linux/macOS](Building).
 
-See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip) or [v1.1.1](https://github.com/precice/precice/files/1929123/Patch_1.1.1.zip). Thanks, [Rafal](https://github.com/3rav), for providing this.
+See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip), [v1.1.1](https://github.com/precice/precice/files/1929123/Patch_1.1.1.zip) or [v1.2.0](https://github.com/precice/precice/files/2250927/Patch_1.2.0.zip). Thanks, [Rafal](https://github.com/3rav), for providing this.
 
 # 1. Download msys2 installer
 * [msys2](http://www.msys2.org)
@@ -57,7 +57,7 @@ scons compiler=g++ petsc=no python=no build=Release spirit2=no platform=mingw -j
 
 ### 4.2 cmake:
 ```
-cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES:STRING=-lws2_32 -DCMAKE_BUILD_TYPE=release
+cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES=-lws2_32 -DCMAKE_BUILD_TYPE=release
 ```
 
 ***
