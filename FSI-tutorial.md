@@ -24,28 +24,24 @@ On the walls and the surface of the flap free-slip boundary conditions are set.
 
 
 ## Used Solvers
-Flap deformation: **CalculiX**, a free three-dimensional finite element solver
+Flap deformation: **CalculiX**, a free three-dimensional finite element solver for structural deformation
 
 [CalculiX website](http://www.calculix.de/)
 
 
-Fluid flow: **SU2**, an open source  CFD solver developed at Stanford
+Fluid flow: **SU2**, an open source CFD solver developed at Stanford
 
 [SU2 website](https://su2code.github.io/)
 
 ## Step 1: Install required software
 
-For simulating the described case, the following software is used:
+For simulating the described case, the solvers Calculix and SU2 as well as the coupling library preCICE have to be installed.
 
-* [SU2](https://github.com/su2code/SU2/wiki/Installation): the CFD solver
+* Installation instructions for SU2 and CalculiX can be found on [SU2 adapter](https://github.com/precice/su2-adapter) and [CalculiX adapter](https://github.com/precice/calculix-adapter). Please follow the instructions provided there to install SU2 and Calculix.
 
-* [CalculiX](http://www.dhondt.de/): the FEM solver
+* Build preCICE as described [here](https://github.com/precice/precice/wiki/Building).
 
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library
-
-Installation instructions for SU2 and CalculiX can be found on [SU2 adapter](https://github.com/precice/su2-adapter) and [CalculiX adapter](https://github.com/precice/calculix-adapter). Please follow the instructions provided there to install SU2 and Calculix.
-
-Also make sure to build preCICE as described [here](https://github.com/precice/precice/wiki/Building) and the SU2 and Calculix adapters.
+* Don't forget to also build the SU2 and Calculix adapters. Like explained on [SU2 adapter](https://github.com/precice/su2-adapter) and [CalculiX adapter](https://github.com/precice/calculix-adapter).
 
 ## Step 2: Setup solvers 
 
