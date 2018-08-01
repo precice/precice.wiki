@@ -25,7 +25,7 @@ These are the building instructions for Linux and macOS. There are also some [in
    Afterwards, run `source ~/.bashrc` to reload it.
 4. Use SCons to build preCICE, for example run `scons` (default options) or explicitly specify what you need:
    ```
-   scons petsc=yes python=no -j 1
+   scons petsc=yes -j 1
    ```
    This will only build the (most commonly used) shared object and testing [targets](Building#targets), in order to reduce the building time and RAM/storage usage. You can further reduce the building time (but increase the RAM usage) by using more threads for the building ([see below for more](Building#using-scons)).
 5. After building successfully (optional but recommended):
