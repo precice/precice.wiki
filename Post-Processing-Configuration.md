@@ -1,4 +1,4 @@
-Post Processing refers to methods to accelerate the fix-point interface iteration. For details on the respective numerical methods, please have a look here. Three different types of post processing can be configured: constant (constant under-relaxation), Aitken (adaptive under-relaxation), and various quasi-Newton variants (IQN-ILS, IQN-IMVJ).
+Post Processing refers to methods to accelerate the fix-point interface iteration. Three different types of post processing can be configured: ``<span style="color:#228B22">constant</span>`` constant (constant under-relaxation), aitken (adaptive under-relaxation), and various quasi-Newton variants (IQN-ILS, IQN-IMVJ).
 
 ```xml
 <post-processing:constant>
