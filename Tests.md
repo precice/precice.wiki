@@ -26,7 +26,7 @@ If you are a preCICE developer, you may prefer to use the `testprecice` binary d
 
 
 ## FAQ
-* **How to configure logging for the tests?** Use a file `log.conf` as described in [[Logging]].
+* **How to configure logging for the tests?** Use a file `log.conf` as described in [[Logging-Configuration]].
 * **How to get more information on the progress of the tests?** Use e.g. the option `--log_level=unit_scope`.
 * **How to filter test cases?** You may filter the test cases that are executed using Boost's `--run_test=""` option. You may specify specific test suites/cases (they are nested, separated by `/`), or use directly a tag (`@tag`), if available. You may exclude tests using `!` and you may use multiple filter, separated by `:`. See, for example, the [documentation for Boost 1.66](https://www.boost.org/doc/libs/1_66_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/run_test.html) and the Troubleshooting section, below. Note that you may need to escape the `!` in your shell, like this: `\!`.
 
