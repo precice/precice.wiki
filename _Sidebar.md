@@ -9,6 +9,7 @@
    * [MareNostrum](MareNostrum)
    * [Hazel Hen](Hazel-Hen)
    * [Windows](mingw-(Windows-version))
+   * [macOS](macOS)
 
 ## 2. Getting started with preCICE
 * [1D Example](1D-Example)
