@@ -78,6 +78,8 @@ If you are using the [GCC compiler](https://gcc.gnu.org/), at least version 5 is
 
 If you are using Debian/Ubuntu, the `build-essential` package will install everything needed.
 
+When compiling with `MPI=on`, you need to use a compatible MPI compiler/wrapper. For example, check if the `mpicxx --version` reports a compatible GCC version.
+
 ## SCons
 preCICE is built using [SCons](http://scons.org/) and the latest version should work.
 
