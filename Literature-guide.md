@@ -4,23 +4,23 @@ Wherever the information in this wiki is not enough (in this case, [let us know]
 
 The main reference article for preCICE is [preCICE - A Fully Parallel Library for Multi-Physics Surface Coupling](http://www.sciencedirect.com/science/article/pii/S0045793016300974). This may not be the best introduction for new users because of its condensed form. A very good first reading is the dissertations of the core preCICE developers. 
 
-Bernhardt Gatzhammer introduced preCICE in his dissertation [Efficient and Flexible Partitioned Simulation of Fluid-Structure Interactions](http://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf) (2014). Chapters 1-4 give a detailed introduction of most of the preCICE features and are still valid to a large extend. Start here for an explanation of the different coupling schemes, of the different communication methods, or of the data mapping techniques. Note that the "Geometry Interface" has been removed and the "server mode" is deprecated.
+Bernhard Gatzhammer introduced preCICE in his dissertation [Efficient and Flexible Partitioned Simulation of Fluid-Structure Interactions](http://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf) (2014). Chapters 1-4 give a detailed introduction of most of the preCICE features and are still valid to a large extend. Start here for an explanation of the different coupling schemes, of the different communication methods, or of the data mapping techniques. Note that the "Geometry Interface" has been removed and the "server mode" is deprecated.
 
-Benjamin Uekermann transformed preCICE into a library, and introduced inter- and intra-solver parallelization in his dissertation [Partitioned Fluid-Structure Interaction on Massively Parallel Systems](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (2016). Read here especially for the parallel versions of the Quasi-Newton post-processing (Chapter 3) and of the Radial-Basis Function mapping (Chapter 4).
+Benjamin Uekermann introduced inter- and intra-solver parallelization in his dissertation [Partitioned Fluid-Structure Interaction on Massively Parallel Systems](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (2016). Chapter 2 gives a compact introduction to preCICE. Furthermore, read here especially for the parallel coupling schemes, which allow a simultaneous execution of multiple solvers (Chapter 3) and the realization of all main features on distributed data (Chapter 4).
 
 # preCICE features
 
 ## Coupling schemes
 
-For an introduction to explicit and implicit coupling, as well as the various post-processing techniques, have a look at the dissertations of Bernhardt Gatzhammer (Sections 2.3 and 4.1) and Benjamin Uekermann (Chapter 3). 
+For an introduction to explicit and implicit coupling, as well as the various post-processing techniques, have a look at the dissertations of Bernhard Gatzhammer (Sections 2.3 and 4.1) and Benjamin Uekermann (Chapter 3). 
 
 ## Data Mapping
 
-For an introduction to the various techniques, have a look at the dissertations of Bernhardt Gatzhammer (Sections 2.4 and 4.2) and Benjamin Uekermann (Section 4.3). For a more condensed overview of RBF mapping, see [Radial Basis Function Interpolation for Black-Box Multi-Physics Simulations](ftp://ftp.informatik.uni-stuttgart.de/pub/library/ncstrl.ustuttgart_fi/INPROC-2017-35/INPROC-2017-35.pdf)
+For an introduction to the various techniques, have a look at the dissertations of Bernhard Gatzhammer (Sections 2.4 and 4.2) and Benjamin Uekermann (Section 4.3). For a more condensed overview of RBF mapping, see [Radial Basis Function Interpolation for Black-Box Multi-Physics Simulations](ftp://ftp.informatik.uni-stuttgart.de/pub/library/ncstrl.ustuttgart_fi/INPROC-2017-35/INPROC-2017-35.pdf)
 
 ## Communication
 
-For an introduction to the various techniques, have a look at the dissertation of Bernhardt Gatzhammer (Section 4.3).
+For an introduction to the various techniques, have a look at the dissertation of Bernhard Gatzhammer (Section 4.3).
 
 ## Time interpolation
 
