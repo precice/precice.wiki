@@ -1,1 +1,1 @@
-We will building information for macOS shortly
+We will add building information for macOS shortly
