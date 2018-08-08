@@ -346,15 +346,15 @@ Moreover, the configuration files need to be updated, depending on which couplin
 
 ## Building an adapter in software development point of view
 
-As you might have noticed the example above is an intrusive way of writing an adapter. Depending on the participants' functionalities, you could either consider creating a separate class for preCICE adapter (e.g. SU2) or using a callback functionality provided by the solver (e.g. OpenFOAM). 
+As you might have noticed, the example above is an intrusive way of writing an adapter -- the main solver routines are directly modified. Better alternatives exist. Depending on the participants' functionalities, you could either consider creating a separate class for the preCICE adapter (as applied e.g. in the [SU2 adapter](https://github.com/precice/su2-adapter)) or using a callback functionality provided by the solver (as applied e.g. in the [OpenFOAM adapter](https://github.com/precice/openfoam-adapter)). 
 
-The diagram below summarizes three different ways of using preCICE
+The diagram below summarizes these three different ways of using preCICE:
 
 [[images/adapterSoftwarePerspective.png]]
 
-The direct modification approach is what's been explained throughout this tutorial. It consists of directly modifying the solver code lines to couple with preCICE. This, however, is not an ideal approach since it requires changing of the solver source code, and you should avoid this to maintain a good software developement practice.
+The direct modification approach is what's been explained throughout this tutorial. It consists of directly modifying the solver code lines to couple with preCICE. This, however, is not an ideal approach since it requires changing of the solver source code, and you should try to avoid this to wherever possible to maintain a sustainable software development practice.
 
-To minimize the lines of solver source code changes, you can create a separate class for the adapter. This adapter will be responsible for calling all the preCICE APIs, and from the solver source code you would call the corresponding adapter class methods. Also check out already implemented preCICE apdaters [here](https://www.precice.org/codes/)! 
+To minimize the lines of solver source code changes, you can create a separate class for the adapter. This adapter will be responsible for calling all the preCICE APIs, and from the solver source code you would only call the corresponding adapter class methods. As stated above, this approach is used e.g. for the SU2-adapter and explained in detail in [Alexander Rusch's thesis](https://www5.in.tum.de/pub/Rusch2016_BA.pdf). 
 
-If the solver you are using provides a callback functionality you can simply link your adapter with the solver this way too. You can also refer to the [OpenFOAM adapter](https://github.com/precice/openfoam-adapter) and [thesis of Makis](https://www5.in.tum.de/pub/Chourdakis2017_Thesis.pdf).
+If the solver you are using provides a callback functionality you can separate the adapter even better from the code. You simply call the preCICE API from the callback. As stated above this is realized in the [OpenFOAM adapter](https://github.com/precice/openfoam-adapter) and is explained in detail in [Gerasimos Chourdakis' thesis](https://www5.in.tum.de/pub/Chourdakis2017_Thesis.pdf).
 
