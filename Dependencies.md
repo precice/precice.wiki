@@ -213,7 +213,7 @@ Finally, in some cases you may need to have PETSc in your `CPATH`, `LIBRARY_PATH
    export PETSC_ARCH=arch-linux2-c-debug
    export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
    export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
-   export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBARY_PATH
+   export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBRARY_PATH
    export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib
    ```
 
