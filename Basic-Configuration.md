@@ -18,7 +18,7 @@ The configuration consists, in general, of five parts.
            <participant .../>
            <m2n .../>
            <coupling-scheme .../>
-        </solverInterface>
+        </solver-interface>
      </precice-configuration>
 ```
 
