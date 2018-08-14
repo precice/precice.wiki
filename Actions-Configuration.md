@@ -41,12 +41,10 @@ def performAction(time, dt, sourceData, targetData):
     Source and target data can be omitted (selectively or both) by not mentioning 
     them in the preCICE XML configuration (see the configuration reference).'''
 
-    # Usage example 1:
     global mySourceData
     global myTargetData
     mySourceData = sourceData # store (reference to) sourceData for later use
     myTargetData = targetData # store (reference to) targetData for later use
-    # Usage example 2:
     for i in range(data.size):
         data[i] = data[i] + time
     
