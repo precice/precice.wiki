@@ -86,10 +86,10 @@ def postAction():
 	<use-mesh name="Structure_Nodes" provide="yes"/>
 	<write-data name="CrossSectionLength" mesh="Structure_Nodes"/>
 	<read-data  name="Pressure"      mesh="Structure_Nodes"/>
-
+<!-- Python action configuration must belong to one of the participants -->
 <action:python mesh="Structure_Nodes" timing="regular-post">
-	<path name="<PATH_TO_PYTHON_ACTION_SCRIPT"/>
-	<module name="<PYTHPN_SCRIPT_NAME_WITHOUT_.PY"/>
+	<path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
+	<module name="<PYTHPN_SCRIPT_NAME_WITHOUT_.PY>"/>
 	<source-data name="Pressure"/>
 	<target-data name="Pressure"/>
 </action:python>
