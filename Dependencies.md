@@ -71,10 +71,14 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    scons petsc=yes python=no -j 4 solib symlink
    ```
 
+### Ubuntu 14.04
+
+Ubuntu 14.04 has very old versions of the required dependencies. Therefore, you will need to build most of them (even the compiler) from source. As 14.04 is approaching its end-of-life in 2019, please consider upgrading, if possible.
+
 ## C++ compiler
 A C++ compiler with C++11 features is needed to build preCICE.
 
-If you are using the [GCC compiler](https://gcc.gnu.org/), at least version 5 is required.
+If you are using the [GNU Compiler Collection](https://gcc.gnu.org/), at least version 5 is required.
 
 If you are using Debian/Ubuntu, the `build-essential` package will install everything needed.
 
@@ -159,7 +163,7 @@ Note: You may already have an older version, e.g. as part of a solver installati
 
 ### Option 3: Install an older Boost version and add any missing files manually
 
-If you want to avoid building Boost from source, you may still try to install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible. *Keep in mind that this is a **workaround**!*
+If you want to avoid building Boost from source, you may still try to install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible. *Keep in mind that this is a **workaround, only known to work with 16.04**!* For example, it is not so easy to bypass this problem like this in Ubuntu 14.04.
 
 For example, Ubuntu 16.04 comes with Boost 1.58. The only feature that preCICE requires from the newer versions is the [VMD](http://www.boost.org/doc/libs/1_66_0/libs/vmd/doc/html/index.html) Boost library.
 
