@@ -35,7 +35,7 @@ export CPLUS_INCLUDE_PATH="/usr/local/Cellar/eigen/3.3.5/include/eigen3/:$CPLUS_
 export PETSC_DIR=/usr/local/Cellar/petsc/3.9.3/
 ```
 
-At this point you can start building preCICE just like you would on [Linux](Building).
+At this point you can start building preCICE just like you would on [Linux](Building#using-scons).
 
 ## XML Configuration
 There may be couple of changes required in XML configurations when running preCICE on macOS. The only change required that we experienced so far is `network="lo0"` for TCP/IP sockets (instead of `network="lo"` as you would on Linux).
