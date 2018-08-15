@@ -89,7 +89,7 @@ def postAction():
 <!-- Python action configuration must belong to one of the participants -->
 <action:python mesh="Structure_Nodes" timing="regular-post">
 	<path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
-	<module name="<PYTHPN_SCRIPT_NAME_WITHOUT_.PY>"/>
+	<module name="<PYTHON_SCRIPT_NAME_WITHOUT_.PY>"/>
 	<source-data name="Pressure"/>
 	<target-data name="Pressure"/>
 </action:python>
