@@ -14,11 +14,6 @@ Homebrew also distributes Boost (currently version 1.67), but we experienced pro
 Once the dependencies are installed, update your ~/.bash_profile. Homebrew installs the packages in `/usr/local/Cellar/`, change this directory accordingly if you are using a different package manager.
 
 ```
-# GCC
-export PATH="/usr/local/Cellar/gcc/8.2.0:$PATH"
-alias gcc='gcc-8'
-alias g++='g++-8'
-
 # preCICE
 export PRECICE_ROOT=/Users/Jiho/github/precice
 
