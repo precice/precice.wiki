@@ -1,1 +1,41 @@
-We will add building information for macOS shortly
+Building preCICE on macOS is essentially the same as on [Linux](Building), except some minor difference with dependencies. Here we will consider macOS **High Sierra** (Version 10.13.6).
+
+## Dependencies
+You will need to install the required [dependencies](Dependencies). Here we will consider Homebrew but you can use any package manager of your preference.
+
+```
+brew update && \
+brew install scons eigen libxml2 petsc open-mpi python numpy
+```
+You may use Mac distributed Python, and numpy from other package manager of your preference (e.g. pip, conda) instead of installing them with Homebrew. 
+
+Homebrew also distributes Boost (currently version 1.67), but we experienced problems for finding the corresponding libraries during building. Instead, build Boost from source as described in [Option 2: Build Boost from source](Dependencies#boost). After the installation, update the dynamic linker's run-time bindings with `sudo update_dyld_shared_cache` (instead of `sudo ldconfig`). Please [contact us](https://github.com/precice/precice/issues) if you manage to build preCICE with Homebrew distributed Boost!
+
+Once the dependencies are installed, update your ~/.bash_profile. Homebrew installs the packages in `/usr/local/Cellar/`, change this directory accordingly if you are using a different package manager.
+
+```
+# GCC
+export PATH="/usr/local/Cellar/gcc/8.2.0:$PATH"
+alias gcc='gcc-8'
+alias g++='g++-8'
+
+# preCICE
+export PRECICE_ROOT=/Users/Jiho/github/precice
+
+# BOOST
+BOOST_ROOT=/usr/local/lib/
+export LIBRARY_PATH=$BOOST_ROOT/lib:$LIBRARY_PATH
+export LD_LIBRARY_PATH=$BOOST_ROOT/lib:$LD_LIBRARY_PATH
+export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
+
+# Eigen
+export CPLUS_INCLUDE_PATH="/usr/local/Cellar/eigen/3.3.5/include/eigen3/:$CPLUS_INCLUDE_PATH"
+
+# PETSc
+export PETSC_DIR=/usr/local/Cellar/petsc/3.9.3/
+```
+
+At this point you can start building preCICE just like you would on [Linux](Building).
+
+## XML Configuration
+There may be couple of changes required in XML configurations when running preCICE on macOS. The only change required that we experienced so far is `network="lo0"` for TCP/IP sockets (instead of `network="lo"` as you would on Linux).
