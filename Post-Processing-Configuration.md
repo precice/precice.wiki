@@ -2,7 +2,6 @@ Post Processing refers to methods to accelerate the fix-point interface iteratio
 
 ```xml
 <post-processing:constant>
-  <data name="Displacements" mesh="SOLIDZ_Mesh"/>
   <relaxation value="0.1"/>
 </post-processing:constant>
 ```
