@@ -1,3 +1,7 @@
+## Building
+
+See [our building instructions](https://github.com/precice/precice/wiki/Building-the-Coupled-1D-FSI-Simulation).
+
 ## Execution
 Start the two solvers, preferably in two seperate shells for output monitoring
 
