@@ -32,6 +32,8 @@ export PETSC_DIR=/usr/local/Cellar/petsc/3.9.3/
 
 At this point you can start building preCICE just like you would on [Linux](Building#using-scons).
 
+For building with Python option, please refer to [Python (optional)](Dependencies#python-optional).
+
 ## Targets
 When targeting `solib` (shared/dynamic preCICE library), `libprecice.dylib` will be generated. For details of targets please refer to the corresponding wiki for [Targets](Building#targets)
 
