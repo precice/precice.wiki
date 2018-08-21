@@ -78,7 +78,7 @@ preCICE builds four different targets:
 
 |Target | Filename | Meaning |
 |---|---|---|
-|`solib`| `libprecice.so` (Linux) | shared/dynamic preCICE library|
+|`solib`| `libprecice.so` | shared/dynamic preCICE library|
 |`staticlib`| `libprecice.a` | static preCICE library|
 |`bin`| `binprecice`| preCICE binary to run T-ARCH tests (deprecated), generate the XML reference, run the coupling server (deprecated)|
 |`tests`| `testprecice`| test binary to run Boost tests|
