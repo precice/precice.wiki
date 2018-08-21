@@ -98,11 +98,6 @@ On Linux:
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
 ```
 
-On macOS:
-```
-export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
-```
-
 If you are using preCICE as a **static library**, make sure to further link all the [preCICE dependencies](Dependencies) to your code. A common case for this is Fortran codes. For example, you may need to add the following flags at compilation time:
 
 ```
