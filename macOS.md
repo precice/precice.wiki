@@ -32,7 +32,13 @@ export PETSC_DIR=/usr/local/Cellar/petsc/3.9.3/
 
 At this point you can start building preCICE just like you would on [Linux](Building#using-scons).
 
-For building with Python option, please refer to [Building with Python (optional)](Dependencies#python-optional).
+For building with Python option, add the following paths to ~/.bash_profile
+```
+export PRECICE_PYTHON_LIB="python2.7"
+export PRECICE_PYTHON_INC_PATH="/usr/local/Cellar/python@2"
+export PRECICE_NUMPY_INC_PATH="/usr/local/Cellar/numpy/1.15.0/"
+```
+If you wish to use Python and numpy from different package manager, change these paths accordingly.
 
 ## Targets
 When targeting `solib` (shared/dynamic preCICE library), `libprecice.dylib` will be generated. For details of targets please refer to the corresponding wiki for [Targets](Building#targets)
