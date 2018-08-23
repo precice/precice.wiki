@@ -1,5 +1,3 @@
-This new page with additional information on Communication will become available soon. In the meantime, feel free to [contact us](https://www.precice.org/resources/#contact) for any questions!
-
 # The m2n tag
 
 For each two participants that should exchange data, you have to define an m2n communication, for example like this:
