@@ -2,7 +2,7 @@ A coupling scheme describes the logical execution order of two participants. For
 
 A coupling scheme can be either serial or parallel and either explicit or implicit. Serial refers to the staggered execution of one participant after the other. Parallel, on the other hand, refers to the simultaneous execution of both participants. With an explicit scheme, both participants are only executed once per timestep. With an implicit scheme, the participants are are executed multiple times until convergence. 
 
-## Explicit Coupling Schemes
+# Explicit Coupling Schemes
 
 For a serial-explicit coupling scheme, your configuration could look as this: 
 ```xml
@@ -22,7 +22,7 @@ With the `participants` tag, you define which participants are coupled in this s
   ...
 </coupling-scheme:parallel-explicit>
 ```
-Now, the `first` and the `second` participant are executed at the same time. Actually, it makes no real differences who is who here (it will make a difference for implicit coupling, but that's described further down). 
+Now, the `first` and the `second` participant are executed at the same time. Actually, it makes no real differences who is who here (it will make a difference for implicit coupling, but that is described further down). 
 
 With `max-timesteps`, you obviously say how many timesteps you want to simulate. Alternatively, you can use
 ```xml
@@ -42,33 +42,34 @@ Finally, with `exchange`, you need to define which data values should be exchang
 ```
 `mesh` needs to be a mesh that both participant `use`, typically one participant provides the mesh and the other receives it, as we explained [earlier](Basic-Configuration).
 
-## Implicit Coupling Schemes
-... coming soon
+# Implicit Coupling Schemes
+
+For implicit coupling, you need to specify several additional options:
 
 ```xml
-      <coupling-scheme:parallel-implicit>
-         <participants first="NASTIN" second="SOLIDZ"/>
-         <max-timesteps value="20"/>
-         <timestep-length value="1e-3" valid-digits="8"/>
-         <exchange data="Forces" mesh="SOLIDZ_Mesh" from="NASTIN" to="SOLIDZ"/>
-         <exchange data="Displacements" mesh="SOLIDZ_Mesh" from="SOLIDZ" to="NASTIN"/>
-         <max-iterations value="100"/>
-         <relative-convergence-measure limit="1e-4" data="Displacements" mesh="SOLIDZ_Mesh"/>
-         <relative-convergence-measure limit="1e-4" data="Forces" mesh="SOLIDZ_Mesh"/>
-         <post-processing:IQN-ILS>
-            <data name="Displacements" mesh="SOLIDZ_Mesh"/>
-            <data name="Forces" mesh="SOLIDZ_Mesh"/>
-            <preconditioner type="residual-sum"/>
-            <filter type="QR1" limit="1e-6"/>
-            <initial-relaxation value="0.1"/>
-            <max-used-iterations value="30"/>
-            <timesteps-reused value="2"/>
-     </post-processing:IQN-ILS>
-   </coupling-scheme:parallel-implicit>
+<coupling-scheme:parallel-implicit>
+  <participants first="MySolver1" second="MySolver2"/>
+  ...
+  <exchange data="Temperature" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>        
+  <max-iterations value="100"/>
+  <relative-convergence-measure limit="1e-4" data="Displacements" mesh="MyMesh2"/>
+  <relative-convergence-measure limit="1e-4" data="Forces" mesh="MyMesh2"/>
+  <post-processing:IQN-ILS>
+            ...
+  </post-processing:IQN-ILS>
+</coupling-scheme:parallel-implicit>
 ```
+To control the number of sub-iterations within an implicit coupling loop, you can specify the maximum number of iterations, `max-iterations` and you can specify one or several **convergence measures**:
+* `relative-convergence-measure` for a relative criterion
+* `absolute-convergence-measure` for an absolute criterion
+* `min-iteration-convergence-measure` to require a minimum of iterations  
+If multiple convergence measure are combined they all need to be fulfilled to go to the next timestep. Alternatively, you can specify `suffices="yes"` within any convergence measure. 
+Last, of course, the data used for a convergence measure needs to exchanged within the coupling-scheme (tag `exchange`). 
 
+Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on a [separate page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. 
 
+For implicit coupling, the tags `first` and `second` do not only determine the order of execution (for serial coupling), but they also determine where preCICE computes the convergence measures and the post-processing: Both are executed on the `second` participant. 
 
+Besides `parallel-implicit`, you can also use a `serial-implicit` coupling. However, for performance reasons, we recommend to use `parallel-implicit`. To explain this is beyond the scope of this documentation. We refer, instead, to the respective [publications](Literature guide).
 
-
-Coupling more than two participants
+Did you know, you can inspect the number of iterations and the residuals through log files? Have a look at their [description](Output-Files).
