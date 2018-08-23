@@ -84,6 +84,4 @@ For specific methods, we collected information here in the wiki. Nevertheless, w
 ***
 
 ## Deprecated pages
-* [Parallelization](Parallelization)
 * [Symmetric Mesh Treatment](Symmetric_Mesh_Treatment)
-* [Third Party Adapters for preCICE](Third-Party-Adapters-for-preCICE)
