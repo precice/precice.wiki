@@ -33,7 +33,7 @@ The simulation may pause with a similar message:
 initializeMasterSlaveCommunication: Setting up communication to slaves
 ```
 
-This may be caused because you are starting your solvers in serial, while you have specified MPI communication in the preCICE configuration file (e.g. `<master:mpi-single/>`). See [Changes for parallel solvers](Changes-for-Parallel-Solvers) for more.
+This may be caused because you are starting your solvers in serial, while you have specified MPI communication in the preCICE configuration file (e.g. `<master:mpi-single/>`). 
 
 ***
 
