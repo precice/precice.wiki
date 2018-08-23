@@ -8,8 +8,8 @@ While pure Picard-iteration or constant- and dynamic Aitken's underrelaxation ma
 Based on input/output relations, these methods try to approximate the inverse Jacobian of the residual operator of the non-linear coupling equation and perform Newton like update steps. Three different Types of fixed-point acceleration methods are available within preCICE and offer a whole range of alternatives and sub-methods.
 
 * Anderson Acceleration (IQN-ILS)
-* [Generalized Broyden (IQN-IMVJ)] (Generalized Broyden Post-Processing (IMVJ))
-* [Manifold Mapping - A Multi-Level Post Processing Method] (Manifold Mapping - A Multi-Level Post Processing Method)
+* [Generalized Broyden (IQN-IMVJ)](Generalized-Broyden-Post-Processing-(IMVJ))
+* [Manifold Mapping - A Multi-Level Post Processing Method](Manifold-Mapping---A-Multi-Level-Post-Processing-Method)
 
 **Anderson Acceleration** assumes a initial guess **J_inv^0 = 0** and solves the least squares problem 
 
@@ -28,4 +28,4 @@ Thus, the Jacobian update can be written as
     J_inv := J_prev + (W - J_prev*V)*(V^T*V)^-1 * V^T    and   
     x_k+1 = H(x) + J_prev*(-R(x^k)) + (W - J_prev*V)(V^T * V)^-1 * V^T * (-R(x^k)).
 
-Obviously, this method has a substantially higher computational cost and storage requirement. However, due to the implicit incorporation of information from previous time steps within the minimization condition, this method renders the costly tuning of the parameter **R** of re-used old time steps redundant. 
+This method has a substantially higher computational cost and storage requirement. However, due to the implicit incorporation of information from previous time steps within the minimization condition, this method renders the costly tuning of the parameter **R** of re-used old time steps redundant. 
