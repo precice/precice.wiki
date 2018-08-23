@@ -1,4 +1,3 @@
-## Equation Coupling
 The partitioned interface-coupling of single physics solvers boils down to the solution of a non-linear fixed-point equation
 
     H(x) = x,  <=>   R(x) = H(x) - x = 0. 
