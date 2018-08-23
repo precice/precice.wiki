@@ -62,6 +62,7 @@
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
 
 ## 7. Information on numerical methods
+* [Literature guide](Literature-guide)
 * [Manifold mapping](Manifold-Mapping)
 * [Quasi-Newton post-processing methods](Quasi-Newton-Post-Processing-Methods)
 
