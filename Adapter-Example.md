@@ -47,7 +47,7 @@ void finalize();
 
 `initialize` establishes communication channels, sets up data structures of preCICE, and returns the maximum timestep length the solver should compute next.
 
-`advance` needs to be called after the computation of every timestep. As an argument, you have to pass the solver's computed timestep length to preCICE. It returns the next maximum timestep size you can use. More importantly, it applies mapping schemes, communicates coupling data, and solves the fixed-point equation.
+`advance` needs to be called after the computation of every timestep. As an argument, you have to pass the solver's computed timestep length to preCICE. It returns the next maximum timestep size you can use ([more details on timestep sizes](Adapter's-Time-Step-Sizes)). More importantly, it applies mapping schemes, communicates coupling data, and solves the fixed-point equation.
 
 `finalize` frees the preCICE data structures and closes communication channels.
 
