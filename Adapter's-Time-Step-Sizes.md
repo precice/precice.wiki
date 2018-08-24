@@ -1,12 +1,57 @@
-preCICE provides two time-stepping methods that can be chosen by the user according to their problem type:
-* fixed time-stepping
-* first participant time-stepping
+The [adapter example](Adapter-Example) gives an overview on how to write a preCICE adapter. On this page, we have a closer look on how different timestep sizes are managed. 
 
-In the first method, coupling times are imposed by preCICE.This method can be used for both serial and parallel runs. As it can be seen in the following picture, at the beginning of each time step solver has two options for the sub-step. The first one is produced by solver itself and the second one is provided by preCICE, which is the difference between current time and next coupling time. Solver always has to choose the smaller option. In the picture, dark blue and orange arrows show the chosen time step and light ones are ignored since they are larger. After selecting the right time step, solver needs to report it to the preCICE so it can calculate the current time. This method can be used by choosing the "FIXED_DT" as the time stepping method in the configuration file. In parallel computations, both solvers run together and this process happens simultaneously at both solvers, while in the serial computations one solver needs to wait until the other one reaches the next coupling time.
+In principle your adapter should do the following: 
+```cpp
+...
+double dt; // solver timestep size
+double precice_dt; // maximum precice timestep size
+
+precice_dt = precice.initialize();
+while (not simulationDone()){ // time loop
+	dt = beginTimeStep(); // e.g. compute adaptive dt 
+	dt = min(precice_dt, dt);
+	computeTimeStep(dt); // solve single physics equations
+	precice_dt = precice.advance(dt);
+	endTimeStep(); // e.g. update variables, increment time
+}
+```
+In the [coupling scheme configuration](Coupling-Scheme-Configuration), you can choose whether a serial or parallel coupling is applied. For this, you do not have to alter the above code. Furthermore, you can choose among two options how timestep sizes are treated:
+
+```xml
+<timestep-length value="..." method="..."/>
+```    
+For serial coupling `method` can be either `"fixed"` or `"first-participant"`. For parallel coupling, only `"fixed"` is possible, which is also always the default. Again, to switch between variants, you do not have to alter the above adapter code. 
+
+***
+
+# Fixed Time-Stepping
+
+For this variant, you define a fixed window timestep size in the preCICE configuration (`value`). Both coupled participants can use smaller timestep sizes, but then they subcycle, i.e. coupling data is only exchanged after each window. The figure below illustrates this procedure (k is the subcycling index, the dashed lines mark the window): 
+* After each (sub) timestep, each participant tells preCICE which timestep size `dt` it just used. This way, preCICE can keep track of the total time and returns the remainder time to the next window `dt_precice`. 
+* The participant computes its next (adaptive) timestep size. This can now be larger or smaller than the remainder. 
+  * If it is larger, the remainder `dt_precice` is used instead (orange participant below, dark orange is used).
+  * If it is smaller, the participant's timestep size `dt` can be used (blue participant below, dark blue is used).
+  * These two cases are reflected in the formula `dt = min(precice_dt, dt)`. 
 
 [[images/parallel-time-stepping.png]]
 
-In the second method, one of the participants decides for the next coupling time. This participant calculates an appropriate time step and reports it to the preCICE. The other participant receives a suggestion for each sub-step which is time difference with the next coupling time. This participant has also another option which is produced by itself. The solver chooses the smaller time-step among these two options. After selecting the right time step, solver needs to report it to the preCICE. This method can be used by choosing the "FIRST_PARTICIPANT_SETS_DT" as the time stepping method in the configuration file. This method can only be used in serial computations.
+This procedure is independent of whether a serial or a parallel coupling scheme is used.
+For parallel coupling, both solvers run together and everything happens simultaneously in both participants, while for serial coupling, the first participant needs reach the end of the window before the second one can start.
+
+***
+
+# First Participant Time-Stepping
+
+Now, the `first` participant sets the timestep size. Of course, this requires that the `second` participant runs after the `first`. Thus, the option is only supported for serial coupling. Also, obviously, in the configuration, no window size `value` needs to be configured. The figure below illustrates the procedure.
+* The blue participant B is `first` and computes a step with its timestep size
+* In `advance`, this timestep size is given to preCICE.
+* preCICE has tracked the time level of the orange participant A and returns the remainder to reach B's timestep size.
+* A computes its next (adaptive) timestep size. This can now be larger or smaller than the remainder. 
+  * If it is larger, the remainder `dt_precice` is used instead (the case below, dark orange is used).
+  * If it is smaller, the participant's timestep size `dt` can be used (not visualized).
+  * These two cases are again reflected in the formula `dt = min(precice_dt, dt)`. 
+* The procedure starts over: The blue participant B starts again. Please note: `precice_dt` on the blue side is always infinity such that `min(dt,precice_dt)==dt`.  
 
 [[images/serial-time-stepping.png]]
 
+Important to note again is that the adapter code does not need to be alter independent of whether the participant is `first` or `second`, whether a serial or a parallel coupling is used, and whether the time-stepping method is `fixed` or `first-participant`. Everything can be configured at run time, which is the whole magic of preCICE. Even if  [implicit coupling](Adapter-Example#implicit-coupling) is used. 
