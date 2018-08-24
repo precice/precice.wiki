@@ -4,6 +4,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, GCC version >= 5)
 * [SCons](Dependencies#scons)
+* [CMake](Dependencies#cmake)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.60)
 * [libxml2](Dependencies#libxml2)
@@ -104,6 +105,23 @@ If Eigen is installed but SCons cannot find it, you may need to set the `CPLUS_I
 ```
 CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
 ```
+
+## CMake
+
+If you want to build preCICE using cmake, you can also do this. However, your cmake version might be to old for your boost version (see [here](https://stackoverflow.com/a/42124857/5158031) for more information). You can check your cmake version using `cmake --version`
+
+### Option 1: Install cmake from your package manager
+
+If you use Ubuntu, you get cmake through your distribution:
+```
+sudo apt update && \
+sudo apt install cmake
+```
+**Warning:** the cmake version provided by your package manager might be too old (see above). Then you have to continue with option 2.
+
+### Option 2: Install cmake from source
+
+See [this page](https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line/865294#865294) for instructions.
 
 ## Boost
 preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.60.0 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp.
