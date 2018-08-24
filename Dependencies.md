@@ -4,7 +4,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, GCC version >= 5)
 * [SCons](Dependencies#scons)
-* [CMake](Dependencies#cmake)
+* [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.60)
 * [libxml2](Dependencies#libxml2)
