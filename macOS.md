@@ -11,7 +11,7 @@ You may use Mac distributed Python, and numpy from other package manager of your
 
 Homebrew also distributes Boost (currently version 1.67), but we experienced problems for finding the corresponding libraries during building. Instead, build Boost from source as described in [Option 2: Build Boost from source](Dependencies#boost). After the installation, update the dynamic linker's run-time bindings with `sudo update_dyld_shared_cache` (instead of `sudo ldconfig`). Please [contact us](https://github.com/precice/precice/issues) if you manage to build preCICE with Homebrew distributed Boost!
 
-Once the dependencies are installed, update your ~/.bash_profile. Homebrew installs the packages in `/usr/local/Cellar/`, change this directory accordingly if you are using a different package manager.
+Once the dependencies are installed, update your `~/.bash_profile`. Homebrew installs the packages in `/usr/local/Cellar/`, change this directory accordingly if you are using a different package manager.
 
 ```
 # preCICE
