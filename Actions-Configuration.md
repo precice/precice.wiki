@@ -41,12 +41,14 @@ def performAction(time, dt, sourceData, targetData):
     Source and target data can be omitted (selectively or both) by not mentioning 
     them in the preCICE XML configuration (see the configuration reference).'''
 
+    # Usage example 1:
     global mySourceData
     global myTargetData
     mySourceData = sourceData # store (reference to) sourceData for later use
     myTargetData = targetData # store (reference to) targetData for later use
-    for i in range(data.size):
-        data[i] = data[i] + time
+    # Usage example 2:
+    for i in range(myTargetData.size):
+        myTargetData[i] = mySourceData[i] + time
     
 def vertexCallback(id, coords, normal):
     '''This function is called for every vertex in the configured mesh. It is called
