@@ -35,6 +35,7 @@ At this point you can start building preCICE just like you would on [Linux](Buil
 For building with Python option, add the following paths to ~/.bash_profile
 ```
 export PRECICE_PYTHON_LIB="python2.7"
+export PRECICE_PYTHON_LIB_PATH="/usr/local/Cellar/python@2/2.7.15_1/bin"
 export PRECICE_PYTHON_INC_PATH="/usr/local/Cellar/python@2/2.7.15_1/Frameworks/Python.framework/Headers"
 export PRECICE_NUMPY_INC_PATH="/usr/local/Cellar/numpy/1.15.0/lib/python2.7/site-packages/numpy/core/include"
 ```
