@@ -1,4 +1,4 @@
-First, clone the [ElasticTube1D repository](https://github.com/precice/elastictube1d).
+First, clone the [1D elastic tube repository](https://github.com/precice/elastictube1d).
 
 ## Dependencies
 
