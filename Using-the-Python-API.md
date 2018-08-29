@@ -1,14 +1,14 @@
-In the [PythonTube](https://github.com/precice/elastictube1d/tree/master/PythonTube) directory, you can find the `elastictube1D` example implemented using the python API of preCICE. **Be aware that this is currently an experimental tool!**
+In the directory [elastictube1d/PythonTube](https://github.com/precice/elastictube1d/tree/master/PythonTube), you can find the ElasticTube1D implemented using the Python API of preCICE. **Be aware that this is currently an experimental tool!**
 
 # Setup
 
 * build preCICE like explained [here](https://github.com/precice/precice/wiki/Building).
-* build the [python bindings](https://github.com/precice/precice/blob/develop/src/precice/bindings/python/README.md).
-* clone the [elastictube1d repository](https://github.com/precice/elastictube1d).
+* build the [Python bindings](https://github.com/precice/precice/blob/develop/src/precice/bindings/python/README.md).
+* clone the [ElasticTube1D repository](https://github.com/precice/elastictube1d).
 
 # Additional Python Dependencies
 
-For running the `elastictube1d` example, you need the following python modules:
+For running the ElasticTube1D example, you need the following Python modules:
 
 * numpy
 * scipy
