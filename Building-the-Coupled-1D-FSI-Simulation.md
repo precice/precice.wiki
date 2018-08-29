@@ -1,0 +1,1 @@
+go to https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example
