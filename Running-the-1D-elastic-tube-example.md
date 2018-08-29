@@ -22,7 +22,7 @@ Use the same directory to start from to ensure that preCICE can set up the commu
 ### Example parameter set
 A set of values that is known to converge: N=100, tau=0.01, kappa=100
 
-For details on parameters see [Case Description](https://github.com/precice/precice/wiki/Case-Description).
+For details on parameters see [Case Description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description).
 
 ## Postprocessing / Visualization
 
