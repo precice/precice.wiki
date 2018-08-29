@@ -1,6 +1,6 @@
 ## Building
 
-See [our building instructions](https://github.com/precice/precice/wiki/Building-the-Coupled-1D-FSI-Simulation).
+See [our building instructions](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example).
 
 ## Execution
 Start the two solvers, preferably in two seperate shells for output monitoring
