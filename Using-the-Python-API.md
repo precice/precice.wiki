@@ -1,0 +1,1 @@
+go to https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API
