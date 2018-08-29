@@ -4,13 +4,13 @@ First, clone the [ElasticTube1D repository](https://github.com/precice/elastictu
 
 Additionally you need to take care of the following:
 
-* **preCICE** See https://github.com/precice/precice for details. Building instructions for preCICE can be found under https://github.com/precice/precice/wiki/Building. Make sure that the environment variable *PRECICE_ROOT* points to the preCICE root directory.
+* **preCICE** See the [preCICE repository](https://github.com/precice/precice) for details. Building instructions for preCICE can be found [here](https://github.com/precice/precice/wiki/Building). Make sure that the environment variable `PRECICE_ROOT` points to the preCICE root directory.
 
-* **LAPACK**. You need to install LAPACK. For linux you can simply use ```$ sudo apt-get install liblapack-dev``` to install lapack from the official repositories.
+* **LAPACK**. You need to install LAPACK. For linux you can simply use ```$ sudo apt-get install liblapack-dev``` to install LAPACK from the official repositories.
 
 ## Compilation
 
-Execute *scons* on the command line in the root directory of this tutorial. Follow the instructions on the screen to set boolean variables as required. The following boolean variables are of particular interest:
+Execute `scons` on the command line in the root directory of this tutorial. Follow the instructions on the screen to set boolean variables as required. The following boolean variables are of particular interest:
 
 1) *parallel*: set to "on" to compile the parallel version of the tutorial
 2) *supermuc*: set to "on" if executing on SuperMUC (www.lrz.de)
