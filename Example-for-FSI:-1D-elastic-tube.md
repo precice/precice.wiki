@@ -2,11 +2,11 @@
 Figure from *Mehl, M., Uekermann, B., Bijl, H., et al. (2016). Parallel coupling numerics for partitioned fluid-structure interaction simulations.*
 
 [[images/tube.gif]]  
-Visualization of the ElasticTube1D: The color indicates pressure, the displacements are scaled.
+Visualization of the 1D elastic tube: The color indicates pressure, the displacements are scaled.
 
 ## Introduction
 
-This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution of a Fluid-Structure Interaction problem. This example case is a simple one-dimensional flow through a deformable artery. Read more details in the [case description](Case-Description) page. We call this example case ElasticTube1D.
+This tutorial explains the basic concepts of using preCICE to couple two functionally-independent solvers to compute the solution of a Fluid-Structure Interaction problem. This example case is a simple one-dimensional flow through a deformable artery. Read more details in the [case description](Case-Description) page. In the following, we refer to this example case as *1D elastic tube*.
 
 You can find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
 
@@ -20,8 +20,8 @@ There is one configuration file for serial runs and one configuration file for p
 
 ## Running
 
-In order to run the case and visualize the results, see the instructions on [Running the coupled 1D FSI simulation](https://github.com/precice/precice/wiki/Running-the-coupled-1D-FSI-simulation).
+In order to run the case and visualize the results, see [these instructions](https://github.com/precice/precice/wiki/Running-the-coupled-1D-FSI-simulation).
 
 ***
 
-If you prefer Python you can also try the [ElasticTube1D in Python](Using-the-Python-API).
+If you prefer Python you can also try the [example using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API).
