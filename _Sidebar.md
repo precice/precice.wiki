@@ -15,7 +15,7 @@
 * [Example for FSI: 1D elastic tube](https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube)
   * [Case description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description)
   * [Building](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example) 
-  * [Running](Running-the-coupled-1D-FSI-simulation)
+  * [Running](https://github.com/precice/precice/wiki/Running-the-1D-elastic-tube-example)
   * [[experimental] using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
   * [Setup of fluid simulation with SU2](SU2_setup)
