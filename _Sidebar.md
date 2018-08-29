@@ -14,7 +14,7 @@
 ## 2. Getting started with preCICE
 * [Example for FSI: 1D elastic tube](1D-Example)
   * [Case description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description)
-  * [Building](https://github.com/precice/precice/wiki/Building-the-Coupled-1D-FSI-Simulation) 
+  * [Building](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example) 
   * [Running](Running-the-coupled-1D-FSI-simulation)
   * [[experimental] using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API)
 * [FSI with SU2 and CalculiX](FSI-tutorial)
