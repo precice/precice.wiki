@@ -1,101 +1,82 @@
-This new page with additional information on Mapping will become available soon. In the meantime, feel free to [contact us](https://www.precice.org/resources/#contact) for any questions!
+When coupling two participants at a common coupling interface, in general, the two surface meshes do not match.
+Therefore, preCICE provides data mapping methods to map coupling data from one mesh to the other. All these data mappings are executed during `advance` and not in `readBlockVectorData` etc., cf. our [adapter example](Adapter-Example). 
 
+# Basics
 
-
-The configuration file, as seen already in the serial version, enables you to alter your program's behavior to a deep level of detail. This guide explains the significance of its content with reference to the parallel [1D example](https://github.com/precice/precice/wiki/1D-Example), [precice-config-parallel.xml](https://github.com/precice/elastictube1d/blob/master/ConfigurationFiles/precice-config-parallel.xml).
+A participant needs to `use` at least two meshes to define a mapping between both:
 
 ```xml
-<participant name="FLUID"> 
-    <master:mpi-single>
-    <use-mesh name="Fluid_Nodes" provide="yes"/> 
-    <use-mesh name="Structure_Nodes" from="STRUCTURE"/> 
-
-    <write-data name="Stresses" mesh="Fluid_Nodes"/> 
-    <read-data name="Displacements" mesh="Fluid_Nodes"/> 
-
-    <mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/> 
-
+<participant name="MySolver1"> 
+    <use-mesh name="MyMesh1" provide="yes"/> 
+    <use-mesh name="MyMesh2" from="MySolver2"/>
+    <write-data name="Forces" mesh="MyMesh1"/> 
+    <read-data name="Temperature" mesh="MyMesh1"/> 
+    <mapping:nearest-neighbor direction="read" from="MyMesh2" to="MyMesh1" constraint="consistent"/>
+    <mapping:nearest-neighbor direction="write" from="MyMesh1" to="MyMesh2" constraint="conservative"/>
 </participant>
-
-<participant name="STRUCTURE"> 
-    <master:mpi-single>
-    <use-mesh name="Structure_Nodes" provide="yes"/> 
-    <use-mesh name="Fluid_Nodes" from="FLUID"/> 
-
-    <write-data name="Displacements" mesh="Structure_Nodes"/> 
-    <read-data name="Stresses" mesh="Structure_Nodes"/> 
-
-    <mapping:nearest-neighbor direction="read" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/> 
-
-</participant>
-
-
-<!-- Communication method, use TCP sockets, Change network to "ib0" on SuperMUC -->
-<m2n:sockets from="FLUID" to="STRUCTURE" network="lo"/>
 ```
 
-Here we specify the behavior of the participant `FLUID`. 
+Mappings can be defined in two `directions`, either `read` or `write`:
+* `read` mappings are executed _before_ you can read data from the mesh. In the example above, `Temperature` is received on `MyMesh2`, then it is mapped from `MyMesh2` to `MyMesh1` and, finally, read from `MyMesh1`.
+* `write` mappings are executed _after_ you have written data. 
 
-**Important for parallel solvers** A solver in parallel has to use either a Master or a Server, but not both. If you use `master`, you do not have to start-up a further executable, all communication is handled peer to peer. One solver process becomes the  Master handling the synchronization of all slaves. With the `server` tag, you have to use `binprecice` as a separately running server. Both `master` and `server` provide the following modes of communication:
-
-* `mpi`: The communication between Master and slaves is done by mpi with startup in separated communication spaces. (uses MPI Ports)
-* `mpi-single`: The communication between Master and slaves is done by mpi with startup in one communication space.
-* `sockets`: The communication between Master and slaves is done by TCP/IP sockets.
-
-In this case, we use the `master` tag with `mpi-single` communication.
-
-**Mapping restrictions**: The variables used in this simulation are `pressure` and `crossSectionLength`. Both these quantities need to be mapped _consistently_. A short explanation follows:
-
-_Conservative mapping_: When mapping between different grids (example, from a fine to a coarse grid, the value at a coarse node is computed as an aggregation of the corresponding fine nodes, such that the total force on the coarse and fine grid is the same. This is required for quantities that are absolute (e.g. Force, Mass, etc.). An example can be seen here:
+Furthermore, mappings come int two types of `constraint`: `consistent` and conservative`:
+* `conservative` mapping: Mapping between different meshes (example, from a fine to a coarse grid), the value at a coarse node is computed as an aggregation of the corresponding fine nodes, such that the total coupling value (in our example `Forces`) on the coarse and fine mesh is the same. This is required for quantities that are absolute (e.g. force, mass, etc.). An example for a nearest-neighbor mapping could look like this:
 
 ```
-     f=2    f=1    f=2    f=1    f=2
+     f=2    f=1    f=2    f=1    f=1
 ------+------+------+------+------+------
           \  |  /       \  |  /          
 -------------+-------------+-------------
-         f=(2+1+1)     f=(1+1+2)         
+         f=(2+1+1)     f=(1+1+1)         
 ```
 
-_Consistent mapping_: For quantities that are normalized (for example, pressure, which is force _per unit area_), we need a consistent mapping. This means that the value at coarse nodes is the same as the value at the corresponding fine node. See here for an example:
+* `consistent` mapping: For quantities that are normalized (`Temperature` in our example, or pressure, which is force _per unit area_), we need a consistent mapping. This means that the value at coarse nodes is the same as the value at the corresponding fine node. Again, an example for a nearest-neighbor mapping could look like this:
 
 ```
-     p=2    p=1    p=2    p=1    p=2
+     T=2    T=1    T=2    T=1    T=1
 ------+------+------+------+------+------
              |             |             
 -------------+-------------+-------------
-            p=1           p=1            
+            T=1           T=1            
 ```
 
-preCICE's parallel version supports the consistent mapping only in a `read` sense, i.e. when reading from another solver's mesh. Thus: 
-* We need to remove the `write` mapping from the `FLUID` solver, and change it to a `read` mapping in the `STRUCTURE` solver.
-* The participant `STRUCTURE` needs to `use` the mesh `Fluid_Nodes` (in order to define the mapping).
-* Data exchange of the `Stresses` must be executed over the mesh `Fluid_Nodes`. Therefore, we need to modify the coupling scheme for `exchange` and `relative-convergence-measure`:
+For a sequential participant, any combination of `read`/`write`-`consistent/conservative` is valid. For a parallel participant (i.e. a `master` tag is defined), only `read`-`consistent` and `write`-`conservative` is possible. More details are given [further below](Mapping-Configuration#restrictions-for-parallel-participants). 
 
+Concerning mapping methods, preCICE offers three variants:
+* `nearest-neighbor`: A first-order method, which is fast, easy to use, but, of course, has numerical deficiencies. 
+* `nearest-projection`: A (mostly) second-order method, which first projects onto mesh elements and, then, uses linear interpolation within each element (compare the figure below). The method is still relatively fast and numerically clearly superior to `nearest-neighbor`. The downside is that mesh connectivity information needs to be defined, i.e. in the adapter, the participant needs to tell preCICE about edges in 2D and edges, triangles, or quads in 3D via `setMeshEdge`, `setMeshTriangle`, etc. If no connectivity information is provided, `nearest-projection` falls back to a (expensive) `nearest-neighbor` mapping. 
+* Radial-basis function mapping. Here, the configuration is more involved, just keep reading below.   
+
+![](https://raw.githubusercontent.com/wiki/precice/precice/images/mapping-variants.png)
+
+
+# Radial-Basis Function Mapping
+
+Radial basis function mapping computes a global interpolant on one mesh, which is then evaluated at the other mesh. The global interpolant is formed by a linear combination of radially-symmetric basis functions centered on each vertex, enriched by one global linear polynomial. For more information, please refer, e.g., to [this paper](https://www.researchgate.net/publication/317902743_Radial_Basis_Function_Interpolation_for_Black-Box_Multi-Physics_Simulations) and the reference therein. To compute the interpolant, a linear equation system needs to be solved in every mapping of data. We use the external library PETSc and a GMRES solver for this job. To this end, you need to build preCICE with PETSc support, compare [the building instructions](https://github.com/precice/precice/wiki/Dependencies#petsc-optional).
+
+Radial basis function mapping also behaves as a second-order method just as `nearest-projection`, but without the need to define connectivity information. The downside is that it is normally more expensive to compute and that it shows numerical problems for large or highly irregular meshes.  
+
+The configuration might look like this: 
 ```xml
-<coupling-scheme:serial-implicit>
-...
-      <exchange data="Stresses"      mesh="Fluid_Nodes" from="FLUID" to="STRUCTURE" />
-      <exchange data="Displacements" mesh="Structure_Nodes" from="STRUCTURE" to="FLUID" initialize="true"/>
-      <relative-convergence-measure data="Stresses"        mesh="Fluid_Nodes" limit="1e-5"/>
-      <relative-convergence-measure data="Displacements" mesh="Structure_Nodes" limit="1e-5"/>
-...
-</coupling-scheme:serial-implicit>
+<mapping:petrbf-thin-plate-splines direction="read" from="MyMesh2" to="MyMesh1" constraint="consistent"/>
+```
+`thin-plate-splines` is the type of basis function used. preCICE offers basis function with global and local support:
+* Basis function with global support (such as `thin-plate-splines`) are easier to configure as no further parameter needs to be set. For larger meshes, however, such functions lead to performance issues in terms of algorithmic complexity, numerical condition, and scalability.  
+* Basis functions with local support need either the definition of a `support-radius` (such as for `petrbf-compact-tps-c2`) or a `shape-parameter` (such as for `gaussian`). To have a good trade-off between accuracy and efficiency, the support of each basis function should cover three to five vertices in every direction. 
+
+For a complete overview of all basis function, refer to [this paper](https://www.sciencedirect.com/science/article/pii/S0045793016300974), page 5. 
+
+The interpolation problem might not be well-defined if you map along an axis-symmetric surface or if you work with quasi-3D solvers. This means, preCICE tries to compute, for example, a 3D interpolant out of 2D information. If so, preCICE throws an error `RBF linear system has not converged` or `Interpolation matrix C is not invertible`. In this case, you can restrict the interpolation problem by ignoring certain coordinates, e.g. `x-dead="true"` to ignore the x coordinate. 
+
+A deprecated radial-basis function mapping with a direct solver is also still available, however only for sequential participants, e.g. 
+```xml
+<mapping:rbf-thin-plate-splines ... />
 ```
 
-_Note:_ Similarly, preCICE's parallel version supports the conservative mapping only in a `write` sense, i.e. when writing to another solver's mesh. No changes are required here.
+# Restrictions for Parallel Participants
 
-***
-
-In the source code, you simply have to give the correct rank and size to preCICE. This is the only necessary change.
-
-```cpp
-MPI_Init(&argc, &argv);
-MPI_Comm_rank(MPI_COMM_WORLD, &rank);
-MPI_Comm_size(MPI_COMM_WORLD, &size);
-std::string solverName = "FLUID";
-SolverInterface interface(solverName, rank, size);
-```
-
-***
-
-Read more details for the [parallelization of the fluid solver](Parallel-Solver-API-other-details) itself.
+As stated above, for parallel participants only `read`-`consistent` and `write`-`conservative` are valid combinations. If want to find out why, have a look at [Benjamin's thesis](), page 85. But what to do if you want a `write`-`consistent` mapping? The trick is to move the mapping to the other participant, then `write` becomes `read`:
+* Move the mapping, adjust `write` to `read`
+* Be sure that the other participant also uses both meshes. Probably you need an additional `<use-mesh name="MyMesh1" from="MySolver1"/>. This means another mesh is communicated at initialization, which can increase initialization time. 
+* Last, be sure to update the `exchange` tags in the coupling scheme, compare the [coupling scheme configuration](Coupling-Scheme-Configuration).   
