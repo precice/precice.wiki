@@ -1,0 +1,1 @@
+go to https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube
