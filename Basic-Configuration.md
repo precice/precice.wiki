@@ -24,7 +24,7 @@ A recent copy of the reference can be found [here](XML-Reference).
 The configuration consists, in general, of five parts.
 ```xml
      <precice-configuration>
-        <solver-interface>
+        <solver-interface dimensions="3">
            <data .../>
            <mesh .../>
            <participant .../>
@@ -33,6 +33,10 @@ The configuration consists, in general, of five parts.
         </solver-interface>
      </precice-configuration>
 ```
+
+# 0. Dimensions
+
+The value `dimensions` needs to match the physical dimension of your simulation, i.e. the number of coordinates a vertex has in `setMeshVertex`, etc. Many solvers _only_ support 3D anyway, such as OpenFOAM or CalculiX.  
 
 # 1. Coupling Data
 
