@@ -10,8 +10,8 @@ For a serial-explicit coupling scheme, your configuration could look as this:
   <participants first="MySolver1" second="MySolver2"/>
   <max-timesteps value="20"/>
   <timestep-length value="1e-3"/>
-  <exchange data="Forces" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>
-  <exchange data="Temperature" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
+  <exchange data="Forces" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
+  <exchange data="Temperature" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>
 </coupling-scheme:serial-explicit>
 ```
 
@@ -38,7 +38,7 @@ With `timestep-length`, you can define the coupling timestep size. If a particip
 
 Finally, with `exchange`, you need to define which data values should be exchanged within this coupling scheme:
 ```xml
-<exchange data="Forces" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>
+<exchange data="Forces" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
 ```
 `mesh` needs to be a mesh that both participant `use`, typically one participant provides the mesh and the other receives it, as we explained [earlier](Basic-Configuration).
 
@@ -50,7 +50,7 @@ For implicit coupling, you need to specify several additional options:
 <coupling-scheme:parallel-implicit>
   <participants first="MySolver1" second="MySolver2"/>
   ...
-  <exchange data="Temperature" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>        
+  <exchange data="Temperature" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>        
   <max-iterations value="100"/>
   <relative-convergence-measure limit="1e-4" data="Displacements" mesh="MyMesh2"/>
   <relative-convergence-measure limit="1e-4" data="Forces" mesh="MyMesh2"/>
