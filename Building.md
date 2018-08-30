@@ -103,3 +103,5 @@ If you are using preCICE as a **static library**, make sure to further link all 
 ```
 -lprecice -lpetsc -lstdc++ -lmpi_cxx -L -lrt -lboost_log -lboost_log_setup -lboost_thread -lboost_system -lboost_filesystem -lboost_program_options -lpthread -lpython2.7 -lxml2
 ```
+
+Please adjust this line depending on the solver's language and preCICE build options.
