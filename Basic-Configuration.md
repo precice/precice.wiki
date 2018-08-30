@@ -74,8 +74,8 @@ Each solver that participates in the coupled simulation needs a participant defi
 ```xml
 <participant name="MySolver1"> 
     <use-mesh name="MyMesh1" provide="yes"/> 
-    <write-data name="Temperature" mesh="MyMesh1"/> 
-    <read-data name="Forces" mesh="MyMesh1"/> 
+    <read-data name="Temperature" mesh="MyMesh1"/> 
+    <write-data name="Forces" mesh="MyMesh1"/> 
 ...
 </participant>
 ```
@@ -93,7 +93,7 @@ The other option is to receive the mesh coordinates from another participant (wh
 ```
 If a participant uses at least two meshes, you can define a data mapping between both:
 ```xml
-    <mapping:nearest-neighbor direction="write" from="MyMesh1" to="MyMesh2" constraint="consistent"/> 
+    <mapping:nearest-neighbor direction="read" from="MyMesh1" to="MyMesh2" constraint="consistent"/> 
 ```
 `nearest-neighbor` means that the nearest-neighbor mapping method is used to map data from `MyMesh1` to `MyMesh2`. 
 
@@ -128,8 +128,8 @@ At last, you need to define how the two participants exchange data. If want an e
     <participants first="MySolver1" second="MySolver2"/> 
     <max-time value="1.0"/> 
     <timestep-length value="1e-2"/> 
-    <exchange data="Forces" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>
-    <exchange data="Temperature" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
+    <exchange data="Forces" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
+    <exchange data="Temperature" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>
 </coupling-scheme:parallel-explicit>    
 ```
 
