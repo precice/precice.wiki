@@ -4,3 +4,5 @@ During runtime, preCICE writes different output files, which we briefly explain 
 * `precice-MySolver-events.log`: Recorded events with timestamps. They can be visualized with scripts found in the [precice/EventTimings repository](https://github.com/precice/EventTimings).
 * `precice-MySolver-eventTimings.log`: Time measurements for preCICE routines, collected over multiple runs
 * `precice-postProcessingInfo.log`: Advanced information on the numerical performance of the Quasi-Newton coupling (if used and enabled) 
+
+In preCICE [v1.2.0](https://github.com/precice/precice/releases/tag/v1.2.0) and earlier, slightly different names were used: `iterations-MySolver.txt`,`convergence-MySolver.txt`, `Events-MySolver.log`,`EventTimings-MySolver.log`, and `postProcessingInfo.txt`.
