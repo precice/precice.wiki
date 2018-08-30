@@ -46,6 +46,7 @@ Find out more details on how to configure preCICE.
 * [Logging](Logging-Configuration)
 * [Exports](Exports-Configuration)
 * [Actions](Actions-Configuration)
+* [Watchpoint](Watchpoint-Configuration)
 
 For more information, have a look at our [literature guide](Literature-guide) and [publications](https://www.precice.org/publications/).
 
