@@ -40,8 +40,9 @@
     * [Multi Coupling](Multi-Coupling-Configuration) 
 * [Post-Processing](Post-Processing-Configuration)
 * [Logging](Logging-Configuration)
-* [Exports](Exports-Configuration)
+* [Export](Exports-Configuration)
 * [Action](Actions-Configuration)
+* [Watchpoint](Watchpoint-Configuration)
 
 ## 4. Using preCICE
 * [Using tests](Tests)
