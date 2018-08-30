@@ -1,0 +1,14 @@
+With a watch point, you can track the coupling data values at a certain position over time. This is very handy for applications as the Turek et al. FSI3 benchmark where you want to analyze the movement of the tip of a flexible plate.   
+
+```xml
+<participant name="MySolver1"> 
+    <use-mesh name="MyMesh1" provide="yes"/>
+    ...
+    <watch-point mesh="MyMesh1" name="MyWatchPoint" coordinate="0.6; 0.2"/>
+    ...
+</participant>
+```
+This will create a logging file `precice-MySolver1-watchpoint-MyWatchPoint.log` with one row per timestep. 
+* You can freely choose the name `MyWatchPoint`.
+* Please note the format of `coordinate`. Here, values at (x,y)=(0.6,0.2) are tracked. Of course, the dimensions need to match the overall preCICE `dimensions` in the `solver-interface` tag, cf. [the configuration overview](Basic-Configuration#0-dimensions).  
+* If (0.6, 0.2) is not explicitly a vertex of `MyMesh1`, the nearest neighbor is chosen (resp. nearest projection if mesh connectivity is defined, cf. the [mapping configuration](Mapping-Configuration)).  
