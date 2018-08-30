@@ -8,6 +8,7 @@ On this page, we give a brief first overview of the configuration file. After re
 * [Logging Configuration](Logging-Configuration)
 * [Exports Configuration](Exports-Configuration)
 * [Action Configuration](Actions-Configuration)
+* [Watchpoint Configuration](Watchpoint-Configuration)
 
 
 Besides this documentation, there is look-up reference for all valid configuration options. We recommend to only use the reference if you want to look-up a certain option, not as a configuration manual. You can auto-generate the reference like this:
