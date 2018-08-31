@@ -43,6 +43,12 @@ Furthermore, mappings come int two types of `constraint`: `consistent` and conse
 
 For a sequential participant, any combination of `read`/`write`-`consistent/conservative` is valid. For a parallel participant (i.e. a `master` tag is defined), only `read`-`consistent` and `write`-`conservative` is possible. More details are given [further below](Mapping-Configuration#restrictions-for-parallel-participants). 
 
+Furthermore, mappings have an optional parameter `timing`, it can be:
+* `initial` (the default): The mapping is only computed once, the first time it is used. This is sufficient for stationary meshes (also including the reference mesh in an Lagrangian or an ALE description). 
+* `onadvance`: The mapping is newly computed for every mapping of coupling data. This can be expensive and is only recommend if you know exactly why you want to do this.
+* `ondemand`: Data is not mapped in `initialize`, `initializeData`, or `advance`, but only if steered manually through `mapReadDataTo` resp. `mapWriteDataFrom`. Only use this, we you are sure that your adapter uses theses methods.   
+
+
 Concerning mapping methods, preCICE offers three variants:
 * `nearest-neighbor`: A first-order method, which is fast, easy to use, but, of course, has numerical deficiencies. 
 * `nearest-projection`: A (mostly) second-order method, which first projects onto mesh elements and, then, uses linear interpolation within each element (compare the figure below). The method is still relatively fast and numerically clearly superior to `nearest-neighbor`. The downside is that mesh connectivity information needs to be defined, i.e. in the adapter, the participant needs to tell preCICE about edges in 2D and edges, triangles, or quads in 3D via `setMeshEdge`, `setMeshTriangle`, etc. If no connectivity information is provided, `nearest-projection` falls back to a (expensive) `nearest-neighbor` mapping. 
