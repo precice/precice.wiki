@@ -23,6 +23,38 @@ You can implement these functions and link them to preCICE by specifying your Py
 
 To use the Python callbak interface make sure to [build preCICE](Building#using-scons) with the Python option!
 
+### XML Configuration for Python Callback Interface
+
+```xml
+...
+
+<participant name="FLUID">
+	<!-- Makes the named mesh available to the participant. Mesh is provided by the solver directly. -->
+	<use-mesh name="Fluid_Nodes" provide="yes"/>
+	<use-mesh name="Structure_Nodes" from="STRUCTURE"/>
+	<!-- Define input/output of the solver.  -->
+	<write-data name="Pressure" mesh="Fluid_Nodes"/>
+	<read-data  name="CrossSectionLength" mesh="Fluid_Nodes"/>
+	<mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/>
+	<mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/>
+</participant>
+
+<participant name="STRUCTURE">
+	<use-mesh name="Structure_Nodes" provide="yes"/>
+	<write-data name="CrossSectionLength" mesh="Structure_Nodes"/>
+	<read-data  name="Pressure"      mesh="Structure_Nodes"/>
+<!-- Python action configuration must belong to one of the participants -->
+<action:python mesh="Structure_Nodes" timing="regular-post">
+	<path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
+	<module name="<PYTHON_SCRIPT_NAME_WITHOUT_.PY>"/>
+	<source-data name="Pressure"/>
+	<target-data name="Pressure"/>
+</action:python>
+
+</participant>
+
+...
+```
 
 ## Python Action Example
 We will consider [1D elastic tube](https://github.com/precice/precice/wiki/1D-Example) FSI test case. Once successfully executed you should get a result like this:
@@ -66,41 +98,6 @@ def postAction():
     global myTargetData
     # Do something ...
 ```
-
-
-### XML Configuration
-
-```xml
-...
-
-<participant name="FLUID">
-	<!-- Makes the named mesh available to the participant. Mesh is provided by the solver directly. -->
-	<use-mesh name="Fluid_Nodes" provide="yes"/>
-	<use-mesh name="Structure_Nodes" from="STRUCTURE"/>
-	<!-- Define input/output of the solver.  -->
-	<write-data name="Pressure" mesh="Fluid_Nodes"/>
-	<read-data  name="CrossSectionLength" mesh="Fluid_Nodes"/>
-	<mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/>
-	<mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/>
-</participant>
-
-<participant name="STRUCTURE">
-	<use-mesh name="Structure_Nodes" provide="yes"/>
-	<write-data name="CrossSectionLength" mesh="Structure_Nodes"/>
-	<read-data  name="Pressure"      mesh="Structure_Nodes"/>
-<!-- Python action configuration must belong to one of the participants -->
-<action:python mesh="Structure_Nodes" timing="regular-post">
-	<path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
-	<module name="<PYTHON_SCRIPT_NAME_WITHOUT_.PY>"/>
-	<source-data name="Pressure"/>
-	<target-data name="Pressure"/>
-</action:python>
-
-</participant>
-
-...
-```
-
-Once executed you should get the following results:
+Once executed with the XML configuration above, you should get the following results:
 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/diameter_pythonAction.png)
