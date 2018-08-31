@@ -1,71 +1,76 @@
-## Coupling Actions and Python Callback Interface
+Often real world software to be coupled (participants) may be subject to minor incompatibilities. For instance, a fluid solver may only provide access to its surface forces whereas a structure solver to be coupled may only work with stresses. In such cases, the surface force values need to be divided by the corresponding surface area to be used within the structure solver. In order to flexibly modify the coupling values exchanged between the participants, preCICE supports _coupling actions_. Coupling actions are essentially a set of preCICE's functionalities that has access to a coupling mesh and the corresponding data values. preCICE offers two approaches for realizing coupling actions: pre-implemented coupling actions and a Python callback interface.
 
-Often real world software to be coupled (participants) may be subject to minor incompatibilities. For instance, a fluid solver may only provide access to its surface forces whereas a structure solver to be coupled may only work with stresses. In such cases, the surface force values need to be divided by the corresponding surface area to be used within the structure solver. In order to flexibly modify the coupling values exchanged between the participants, preCICE supports *coupling actions*. Coupling actions are essentially a set of preCICE's functionalities that has access to a coupling mesh and the corresponding data values. They also have access to current state of time of the simulation, to enable time based modifications. Coupling actions must be specified in the XML configuration together with a timing schedule, which defines when the action invoked. Please refer to the [XML reference](https://github.com/precice/precice/wiki/XML-Reference) for a list of timing schedules. preCICE offers two approaches for realizing coupling actions: pre-implemented coupling actions and Python callback interface.
-
-Here we show example XML configuration for Python callback interface. For more detailed explanation of actions please refer to the end of this page.
-
-### XML Configuration for Python Callback Interface
+# Basics and Pre-implemented Actions 
 
 ```xml
-...
-
-<participant name="FLUID">
-	<!-- Makes the named mesh available to the participant. Mesh is provided by the solver directly. -->
-	<use-mesh name="Fluid_Nodes" provide="yes"/>
-	<use-mesh name="Structure_Nodes" from="STRUCTURE"/>
-	<!-- Define input/output of the solver.  -->
-	<write-data name="Pressure" mesh="Fluid_Nodes"/>
-	<read-data  name="CrossSectionLength" mesh="Fluid_Nodes"/>
-	<mapping:nearest-neighbor direction="write" from="Fluid_Nodes" to="Structure_Nodes" constraint="consistent" timing="initial"/>
-	<mapping:nearest-neighbor direction="read"  from="Structure_Nodes" to="Fluid_Nodes" constraint="consistent" timing="initial"/>
+<participant name="MySolver1"> 
+    <use-mesh name="MyMesh1" provide="yes"/> 
+    <write-data name="Forces" mesh="MyMesh1"/> 
+    ...
+    <action:divide-by-area mesh="MyMesh1" timing="on-exchange-prior">
+        <target-data name="Forces"/>
+    </action:divide-by-area>
+    ...
 </participant>
-
-<participant name="STRUCTURE">
-	<use-mesh name="Structure_Nodes" provide="yes"/>
-	<write-data name="CrossSectionLength" mesh="Structure_Nodes"/>
-	<read-data  name="Pressure"      mesh="Structure_Nodes"/>
-<!-- Python action configuration must belong to one of the participants -->
-<action:python mesh="Structure_Nodes" timing="regular-post">
-	<path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
-	<module name="<PYTHON_SCRIPT_NAME_WITHOUT_.PY>"/>
-	<source-data name="Pressure"/>
-	<target-data name="Pressure"/>
-</action:python>
-
-</participant>
-
-...
 ```
 
-### Pre-implemented Coupling Actions
-preCICE provides many useful pre-implemented coupling actions which can be specified within XML configuration files. Please refer to [XML reference](https://github.com/precice/precice/wiki/XML-Reference) for a full list of pre-implemented coupling actions (look for the tag `action`).
+This examples divides the force values by the respective element area, transforming forces into stresses. Please note, that mesh connectivity information needs to be provided (edges, triangles, etc. through `setMeshEdge`,...).
 
-### Python Callback Interface 
-Other than the pre-implemented coupling actions preCICE also provides callback interface for Python scripts to execute coupling actions. The callback interface consists of the following three (optional) functions:
+`timing` defines _when_ the action is executed. Options are:
+* `regular-prior`: In every `advance` call (also for subcycling) and in `initializeData`, after `write` data is mapped, but _before_ data might be sent. 
+* `regular-post`: In every `advance` call (also for subcycling), in `initializeData` and in `initialize`, before `read` data is mapped, but _after_ data might be received and after post-processing.
+* `on-exchange-prior`: Only in those `advance` calls which lead to data exchange (and in `initializeData`), after `write` data is mapped, but _before_ data might be sent.  
+* `on-exchange-post`: Only in those `advance` calls which lead to data exchange (and in `initializeData` and `ìnitialize`), before `read` data is mapped, but _after_ data might be received.
+* `on-timestep-complete-post`: At the end of every timestep, before `read` data is mapped, but _after_ data might be received and after post-processing.
 
+Pre-implemented actions are:
+* `add-to-coordinates` / `subtract-from-coordinates`: Modify mesh coordinates by coupling data
+* `multiply-by-area` / `divide-by-area`: Modify coupling data by mesh area
+* `scale-by-computed-dt-ratio` / `scale-by-computed-dt-part-ratio` / `scale-by-dt`: Modify coupling data by timestep size
+* `compute-curvature`: Compute curvature values at vertices
+
+For more details, please refer to the [XML reference](XML-Reference).
+
+***
+
+# Python Callback Interface
+
+Other than the pre-implemented coupling actions, preCICE also provides a callback interface for Python scripts to execute coupling actions. To use this feature, you need to [build preCICE with python support](Dependencies#python-optional). 
+
+We show an example for the [1D elastic tube](Example-for-FSI:-1D-elastic-tube):
+
+```xml
+<participant name="STRUCTURE">
+    <use-mesh name="Structure_Nodes" provide="yes"/>
+    <write-data name="CrossSectionLength" mesh="Structure_Nodes"/>
+    <read-data  name="Pressure"      mesh="Structure_Nodes"/>
+    <action:python mesh="Structure_Nodes" timing="regular-post">
+        <path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
+        <module name="<PYTHON_SCRIPT_NAME_WITHOUT_.PY>"/>
+        <source-data name="Pressure"/>
+        <target-data name="Pressure"/>
+    </action:python>
+</participant>
+```
+
+The callback interface consists of the following three (optional) functions:
 ```python
 performAction(time, sourceData, targetData) 
 vertexCallback(id, coords, normal) 
 postAction()
 ```
-You can implement these functions and link them to preCICE by specifying your Python script along with a suitable timing schedule in the XML configuration. 
 
 `performAction` gives access to the coupling value arrays. You can store these values in global variables to grant access to the other two functions.
 
-`vertexCallback` gives access to the geometrical data of each vertex. This function is called successively for every vertex of the specified coupling mesh and you can use or modify the corresponding geometrical data. 
+`vertexCallback` gives access to the geometric data of each vertex. This function is called successively for every vertex of the specified coupling mesh and you can use the corresponding geometric data. 
 
 `postAction` is called at the final step. You can perform any finalizing code after deriving information from the vertices, if wished.
 
-To use the Python callbak interface make sure to [build preCICE](Building#using-scons) with the Python option!
-
-
-
-## Python Action Example
-We will consider [1D elastic tube](https://github.com/precice/precice/wiki/1D-Example) FSI test case. Once successfully executed you should get a result like this:
+Without the Python action, the 1D elastic tube gives the following results:
 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/elastictube_diameter.png)
 
-In this example, we will ramp up the pressure values written from fluid solver by time values.
+Now, we want to ramp up the pressure values written by the fluid solver over time.
 
 ```python
 mySourceData = 0
@@ -75,7 +80,7 @@ def performAction(time, dt, sourceData, targetData):
     ''' This function is called first at configured timing. It can be omitted, if not 
     needed. Its parameters are time, (global) timestep size, the source data, followed by the target data. 
     Source and target data can be omitted (selectively or both) by not mentioning 
-    them in the preCICE XML configuration (see the configuration reference).'''
+    them in the preCICE configuration.'''
 
     # Usage example 1:
     global mySourceData
@@ -102,6 +107,5 @@ def postAction():
     global myTargetData
     # Do something ...
 ```
-Once executed with the XML configuration above, you should get the following results:
-
+With the Python action, you should now get the following results:
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/diameter_pythonAction.png)
