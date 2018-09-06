@@ -54,4 +54,4 @@ Now, the `first` participant sets the timestep size. Of course, this requires th
 
 [[images/serial-time-stepping.png]]
 
-Important to note again is that the adapter code does not need to be alter independent of whether the participant is `first` or `second`, whether a serial or a parallel coupling is used, and whether the time-stepping method is `fixed` or `first-participant`. Everything can be configured at run time, which is the whole magic of preCICE. Even if  [implicit coupling](Adapter-Example#implicit-coupling) is used. 
+Important to note again is that the adapter code does not need to be altered independent of whether the participant is `first` or `second`, whether a serial or a parallel coupling is used, or whether the time-stepping method is `fixed` or `first-participant`. Everything can be configured at run time, which is the whole magic of preCICE. Even if  [implicit coupling](Adapter-Example#implicit-coupling) is used. 
