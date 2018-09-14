@@ -70,7 +70,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ***
 
 ## 6. How to couple codes with preCICE
-* [Available adapters](https://www.precice.org/codes/)
+* [Available adapters](https://www.precice.org/codes/) (link to precice.org)
 * [Adapter example](Adapter-Example)
 * [Non-C++ APIs](Non–standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
