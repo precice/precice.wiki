@@ -1,4 +1,4 @@
-Mathematically, implicit coupling schemes lead to fixed-point equations at the coupling interface. A pure implicit coupling without post-processing corresponds to a simple fixed-point iteration, which still has the same stability issues as an explicit coupling. We need post-processing techniques to stabilize and accelerate the fixed-point iteration. To find out more about the mathematical background, please refer, e.g., to [this paper](https://www.sciencedirect.com/science/article/pii/S0898122115005933).  
+Mathematically, implicit coupling schemes lead to fixed-point equations at the coupling interface. A pure implicit coupling without post-processing corresponds to a simple fixed-point iteration, which still has the same stability issues as an explicit coupling. We need post-processing techniques to stabilize and accelerate the fixed-point iteration. To find out more about the mathematical background, please refer, for example, to [this paper](https://www.sciencedirect.com/science/article/pii/S0898122115005933).  
 
 In preCICE, three different types of <tt>post-processing</tt> can be configured: `constant` (constant under-relaxation), `aitken` (adaptive under-relaxation), and various quasi-Newton variants (`IQN-ILS`, `IQN-IMVJ`). Before looking at the details, we need to understand which data gets modified when. 
 
@@ -18,17 +18,17 @@ All data communicated within a coupling scheme needs to be configured through `e
   </post-processing:...>
 </coupling-scheme:serial-implicit>
 ```
-The post-processing modifies coupling data in `advance`. This means, what you write to preCICE on one participant is not the same as what you read on the other participant. The data values are stabilized (or accelerated) instead. This happens by also using values from previous iterations. Simply think of a linear combination of previous iterations. 
+The post-processing modifies coupling data in `advance()`. This means, what you write to preCICE on the one participant is not the same with what you read on the other participant. The data values are stabilized (or "accelerated") instead. This happens also by using values from previous iterations. Simply think of a linear combination of previous iterations. 
 
 * For a **parallel coupling**, all coupling data is post-processed the same way. This means all coupling data use the same coefficients for the linear combination. 
-* For a **serial coupling** only coupling that is exchanged from the `second` to the `first` participant is post-processed. Coupling data exchanged in the other direction, from `first` to `second` is not modified.
+* For a **serial coupling** only coupling that is exchanged from the `second` to the `first` participant is post-processed. Coupling data exchanged in the other direction (from `first` to `second`) is not modified.
 
-Let's look at an example: For fluid-structure interaction, if we first execute the fluid solver with given interface displacements followed by the structure solver taking forces from the fluid solver and computing new interface displacements, (only) the displacements are post-processed in case of serial coupling. For parallel coupling, both, displacements and forces, are post-processed.
+Let's look at an example: For fluid-structure interaction, if we first execute the fluid solver with given interface displacements followed by the structure solver taking forces from the fluid solver and computing new interface displacements, (only) the displacements are post-processed in case of serial coupling. For parallel coupling, both displacements and forces are post-processed.
 
-Next, we have to configure based which data the post-processing is computed, i.e. how the coefficients in the linear combinations get computed. Theses data field are defined withing the post-processing as `data` tags (in the code example above the `Displacements`). Let's call these data values **primary data**. (Just for completeness: Every coupling data that gets post-processed and that is not a primary data, is called secondary data.) 
+Next, we have to configure based on which data the post-processing computes, i.e. how the coefficients in the linear combinations get computed. These data fields are defined within the post-processing as `data` tags (such as `Displacements` in the code example above). Let's call these data fields **primary data**. (Just for completeness: All coupling data that gets post-processed and that is not primary data, is called "secondary data".) 
 
-* For **serial coupling**, you can only configure one primary data, which should correspond to a coupling data that is exchanged from the `second` to the `first` participant. In the FSI example, the `Displacements`.   
-* For **parallel coupling**, an arbitrary number of primary data can be configured. For performance reasons, you should define at least one coupling data of each direction (one from `second` to `first`, one from `first` to `second`). In the FSI example, configure `Displacements` and `Forces`. 
+* For **serial coupling**, you can only configure one primary data field, which should correspond to a coupling data field that is exchanged from the `second` to the `first` participant. In the FSI example, the `Displacements`.   
+* For **parallel coupling**, an arbitrary number of primary data can be configured. For performance reasons, you should define at least one coupling data field of each direction (one from `second` to `first`, one from `first` to `second`). In the FSI example, configure `Displacements` and `Forces`. 
 
 Now, we know the difference between coupling data and primary data. Next, we have a look on how we actually configure the type of post-processing.  
 
@@ -39,7 +39,7 @@ Now, we know the difference between coupling data and primary data. Next, we hav
   <relaxation value="0.5"/>
 </post-processing:constant>
 ```
-The configuration for constant under-relaxation is straight-forward. The only parameter to be configured is the under-relaxation factor <tt>relaxation</tt>. In particular, the configuration of primary data is not necessary as the relaxation parameter stays constant, i.e. the linear combination has fixed coefficients (`relaxation` for the current iteration, 1-`relaxation` for the previous iteration.  
+The configuration for constant under-relaxation is straight-forward. The only parameter to be configured is the under-relaxation factor <tt>relaxation</tt>. In particular, the configuration of primary data is not necessary as the relaxation parameter stays constant, i.e. the linear combination has fixed coefficients (`relaxation` for the current iteration, `1-relaxation` for the previous iteration.  
 
 Constant under-relaxation with a factor of 0.5 can be a good choice for e.g. turbulent FSI at a high Reynolds number.  
 
@@ -52,7 +52,7 @@ Constant under-relaxation with a factor of 0.5 can be a good choice for e.g. tur
 </post-processing:aitken>
 ```
 
-As Aitken under-relaxation adapts the under-relaxation factor in every iteration based on current residuals of the defined primary data, we define an initial relaxation factor <tt>initial-relaxation</tt>, only. 0.1 is a robust initial-relaxation factor. 
+Aitken under-relaxation adapts the under-relaxation factor in every iteration based on current residuals of the defined primary data and we only need to define an initial relaxation factor <tt>initial-relaxation</tt>. A value of 0.1 is a robust initial-relaxation factor. 
 
 Aitken under-relaxation can be a good choice for strong interaction with a fluid solvers that does not fully converge in every iteration or for compressible fluid solvers. For most cases, however, it is beneficial to change to a quasi-Newton scheme.  
 
