@@ -1,10 +1,10 @@
 A coupling scheme describes the logical execution order of two participants. For coupling more than two participants, please see [here](Multi-Coupling-Configuration).
 
-A coupling scheme can be either serial or parallel and either explicit or implicit. Serial refers to the staggered execution of one participant after the other. Parallel, on the other hand, refers to the simultaneous execution of both participants. With an explicit scheme, both participants are only executed once per timestep. With an implicit scheme, the participants are are executed multiple times until convergence. 
+A coupling scheme can be either serial or parallel and either explicit or implicit. Serial refers to the staggered execution of one participant after the other. Parallel, on the other hand, refers to the simultaneous execution of both participants. With an explicit scheme, both participants are only executed once per timestep. With an implicit scheme, the participants are executed multiple times until convergence. 
 
 # Explicit Coupling Schemes
 
-For a serial-explicit coupling scheme, your configuration could look as this: 
+For a serial-explicit coupling scheme, your configuration could look like this: 
 ```xml
 <coupling-scheme:serial-explicit>
   <participants first="MySolver1" second="MySolver2"/>
@@ -24,17 +24,17 @@ With the `participants` tag, you define which participants are coupled in this s
 ```
 Now, the `first` and the `second` participant are executed at the same time. Actually, it makes no real differences who is who here (it will make a difference for implicit coupling, but that is described further down). 
 
-With `max-timesteps`, you obviously say how many timesteps you want to simulate. Alternatively, you can use
+With `max-timesteps`, you say how many timesteps you want to simulate. Alternatively, you can use:
 ```xml
 <max-time value="1.0"/> 
 ```
-Afterwards
+Afterwards,
 ```c++
 precice.isCouplingOngoing()
 ```
-will return false and `precice.finalize()` should be called (compare the [adapter example](Adapter-Example)).  
+will return false and `precice.finalize()` should be called (compare with the [adapter example](Adapter-Example)).  
 
-With `timestep-length`, you can define the coupling timestep size. If a participant uses a smaller one it will subcycle until this _window_ size is reached. More details, you can find [here](Adapter's-Time-Step-Sizes). 
+With `timestep-length`, you can define the coupling timestep size. If a participant uses a smaller one, it will subcycle until this _window_ size is reached. Find [more details here](Adapter's-Time-Step-Sizes). 
 
 Finally, with `exchange`, you need to define which data values should be exchanged within this coupling scheme:
 ```xml
@@ -64,12 +64,12 @@ To control the number of sub-iterations within an implicit coupling loop, you ca
 * `absolute-convergence-measure` for an absolute criterion
 * `min-iteration-convergence-measure` to require a minimum of iterations  
 If multiple convergence measure are combined they all need to be fulfilled to go to the next timestep. Alternatively, you can specify `suffices="yes"` within any convergence measure. 
-Last, of course, the data used for a convergence measure needs to exchanged within the coupling-scheme (tag `exchange`). 
+Last, the data used for a convergence measure needs to exchanged within the coupling-scheme (tag `exchange`). 
 
-Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on a [separate page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. 
+Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on the [Post-Processing Configuration page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. 
 
 For implicit coupling, the tags `first` and `second` do not only determine the order of execution (for serial coupling), but they also determine where preCICE computes the convergence measures and the post-processing: Both are executed on the `second` participant. 
 
-Besides `parallel-implicit`, you can also use a `serial-implicit` coupling. However, for performance reasons, we recommend to use `parallel-implicit`. To explain this is beyond the scope of this documentation. We refer, instead, to the respective [publications](Literature guide).
+Besides `parallel-implicit`, you can also use a `serial-implicit` coupling. However, for performance reasons, we recommend to use `parallel-implicit`. To explain this is beyond the scope of this documentation. We refer, instead, to the respective [publications](Literature-guide).
 
-Did you know, you can inspect the number of iterations and the residuals through log files? Have a look at their [description](Output-Files).
+Did you know, you can inspect the number of iterations and the residuals through log files? Have a look at the [output files description](Output-Files).
