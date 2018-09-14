@@ -28,7 +28,7 @@ Let's look at an example: For fluid-structure interaction, if we first execute t
 Next, we have to configure based on which data the post-processing computes, i.e. how the coefficients in the linear combinations get computed. These data fields are defined within the post-processing as `data` tags (such as `Displacements` in the code example above). Let's call these data fields **primary data**. (Just for completeness: All coupling data that gets post-processed and that is not primary data, is called "secondary data".) 
 
 * For **serial coupling**, you can only configure one primary data field, which should correspond to a coupling data field that is exchanged from the `second` to the `first` participant. In the FSI example, the `Displacements`.   
-* For **parallel coupling**, an arbitrary number of primary data can be configured. For performance reasons, you should define at least one coupling data field of each direction (one from `second` to `first`, one from `first` to `second`). In the FSI example, configure `Displacements` and `Forces`. 
+* For **parallel coupling**, an arbitrary number of primary data can be configured. For numerical performance reasons, you should define at least one coupling data field of each direction (one from `second` to `first`, one from `first` to `second`). In the FSI example, configure `Displacements` and `Forces`. 
 
 Now, we know the difference between coupling data and primary data. Next, we have a look on how we actually configure the type of post-processing.  
 
