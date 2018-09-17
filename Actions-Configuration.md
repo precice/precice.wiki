@@ -37,7 +37,7 @@ For more details, please refer to the [XML reference](XML-Reference).
 
 Other than the pre-implemented coupling actions, preCICE also provides a callback interface for Python scripts to execute coupling actions. To use this feature, you need to [build preCICE with python support](Dependencies#python-optional). 
 
-We show an example for the [1D elastic tube](Example-for-FSI:-1D-elastic-tube):
+We show an example for the [1D elastic tube](1D-Example): 
 
 ```xml
 <participant name="STRUCTURE">
@@ -70,17 +70,17 @@ Without the Python action, the 1D elastic tube gives the following results:
 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/elastictube_diameter.png)
 
-Now, we want to ramp up the pressure values written by the fluid solver over time.
+Now, we want to ramp up the pressure values written by the fluid solver over time. A feature often needed to get a stable coupled simulation.
 
 ```python
 mySourceData = 0
 myTargetData = 0
 
 def performAction(time, dt, sourceData, targetData):
-    ''' This function is called first at configured timing. It can be omitted, if not
-    needed. Its parameters are time, (global) timestep size, the source data, followed by the target data.
-    Source and target data can be omitted (selectively or both) by not mentioning
-    them in the preCICE XML configuration (see the configuration reference).'''
+    # This function is called first at configured timing. It can be omitted, if not
+    # needed. Its parameters are time, timestep size, the source data, followed by the target data.
+    # Source and target data can be omitted (selectively or both) by not mentioning
+    # them in the preCICE XML configuration.
 
     global mySourceData
     global myTargetData
@@ -102,21 +102,21 @@ def performAction(time, dt, sourceData, targetData):
 
 
 def vertexCallback(id, coords, normal):
-    '''This function is called for every vertex in the configured mesh. It is called
-    after performAction, and can also be omitted.'''
+    # This function is called for every vertex in the configured mesh. It is called
+    # after performAction, and can also be omitted.
 
     # Usage example:
     global mySourceData # Make global data set in performAction visible
     global myTargetData
-    '''Example usage:
-    myTargetData[id] += coords[0] + mySourceData[id] # Add data to vertex coords.'''
+    # Example usage, add data to vertex coords:
+    # myTargetData[id] += coords[0] + mySourceData[id] 
 
 def postAction():
-    '''This function is called at last, if not omitted.'''
+    # This function is called at last, if not omitted.
 
     global mySourceData # Make global data set in performAction visible
     global myTargetData
     # Do something ...
 ```
-With the Python action, you should now get the following results:
+With the Python action, you should now get the following results. Note the lower maximum diameter. 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/diameter_pythonAction.png)
