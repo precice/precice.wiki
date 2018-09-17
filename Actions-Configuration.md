@@ -118,5 +118,5 @@ def postAction():
     global myTargetData
     # Do something ...
 ```
-With the Python action, you should now get the following results. Note the lower maximum diameter. 
+With the Python action, you should now get the following results. Note the lower maximum diameter and the change at `t=0.2`. 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/diameter_pythonAction.png)
