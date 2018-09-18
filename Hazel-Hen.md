@@ -20,7 +20,7 @@ Just load the module and use ```petsc=on``` for compilation: ```module load cray
 ### Compilation
 You **must** use ```platform=hazelhen``` for compilation.
 ```
-scons petsc=off python=off compiler=CC platform=hazelhen
+scons petsc=on python=off compiler=CC platform=hazelhen
 ```
 
 ## Executing
