@@ -1,4 +1,4 @@
-preCICE needs to be configured at runtime via an `xml` file, typically named `precice-config.xml`. Here, you specify which solvers participate in the coupled simulation, which coupling data values they exchange, which numerical methods are used for data mapping and fixed-point acceleration and many other things. 
+preCICE needs to be configured at runtime via an `xml` file, typically named `precice-config.xml`. Here, you specify which solvers participate in the coupled simulation, which coupling data values they exchange, which numerical methods are used for the data mapping and the fixed-point acceleration and many other things. 
 
 On this page, we give a brief first overview of the configuration file. After reading this, we can move on with specialized sub-pages on:
 * [Mapping Configuration](Mapping-Configuration)
@@ -13,15 +13,17 @@ On this page, we give a brief first overview of the configuration file. After re
 
 Besides this documentation, there is look-up reference for all valid configuration options. We recommend to only use the reference if you want to look-up a certain option, not as a configuration manual. You can auto-generate the reference like this:
 ```
-./binprecice xml > manual.xml
+./binprecice xml > reference.xml
 ``` 
-Note that in the `develop` branch (and the future preCICE releases) you need to explicitly specify that you want to build the `binprecice` target.
+Note that, since preCICE v1.1.0, you need to explicitly specify that you want to build the `binprecice` target.
 
-A recent copy of the reference can be found [here](XML-Reference).
+There is also a recent copy of the [XML Reference in this wiki](XML-Reference).
+
+In this page you will also find references to the preCICE API. If you are only using (and not developing) an adapter, don't panic: you can use these references to get a better understanding, but you don't need to change anything in your adapter.
 
 ***
 
-The configuration consists, in general, of five parts.
+The configuration consists, in general, of the following five parts:
 ```xml
      <precice-configuration>
         <solver-interface dimensions="3">
@@ -40,7 +42,7 @@ The value `dimensions` needs to match the physical dimension of your simulation,
 
 # 1. Coupling Data
 
-You need to define which data values the coupled solvers want exchange, e.g. displacements, forces, velocities, or temperature. 
+You need to define which data values the coupled solvers want to exchange, e.g. displacements, forces, velocities, or temperature. 
 ```xml
 <data:scalar name="Temperature"/>
 <data:vector name="Forces"/>
@@ -70,7 +72,7 @@ int meshID = precice.getMeshID("MyMesh1");
 
 # 3. Coupling Participants
 
-Each solver that participates in the coupled simulation needs a participant definition. It is obvious that you need to define at least two participants.
+Each solver that participates in the coupled simulation needs a participant definition. You need to define at least two participants.
 ```xml
 <participant name="MySolver1"> 
     <use-mesh name="MyMesh1" provide="yes"/> 
@@ -79,11 +81,11 @@ Each solver that participates in the coupled simulation needs a participant defi
 ...
 </participant>
 ```
-If name of the participant has to coincide with the name you give when creating the preCICE interface object:
+The name of the participant has to coincide with the name you give when creating the preCICE interface object in the adapter:
 ```c++
 precice::SolverInterface precice("MySolver1",rank,size);
 ```
-The participant `provides` the mesh. This means, you have to define the coordinates:
+The participant `provides` the mesh. This means that you have to define the coordinates:
 ```c++
 precice.setMeshVertices(meshID, vertexSize, coords, vertexIDs);
 ```
@@ -121,7 +123,7 @@ Read more about the [communication configuration](Communication-Configuration).
 
 # 5. Coupling Scheme
 
-At last, you need to define how the two participants exchange data. If want an explicit coupling scheme (no coupling subiteration), you can use:
+At last, you need to define how the two participants exchange data. If you want an explicit coupling scheme (no coupling subiterations), you can use:
 
 ```xml
 <coupling-scheme:parallel-explicit> 
@@ -133,13 +135,13 @@ At last, you need to define how the two participants exchange data. If want an e
 </coupling-scheme:parallel-explicit>    
 ```
 
-`parallel` means here that both solver run at the same time. In this case, who is `first` and `second` only plays a minor role. `max-time` is the complete simulation time. Afterwards 
+`parallel` means here that both solver run at the same time. In this case, who is `first` and `second` only plays a minor role. `max-time` is the complete simulation time. After this time,
 ```c++
 precice.isCouplingOngoing()
 ```
 will return `false`. The `timestep-length`, is the coupling timestep length. This means if a solver uses a smaller timestep size, he subcycles, i.e. needs more smaller timesteps untill data is exchanged.
 
-The mesh over which data is `exchanged` (here `MyMesh2`), both participants need to `use`. 
+Both participants need to `use` the mesh over which data is `exchanged` (here `MyMesh2`). 
 
 For implicit coupling, i.e. both solver subiterate in every timestep until convergence, the configuration looks a bit more complicated. 
 
