@@ -20,7 +20,7 @@ Mappings can be defined in two `directions`, either `read` or `write`:
 * `read` mappings are executed _before_ you can read data from the mesh. In the example above, `Temperature` is received on `MyMesh2`, then it is mapped from `MyMesh2` to `MyMesh1` and, finally, read from `MyMesh1`.
 * `write` mappings are executed _after_ you have written data. 
 
-Furthermore, mappings come int two types of `constraint`: `consistent` and conservative`:
+Furthermore, mappings come int two types of `constraint`: `consistent` and `conservative`:
 * `conservative` mapping: Mapping between different meshes (example, from a fine to a coarse grid), the value at a coarse node is computed as an aggregation of the corresponding fine nodes, such that the total coupling value (in our example `Forces`) on the coarse and fine mesh is the same. This is required for quantities that are absolute (e.g. force, mass, etc.). An example for a nearest-neighbor mapping could look like this:
 
 ```
