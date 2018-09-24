@@ -20,4 +20,4 @@ Optional parameters:
 
 If you have not defined edges or triangles, the VTK files will only contain point data. You can visualize them in ParaView using either of:
 * Glyphs, or
-* A `Delaunay 2D` filter to get a surface from the points. If your coupling surface is not XY-aligned, use the `best fitting plane` setting of the filter.
+* A `Delaunay 2D` filter to get a surface from the points. If your coupling surface is not XY-aligned, use the `best fitting plane` setting of the filter. If `Delaunay 2D` is not able to reconstruct a meaningful surface (i.e. in the case of a thin flap), `Delaunay 3D` may give a meaningful volume.
