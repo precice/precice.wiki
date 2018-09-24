@@ -14,7 +14,7 @@ Often real world software to be coupled (participants) may be subject to minor i
 </participant>
 ```
 
-This examples divides the force values by the respective element area, transforming forces into stresses. Please note, that mesh connectivity information needs to be provided (edges, triangles, etc. through `setMeshEdge`,...).
+This example divides the force values by the respective element area, transforming forces into stresses. Please note that mesh connectivity information needs to be provided (edges, triangles, etc. through `setMeshEdge`,...).
 
 `timing` defines _when_ the action is executed. Options are:
 * `regular-prior`: In every `advance` call (also for subcycling) and in `initializeData`, after `write` data is mapped, but _before_ data might be sent. 
@@ -118,5 +118,5 @@ def postAction():
     global myTargetData
     # Do something ...
 ```
-With the Python action, you should now get the following results. Note the lower maximum diameter and the change at `t=0.2`. 
+With the Python action, you should now get the following results. Note the lower maximum diameter and the change at `t=0.2` (`t=20` in the graph). 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/diameter_pythonAction.png)
