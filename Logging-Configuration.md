@@ -1,19 +1,19 @@
-Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE plog.ovides a meaningful logging output to stdout. In case you want to modify the default logging, this page explains you how to do this. 
+Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE provides a meaningful logging output to stdout. In case you want to modify the default logging, this page describes how to do this. 
 
-In principle, to modify the logging, you simply define your own logging. This, of course happens in the preCICE configuration file. We start with a dummy example. Further below you find useful examples for certain use cases: 
+In principle, to modify the logging, you simply define your own logging. This is done in the preCICE configuration file. We start here with a dummy example. Further below, you can find useful examples for certain use cases: 
 
 ```
 <precice-configuration>
   <log enabled="true">
-    <sink type="stream" output="stdout" format="Hallo %Message%" filter="%Severity% > debug"  enabled="true" />
+    <sink type="stream" output="stdout" format="Hello %Message%" filter="%Severity% > debug"  enabled="true" />
     <sink type="file" output="debug.log" filter="" enabled="false" />
   </log>
   <solver-interface dimensions="3">
 ... 
 ```
-This configures two sinks, the first one logs to stdout, uses a somehow absurd logging format and filters, so that the messages with a severity higher then debug are printed. The other, disabled one, uses an empty filter, thus printing all messages and writes them to a file. Beware, because of trace messages this file might become huge.
+This configures two sinks: the first one logs to stdout, uses a somehow absurd logging format and filters, so that the messages with a severity higher than debug are printed. The other, disabled one, uses an empty filter, thus printing all messages and writes them to a file. Beware: because of trace messages this file might become huge.
 
-```<log>``` has one attribute
+```<log>``` has one attribute:
 * ```enabled``` can be used to completely disable logging. It defaults to ```true```.
 
 Each sink has these attributes:
@@ -40,10 +40,10 @@ Filter =
 Type = file
 output = precice.log
 ```
-The ```[SectionHeaders]``` are just for distingushing the sections, the names are not used. This is way to configure logging when working with ```binprecice``` or ```testprecice```.
+The ```[SectionHeaders]``` are just for distingushing the sections, the names are not used. This is the way to configure logging when working with ```binprecice``` or ```testprecice```.
 
 ## Examples
-* All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if your code crashes in preCICE or in your solver. 
+* All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if the coupled simulation crashes in preCICE or in your solver. 
 ```
 <log>
     <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% contains SolverInterfaceImpl)"  enabled="true" />	
@@ -55,7 +55,7 @@ The ```[SectionHeaders]``` are just for distingushing the sections, the names ar
     <sink type="stream" output="stdout"  filter= "%Severity% > debug" format="preCICE: %ColorizedSeverity% %Message%" enabled="true" />	
 </log> 
 ```
-* You want to look at your output in an editor and the colors destroy the formatting. 
+* You want to look at your output in an editor and the colors ([ANSI escape codes](https://en.wikipedia.org/wiki/ANSI_escape_code)) destroy the formatting. 
 ```   
 <log>
     <sink type="file" output="precice.log"  filter= "%Severity% > debug" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
