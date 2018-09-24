@@ -4,7 +4,7 @@ For each two participants that should exchange data, you have to define an m2n c
 ```xml
 <m2n:sockets from="MySolver1" to="MySolver2" exchange-directory="../"/>
 ```
-This establishes an `m2n` (i.e. parallel) communication channel based on TCP/IP `sockets` between `MySolver1` and `MySolver2`. 
+This establishes an `m2n` (i.e. parallel, from the M processes of the one participant to the N processes of the other) communication channel based on TCP/IP `sockets` between `MySolver1` and `MySolver2`. 
 
 For certain systems, you need to specify the network over which the TCP/IP sockets get connected: `network="..."`. It defaults to `"lo"`. For some clusters, you could use the infiniband, e.g. `"ib0"`. Also for macOS, you need a [special case](macOS).  
 
