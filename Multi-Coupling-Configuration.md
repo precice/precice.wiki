@@ -1,4 +1,4 @@
-If you want to couple more than two participants, there are two options: You can combine multiple normal coupling schemes (composition) or you can use a fully-implicit multi coupling scheme. 
+If you want to couple more than two participants, there are two options: You can combine multiple normal coupling schemes (composition) or you can use a fully-implicit multi-coupling scheme. 
 
 # Composition of Bi-Coupling Schemes 
 
@@ -15,11 +15,11 @@ To combine multiple coupling schemes, simply add them one after the other in the
 ```
 For this example, all three participants are executed in parallel to one another, whereas `MySolver1` exchanges data with `MySolver2` and `MySolver3`, but not the latter two with each other. To also get an interaction between `MySolver2` and `MySolver3`, simply add a third coupling scheme. 
 
-You can probably imagine that you can do very strange combinations, where most of them have only limited practical relevance. To find out more, you can read Section 4.5.1 in [Bernhard's thesis](https://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf). Numerically, it only makes sense to either only have explicit schemes or two combine one implicit scheme with several explicit ones. To find out more, you can read [this paper](https://link.springer.com/article/10.1007%2Fs00466-014-1113-2). If you want to resolve more than one strong interaction, you need a fully-implicit multi coupling. 
+You can probably imagine that you can do very strange combinations, where most of them have only limited practical relevance. To find out more, you can read Section 4.5.1 in [Bernhard's thesis](https://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf). Numerically, it only makes sense to either only have explicit schemes or two combine one implicit scheme with several explicit ones. To find out more, you can read [this paper](https://link.springer.com/article/10.1007%2Fs00466-014-1113-2). If you want to resolve more than one strong interaction, you need a fully-implicit multi-coupling. 
 
-# Fully-Implicit Multi Coupling
+# Fully-Implicit Multi-Coupling
 
-In a fully-implicit multi coupling, an arbitrary number of solvers are executed in parallel to each other in an implicit fashion.
+In a fully-implicit multi-coupling, an arbitrary number of solvers are executed in parallel to each other in an implicit fashion.
 ```xml
 <coupling-scheme:multi>
   <participant name="MySolver1" control="yes"/>
@@ -28,7 +28,7 @@ In a fully-implicit multi coupling, an arbitrary number of solvers are executed 
   ...
 </coupling-scheme:multi>
 ```
-Exactly one participants needs to have `control`. preCICE computes the convergence measures and the post-processing on this participant. Be careful: this participant needs to have `m2n` connections to all other participants and the `exchange` tags need be properly configured. If you have troubles, please [contact us](https://www.precice.org/resources/#contact).
+Exactly one participants needs to have `control`. preCICE computes the convergence measures and the post-processing on this participant. Be careful: this participant needs to have `m2n` connections to all other participants and the `exchange` tags needs to be properly configured. If you have troubles, please [contact us](https://www.precice.org/resources/#contact).
 
 All other tags are similar to a normal [implicit coupling](https://github.com/precice/precice/wiki/Coupling-Scheme-Configuration#implicit-coupling-schemes).
 
