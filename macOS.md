@@ -50,4 +50,7 @@ If you are using preCICE as a dynamic library, be sure to add the library locati
 ```
 export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:$PRECICE_ROOT/build/last/
 ```
-For static linking please refer to the corresponding wiki for [linking preCICE](Building#linking-precice).
+For static linking please refer to the corresponding wiki for [linking preCICE](Building#linking-precice)
+
+## XML Configuration
+There may be couple of changes required in XML configurations when running preCICE on macOS. The only change required that we experienced so far is `network="lo0"` for TCP/IP sockets (instead of `network="lo"` as you would on Linux).
