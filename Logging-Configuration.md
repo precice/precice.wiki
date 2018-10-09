@@ -26,8 +26,6 @@ Each sink has these attributes:
 The ```<log>``` tag is optional. If it is ommitted, default values are used.
 ```type``` and ```output``` are mandatory, all others attributes are optional.
 
-```binprecice``` has been enhanced by an additional positional argument, so that log configuration can also be put in a seperate file, see the following section ```log.conf```
-
 ## log.conf
 Logging can also be configured using a file ```log.conf``` in the current working directory
 ```
