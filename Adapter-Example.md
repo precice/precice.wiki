@@ -135,14 +135,14 @@ double precice_dt; // maximum precice timestep size
 
 precice_dt = precice.initialize();
 while (not simulationDone()){ // time loop
+        precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
+	setDisplacements(displacements);
 	dt = beginTimeStep(); // e.g. compute adaptive dt 
 	dt = min(precice_dt, dt);
 	computeTimeStep(dt);
 	computeForces(forces);
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice_dt = precice.advance(dt);
-	precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
-	setDisplacements(displacements);
 	endTimeStep(); // e.g. update variables, increment time
 }
 precice.finalize(); // frees data structures and closes communication channels
@@ -263,14 +263,14 @@ while (precice.isCouplingOngoing()){
 		saveOldState(); // save checkpoint
 		precice.fulfilledAction(cowic);
 	}
+        precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
+	setDisplacements(displacements);
 	dt = beginTimeStep(); // e.g. compute adaptive dt 
 	dt = min(precice_dt, dt);
 	computeTimeStep(dt);
 	computeForces(forces);
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice_dt = precice.advance(dt);
-	precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
-	setDisplacements(displacements);
 	if(precice.isActionRequired(coric)){ // timestep not converged
 		reloadOldState(); // set variables back to checkpoint
 		precice.fulfilledAction(coric);
