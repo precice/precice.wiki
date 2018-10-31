@@ -40,6 +40,8 @@ export PYTHONPATH=$PETSC_DIR/lib:$PYTHONPATH
 
 **Note:** We are currently investigating a [problem with the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 17.10/18.04. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting). There is also a problem with MPI_Ports when using OpenMPI 2 or newer. These issues are under investigation.
 
+**Note:** If you are using the development version of preCICE and you install boost using `apt-get` on Ubuntu 18.04, you might not be able to compile preCICE successfully. A quick fix is to build boost 1.67 from source (see below). The related issue can be found [here](https://github.com/precice/precice/issues/176).
+
 ### Ubuntu 16.04
 
 In Ubuntu 16.04, almost everything is available through the distribution's repositories. You only have to install Boost in another way, since only an older, incompatible version is available.
