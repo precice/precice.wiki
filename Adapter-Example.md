@@ -321,17 +321,15 @@ double* forces = new double[vertexSize*dim];
 double* displacements = new double[vertexSize*dim];
 
 [...]
+
+precice_dt = precice.initialize();
+
 if(precice.isActionRequired(cowid)){
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice.fulfilledAction(cowid);
 }
 precice.initializeData();
 
-if(precice.isReadDataAvailable()){
-	precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
-}
-
-precice_dt = precice.initialize();
 while (precice.isCouplingOngoing()){
   [...]
 ``` 
