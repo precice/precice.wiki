@@ -1,1 +1,107 @@
-Todo
+# Existing users
+
+If you are a user of [Spack](https://github.com/spack/spack) you might be glad to hear that preCICE and [ openFOAM
+adapter for preCICE ](https://github.com/precice/openfoam-adapter) made their way in the Spack repository, starting
+from this  [commit](https://github.com/spack/spack/commit/f946a83c8cb929dd0021d8a5a2a0a1d99ba2e47d)
+
+Therefore they can be readily used e.g:
+
+```bash
+spack install precice ^boost@1.65.1
+```
+to fetch the latest development version of preCICE.
+And for openFOAM adapter
+```bash
+spack install of-precice
+```
+
+# New users
+
+In case if you have not used Spack before, you might want to give it a try. Here is a good [start](
+https://spack.readthedocs.io/en/latest/getting_started.html)
+
+It is a
+>> multi-platform package manager that builds and installs multiple versions and configurations of software. It works on Linux, macOS, and many supercomputers.
+  Spack is non-destructive: installing a new version of a package does not break existing installations, so many configurations of the same package can coexist.
+
+
+When you try to install a package for the first time, quite a lot of dependency packages would be installed, even if they are already present on your system. You can view this list by:
+
+```bash
+  spack spec precice
+```
+
+You can specify dependencies, that are already installed on your system by modifying your preferences in the
+`~/.spack/packages.yml`. 
+
+E.g. to use your own version of MPI
+
+```yaml
+packages:
+    openmpi:
+        paths:
+            openmpi@1.10.1: /opt/local
+        buildable: False
+```
+
+Additionally you might want to opt out some installation options for dependencies of precice such as Eigen and Boost.  
+You can browse options with `spack info boost` and `spack info eigen`.  For instance to browse dependencies of only essential boost libraries,  that are used for preCICE you need to disable some of the default options: 
+
+```bash 
+./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+``` 
+
+Similarly for minimal Eigen version: 
+
+```bash 
+./bin/spack spec eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse 
+``` 
+
+Overall, then the command for the minimal installation of preCICE could look like 
+
+```bash 
+
+./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+```
+
+After some installation time, preCICE will be located in the folder in `/opt/spack` based on the compiler and the system. To find out the directory run the following
+```bash 
+spack find -d precice 
+``` 
+This can give such output 
+```bash 
+opt/spack/linux-ubuntu18.04-x86_64/gcc-7.3.0/precice-working-p5f6hf5u3dmyeepa6jwg4j4xyalbn4uc/bin/
+``` 
+
+
+You can also view packages that are installed with  
+
+```bash
+spack find  
+``` 
+
+That can have such output: 
+```bash 
+autoconf@2.69    boost@1.60.0  boost@1.67.0  cmake@3.12.3   eigen@3.3.1  hwloc@1.11.9         libsigsegv@2.11  libxml2@2.9.8  ncurses@6.1     openmpi@3.1.2   perl@5.26.2    precice@working  util-macros@1.19.1  zlib@1.2.11
+automake@1.16.1  boost@1.60.0  bzip2@1.0.6   diffutils@3.6  gdbm@1.14.1  libpciaccess@0.13.5  libtool@2.4.6    m4@1.4.18      numactl@2.0.11  openssl@1.0.2o  pkgconf@1.4.2  readline@7.0     xz@5.2.4
+``` 
+
+To unistall a package simply run: 
+```bash 
+package unistall precice 
+``` 
+
+# NOTE: 
+
+It seems like the current development version of preCICE does not get build succesfully with Spack. Until we fix this
+issue, you can might install preCICE package from the working commit. 
+
+```python  
+
+version('develop', branch='develop')
+# this line should be added 
+version('working', branch='develop', commit='f00c1866cfa950f7dcdf9c802d6f34fa52e98d98')
+     
+``` 
+
+And then use `precice@working` instead of `precice` in the instructions above. 
