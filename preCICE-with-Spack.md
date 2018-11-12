@@ -45,7 +45,7 @@ packages:
 ```
 
 Additionally you might want to opt out some installation options for dependencies of precice such as Eigen and Boost.  
-You can browse options with `spack info boost` and `spack info eigen`.  For instance to browse dependencies of only essential boost libraries,  that are used for preCICE you need to disable some of the default options: 
+You can browse options with `spack info boost` and `spack info eigen`.  For instance to browse dependencies of only essential boost libraries,  that are used by preCICE you need to disable some of the default options: 
 
 ```bash 
 ./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
@@ -64,7 +64,7 @@ Overall, then the command for the minimal installation of preCICE could look lik
 ./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ```
 
-After some installation time, preCICE will be located in the folder in `/opt/spack` based on the compiler and the system. To find out the directory run the following
+After some installation time, preCICE will be located in the folder in `$SPACK_FOLDER/opt/spack` based on the compiler and the system. To find out the directory run the following
 ```bash 
 spack find -d precice 
 ``` 
@@ -72,7 +72,6 @@ This can give such output
 ```bash 
 opt/spack/linux-ubuntu18.04-x86_64/gcc-7.3.0/precice-working-p5f6hf5u3dmyeepa6jwg4j4xyalbn4uc/bin/
 ``` 
-
 
 You can also view packages that are installed with  
 
@@ -94,7 +93,7 @@ package unistall precice
 # NOTE: 
 
 It seems like the current development version of preCICE does not get build succesfully with Spack. Until we fix this
-issue, you can might install preCICE package from the working commit. 
+issue, you might install preCICE package from the working commit. 
 
 ```python  
 
