@@ -64,4 +64,7 @@ If you get Python errors, make sure that you are using the correct python versio
 
 ### Known TCP/IP test failures
 Tests using TCP/IP sockets sometimes fail if run without network connection. [We are investigating the problem](https://github.com/precice/precice/issues/187). 
+
+### Known mesh test failure
+There is one mesh test that currently fails on Ubuntu 16.04, see [issue](https://github.com/precice/precice/issues/186).
   
