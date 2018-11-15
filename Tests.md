@@ -61,3 +61,7 @@ then most probably the `$PRECICE_ROOT` is not specified correctly. See the instr
 
 ### Version-related Python errors
 If you get Python errors, make sure that you are using the correct python version. The `compileAndTest` script requires Python 3. Try running `python3 ./tools/compileAndTest [your arguments]`.
+
+### Known TCP/IP test failures
+Tests using TCP/IP sockets sometimes fail if run without network connection. [We are investigating the problem](https://github.com/precice/precice/issues/187). 
+  
