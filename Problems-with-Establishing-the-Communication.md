@@ -22,7 +22,7 @@ If your simulation crashes during initialization, there might leftover address f
 
 ## Problem 4: Network-related issues
 
-In case you are using a supercomputer / cluster, make sure that you are specifying the appropriate network interface in the configuration file (e.g. `ib0` for Infiniband instead of `lo` for local).
+In case you are using a supercomputer / cluster, make sure that you are specifying the appropriate network interface in the configuration file (e.g. `network="ib0"`). The default for network is the loopback interface `lo`. For a particular cluster, you need to find out what the actual network interface is called. Often it is `ib0` (for infiniband) or `eth0` (for older linux systems). You can try to find it out by using the command `ip link`. In doubt, contact your cluster administrator. 
 
 There is currently an [issue](https://github.com/precice/precice/issues/45) preventing the communication of participants when there is no network connection (even when the communication is completely local). We are currently working on this issue.
 
