@@ -83,7 +83,7 @@ preCICE builds four different targets:
 |`bin`| `binprecice`| preCICE binary to run T-ARCH tests (deprecated), generate the XML reference, run the coupling server (deprecated)|
 |`tests`| `testprecice`| test binary to run Boost tests|
 
-Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`).
+Furthermore, preCICE creates a symbolic link `build/last` that points to the latest build (target `symlink`). (only when building with scons)
 
 Since preCICE v1.1.0, preCICE builds only `solib`, `tests`, and `symlink` by default. In most of the cases, building only the shared library is enough, while building and running tests is recommended. To save time and storage, you can only build the targets you need, by calling, for example:
 ```
