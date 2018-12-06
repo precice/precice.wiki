@@ -152,7 +152,7 @@ turnOffSolver();
 
 Note that your solver needs to provide `computeForces` and `setDisplacements` (or similar methods).  
 
-Once your adapter reaches this point you may test your adapter against one of our [proxies](https://github.com/precice/precice/tree/develop/tools/solverproxies), e.g. [the one in Fortran](https://github.com/precice/precice/tree/develop/tools/solverproxies/fortran), started with 
+Once your adapter reaches this point you may test your adapter against one of our [dummies](https://github.com/precice/precice/tree/develop/tools/solverdummies), e.g. [the one in Fortran](https://github.com/precice/precice/tree/develop/tools/solverdummies/fortran), started with 
 ```
 ./SolverProxy precice-config.xml StructureSolver StructureMesh
 ``` 
