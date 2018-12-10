@@ -92,7 +92,13 @@ spack unistall precice
 
 # NOTE: 
 
-It seems like the current development version of preCICE does not get build succesfully with Spack. Until we fix this
+It seems like the current development version of preCICE does not get built succesfully with Spack, returning an error message like:
+
+```
+CMake Error: failed to create symbolic link '[spack dir]/var/spack/stage/precice-master-[hash]/precice/build/last': no such file or directory
+```
+
+Until we fix this
 issue, you might install preCICE package from the working commit. 
 
 ```python  
