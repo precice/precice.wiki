@@ -10,7 +10,7 @@ Therefore they can be readily used e.g:
 spack install precice ^boost@1.65.1
 ```
 to fetch the latest development version of preCICE.
-And for openFOAM adapter
+And for the openFOAM adapter:
 ```bash
 spack install of-precice
 ```
@@ -21,7 +21,7 @@ In case if you have not used Spack before, you might want to give it a try. Here
 https://spack.readthedocs.io/en/latest/getting_started.html)
 
 It is a
->> multi-platform package manager that builds and installs multiple versions and configurations of software. It works on Linux, macOS, and many supercomputers.
+> multi-platform package manager that builds and installs multiple versions and configurations of software. It works on Linux, macOS, and many supercomputers.
   Spack is non-destructive: installing a new version of a package does not break existing installations, so many configurations of the same package can coexist.
 
 
