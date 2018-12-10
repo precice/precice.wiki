@@ -87,7 +87,7 @@ automake@1.16.1  boost@1.60.0  bzip2@1.0.6   diffutils@3.6  gdbm@1.14.1  libpcia
 
 To unistall a package simply run: 
 ```bash 
-package unistall precice 
+spack unistall precice 
 ``` 
 
 # NOTE: 
