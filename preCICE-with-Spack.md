@@ -109,4 +109,8 @@ version('working', branch='develop', commit='f00c1866cfa950f7dcdf9c802d6f34fa52e
      
 ``` 
 
-And then use `precice@working` instead of `precice` in the instructions above. 
+And then use `precice@working` instead of `precice` in the instructions above. For example:
+
+```
+./bin/spack install precice@working ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+```
