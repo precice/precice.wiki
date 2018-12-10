@@ -99,7 +99,7 @@ CMake Error: failed to create symbolic link '[spack dir]/var/spack/stage/precice
 ```
 
 Until we fix this
-issue, you might install preCICE package from the working commit. 
+issue, you might install preCICE package from the working commit. Edit the file `[spack directory]/var/spack/repos/builtin/packages/precice/package.py` and add an alternative version:
 
 ```python  
 
