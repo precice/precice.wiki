@@ -37,11 +37,17 @@ If you are a preCICE developer, you may prefer to use the `testprecice` binary d
 There is a known error triggered when using OpenMPI (and maybe other MPI implementations, please [inform us](https://www.precice.org/resources/#contact)):
 
 ```
-[cc2c128ff853:00009] PACK-PMIX-VALUE: UNSUPPORTED TYPE 0
-[cc2c128ff853:00009] PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
+PACK-PMIX-VALUE: UNSUPPORTED TYPE 0
+PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
 ```
 
 If you want to ignore this test case so that you can execute the rest of the tests, you can use the option `--run_test="\!@MPI_Ports"`.
+
+A similar error message that can also be bypassed in the same way is:
+
+```
+ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at line 406
+```
 
 ### Known PETSc RBF test failures 
 
