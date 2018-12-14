@@ -1,5 +1,5 @@
 ## Step by step tutorial for building adapters
-Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. 
+Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. Once you are through, you should also have a look at the [definite API documentation](http://xgm.de/precice/docs/develop/classprecice_1_1SolverInterface.html).  
 
 [Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please [let us know about your experience when your adapter is ready](https://precice.typeform.com/to/IeiyKF)!
 
@@ -356,3 +356,7 @@ To minimize the lines of solver source code changes, you can create a separate c
 
 If the solver you are using provides a callback functionality you can separate the adapter even better from the code. You simply call the preCICE API from the callback. As stated above this is realized in the [OpenFOAM adapter](https://github.com/precice/openfoam-adapter) and is explained in detail in [Gerasimos Chourdakis' thesis](https://www5.in.tum.de/pub/Chourdakis2017_Thesis.pdf).
 
+
+***
+
+Don't forget to also have a look at the [definite API documentation](http://xgm.de/precice/docs/develop/classprecice_1_1SolverInterface.html).  
