@@ -5,7 +5,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 # A few Notes on CMake
 
 * CMake is a tool for build system configuration.  
-  It generates a chosen build system in the directory is was executed in.
+  It generates a chosen build system in the directory it was executed in.
   The build system to generate can be specified using the `-G` flag which defaults to `Makefile`.
   A list of all supported generators (e.g. for IDEs) can be found [here](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html#cmake-generators).
 * Use the console tool `ccmake` or the gui `cmake-gui`for a more comfortable configuration.
