@@ -19,6 +19,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
   Specifying no `BUILD_TYPE` results in an un-optimised non-debug build.
 * The generated build system _knows_ where the source directory is.
   It is thus possible to have multiple configurations using the same (e.g. `build/debug/`, `build/release/`)
+* Use `-DBUILD_SHARED_LIBS=ON` to build shared libraries.
 * To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
 
 # Preparation
