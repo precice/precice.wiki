@@ -7,5 +7,8 @@
 3. enter the `build` directory: `$cd build`
 4. from inside the `build` directory run `cmake ..`
 5. run `make`, add `-j4` if you want
-6. test your build by running `python3 tools/compileAndTest.py -b build -t --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
+6. create a symbolic link that links `build` to `build/last`, by executing `$ln -s . last`. (workaround for [#217](https://github.com/precice/precice/issues/217))
+7. test your build by running `python3 tools/compileAndTest.py -t --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
+
+**comment** If you do not want to create the symbolic link (step 6), you can also use the option `-b build` for changing the build folder that is used by `compileAndText.py`.
 
