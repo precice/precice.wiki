@@ -47,7 +47,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 ## Testing
 ### Using the `compileAndTest` script
-4. create a symbolic link that links the build directory to `$PRECICE_ROOT/build/last`, by executing `$mkdir -p $PRECICE_ROOT/build && ln -s . $PRECICE_ROOT/build/last`. (workaround for [#217](https://github.com/precice/precice/issues/217))
+4. create a symbolic link that links the build directory to `$PRECICE_ROOT/build/last`, by executing `$mkdir -p $PRECICE_ROOT/build && ln -s . $PRECICE_ROOT/build/last`. (workaround for [#217](https://github.com/precice/precice/issues/217)) **Todo:** This shortcut does not work on Ubuntu 16.04, as the link points to `.` and not to the `/tmp/tmp.XXXprecice`.
 5. test your build by `cd $PRECICE_ROOT` and running `python3 tools/compileAndTest.py -t --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
 **comment** If you do not want to create the symbolic link (step 6), you can also use the option `-b build` for changing the build folder that is used by `compileAndTest.py`.
 
