@@ -1,3 +1,5 @@
+**This page is under construction!**
+
 **experimental!** As this feature is under development, we do not recommend building preCICE using cmake yet. Please refer to [our buildings instructions](https://github.com/precice/precice/wiki/Building), if you want to be on the safe side.
 
 However, we strive to turn CMake into our default build system tool, which in turn is another step towards complying with the [xSDK Community Policies](https://figshare.com/articles/xSDK_Community_Installation_Policies_GNU_Autoconf_and_CMake_Options/4495133).
@@ -52,6 +54,19 @@ However, we strive to turn CMake into our default build system tool, which in tu
 ### Direct
 _This pollutes the build dir with event logs etc.._  
 4. `runmpi -np 4 ./testprecice --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
+
+## Troubleshooting
+
+### PETSc could not be found
+
+If you get a message like
+
+```
+PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.
+  (missing: PETSC_EXECUTABLE_RUNS) (found suitable version "3.9.1", minimum required is "3.6")
+```
+
+then maybe you need to set your C++ compiler to the MPI wrapper (e.g. `mpicxx`). **Todo:** Check and extend.
 
 ---
 
