@@ -1,3 +1,5 @@
+**This page is under construction!**
+
 # Existing users
 
 If you are a user of [Spack](https://github.com/spack/spack) you might be glad to hear that preCICE and [ openFOAM
@@ -23,6 +25,8 @@ https://spack.readthedocs.io/en/latest/getting_started.html)
 It is a
 > multi-platform package manager that builds and installs multiple versions and configurations of software. It works on Linux, macOS, and many supercomputers.
   Spack is non-destructive: installing a new version of a package does not break existing installations, so many configurations of the same package can coexist.
+
+After installing a package, you can use it with `spack load <package>` (requires e.g. [Environment Modules](http://modules.sourceforge.net/) to be installed). Read more in the [Spack documentation](https://spack.readthedocs.io/en/latest/module_file_support.html).
 
 
 When you try to install a package for the first time, quite a lot of dependency packages would be installed, even if they are already present on your system. You can view this list by:
@@ -90,7 +94,9 @@ To unistall a package simply run:
 spack unistall precice 
 ``` 
 
-# NOTE: 
+# Troubleshooting
+
+## Cannot find build/last link
 
 It seems like the current development version of preCICE does not get built succesfully with Spack, returning an error message like:
 
@@ -98,8 +104,7 @@ It seems like the current development version of preCICE does not get built succ
 CMake Error: failed to create symbolic link '[spack dir]/var/spack/stage/precice-master-[hash]/precice/build/last': no such file or directory
 ```
 
-Until we fix this
-issue, you might install preCICE package from the working commit. Edit the file `[spack directory]/var/spack/repos/builtin/packages/precice/package.py` and add an alternative version:
+This is due to important changes we are introducing to CMake, trying to offer closer to the standard behavior. Until we fix this issue, you might install preCICE package from the working commit. Edit the file `[spack directory]/var/spack/repos/builtin/packages/precice/package.py` and add an alternative version:
 
 ```python  
 
@@ -114,3 +119,17 @@ And then use `precice@working` instead of `precice` in the instructions above. F
 ```
 ./bin/spack install precice@working ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ```
+
+## Problem building dependencies
+
+*Todo: provide specific error message.*
+
+You may leave out some dependencies (see above).
+
+## Module: Command not found
+
+Spack works great with [Environment Modules](http://modules.sourceforge.net/), but it needs to be installed. Check [this page](https://spack.readthedocs.io/en/latest/module_file_support.html) and [this answer for Ubuntu](https://askubuntu.com/a/533636/142834).
+
+## How to run the unit tests?
+
+The script `compileAndTest.py`, as well as the binary `testprecice` are currently not provided with the package.
