@@ -23,6 +23,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
   It is thus possible to have multiple configurations using the same (e.g. `build/debug/`, `build/release/`)
 * Use `-DBUILD_SHARED_LIBS=ON` to build shared libraries.
 * To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
+* Use `-DCMAKE_INSTALL_PREFIX=/path/to/dir/` to specify the install prefix. Default is `/usr/local` on unix. [Read more](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html)
 
 # Preparation
 
@@ -41,7 +42,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 # Configuring the Build
 
 ## Building
-1. `cd` to the folder you want to generate the build system in (e.g. `/tmp/precice-builds/debug`)
+1. `cd` to the folder you want to generate the build system in (e.g. `~/dev/precice-builds/debug`)
 2. `cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Debug $PRECIE_ROOT`
 3. build using `make`, `make -j4`, or `make -j$(nproc)` (default generator is Makefile)
 
@@ -54,6 +55,11 @@ However, we strive to turn CMake into our default build system tool, which in tu
 ### Direct
 _This pollutes the build dir with event logs etc.._  
 4. `mpirun -np 4 ./testprecice --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
+
+## Installing
+Run `make install` to install.
+Be aware that the default prefix (set via `-DCMAKE_INSTALL_PREFIX=DIR`) is `/usr/local`.
+Installing to that location usually requires root privileges.
 
 ## Troubleshooting
 
@@ -72,6 +78,5 @@ then maybe you need to set your C++ compiler to the MPI wrapper (e.g. `mpicxx`).
 
 Paramount **TLDR**
 ```
-cd $(mktemp -d --suffix=precice) && cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Release $PRECICE_ROOT && make -j $(nproc) && ./testprecice && mpirun -np 4 ./testprecice
+cd ~/dev/precice-build && cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/software $PRECICE_ROOT && make -j $(nproc) && ./testprecice && mpirun -np 4 ./testprecice && make install
 ```
-
