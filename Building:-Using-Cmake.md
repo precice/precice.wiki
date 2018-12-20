@@ -65,14 +65,69 @@ Installing to that location usually requires root privileges.
 
 ### PETSc could not be found
 
-If you get a message like
+There are multiple problems than can lead to FindPETSc failing:
 
+1) `PETSC_DIR`and `PETSC_ARCH` not set, or set incorrectly.  
+   In this case, FindPETSc fails **before** running tests.
+2) Compiler CXX not set to the compiler wrapper provided by your MPI distribution.  
+   In this case, FindPETSc fails **after** running tests.
+
+
+#### Tests fail
+
+The end of your log output looks like this:
 ```
-PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.
-  (missing: PETSC_EXECUTABLE_RUNS) (found suitable version "3.9.1", minimum required is "3.6")
+-- petsc_lib_dir /.../.../.../petsc/arch-linux2-c-debug/lib
+-- Recognized PETSc install with single library for all packages
+-- Performing Test MULTIPASS_TEST_1_petsc_works_minimal
+-- Performing Test MULTIPASS_TEST_1_petsc_works_minimal - Failed
+-- Performing Test MULTIPASS_TEST_2_petsc_works_allincludes
+-- Performing Test MULTIPASS_TEST_2_petsc_works_allincludes - Failed
+-- Performing Test MULTIPASS_TEST_3_petsc_works_alllibraries
+-- Performing Test MULTIPASS_TEST_3_petsc_works_alllibraries - Failed
+-- Performing Test MULTIPASS_TEST_4_petsc_works_all
+-- Performing Test MULTIPASS_TEST_4_petsc_works_all - Failed
+-- PETSc could not be used, maybe the install is broken.
+CMake Error at /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
+  PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.
+  (missing: PETSC_EXECUTABLE_RUNS) (found suitable version "3.10.2", minimum
+  required is "3.6")
+Call Stack (most recent call first):
+  /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
+  tools/cmake-modules/FindPETSc.cmake:343 (find_package_handle_standard_args)
+  CMakeLists.txt:60 (find_package)
+
+-- Configuring incomplete, errors occurred!
+See also "/.../.../CMakeFiles/CMakeOutput.log".
+See also "/.../.../CMakeFiles/CMakeError.log".
 ```
 
-then maybe you need to set your C++ compiler to the MPI wrapper (e.g. `mpicxx`). **Todo:** Check and extend.
+In this case the library, includes, etc. were found, however, the tests do not compile.
+Check that the compiler is set to the compiler wrapper provided by your MPI distribution.
+For further information check the log file `./CMakeFiles/CMakeError.log` for the error thrown by the compiler invocation.
+
+#### No tests run
+
+The end of your log output looks like this:
+```
+CMake Error at /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
+  PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.
+  (missing: PETSC_INCLUDES PETSC_LIBRARIES PETSC_EXECUTABLE_RUNS) (Required
+  is at least version "3.6")
+Call Stack (most recent call first):
+  /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
+  tools/cmake-modules/FindPETSc.cmake:343 (find_package_handle_standard_args)
+  CMakeLists.txt:60 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/.../.../CMakeFiles/CMakeOutput.log".
+See also "/.../.../CMakeFiles/CMakeError.log".
+```
+
+In this case, the FindPETSc module cannot locate PETSc.
+* Check the values of `PETSC_DIR` and `PETSC_ARCH`.
+* Make sure `ls $PETSC_DIR/$PETSC_ARCH/include` does not result in an error.
 
 ---
 
