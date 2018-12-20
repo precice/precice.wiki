@@ -27,7 +27,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 # Preparation
 
-1. `PRECICE_ROOT` is set. _(Not necessary, but it is convenient later on.)_
+1. `PRECICE_ROOT` is set. _(Only necessary for running tests, but it is also convenient later on.)_
 2. If used, PETSc environment variables are setup properly:
    * `PETSC_DIR`
    * `PETSC_ARCH`
