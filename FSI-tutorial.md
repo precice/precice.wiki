@@ -2,7 +2,7 @@
 
 **New:** You may now [try this tutorial in your browser](http://run.precice.org/). Please give us your feedback!
 
-This tutorial describes how to run a fluid-structure interaction simulation with SU2 and CalculiX. 
+This tutorial describes how to run a fluid-structure interaction simulation with SU2 (compressible) and CalculiX. 
 The files for this tutorial are located in [this repository](https://github.com/precice/tutorials).
 
 You may also find [more tutorials on the wiki homepage](https://github.com/precice/precice/wiki).
