@@ -37,7 +37,7 @@ Fluid flow: **SU2**, an open source CFD solver developed at Stanford
 
 For simulating the described case, the solvers Calculix and SU2 as well as the coupling library preCICE have to be installed.
 
-* Installation instructions for SU2 and CalculiX can be found on [SU2 adapter](https://github.com/precice/su2-adapter) and [CalculiX adapter](https://github.com/precice/calculix-adapter). Please follow the instructions provided there to install SU2 and Calculix.
+* Installation instructions for SU2 and CalculiX can be found on [SU2 adapter](https://github.com/precice/su2-adapter) and [CalculiX adapter](https://github.com/precice/calculix-adapter). Please follow the instructions provided there to install SU2 and Calculix.  We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
 
 * Build preCICE as described [here](https://github.com/precice/precice/wiki/Building).
 
