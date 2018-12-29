@@ -37,7 +37,7 @@ For simulating the described case, the following software is necessary:
 
 * [OpenFOAM](https://openfoam.org/version/5-0/): the package that provides the fluid solver. If you are using Ubuntu, [precompiled packages](https://openfoam.org/download/5-0-ubuntu/) are available.
 
-* [CalculiX](http://www.dhondt.de/cgx_2.12.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.12.INSTALL).
+* [CalculiX](http://www.dhondt.de/cgx_2.12.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.12.INSTALL). We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
 
 * [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library.
 
