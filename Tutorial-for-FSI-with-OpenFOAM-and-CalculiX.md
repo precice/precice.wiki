@@ -24,6 +24,12 @@ On the structural side, the flap is clamped at the bottom. For all points, movem
 
 ## Cylinder with a flap
 
+The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron. [citation needed]
+
+The flow in the domain is determined by a fixedValue at the inlet. From time [0-2] seconds, the flow speed is linearly increased to the a fixed value of 2m/s uniform inflow, leading to a Reynolds number of 200, where the cylinder diameter is used as the length scale. 
+
+Note that the inflow condition is somewhat different from the parabolic inflow condition specified at the original benchmarking case. The inflow is easy to recreate, using for example the third-party package 'swak4foam' with 'groovyBC'.
+
 # Used solvers
 
 Fluid flow: **OpenFOAM**, solver pimpleFoam (pimpleDyMFoam in older versions). This is a free transient solver for incompressible, turbulent flow of Newtonian fluids on a moving mesh. See the OpenFOAM website for more: [ESI Group variant](https://www.openfoam.com/), [The OpenFOAM Foundation variant](https://openfoam.org/). See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
