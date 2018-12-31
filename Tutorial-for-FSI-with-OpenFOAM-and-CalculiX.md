@@ -46,4 +46,8 @@ After installing both solvers and preCICE, you need to [build the OpenFOAM adapt
 
 # Step 3: Simulate
 
+:construction: 
+
+In both scenarios, try adapting the inlet velocity (file `Fluid/0.orig/U`), or the fluid density and viscosity (file `Fluid/constant/transportProperties`). You may also experiment with the Young's modulus and the material density (file `Solid/flap.inp`).
+
 # Step 4: Visualize
