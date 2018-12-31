@@ -51,7 +51,14 @@ After installing both solvers and preCICE, you need to [build the OpenFOAM adapt
 
 # Step 2: Setup solvers
 
-:construction: Add instructions
+Both cases are already configured. If you want to learn more about the configuration, you may read the following pages:
+
+* [Fluid simulation with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid)):
+   This page is part of the [CHT tutorial with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate). While this describes the setup for a CHT simulation, the biggest part of it also applies here. See the [OpenFOAM adapter configuration page](https://github.com/precice/openfoam-adapter/wiki/Configuration) for more.
+* [FEM simulation with CalculiX](https://github.com/precice/precice/wiki/CalculiX_setup):
+   This page is part of the [FSI tutorial with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial).
+
+:construction: Add instructions for the specific case
 
 # Step 3: Simulate
 
