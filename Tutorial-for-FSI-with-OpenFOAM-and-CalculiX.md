@@ -4,31 +4,32 @@ This tutorial describes how to run a fluid-structure interaction simulation with
 
 Two cases are discussed here, both with a channel flow. In the first case, an elastic flap is attached perpendicularly to the flow. In the second case, the fluid flows around a cylinder and a horizontal flap downstream, making the flap oscillate.
 
-You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki).
+You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki). In particular, see the previous tutorials "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)" and "[CHT with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)". They describe the configuration of preCICE and of the OpenFOAM adapter in more details.
 
 # Case setup
 
 ## Perpendicular flap
 
-:construction: Add description
+The geometry of this case is similar to the one described in the tutorial "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)". An elastic flap is located at the bottom-center of a channel and it gets deformed by the flow.
 
-:construction: Add image
-
-This is a quasi-2D simulation, with one cell in width and empty conditions are imposed on the front and back.
+[[images/FSI_OF_CCX/flap_perp.png]]
 
 The inflow velocity is 10 m/s (uniform) on the left boundary.
 At the outlet, pressure is set to zero and velocity to `zeroGradient`.
-The top, bottom and flap are walls with the `noslip` condition.
+The top, bottom and flap are walls with the `noslip` condition. 
+This is a quasi-2D simulation, with one cell in width and empty conditions are imposed on the front and back.
 
 On the structural side, the flap is clamped at the bottom. For all points, movement in z-direction and rotation about the x- and y-axis is prohibited.
 
 ## Cylinder with a flap
 
-The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron. [citation needed]
+The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
 
-The flow in the domain is determined by a fixedValue at the inlet. From time [0-2] seconds, the flow speed is linearly increased to the a fixed value of 2m/s uniform inflow, leading to a Reynolds number of 200, where the cylinder diameter is used as the length scale. 
+[[images/FSI_OF_CCX/cylinderFlap.png]]
 
-Note that the inflow condition is somewhat different from the parabolic inflow condition specified at the original benchmarking case. The inflow is easy to recreate, using for example the third-party package 'swak4foam' with 'groovyBC'.
+The flow in the domain is determined by a fixedValue velocity at the inlet (uniform). In the time interval [0-2] seconds, the inlet velocity is linearly increased from 0 to 2 m/s, leading to a Reynolds number of 200, where the diameter of the cylinder is used as the characteristic length scale.
+
+Note that the inflow condition is somewhat different from the parabolic inflow condition specified at the original benchmarking case. The inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition.
 
 # Used solvers
 
@@ -50,10 +51,20 @@ After installing both solvers and preCICE, you need to [build the OpenFOAM adapt
 
 # Step 2: Setup solvers
 
+:construction: Add instructions
+
 # Step 3: Simulate
 
-:construction: 
+:construction: Add instructions
 
 In both scenarios, try adapting the inlet velocity (file `Fluid/0.orig/U`), or the fluid density and viscosity (file `Fluid/constant/transportProperties`). You may also experiment with the Young's modulus and the material density (file `Solid/flap.inp`).
 
 # Step 4: Visualize
+
+:construction: Add instructions
+
+[[images/FSI_OF_CCX/plotDisplacementCylinderFlap.png]]
+
+# References
+
+[1]  S. Turek, J. Hron, M. Madlik, M. Razzaq, H. Wobker, and J. Acker. Numerical simulation and benchmarking of a monolithic multigrid solver for fluid-structure interaction problems with application to hemodynamics. In H.-J. Bungartz, M. Mehl, and M. Schäfer, editors, Fluid Structure Interaction II: Modelling, Simulation, Optimization, page 432. Springer Berlin Heidelberg, 2010.
