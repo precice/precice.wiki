@@ -23,6 +23,7 @@
   * [Setup of coupled simulation with preCICE](preCICE_setup)
   * [Running the coupled simulation](simulation)
   * [Visualizing the results](Visualization)
+* [FSI with OpenFOAM and CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
 * [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
   * [OpenFOAM setup (fluid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
   * [OpenFOAM setup (solid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(solid))
