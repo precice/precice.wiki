@@ -89,7 +89,7 @@ Note that there is an [open issue](https://github.com/precice/openfoam-adapter/i
 
 Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
 
-You may run CGX as `cgx -v Solid/flap.frd`. We also provide a script as a shortcut to the CGX commands required for showing a simple animation. Execute it with `cgx -b Solid/post_flap.fbd`. (:construction: Currently only for the `flap_perp` :construction:)
+You may run CGX as `cgx -v Solid/flap.frd`. We also provide a script as a shortcut to the CGX commands required for showing a simple animation. Execute it with `cgx -b Solid/post_flap.fbd`.
 
 ## preCICE watchpoint
 
