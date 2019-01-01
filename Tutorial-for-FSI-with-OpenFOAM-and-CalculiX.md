@@ -1,12 +1,12 @@
 :construction: This page is under construction :construction:
 
-This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/) and are prepared for OpenFOAM v1806. See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
-
-Two cases are discussed here, both with a channel flow. In the first case, an elastic flap is attached perpendicularly to the flow. In the second case, the fluid flows around a cylinder and a horizontal flap downstream, making the flap oscillate.
+This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/) and are prepared for OpenFOAM v1806 and CalculiX 2.13. Newer versions should work, as well. See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
 
 You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki). In particular, see the previous tutorials "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)" and "[CHT with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)". They describe the configuration of preCICE and of the OpenFOAM adapter in more details.
 
 # Case setup
+
+Two cases are discussed here, both with a channel flow. In the first case, an elastic flap is attached perpendicularly to the flow. In the second case, the fluid flows around a cylinder and a horizontal flap downstream, making the flap oscillate.
 
 ## Perpendicular flap
 
@@ -29,7 +29,7 @@ The setup for this tutorial is based on the the cylinder with a flap benchmarkin
 
 The flow in the domain is determined by a fixedValue velocity at the inlet (uniform). In the time interval [0-2] seconds, the inlet velocity is linearly increased from 0 to 2 m/s, leading to a Reynolds number of 200, where the diameter of the cylinder is used as the characteristic length scale.
 
-Note that the inflow condition is somewhat different from the parabolic inflow condition specified at the original benchmarking case. The inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition.
+Note that the inflow condition is somewhat different from the parabolic inflow condition specified at the original benchmarking case. The inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition. These packages are **not** required for this tutorial.
 
 # Used solvers
 
