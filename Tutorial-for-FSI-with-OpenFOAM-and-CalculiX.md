@@ -58,7 +58,7 @@ Both cases are already configured. If you want to learn more about the configura
 * [FEM simulation with CalculiX](https://github.com/precice/precice/wiki/CalculiX_setup):
    This page is part of the [FSI tutorial with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial).
 
-:construction: Add instructions for the specific case
+:construction: Add instructions for the specific case :construction:
 
 # Step 3: Simulate
 
@@ -71,13 +71,35 @@ The parallel version differs in the following way:
 
 Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`.
 
-There is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
-
 In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
 # Step 4: Visualize
 
-:construction: Add instructions
+After the first results are written (a new time directory will be created), you may visualize the results and get pictures similar to the ones shown at the case description above.
+
+## OpenFOAM results
+
+For the OpenFOAM results, you can use ParaView and open the allready-provided `Fluid.foam` file (intentionally empty). If you installed ParaView as part of the OpenFOAM installation, you can use `paraFoam -case Inner-Fluid` instead. This will trigger a different reader, which is provided for your specific OpenFOAM version.
+
+In case you run the fluid case in parallel, you need to reconstruct it before being able to visualize it in ParaView. This can be done with the command `reconstructPar`, which is automatically executed at the end of the `Allrun_parallel`, if the simulation completed successfully.
+
+Note that there is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
+
+## CalculiX results
+
+Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
+
+You may run CGX as `cgx -v Solid/flap.frd`. We also provide a script as a shortcut to the CGX commands required for showing a simple animation. Execute it with `cgx -b Solid/post_flap.fbd`. (:construction: Currently only for the `flap_perp` :construction:)
+
+## preCICE watchpoint
+
+In the `precice-config.xml` we specified a [watchpoint](https://github.com/precice/precice/wiki/Watchpoint-Configuration) on the tip of the flap (in both cases):
+
+```xml
+<watch-point mesh="Solid" name="point1" coordinate="-0.05;0;1" />
+```
+
+You can plot the position of this point over time using the script `plotDisplacement.sh`, which executes `gnuplot` with a set of predefined options. For the `cylinderFlap` case, you should then get the following graph, which shows that the tip of the flap oscillates with a constant frequency, after some start-up time.
 
 [[images/FSI_OF_CCX/plotDisplacementCylinderFlap.png]]
 
