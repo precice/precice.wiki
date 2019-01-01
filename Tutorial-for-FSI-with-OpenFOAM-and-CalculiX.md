@@ -45,7 +45,7 @@ For simulating the described case, the following software is necessary:
 
 * [CalculiX](http://www.dhondt.de/cgx_2.13.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.13.INSTALL). You also need CGX to be installed and executable as `cgx`. If you have it installed as e.g. `cgx_2.13`, adjust the run scripts or create an alias/link to it.
 
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library.
+* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library. Build it with `PETSc=on`.
 
 After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.13](https://github.com/precice/calculix-adapter/). We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
 
@@ -57,6 +57,50 @@ Both cases are already configured. If you want to learn more about the configura
    This page is part of the [CHT tutorial with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate). While this describes the setup for a CHT simulation, the biggest part of it also applies here. See the [OpenFOAM adapter configuration page](https://github.com/precice/openfoam-adapter/wiki/Configuration) for more.
 * [FEM simulation with CalculiX](https://github.com/precice/precice/wiki/CalculiX_setup):
    This page is part of the [FSI tutorial with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial).
+
+Compared to the SU2-CalculiX tutorial, in this case we use two interface meshes on the `Fluid` participant. In particular, we use the centers-based mesh `Fluid-Mesh-Faces`, over which OpenFOAM writes forces, and the nodes-based mesh `Fluid-Mesh-Nodes`, over which it reads displacements.
+
+This is defined in the OpenFOAM adapter's configuration file `Fluid/precice-adapter-config.yml` as:
+
+```yaml
+interfaces:
+- mesh: Fluid-Mesh-Faces
+  locations: faceCenters
+  patches:
+  - flap
+  write-data: Forces0
+- mesh: Fluid-Mesh-Nodes
+  locations: faceNodes
+  patches:
+  - flap
+  read-data: Displacements0
+```
+
+In the preCICE configuration file (`precice-config.xml`), each of the fluid meshes uses only one of the defined data objects, while the solid mesh uses both:
+
+```xml
+<mesh name="Fluid-Mesh-Faces">
+    <use-data name="Forces0"/>
+</mesh>
+
+<mesh name="Fluid-Mesh-Nodes">
+    <use-data name="Displacements0"/>
+</mesh>
+
+<mesh name="Solid">
+    <use-data name="Forces0"/>
+    <use-data name="Displacements0"/>
+</mesh>
+```
+
+Similarly, we can use all the defined meshes in the `Fluid` participant, write and read data from the respective meshes and do the mappings there (in this case, [RBF mapping](https://github.com/precice/precice/wiki/Mapping-Configuration), which requires preCICE to be [built with PETSc enabled](https://github.com/precice/precice/wiki/Building)). You may change these tags to `mapping:nearest-neighbor` if you don't have PETSc installed.
+
+```xml
+<write-data name="Forces0" mesh="Fluid-Mesh-Faces"/>
+<read-data name="Displacements0" mesh="Fluid-Mesh-Nodes"/>
+<mapping:petrbf-thin-plate-splines direction="write" from="Fluid-Mesh-Faces" to="Solid" constraint="conservative" y-dead="true" />
+<mapping:petrbf-thin-plate-splines direction="read" from="Solid" to="Fluid-Mesh-Nodes" constraint="consistent"/>
+```
 
 :construction: Add instructions for the specific case :construction:
 
@@ -70,6 +114,8 @@ The parallel version differs in the following way:
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
 
 Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`.
+
+Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`.
 
 In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
