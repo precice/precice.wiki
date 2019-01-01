@@ -1,4 +1,4 @@
-:construction: This page is under construction :construction:
+_This is a new tutorial, please [give us your feedback!](https://www.precice.org/resources/#contact)_
 
 This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/) and are prepared for OpenFOAM v1806 and CalculiX 2.13. Newer versions should work, as well. See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
 
@@ -101,8 +101,6 @@ Similarly, we can use all the defined meshes in the `Fluid` participant, write a
 <mapping:petrbf-thin-plate-splines direction="write" from="Fluid-Mesh-Faces" to="Solid" constraint="conservative" y-dead="true" />
 <mapping:petrbf-thin-plate-splines direction="read" from="Solid" to="Fluid-Mesh-Nodes" constraint="consistent"/>
 ```
-
-:construction: Add instructions for the specific case :construction:
 
 # Step 3: Simulate
 
