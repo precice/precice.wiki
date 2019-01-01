@@ -62,9 +62,18 @@ Both cases are already configured. If you want to learn more about the configura
 
 # Step 3: Simulate
 
-:construction: Add instructions
+In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. The output of each step will be redirected to log files. You can cleanup the simulation using `Allclean`.
 
-In both scenarios, try adapting the inlet velocity (file `Fluid/0.orig/U`), or the fluid density and viscosity (file `Fluid/constant/transportProperties`). You may also experiment with the Young's modulus and the material density (file `Solid/flap.inp`).
+The parallel version differs in the following way:
+* It uses the `precice-config_parallel.xml` instead of the `precice-config_serial.xml`
+* It decomposes the OpenFOAM cases before the run and reconstructs them after it
+* It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
+
+Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`.
+
+There is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
+
+In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
 # Step 4: Visualize
 
