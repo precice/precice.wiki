@@ -41,7 +41,7 @@ Structure deformation: **CalculiX**, a free three-dimensional finite element sol
 
 For simulating the described case, the following software is necessary:
 
-* [OpenFOAM](https://www.openfoam.com/releases/openfoam-v1806/): the package that provides the fluid solver. Using OpenFOAM under Docker is **not** recommended in this case, because you would need to build CalculiX and preCICE inside the same container. So better build OpenFOAM on your Linux machine or look for packages for your distribution. (:construction: Add more details later)
+* [OpenFOAM](https://www.openfoam.com/releases/openfoam-v1806/): the package that provides the fluid solver. Using OpenFOAM under Docker is **not** recommended in this case, because you would need to build CalculiX and preCICE inside the same container. So better build OpenFOAM on your Linux machine or look for packages for your distribution. See also our [notes on OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM).
 
 * [CalculiX](http://www.dhondt.de/cgx_2.13.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.13.INSTALL). You also need CGX to be installed and executable as `cgx`. If you have it installed as e.g. `cgx_2.13`, adjust the run scripts or create an alias/link to it.
 
