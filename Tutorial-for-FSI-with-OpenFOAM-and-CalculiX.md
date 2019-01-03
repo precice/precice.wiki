@@ -102,9 +102,13 @@ Similarly, we can use all the defined meshes in the `Fluid` participant, write a
 <mapping:petrbf-thin-plate-splines direction="read" from="Solid" to="Fluid-Mesh-Nodes" constraint="consistent"/>
 ```
 
+Concerning the coupling scheme, the perpendicular flap case is configured for explicit coupling by default, as it is meant to be a quick simulation through which you can learn using preCICE. The implicit coupling configuration is also available as a commented-out snippet in the same file. For the cylinder-flap case, however, we have to use implicit coupling due to instabilities that an explicit scheme would cause.
+
 ## Step 3: Simulate
 
-In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. The output of each step will be redirected to log files. You can cleanup the simulation using `Allclean`.
+In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. The output of each step will be redirected to log files. The perpendicular flap case will simulate 5s in approximately one minute. The cylinder-flap case, on the other hand, will take several hours to simulate 10s. You can properly kill the simulation earlier by pressing `c`.
+
+You can cleanup the simulation using `Allclean`.
 
 The parallel version differs in the following way:
 * It uses the `precice-config_parallel.xml` instead of the `precice-config_serial.xml`
@@ -127,7 +131,7 @@ For the OpenFOAM results, you can use ParaView and open the allready-provided `F
 
 In case you run the fluid case in parallel, you need to reconstruct it before being able to visualize it in ParaView. This can be done with the command `reconstructPar`, which is automatically executed at the end of the `Allrun_parallel`, if the simulation completed successfully.
 
-Note that there is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
+Note that there is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions under implicit coupling, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
 
 ### CalculiX results
 
