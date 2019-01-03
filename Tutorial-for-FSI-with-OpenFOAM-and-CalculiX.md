@@ -4,11 +4,11 @@ This tutorial describes how to run a fluid-structure interaction simulation with
 
 You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki). In particular, see the previous tutorials "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)" and "[CHT with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)". They describe the configuration of preCICE and of the OpenFOAM adapter in more details.
 
-# Case setup
+## Case setup
 
 Two cases are discussed here, both with a channel flow. In the first case, an elastic flap is attached perpendicularly to the flow. In the second case, the fluid flows around a cylinder and a horizontal flap downstream, making the flap oscillate.
 
-## Perpendicular flap
+### Perpendicular flap
 
 The geometry of this case is similar to the one described in the tutorial "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)". An elastic flap is located at the bottom-center of a channel and it gets deformed by the flow.
 
@@ -21,7 +21,7 @@ This is a quasi-2D simulation, with one cell in width and empty conditions are i
 
 On the structural side, the flap is clamped at the bottom. For all points, movement in z-direction and rotation about the x- and y-axis is prohibited.
 
-## Cylinder with a flap
+### Cylinder with a flap
 
 The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
 
@@ -31,13 +31,13 @@ The flow in the domain is determined by a fixedValue velocity at the inlet (unif
 
 Note that the inflow condition is somewhat different from the parabolic inflow condition specified at the original benchmarking case. The inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition. These packages are **not** required for this tutorial.
 
-# Used solvers
+## Used solvers
 
 Fluid flow: **OpenFOAM**, solver pimpleFoam (pimpleDyMFoam in older versions). This is a free transient solver for incompressible, turbulent flow of Newtonian fluids on a moving mesh. See the OpenFOAM website for more: [ESI Group variant](https://www.openfoam.com/), [The OpenFOAM Foundation variant](https://openfoam.org/). See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
 
 Structure deformation: **CalculiX**, a free three-dimensional finite element solver for structural deformation. See the [CalculiX website](http://www.calculix.de/) for more.
 
-# Step 1: Install required software
+## Step 1: Install required software
 
 For simulating the described case, the following software is necessary:
 
@@ -49,7 +49,7 @@ For simulating the described case, the following software is necessary:
 
 After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.13](https://github.com/precice/calculix-adapter/). We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
 
-# Step 2: Setup solvers
+## Step 2: Setup solvers
 
 Both cases are already configured. If you want to learn more about the configuration, you may read the following pages:
 
@@ -102,7 +102,7 @@ Similarly, we can use all the defined meshes in the `Fluid` participant, write a
 <mapping:petrbf-thin-plate-splines direction="read" from="Solid" to="Fluid-Mesh-Nodes" constraint="consistent"/>
 ```
 
-# Step 3: Simulate
+## Step 3: Simulate
 
 In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. The output of each step will be redirected to log files. You can cleanup the simulation using `Allclean`.
 
@@ -117,11 +117,11 @@ Note also that, if you use an OpenFOAM version older than v1806 or 6, you need t
 
 In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
-# Step 4: Visualize
+## Step 4: Visualize
 
 After the first results are written (a new time directory will be created), you may visualize the results and get pictures similar to the ones shown at the case description above.
 
-## OpenFOAM results
+### OpenFOAM results
 
 For the OpenFOAM results, you can use ParaView and open the allready-provided `Fluid.foam` file (intentionally empty). If you installed ParaView as part of the OpenFOAM installation, you can use `paraFoam -case Inner-Fluid` instead. This will trigger a different reader, which is provided for your specific OpenFOAM version.
 
@@ -129,13 +129,13 @@ In case you run the fluid case in parallel, you need to reconstruct it before be
 
 Note that there is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
 
-## CalculiX results
+### CalculiX results
 
 Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
 
 You may run CGX as `cgx -v Solid/flap.frd`. We also provide a script as a shortcut to the CGX commands required for showing a simple animation. Execute it with `cgx -b Solid/post_flap.fbd`.
 
-## preCICE watchpoint
+### preCICE watchpoint
 
 In the `precice-config.xml` we specified a [watchpoint](https://github.com/precice/precice/wiki/Watchpoint-Configuration) on the tip of the flap (in both cases):
 
@@ -147,6 +147,10 @@ You can plot the position of this point over time using the script `plotDisplace
 
 [[images/FSI_OF_CCX/plotDisplacementCylinderFlap.png]]
 
-# References
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.
+
+## References
 
 [1]  S. Turek, J. Hron, M. Madlik, M. Razzaq, H. Wobker, and J. Acker. Numerical simulation and benchmarking of a monolithic multigrid solver for fluid-structure interaction problems with application to hemodynamics. In H.-J. Bungartz, M. Mehl, and M. Schäfer, editors, Fluid Structure Interaction II: Modelling, Simulation, Optimization, page 432. Springer Berlin Heidelberg, 2010.
