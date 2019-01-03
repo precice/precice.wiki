@@ -1,6 +1,6 @@
 _This is a new tutorial, please [give us your feedback!](https://www.precice.org/resources/#contact)_
 
-This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/) and are prepared for OpenFOAM v1806 and CalculiX 2.13. Newer versions should work, as well. See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
+This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/) and are prepared for OpenFOAM v1812 and CalculiX 2.13. Newer versions should work, as well. See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
 
 You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki). In particular, see the previous tutorials "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)" and "[CHT with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)". They describe the configuration of preCICE and of the OpenFOAM adapter in more details.
 
