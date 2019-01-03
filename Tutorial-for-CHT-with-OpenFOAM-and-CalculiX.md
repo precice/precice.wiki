@@ -79,3 +79,7 @@ In case you run the fluid cases in parallel, you need to reconstruct them before
 Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
 
 ![The heat exchanger with streamlines](https://syncandshare.lrz.de/dl/fi24QtGXwCtp3empnbh1sAkV/heat-exchanger_visualization.png?inline)
+
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.
