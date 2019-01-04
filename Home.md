@@ -19,10 +19,10 @@ If you want to use preCICE, you are currently required to build preCICE yourself
 If you are still a Linux novice, building preCICE might take some time. Please be patient, it's worth the trouble! If you have consistent problems, please [let us know](https://www.precice.org/resources/#contact). Nevertheless, you might be keen to hear that we are currently working on binary distributions of preCICE.
 
 For specific supercomputing platforms, we give special guidelines:
-* [MAC-Cluster](mac_cluster)
-* [SuperMUC](SuperMUC)
-* [MareNostrum](MareNostrum)
-* [Hazel Hen](Hazel-Hen)
+* [MAC-Cluster](mac_cluster) (various architectures, Munich)
+* [SuperMUC](SuperMUC) (Lenovo/Intel, Munich)
+* [MareNostrum](MareNostrum) (Lenovo/Intel, Barcelona)
+* [Hazel Hen](Hazel-Hen) (Cray/Intel, Stuttgart)
 
 ***
 
