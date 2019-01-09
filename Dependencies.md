@@ -6,7 +6,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [SCons](Dependencies#scons)
 * [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
-* [Boost](Dependencies#boost) (version >= 1.60)
+* [Boost](Dependencies#boost) (version >= 1.65)
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
@@ -15,9 +15,11 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
 
+Other modern versions of popular Linux distributions are also perfectly compatible. Since our users have tried preCICE on various distributions, you may as well ask on our [mailling list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) for any questions.
+
 ### Ubuntu 18.04
 
-In Ubuntu 18.04 (or any other version, starting from 16.10), everything is available through the distribution's repositories:
+In Ubuntu 18.04, everything is available through the distribution's repositories:
 
 ```
 sudo apt update && \
@@ -38,9 +40,7 @@ export LIBRARY_PATH=$PETSC_DIR/lib:$LIBARY_PATH
 export PYTHONPATH=$PETSC_DIR/lib:$PYTHONPATH
 ```
 
-**Note:** We are currently investigating a [problem with the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 17.10/18.04. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting). There is also a problem with MPI_Ports when using OpenMPI 2 or newer. These issues are under investigation.
-
-**Note:** If you are using the development version of preCICE and you install boost using `apt-get` on Ubuntu 18.04, you might not be able to compile preCICE successfully. A quick fix is to build boost 1.67 from source (see below). The related issue can be found [here](https://github.com/precice/precice/issues/176).
+**Note:** There is a known [test-only issue on the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 18.04, using the PETSc packages from APT. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting). There is also a problem with MPI_Ports when using OpenMPI 2 or newer.
 
 ### Ubuntu 16.04
 
@@ -51,9 +51,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    sudo apt update && \
    sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
    ```
-2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, in which the VMD library is missing. This can be added manually, if you want to save the time of building Boost from source. However, because of changes in the Boost testing library, building and running tests is not supported if you install Boost in this way.
-
-   The easy and quick way (which does not support tests) is to install Boost using [option 3](Dependencies#boost). The longer but suggested way is to build Boost from source ([option 2](Dependencies#boost)).
+2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)).
 
 3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
@@ -126,7 +124,7 @@ sudo apt install cmake
 See [this page](https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line/865294#865294) for instructions.
 
 ## Boost
-preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.60.0 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp.
+preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.65 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp.
 
 You might save some time and space by installing only the necessary libraries:
 * `boost_log`
@@ -142,7 +140,7 @@ These libraries may also depend on other Boost libraries. Make sure that these g
 The following header-only Boost libraries are also needed: `vmd`, `geometry`, `signals2`.
 
 ### Option 1: Install Boost from your package manager
-If you use Ubuntu, at least version 16.10, you get a suitable version through your distribution:
+If you use Ubuntu, at least version 18.04, you get a suitable version through your distribution:
 ```
 sudo apt update && \
 sudo apt install libboost-dev libboost-log-dev libboost-thread-dev libboost-system-dev libboost-filesystem-dev libboost-program-options-dev libboost-test-dev
@@ -167,7 +165,7 @@ If your distribution provides an older version of Boost, you need to build it fr
    sudo ldconfig
    ```
 
-For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_66_0/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
+For more information, please refer to the "[Getting Started](http://www.boost.org/doc/libs/1_65_0/more/getting_started/unix-variants.html#easy-build-and-install)" instructions of Boost.
 
 *If you do not have root access*, choose another prefix and set the appropriate environment variables:
 ```
@@ -179,26 +177,6 @@ export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
 ```
 
 Note: You may already have an older version, e.g. as part of a solver installation (e.g. OpenFOAM). Be cautious, as auto-removing the old version may uninstall your solver.
-
-### Option 3: Install an older Boost version and add any missing files manually
-
-If you want to avoid building Boost from source, you may still try to install Boost from your package manager and add any missing libraries manually, from a newer version, provided that they are compatible. *Keep in mind that this is a **workaround, only known to work with 16.04**!* For example, it is not so easy to bypass this problem like this in Ubuntu 14.04.
-
-For example, Ubuntu 16.04 comes with Boost 1.58. The only feature that preCICE requires from the newer versions is the [VMD](http://www.boost.org/doc/libs/1_66_0/libs/vmd/doc/html/index.html) Boost library.
-
-1. Install the available Boost libraries and header files, as described in Option 1.
-2. Download and extract the [Boost VMD, version 1.60](https://github.com/boostorg/vmd/releases/tag/boost-1.60.0), since it is the closest to 1.58:
-   ```
-   wget https://github.com/boostorg/vmd/archive/boost-1.60.0.tar.gz
-   tar -xzvf boost-1.60.0.tar.gz
-   cd vmd-boost-1.60.0/
-   ```
-3. Copy the headers directory `include/boost/vmd` into the system directory `/usr/local/include/boost/`:
-   ```
-   sudo cp -r include/boost/vmd/ /usr/local/include/boost/vmd/
-   ```
-   You may delete the `boost-1.60.0.tar.gz` and `vmd-boost-1.60.0/` afterwards.
-4. When running SCons to build preCICE, don't build the `tests` target (to be able to run the tests), since it is incompatible with Boost 1.58. Read more in [Targets](Building#targets).
 
 ## libxml2
 preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration file and the latest version should work.
