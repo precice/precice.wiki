@@ -51,7 +51,7 @@ ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at 
 
 ### Known PETSc RBF test failures 
 
-We are [investigating an error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions.
+There is a [known error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions [when using PETSc from the distributions repository](https://github.com/precice/precice/issues/115#issuecomment-438406529).
 
 If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`.
 
