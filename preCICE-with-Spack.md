@@ -68,9 +68,9 @@ Overall, then the command for the minimal installation of preCICE could look lik
 ./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ```
 
-After some installation time, preCICE will be located in the folder in `$SPACK_FOLDER/opt/spack` based on the compiler and the system. To find out the directory run the following
+After some installation time, preCICE will be located in the folder in `$SPACK_FOLDER/opt/spack` based on the compiler and the system. To find out the directory, where preCICE is installed run the following
 ```bash 
-spack find -d precice 
+spack find -p precice 
 ``` 
 This can give such output 
 ```bash 
