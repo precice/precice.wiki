@@ -98,6 +98,8 @@ spack unistall precice
 
 ## Cannot find build/last link
 
+(update: this should be fixed by now and no workaround should be required)
+
 It seems like the current development version of preCICE does not get built succesfully with Spack, returning an error message like:
 
 ```
