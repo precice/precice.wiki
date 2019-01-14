@@ -43,7 +43,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 ## Building
 1. `cd` to the folder you want to generate the build system in (e.g. `~/dev/precice-builds/debug`)
-2. `cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Debug $PRECIE_ROOT`
+2. `cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Debug $PRECICE_ROOT`
 3. build using `make`, `make -j4`, or `make -j$(nproc)` (default generator is Makefile)
 
 ## Testing
