@@ -327,13 +327,13 @@ precice_dt = precice.initialize();
 if(precice.isActionRequired(cowid)){
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice.fulfilledAction(cowid);
+	precice.initializeData();
 }
-precice.initializeData();
 
 while (precice.isCouplingOngoing()){
   [...]
 ``` 
-Moreover, the configuration files need to be updated, depending on which coupling data we want to initialize (here an initial displacement). Please note that if we don't specify any initialization, `initializeData()` simply returns without doing any harm. 
+Moreover, the configuration files need to be updated, depending on which coupling data we want to initialize (here an initial displacement).  
 ```xml
 [...]
     <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
