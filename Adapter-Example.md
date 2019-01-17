@@ -327,8 +327,8 @@ precice_dt = precice.initialize();
 if(precice.isActionRequired(cowid)){
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
 	precice.fulfilledAction(cowid);
-	precice.initializeData();
 }
+precice.initializeData();
 
 while (precice.isCouplingOngoing()){
   [...]
