@@ -7,7 +7,7 @@ Several things can go wrong now:
 
 ## Problem 1: Wrong relative folders
 
-From the folders where you start your two solvers, the _exchange-directory_ needs to point to the same location. For example, you start both solvers in the same folder. Then, the exchange-directory could be `"."`. This is also the default value, so you don't need to define this in the preCICE configuration. If you start both solvers from sub-folders however `Folder1` and `Folder2`, then you should configure:
+From the folders where you start your two solvers, the _exchange-directory_ needs to point to the same location. For example, you start both solvers in the same folder. Then, the exchange-directory could be `"."`. This is also the default value, so you don't need to define this in the preCICE configuration. However, if you start both solvers from sub-folders `Folder1` and `Folder2`, you should configure:
 ```xml
 <m2n:sockets from="MySolver1" to="MySolver2" exchange-directory="../"/>
 ``` 
