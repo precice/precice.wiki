@@ -36,7 +36,7 @@ When you try to install a package for the first time, quite a lot of dependency 
 ```
 
 You can specify dependencies, that are already installed on your system by modifying your preferences in the
-`~/.spack/packages.yml`. 
+`~/.spack/packages.yaml`. 
 
 E.g. to use your own version of MPI
 
@@ -92,7 +92,43 @@ automake@1.16.1  boost@1.60.0  bzip2@1.0.6   diffutils@3.6  gdbm@1.14.1  libpcia
 To unistall a package simply run: 
 ```bash 
 spack unistall precice 
+
 ``` 
+One we have preCICE installed, we can also install openFOAM-adapter: 
+
+```bash  
+spack install of-precice 
+```
+
+If we don't want to build openFOAM from source, but rather use the one already present in the system (or install with the package manager) we need to add configuration in the `~/.spack/packages.yaml` as follows: 
+```yml
+packages:
+  openfoam-org:
+      paths: 
+        openfoam-org@5.0: /opt/openfoam5
+              buildable: False
+``` 
+
+Openfoam is a [virtual dependency](https://spack.readthedocs.io/en/latest/basic_usage.html#virtual-dependencies)  (meaning it can satisfied both by openfoam-com and openfoam-org), so we want to select the provider for it. 
+```
+spack install openfoam ^openfoam-org
+```
+
+In order to install openFOAM adapter, we need to have to specify on just installed 
+preCICE. We can either write the same specification as before (with selected boost libraries and Eigen versions and options ), or refer to specification by its hash: 
+
+```bash 
+spack find --long precice
+```
+```bash 
+-- linux-ubuntu18.04-x86_64 / gcc@7.3.0 -------------------------
+dlukq7q precice@develop
+```
+
+Now, we can install openfoam-adapter with:
+```bash 
+spack install of-precice ^openfoam@5.0 ^/dlukq7q
+```
 
 # Troubleshooting
 
