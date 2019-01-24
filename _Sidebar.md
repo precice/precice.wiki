@@ -31,6 +31,7 @@
   * [Visualizing the results](https://github.com/precice/openfoam-adapter/wiki/Visualization)
 * [CHT with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
   * [Solver configuration](https://github.com/precice/precice/wiki/Solver-configuration-for-CHT-with-OpenFOAM-and-CalculiX)
+* [SSI with CalculiX](Tutorial-for-SSI-with-CalculiX)
 
 ## 3. Configuration of preCICE
 * [Basics](Basic-Configuration)
