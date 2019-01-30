@@ -34,7 +34,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 # preCICE Configuration Options
 2. `MPI=ON|OFF`  
-   Setting `CXX=/../mpicxx` is usually recommended by the MPI developers.
+   Setting `CXX=mpicxx` is usually recommended by the MPI developers, but not by cmake.
 1. `PETSC=ON|OFF`  
    Using PETSc requires `MPI=ON`
 3. `PYTHON=ON|OFF`
