@@ -14,6 +14,9 @@ For running the 1D elastic tube example, you need the following Python modules:
 * scipy
 * matplotlib
 * vtk
+* tkinter
+* mpi4py
+
 
 # Running
 
