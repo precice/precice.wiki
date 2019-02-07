@@ -10,9 +10,8 @@ You may build preCICE without PETSc or Python and still use most of its features
 
 ```
 # Needed for building:
-
-module load python/2.7_intel # For precice's scons
-module load scons # For precice
+module load python/3.5_intel
+module load scons/3.0.1
 
 # Compiler
 module swap gcc gcc/6
