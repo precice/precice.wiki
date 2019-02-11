@@ -51,7 +51,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    sudo apt update && \
    sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
    ```
-2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)).
+2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 
 3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
@@ -59,7 +59,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
    
    # PETSc
-   export PETSC_DIR=/usr/lib/petscdir/3.6.2/
+   export PETSC_DIR=/usr/lib/petscdir/3.6.2/. # if you are using OpenFOAM adater, edit this line for yousrself
    export PETSC_ARCH=x86_64-linux-gnu-real
    export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
    export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
