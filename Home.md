@@ -15,6 +15,7 @@ Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell 
 * [Building on Windows](mingw-(Windows-version)) (experimental)
 * [Building with CMake](https://github.com/precice/precice/wiki/Building:-Using-Cmake) (experimental)
 * [Installing using Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (experimental)
+* [From our community: preCICE with EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532)
 
 If you want to use preCICE, you are currently required to build preCICE yourself (binary packages are [expected soon](https://github.com/precice/precice/issues/125)). To do this, please follow our [general building guidelines](Building). Most users and also most developers use preCICE under Linux. Some also use macOS. Both systems are, therefore, actively tested and should work smoothly. We also had already Windows users. Building on Windows is possible, but requires a little bit more effort. A successful Windows user documented his steps [here](mingw-(Windows-version)).     
 
