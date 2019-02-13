@@ -1,11 +1,35 @@
-:construction: Under construction :construction: 
+preCICE uses MPI for communication between different participants (and also for communication between ranks of the same participant). So are there any problems if the solver that you intend to couple also already uses MPI (e.g. for parallelization)? Who should initialize MPI? Who should finalize MPI? This is actually not that complicated. Three rules:    
+* preCICE only initializes MPI if it is not yet initialized (by e.g. the solver you want to couple)
+* preCICE finalizes MPI if and only if it was also initialized by preCICE
+* preCICE only initializes MPI if it needs MPI
 
-* preCICE also uses MPI for communication between different participants, but also for communication between ranks of the same participant.
-* Good question: who initializes/finalizes MPI?
-* How do we do it?
-   * preCICE only initializes MPI if not already initialized
-   * preCICE only finalizes MPI only if it was also initialized by preCICE
-* What to do in the adapter?
-   * Initialize preCICE after your MPI
-   * Finalize preCICE before your MPI
-   * See a code snippet describing this
+So what does this mean for your adapter code:
+* Initialize preCICE after you initialize MPI
+* Finalize preCICE before you finalize MPI
+
+```cpp
+[...] // start up your solver 
+
+MPI_Init(NULL, NULL);
+int world_rank, world_size;
+MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+
+[...] // maybe more initialization
+
+precice::SolverInterface precice("SolverName", world_rank, world_size); 
+precice.configure("precice-config.xml"); 
+
+[...] // declare meshes vertices etc.
+
+double precice_dt = precice.initialize();
+
+[...] // solving and coupling
+
+precice.finalize();
+
+[...] // more finalization
+
+MPI_Finalize();
+
+```
