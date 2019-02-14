@@ -9,7 +9,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 **TODO**:
 * How to get an appropriate CMake version
 * Create a build dir: `mkdir build && cd build`
-* Configure with sensible defaults: `cmake ..` (**TODO: disable PETSc by default**)
+* Configure with sensible defaults: `cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF ..` (**TODO: disable PETSc by default**)
 * Build: `make -j 4`
 * Make package: `make package`
 * Install with your package manager (to be able to remove properly): `sudo apt install ./libprecice1.3.0`
