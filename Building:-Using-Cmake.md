@@ -6,15 +6,17 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 # Summary
 
-**TODO**:
-* How to get an appropriate CMake version
+In order to build preCICE, you need to first install some [dependencies](Dependencies). Afterwards:
+* Get a recent version of [CMake](https://cmake.org/).
 * Create a build dir: `mkdir build && cd build`
-* Configure with sensible defaults: `cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF ..` (**TODO: disable PETSc by default**)
+* Configure with sensible defaults: `cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF ..` (**TODO:** [disable PETSc by default](https://github.com/precice/precice/issues/283))
 * Build: `make -j 4`
 * Make package: `make package`
 * Install with your package manager (to be able to remove properly): `sudo apt install ./libprecice1.3.0`
 
-In case you want to remove, use your package manager: `sudo apt purge libprecice1.3.0`
+In case you want to remove, use your package manager: `sudo apt purge libprecicex.y.z` (replace `x.y.z` with your version)
+
+**TODO:** Move these notes:
 
 Ubuntu 16.04: One can ignore the unavailable Boost dependency using `dpkg` instead of `apt`:
 ```
@@ -27,6 +29,7 @@ dpkg -l | grep precice
 # Remove (completely) with dpkg
 sudo dpkg -P libprecice1.3.0
 ```
+This, of course, requires that you have a working Boost installation elsewhere.
 
 
 # A few Notes on CMake
