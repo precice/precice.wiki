@@ -36,7 +36,7 @@
 </details></li>
 </ul>
 
-### HT: heat equation
+### HT: Heat equation
 
 * [FEniCS (x2)](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
 
