@@ -25,18 +25,18 @@
 <ul>
 <li><a href="http://run.precice.org/">Web-based FSI tutorial</a></li>
 <li><details><summary><a href="https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube">FSI: 1D elastic tube</a> (...)</summary>
-<ul><p>
+<p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
-  * [Case description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description)
-  * [Building](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example) 
-  * [Running](https://github.com/precice/precice/wiki/Running-the-1D-elastic-tube-example)
-  * [[experimental] using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API)
-</p></ul>
+* [Case description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description)
+* [Building](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example) 
+* [Running](https://github.com/precice/precice/wiki/Running-the-1D-elastic-tube-example)
+* [[experimental] using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API)
+</p>
 </details></li>
 </ul>
 
-### HT: Heat equation
+### HT: heat equation
 
 * [FEniCS (x2)](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
 
@@ -44,14 +44,14 @@
 
 <ul>
 <li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate">OpenFOAM (x2)</a> (...)</summary>
-<ul><p>
+<p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
 * [OpenFOAM setup (fluid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))
 * [OpenFOAM setup (solid)](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(solid))
 * [Running the coupled simulation](https://github.com/precice/openfoam-adapter/wiki/Running-the-simulation)
 * [Visualizing the results](https://github.com/precice/openfoam-adapter/wiki/Visualization)
-</p></ul>
+</p>
 </details></li>
 
 <li><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS">OpenFOAM|FEniCS</a></li>
@@ -61,11 +61,11 @@
 
 <ul>
 <li><details><summary><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT-with-OpenFOAM-and-CalculiX">OpenFOAM|CalculiX</a> (...)</summary>
-<ul><p>
+<p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
 * [Solver configuration](https://github.com/precice/precice/wiki/Solver-configuration-for-CHT-with-OpenFOAM-and-CalculiX)
-</p></ul>
+</p>
 </details></li>
 </ul>
 
@@ -73,7 +73,7 @@
 
 <ul>
 <li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/FSI with SU2 and CalculiX">SU2|CalculiX</a> (...)</summary>
-<ul><p>
+<p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
 * [Setup of fluid simulation with SU2](SU2_setup)
@@ -81,7 +81,7 @@
 * [Setup of coupled simulation with preCICE](preCICE_setup)
 * [Running the coupled simulation](simulation)
 * [Visualizing the results](Visualization)
-</p></ul>
+</p>
 </details></li>
 
 <li><a href="https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-OpenFOAM-and-CalculiX">OpenFOAM|CalculiX</a></li>
@@ -94,8 +94,6 @@
 ### SSI: Partitioned beam
 
 * [CalculiX (x2)](Tutorial-for-SSI-with-CalculiX)
-
-
 
 
 ## 3. Configuration of preCICE
