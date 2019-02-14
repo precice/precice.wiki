@@ -34,8 +34,8 @@ If you are new to preCICE, we recommend our [web-based, interactive tutorial](ht
 
 Afterwards, you can work through real scenarios using well-known free/open-source solvers:
 * [Partitioned heat equation with FEniCS](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics) (README.md file)
-* [Conjugate Heat Transfer with FEniCS and OpenFOAM](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics) (README.md file)
 * [Conjugate Heat Transfer with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
+* [Conjugate Heat Transfer with OpenFOAM and FEniCS](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics) (README.md file)
 * [Conjugate Heat Transfer with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX): Flow in a shell-and-tube heat exchanger
 * [Fluid-Structure Interaction with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap. [Try it also in your browser](http://run.precice.org/).
 * [Fluid-Structure Interaction with OpenFOAM and CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
