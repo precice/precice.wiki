@@ -5,18 +5,17 @@
 * [Build preCICE](Building)
 <details>
 <summary>Special cases (...)</summary><p>
-<!-- the above p cannot start right at the beginning of the line and is mandatory for everything else to work -->
-This is a **test** code
-<ul>
-    <li><a href="mac_cluster">MAC-Cluster</a></li>
-    <li><a href="SuperMUC">SuperMUC</a></li>
-    <li><a href="MareNostrum">MareNostrum</a></li>
-    <li><a href="Hazel-Hen">Hazel Hen</a></li>
-    <li><a href="macOS">macOS</a></li>
-    <li><a href="mingw-(Windows-version)">Windows</a></li>
-</ul>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+   * [MAC-Cluster](mac_cluster)
+   * [SuperMUC](SuperMUC)
+   * [MareNostrum](MareNostrum)
+   * [Hazel Hen](Hazel-Hen)
+   * [macOS](macOS)
+   * [Windows](mingw-(Windows-version))
+
 </p>
-</details>
+</details></li>
 
 
 ## 2. Getting started with preCICE
