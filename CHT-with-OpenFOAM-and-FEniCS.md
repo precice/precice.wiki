@@ -21,15 +21,15 @@ For running this tutorial, you have to install
 
 * you can check your fenics version by typing `dolfin-version`
 * for newer fenics versions, you might have to replace `u_e.vector().array()` with `u_e.vector().get_local()`. (newer: 2017.2.0, older:1.6)
-* if you get strange errors with Dolfin, make sure that you have sympy version 1.1.1 (see https://www.allanswered.com/post/gnewm/vectorfunctionspace-not-working-in-2018-1-since-there-are-no-variables-in-the-expression-0-0-it-cannot-be-differentiated/). You can check your sympy version via `python3 -c "import sympy; print(sympy.__version__)"`. If you have to downgrade sympy, remove it first via `sudo apt-get remove --auto-remove python3-sympy`. Then install it using pip `sudo pip install sympy==1.1.1`. Probably, you will have to reinstall fenics after autoremoving sympy.
+* if you get strange errors with Dolfin, make sure that you have sympy version 1.1.1 (see [here](https://www.allanswered.com/post/gnewm/vectorfunctionspace-not-working-in-2018-1-since-there-are-no-variables-in-the-expression-0-0-it-cannot-be-differentiated/)). You can check your sympy version via `python3 -c "import sympy; print(sympy.__version__)"`. If you have to downgrade sympy, remove it first via `sudo apt-get remove --auto-remove python3-sympy`. Then install it using pip `sudo pip install sympy==1.1.1`. Probably, you will have to reinstall fenics after autoremoving sympy.
 
 ## Get the FEniCS Structure case
 
-The OpenFOAM-FEniCS tutorial is part of the [`precice/tutorials`](https://github.com/precice/tutorials) repository. Please clone the repository. You will find the setup for the structure part of the domain in [`precice/tutorials//CHT/flow-over-plate/buoyantPimpleFoam-fenics`](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics). However, the setup for the fluid part is still missing.
+The OpenFOAM-FEniCS tutorial is part of the [`precice/tutorials`](https://github.com/precice/tutorials) repository. Please clone the repository. You will find the setup for the structure part of the domain in [`precice/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-fenics`](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics). However, the setup for the fluid part is still missing.
 
 ## Get the OpenFOAM Fluid case
 
-As a next step, you have to copy the Folder `Fluid` and all its contents from [`precice/openfoam-adapter/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam`](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam) into [`precice/tutorials//CHT/flow-over-plate/buoyantPimpleFoam-fenics`](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics). Side remark: This is just the Fluid case you already used in the previous tutorial for flow over a heated plate with OpenFOAM (see [here](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))).
+As a next step, you have to copy the Folder `Fluid` and all its contents from [`precice/openfoam-adapter/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam`](https://github.com/precice/openfoam-adapter/tree/master/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-laplacianFoam) into [`precice/tutorials/CHT/flow-over-plate/buoyantPimpleFoam-fenics`](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics). Side remark: This is just the Fluid case you already used in the previous tutorial for flow over a heated plate with OpenFOAM (see [here](https://github.com/precice/openfoam-adapter/wiki/OpenFOAM-setup-(fluid))).
 
 ## Running
 
