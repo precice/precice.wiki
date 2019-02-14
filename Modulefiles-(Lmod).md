@@ -21,7 +21,7 @@ Three module files are used since one has to set environment variables for three
 
 A directory `Eigen` is created in one of the directories contained in `MODULEPATH`. The module file is saved inside this directory, is called `3-Ubuntu.lua` and has the following content:
 
-```
+```lua
 help([[
 Eigen is a C++ template library for linear algebra: matrices, vectors, numerical solvers, and related algorithms.
 
@@ -38,7 +38,7 @@ prepend_path( "CPLUS_INCLUDE_PATH", "/usr/include/eigen3" )
 
 A directory `PETSc` is created in one of the directories contained in `MODULEPATH`. The module file is saved inside this directory, is called `3.7.7-Ubuntu.lua` and has the following content:
 
-```
+```lua
 help([[
 PETSc, pronounced PET-see (the S is silent), is a suite of data structures and routines for the scalable (parallel) solution of scientific applications modeled by partial differential equations.
 
@@ -70,7 +70,7 @@ This module file assumes that `preCICE` was installed using SCons. If `preCICE` 
 
 A directory `preCICE` is created in one of the directories contained in `MODULEPATH`. The module file is saved inside this directory, is called `1.3-Debug-PETSc-Python.lua` and has the following content:
 
-```
+```lua
 help([[
 preCICE (Precise Code Interaction Coupling Environment) is a coupling library for partitioned multi-physics simulations, including, but not restricted to fluid-structure interaction and conjugate heat transfer simulations. 
 ]])
