@@ -52,7 +52,7 @@ Additionally you might want to opt out some installation options for dependencie
 You can browse options with `spack info boost` and `spack info eigen`.  For instance to browse dependencies of only essential boost libraries,  that are used by preCICE you need to disable some of the default options: 
 
 ```bash 
-./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+./bin/spack install precice ^boost@1.65.1  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ``` 
 
 Similarly for minimal Eigen version: 
@@ -65,7 +65,7 @@ Overall, then the command for the minimal installation of preCICE could look lik
 
 ```bash 
 
-./bin/spack install precice ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+./bin/spack install precice ^boost@1.65.1  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ```
 
 After some installation time, preCICE will be located in the folder in `$SPACK_FOLDER/opt/spack` based on the compiler and the system. To find out the directory, where preCICE is installed run the following
@@ -155,7 +155,7 @@ version('working', branch='develop', commit='f00c1866cfa950f7dcdf9c802d6f34fa52e
 And then use `precice@working` instead of `precice` in the instructions above. For example:
 
 ```
-./bin/spack install precice@working ^boost@1.60.0  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+./bin/spack install precice@working ^boost@1.65.1  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ```
 
 ## Problem building dependencies
