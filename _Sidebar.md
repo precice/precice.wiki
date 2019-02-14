@@ -3,13 +3,18 @@
 ## 1. Building preCICE
 * [Dependencies](Dependencies)
 * [Build preCICE](Building)
-* Special cases:
-   * [MAC-Cluster](mac_cluster)
-   * [SuperMUC](SuperMUC)
-   * [MareNostrum](MareNostrum)
-   * [Hazel Hen](Hazel-Hen)
-   * [Windows](mingw-(Windows-version))
-   * [macOS](macOS)
+<details>
+<summary>Special cases (...)</summary>
+<ul>
+    <li><a href="mac_cluster">MAC-Cluster</a></li>
+    <li><a href="SuperMUC">SuperMUC</a></li>
+    <li><a href="MareNostrum">MareNostrum</a></li>
+    <li><a href="Hazel-Hen">Hazel Hen</a></li>
+    <li><a href="macOS">macOS</a></li>
+    <li><a href="mingw-(Windows-version)">Windows</a></li>
+</ul>
+</details>
+
 
 ## 2. Getting started with preCICE
 * [Interactive, web-based FSI tutorial](http://run.precice.org/)
