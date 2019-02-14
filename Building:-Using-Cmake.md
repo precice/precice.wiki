@@ -8,9 +8,23 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 **TODO**:
 * How to get an appropriate CMake version
-* Create a build dir
-* Configure with sensible defaults
-* Make install
+* Create a build dir: `mkdir build && cd build`
+* Configure with sensible defaults: `cmake ..` (**TODO: disable PETSc by default**)
+* Build: `make -j 4`
+* Make package: `make package`
+* Install with your package manager (to be able to remove properly): `sudo apt install ./libprecice1.3.0`
+
+In case you want to remove, use your package manager: `sudo apt purge libprecice1.3.0`
+
+Ubuntu 16.04: One can ignore the unavailable Boost dependency using `dpkg` instead of `apt`:
+```
+# Install with dpkg, ignoring boost
+sudo dpkg -i --ignore-depends=libboost-dev,libboost-log-dev,libboost-thread-dev,libboost-system-dev,libboost-filesystem-dev,libboost-program-options-dev,libboost-test-dev ./libprecice1.3.0-xenial.deb
+
+# Remove (completely) with dpkg
+sudo dpkg -P libprecice1.3.0
+```
+
 
 # A few Notes on CMake
 
