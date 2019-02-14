@@ -21,6 +21,9 @@ Ubuntu 16.04: One can ignore the unavailable Boost dependency using `dpkg` inste
 # Install with dpkg, ignoring boost
 sudo dpkg -i --ignore-depends=libboost-dev,libboost-log-dev,libboost-thread-dev,libboost-system-dev,libboost-filesystem-dev,libboost-program-options-dev,libboost-test-dev ./libprecice1.3.0-xenial.deb
 
+# Check that it is installed correctly (should show "ii" in the beginning):
+dpkg -l | grep precice
+
 # Remove (completely) with dpkg
 sudo dpkg -P libprecice1.3.0
 ```
