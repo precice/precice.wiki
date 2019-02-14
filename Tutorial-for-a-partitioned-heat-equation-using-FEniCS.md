@@ -36,7 +36,7 @@ Please note that preCICE configuration file must have the following name: `preci
 
 Output is written into the folder `out`. You can visualize the content with paraview by opening the `*.pvd` files. The files `HeatDirichlet` and `HeatNeumann` correspond to the numerical solution of the Dirichlet, respectively Neumann, problem, while the files with the prefix `ref` correspond to the analytical reference solution.
 
-![Animation of the partitioned heat equation](images/movie.gif)
+![Animation of the partitioned heat equation](images/HT_FEniCS_movie.gif)
 
 ## References
 
