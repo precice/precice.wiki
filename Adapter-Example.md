@@ -358,6 +358,8 @@ void setMeshTriangleWithEdges (int meshID, int firstVertexID, int secondVertexID
 
 `setMeshTriangleWithEdges` defines a mesh triangle by three vertices and also creates the edges in preCICE on the fly. Of course, preCICE takes care that no edge is defined twice. Please note that this function is computationally more expensive than `setMeshTriangle`. 
 
+Important to know: If you do not configure any features in the preCICE configuration that require, mesh connectivity, all these API functions are [no-ops](https://en.wikipedia.org/wiki/NOP_(code)). Thus, don't worry about performance.
+
 The following code shows how mesh connectivity can be defined in our example. For sake of simplification, let's only define one triangle and let's assume that it consists of the first three vertices.   
 
 ```cpp
