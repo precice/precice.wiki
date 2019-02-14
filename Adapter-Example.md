@@ -361,17 +361,9 @@ void setMeshTriangleWithEdges (int meshID, int firstVertexID, int secondVertexID
 The following code shows how mesh connectivity can be defined in our example. For sake of simplification, let's only define one triangle and let's assume that it consists of the first three vertices.   
 
 ```cpp
-turnOnSolver(); //e.g. setup and partition mesh 
 
-precice::SolverInterface precice("FluidSolver",rank,size); // constructor
-precice.configure("precice-config.xml"); // configure coupling settings
+[...]
 
-int dim = precice.getDimension();
-int meshID = precice.getMeshID("FluidMesh");
-int vertexSize; // number of vertices at wet surface 
-// determine vertexSize
-double* coords = new double[vertexSize*dim]; // coords of vertices at wet surface 
-// determine coordinates
 int* vertexIDs = new int[vertexSize];
 precice.setMeshVertices(meshID, vertexSize, coords, vertexIDs); 
 delete[] coords;
