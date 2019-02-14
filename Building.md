@@ -34,7 +34,7 @@ These are the building instructions for Linux. There are also some [instructions
    ```
    ./tools/compileAndTest.py -t
    ```
-   Only for the tests you need Python 3 and you can find [more information about Tests here and current known issues](Tests).
+   Only for the tests you need Python 3 and you can find [more information about Tests and current known issues here](Tests).
    
    5.2. Add `$PRECICE_ROOT/build/last` to your dynamic library path ([see below for more](Building#linking-precice)).
 
