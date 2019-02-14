@@ -32,16 +32,30 @@ Additionally, we are experimenting with the following:
 ***
 
 ## 2. Getting started - Tutorials
-If you are new to preCICE, we recommend our [web-based, interactive tutorial](http://run.precice.org/) and then a simple [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation.
 
-Afterwards, you can work through real scenarios using well-known free/open-source solvers:
-* [Partitioned heat equation with FEniCS](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics) (README.md file)
-* [Conjugate Heat Transfer with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
-* [Conjugate Heat Transfer with OpenFOAM and FEniCS](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics) (README.md file)
-* [Conjugate Heat Transfer with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX): Flow in a shell-and-tube heat exchanger
-* [Fluid-Structure Interaction with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap. [Try it also in your browser](http://run.precice.org/).
-* [Fluid-Structure Interaction with OpenFOAM and CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
-* [Structure-Structure coupling with CalculiX](https://github.com/precice/precice/wiki/Tutorial-for-SSI-with-CalculiX) (**new**)
+If you are new to preCICE, we recommend that you start here (choose your style):
+* Go to the cinema: [Web-based FSI tutorial](http://run.precice.org/)
+* Hands on: [FSI on a 1D elastic tube](https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube)
+
+Afterwards, depending on your interests, you may continue here:
+### Heat Transfer
+   * Partitioned heat equation
+      * [FEniCS + FEniCS](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics) (**new**)
+### Conjugate Heat Transfer
+   * Flow over a heated plate
+      * [OpenFOAM + OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
+      * [OpenFOAM + FEniCS](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics) (**new**)
+   * Shell-and-tubes heat exchanger
+      * [OpenFOAM + CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
+### Fluid-Structure Interaction
+   * Perpendicular flap
+      * [SU2 + CalculiX](FSI-tutorial)
+      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
+   * Cylinder with a flap
+      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
+### Structure-Structure Coupling
+   * Partitioned beam
+      * [CalculiX + CalculiX](Tutorial-for-SSI-with-CalculiX) (**new**)
 
 ***
 
