@@ -45,7 +45,7 @@ For simulating the described case, the following software is necessary:
 
 * [CalculiX](http://www.dhondt.de/cgx_2.13.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.13.INSTALL). You also need CGX to be installed and executable as `cgx`. If you have it installed as e.g. `cgx_2.13`, adjust the run scripts or create an alias/link to it.
 
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library. Build it with `PETSc=on`.
+* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library. **Important:** Build it with PETSc enabled! (PETSc-enabled RBF mapping)
 
 After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.13](https://github.com/precice/calculix-adapter/). We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
 
@@ -117,7 +117,7 @@ The parallel version differs in the following way:
 
 Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`.
 
-Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`.
+**Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`.
 
 In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
