@@ -38,12 +38,12 @@
 
 ### HT: heat equation
 
-* [FEniCS|FEniCS](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
+* [FEniCS (x2)](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
 
 ### CHT: Flow over plate
 
 <ul>
-<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate">OpenFOAM|OpenFOAM</a> (...)</summary>
+<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate">OpenFOAM (x2)</a> (...)</summary>
 <ul><p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
@@ -93,7 +93,9 @@
 
 ### SSI: Partitioned beam
 
-* [CalculiX|CalculiX](Tutorial-for-SSI-with-CalculiX)
+* [CalculiX (x2)](Tutorial-for-SSI-with-CalculiX)
+
+
 
 
 ## 3. Configuration of preCICE
