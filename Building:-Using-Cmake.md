@@ -4,6 +4,14 @@
 
 However, we strive to turn CMake into our default build system tool, which in turn is another step towards complying with the [xSDK Community Policies](https://figshare.com/articles/xSDK_Community_Installation_Policies_GNU_Autoconf_and_CMake_Options/4495133).
 
+# Summary
+
+**TODO**:
+* How to get an appropriate CMake version
+* Create a build dir
+* Configure with sensible defaults
+* Make install
+
 # A few Notes on CMake
 
 * CMake is a tool for build system configuration.  
