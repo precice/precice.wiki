@@ -1,5 +1,5 @@
 ## Step by step tutorial for building adapters
-Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. Once you are through, you should also have a look at the [definite API documentation](http://xgm.de/precice/docs/develop/classprecice_1_1SolverInterface.html).  
+Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. Once you are through, you should also have a look at the [definite API documentation (Doxygen)](http://xgm.de/precice/docs/develop/classprecice_1_1SolverInterface.html).  
 
 [Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please [let us know about your experience when your adapter is ready](https://precice.typeform.com/to/IeiyKF)!
 
