@@ -12,6 +12,7 @@
    * [macOS](macOS)
 
 ## 2. Getting started with preCICE
+* [Interactive, web-based tutorial](http://run.precice.org/)
 * [Example for FSI: 1D elastic tube](https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube)
   * [Case description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description)
   * [Building](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example) 
