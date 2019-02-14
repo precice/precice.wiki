@@ -24,7 +24,7 @@
 
 <ul>
 <li><a href="http://run.precice.org/">Web-based FSI tutorial</a></li>
-<li><details><summary><a href="https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube">FSI on a 1D elastic tube</a> (...)</summary>
+<li><details><summary><a href="https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube">FSI: 1D elastic tube</a> (...)</summary>
 <ul><p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
@@ -38,12 +38,12 @@
 
 ### HT: heat equation
 
-* [FEniCS + FEniCS](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
+* [FEniCS|FEniCS](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
 
 ### CHT: Flow over plate
 
 <ul>
-<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate">OpenFOAM + OpenFOAM</a> (...)</summary>
+<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate">OpenFOAM|OpenFOAM</a> (...)</summary>
 <ul><p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
@@ -54,13 +54,13 @@
 </p></ul>
 </details></li>
 
-<li><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS">OpenFOAM + FEniCS</a></li>
+<li><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS">OpenFOAM|FEniCS</a></li>
 </ul>
 
 ### CHT: Heat exchanger
 
 <ul>
-<li><details><summary><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT-with-OpenFOAM-and-CalculiX">OpenFOAM + CalculiX</a> (...)</summary>
+<li><details><summary><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT-with-OpenFOAM-and-CalculiX">OpenFOAM|CalculiX</a> (...)</summary>
 <ul><p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
@@ -72,7 +72,7 @@
 ### FSI: Perpendicular flap
 
 <ul>
-<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/FSI with SU2 and CalculiX">SU2 + CalculiX</a> (...)</summary>
+<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/FSI with SU2 and CalculiX">SU2|CalculiX</a> (...)</summary>
 <ul><p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
@@ -84,19 +84,16 @@
 </p></ul>
 </details></li>
 
-<li><a href="https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-OpenFOAM-and-CalculiX">OpenFOAM + CalculiX</a></li>
+<li><a href="https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-OpenFOAM-and-CalculiX">OpenFOAM|CalculiX</a></li>
 </ul>
 
 ### FSI: Cylinder with flap
 
-* [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
+* [OpenFOAM|CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
 
 ### SSI: Partitioned beam
 
-* [CalculiX + CalculiX](Tutorial-for-SSI-with-CalculiX)
-
-
-
+* [CalculiX|CalculiX](Tutorial-for-SSI-with-CalculiX)
 
 
 ## 3. Configuration of preCICE
