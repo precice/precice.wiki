@@ -18,7 +18,7 @@
 </details></li>
 
 
-## 2. Getting started with preCICE
+## 2. Getting started - Tutorials
 
 ### First contact
 
