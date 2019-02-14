@@ -30,13 +30,16 @@ For specific supercomputing platforms, we give special guidelines:
 ***
 
 ## 2. Getting started - Tutorials
-If you are new to preCICE, we recommend our [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation.
+If you are new to preCICE, we recommend our [web-based, interactive tutorial](http://run.precice.org/) and then a simple [1D FSI Example](1D-Example), which gives step-by-step instructions for a first coupled simulation.
 
-Afterwards, you can work through real scenarios using well-known open-source solvers:
-* [FSI with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap. [Try it also in your browser](http://run.precice.org/).
-* [FSI with OpenFOAM and CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
-* [CHT with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
-* [CHT with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX): Flow in a shell-and-tube heat exchanger
+Afterwards, you can work through real scenarios using well-known free/open-source solvers:
+* [Partitioned heat equation with FEniCS](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics) (README.md file)
+* [Conjugate Heat Transfer with FEniCS and OpenFOAM](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics) (README.md file)
+* [Conjugate Heat Transfer with OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate): Flow above a heated plate
+* [Conjugate Heat Transfer with OpenFOAM and CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX): Flow in a shell-and-tube heat exchanger
+* [Fluid-Structure Interaction with SU2 and CalculiX](FSI-tutorial): Flow in a channel with an elastic flap. [Try it also in your browser](http://run.precice.org/).
+* [Fluid-Structure Interaction with OpenFOAM and CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**): Flow in a channel with an elastic flap, either perpendicular, or parallel to the flow and attached to a cylinder.
+* [Structure-Structure coupling with CalculiX](https://github.com/precice/precice/wiki/Tutorial-for-SSI-with-CalculiX) (**new**)
 
 ***
 
