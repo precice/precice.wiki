@@ -9,7 +9,8 @@ Do you want to build your own adapter? It is not so difficult if you *approach i
 * Step 3: [Mesh and data access](#mesh-and-data-access)
 * Step 4: [Implicit coupling](#implicit-coupling)
 * Step 5: [Initializing coupling data](#initializing-coupling-data)
-* Step 6: [Building an adapter in software development point of view](#building-an-adapter-in-software-development-point-of-view)
+* Step 6: [Defining mesh connectivity](#defining-mesh-connectivity)
+* Step 7: [Building an adapter in software development point of view](#building-an-adapter-in-software-development-point-of-view)
 
 ## Preparing your fluid solver
 
@@ -339,6 +340,44 @@ Moreover, the configuration files need to be updated, depending on which couplin
     <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
     <exchange data="Displacements" mesh="StructureMesh" from="StructureSolver" to="FluidSolver" initialize="yes"/>
 [...]
+```
+
+## Defining mesh connectivity
+
+So far, our coupling mesh is only a cloud of vertices. This is sufficient for most of the numerical methods that preCICE offers. For some features, however, also optional mesh connectivity is required, i.e. information on how the vertices are connected. The most important example is probably the `nearest-projection` mapping, where the mesh we project into needs mesh connectivity (for more information on this mapping method, look at the [mapping configuration page](Mapping-Configuration)). In 2D, mesh connectivity simply means to define edges between your vertices. In 3D, you need to define triangles (we are also working on support for quads, see [this issue](https://github.com/precice/precice/issues/153)). Triangles, we can either build up from edges or directly from vertices. 
+
+```cpp
+int setMeshEdge (int meshID, int firstVertexID, int secondVertexID);
+void setMeshTriangle (int meshID, int firstEdgeID, int secondEdgeID, int thirdEdgeID);
+void setMeshTriangleWithEdges (int meshID, int firstVertexID, int secondVertexID, int thirdVertexID);
+```
+
+`setMeshEdge` defines a mesh edge between two vertices and returns an edge ID.
+
+`setMeshTriangle` defines a mesh triangle by three edges. 
+
+`setMeshTriangleWithEdges` defines a mesh triangle by three vertices and also creates the edges in preCICE on the fly. Of course, preCICE takes care that no edge is defined twice. Please note that this function is computationally more expensive than `setMeshTriangle`. 
+
+The following code shows how mesh connectivity can be defined in our example. For sake of simplification, let's only define one triangle and let's assume that it consists of the first three vertices.   
+
+```cpp
+
+[...]
+
+int* vertexIDs = new int[vertexSize];
+precice.setMeshVertices(meshID, vertexSize, coords, vertexIDs); 
+delete[] coords;
+
+int edgeIDs[3];
+edgeIDs[0] = precice.setMeshEdge(meshID, vertexIDs[0], vertexIDs[1]);
+edgeIDs[1] = precice.setMeshEdge(meshID, vertexIDs[1], vertexIDs[2]);
+edgeIDs[2] = precice.setMeshEdge(meshID, vertexIDs[2], vertexIDs[0]);
+
+if(dim==3)
+	precice.setMeshTriangle(meshID, edgeIDs[0], edgeIDs[1], edgeIDs[2]);
+
+[...]
+
 ```
 
 
