@@ -40,11 +40,11 @@ If you are new to preCICE, we recommend that you start here (choose your style):
 Afterwards, depending on your interests, you may continue here:
 ### Heat Transfer
    * Partitioned heat equation
-      * [FEniCS + FEniCS](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics) (**new**)
+      * [FEniCS + FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-a-partitioned-heat-equation-using-FEniCS) (**new**)
 ### Conjugate Heat Transfer
    * Flow over a heated plate
       * [OpenFOAM + OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
-      * [OpenFOAM + FEniCS](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics) (**new**)
+      * [OpenFOAM + FEniCS](https://github.com/precice/precice/wiki/CHT-with-OpenFOAM-and-FEniCS) (**new**)
    * Shell-and-tubes heat exchanger
       * [OpenFOAM + CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
 ### Fluid-Structure Interaction
