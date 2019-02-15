@@ -13,6 +13,7 @@ In order to build preCICE, you need to first install some [dependencies](Depende
 * Build: `make -j 4`
 * Make package: `make package`
 * Install with your package manager (to be able to remove properly): `sudo apt install ./libprecice1.3.0`
+* Tell the user which paths to set when installing preCICE into an alternative directory. In contrast to the SCons build the preCICE files do not end up in one directory, but we get `bin/`, `include/`, `lib/`, `share/` directories.
 
 In case you want to remove, use your package manager: `sudo apt purge libprecicex.y.z` (replace `x.y.z` with your version)
 
