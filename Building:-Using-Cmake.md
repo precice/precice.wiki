@@ -8,7 +8,7 @@ However, we strive to turn CMake into our default build system tool, which in tu
 
 In order to build preCICE, you need to first install some [dependencies](Dependencies). Afterwards:
 * Get a recent version of [CMake](https://cmake.org/).
-* Create a build dir: `mkdir build && cd build`
+* Create a build dir within the preCICE dir: `mkdir build && cd build`
 * Configure with sensible defaults: `cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF ..` (**TODO:** [disable PETSc by default](https://github.com/precice/precice/issues/283))
 * Build: `make -j 4`
 * Make package: `make package`
