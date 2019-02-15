@@ -20,7 +20,7 @@
 
 ## 2. Getting started - Tutorials
 
-### First contact
+### Basics
 
 <ul>
 <li><a href="http://run.precice.org/">Web-based FSI tutorial</a></li>
@@ -36,7 +36,7 @@
 </details></li>
 </ul>
 
-### HT: heat equation
+### HT: Heat equation
 
 * [FEniCS (x2)](Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
 
