@@ -116,7 +116,7 @@ turnOnSolver(); //e.g. setup and partition mesh
 precice::SolverInterface precice("FluidSolver",rank,size); // constructor
 precice.configure("precice-config.xml"); // configure coupling settings
 
-int dim = precice.getDimension();
+int dim = precice.getDimensions();
 int meshID = precice.getMeshID("FluidMesh");
 int vertexSize; // number of vertices at wet surface 
 // determine vertexSize
