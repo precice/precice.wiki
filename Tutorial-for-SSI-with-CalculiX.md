@@ -1,4 +1,4 @@
-This tutorial describes how to run a structure-structure interaction simulation with CalculiX running on both sides. Necessary files can be found in [this repository](https://github.com/precice/tutorials/tree/master/SSI/) and are prepared for the CalculiX solver `ccx_2.13` and graphical interface `cgx_2.15`. Newer versions of `ccx` should work, as well.
+This tutorial describes how to run a structure-structure interaction simulation with CalculiX running on both sides. Necessary files can be found in [this repository](https://github.com/precice/tutorials/tree/master/SSI/) (**todo: to be merged, link currently broken**) and are prepared for the CalculiX solver `ccx_2.13` and graphical interface `cgx_2.15`. Newer versions of `ccx` should work, as well.
 
 ## Case setup
 
