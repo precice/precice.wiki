@@ -20,6 +20,8 @@ Do you have write and read permissions on the exchange directory? What does `ls 
 
 If your simulation crashes during initialization, there might leftover address files from the last run. We normally clean them up, but if your simulation just crashes at the wrong moment, we might have had no chance to do that for you. Go look for old address files and remove them. 
 
+They look like `.Participant1-Participant2.address`.
+
 ## Problem 4: Network-related issues
 
 In case you are using a supercomputer / cluster, make sure that you are specifying the appropriate network interface in the configuration file (e.g. `network="ib0"`). The default for network is the loopback interface `lo`. For a particular cluster, you need to find out what the actual network interface is called. Often it is `ib0` (for infiniband) or `eth0` (for older linux systems). You can try to find it out by using the command `ip link`. In doubt, contact your cluster administrator. 
