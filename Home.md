@@ -10,8 +10,8 @@ Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell 
 
 ## 1. Building preCICE
 
-* [Building on Linux with SCons](Building)
-* [Building on Linux with CMake](https://github.com/precice/precice/wiki/Building:-Using-Cmake) (experimental)
+* [Building on Linux with SCons](https://github.com/precice/precice/wiki/Building:-Using-SCons)
+* [Building on Linux with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) (experimental)
 * [Installing using Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (from our community)
 * [Installing preCICE using EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (from our community)
 
