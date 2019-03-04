@@ -20,7 +20,7 @@ For an introduction to the various techniques, have a look at the dissertations 
 
 ## Communication
 
-For an introduction to the various techniques, have a look at the dissertation of Bernhard Gatzhammer (Section 4.3).
+For an introduction to the various techniques, have a look at the dissertation of Bernhard Gatzhammer (Section 4.3). Have a look also at the master's thesis of Alexander Shukaev: "[A Fully Parallel Process-to-Process Intercommunication Technique for preCICE](https://www5.in.tum.de/pub/Shukaev2015_MasterThesis.pdf)".
 
 ## Time interpolation
 
