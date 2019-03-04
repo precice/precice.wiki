@@ -1,0 +1,1 @@
+Moved: https://github.com/precice/precice/wiki/Get-preCICE
