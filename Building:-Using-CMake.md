@@ -1,94 +1,86 @@
-:construction: **This page is under construction!** :construction: 
+## Table of contents
 
-**experimental!** As this feature is under development, we do not recommend building preCICE using cmake yet. Please refer to [our buildings instructions](https://github.com/precice/precice/wiki/Building), if you want to be on the safe side.
+* [Main Steps](#main-steps)
+* [Debian Packages](#debian-packages)
+* [Troubleshooting](#troubleshooting)
+* [General Info on CMake](#general-info-on-cmake)
 
-However, we strive to turn CMake into our default build system tool, which in turn is another step towards complying with the [xSDK Community Policies](https://figshare.com/articles/xSDK_Community_Installation_Policies_GNU_Autoconf_and_CMake_Options/4495133).
+## Main Steps
 
-# Summary
+1. Install the required [dependencies](Dependencies) and make sure you are using a recent CMake version.
+   CMake versions can easily be added via the binaries [here](https://cmake.org/download/).
 
-In order to build preCICE, you need to first install some [dependencies](Dependencies). Afterwards:
-* Get a recent version of [CMake](https://cmake.org/).
-* Create a build dir within the preCICE dir: `mkdir build && cd build`
-* Configure with sensible defaults: `cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF ..` (**TODO:** [disable PETSc by default](https://github.com/precice/precice/issues/283))
-* Build: `make -j 4`
-* Make package: `make package`
-* Install with your package manager (to be able to remove properly): `sudo apt install ./libprecice1.3.0-bionic.deb`
-* Tell the user which paths to set when installing preCICE into an alternative directory. In contrast to the SCons build the preCICE files do not end up in one directory, but we get `bin/`, `include/`, `lib/`, `share/` directories.
+2. Download and unpack the [latest release](https://github.com/precice/precice/releases/latest) of preCICE (replace `x.y.z` with the actual version):
+   ```sh
+   wget https://github.com/precice/precice/archive/vx.y.z.tar.gz
+   tar -xzvf vx.y.z.tar.gz
+   cd precice-x.y.z
+   ```
+3. Use CMake to configure and build preCICE.
+   See [CMake Options](#options) for a list of common options to use.
+   ```sh
+   mkdir build && cd build
+   cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo $PRECICE_ROOT
+   make -j $(nproc)
+   ```
+
+4. To test preCICE, run `make test_base`
+   This executes the base test set.
+
+   To execute all tests, including tests known to hang or fail due to dependecy issues, run `make test`.
+
+5. To install preCICE to the prefix, run `make install`
+
+## Options
+
+The following options are important for configuring preCICE using CMake.
+To set a variable, please pass it to CMake as follows:
+```
+$ cmake -DBUILD_SHARED_LIBS=ON -DMPI=ON $PRECICE_ROOT
+```
+
+We strongly recommend to build preCICE as a shared library!
+
+Option               | Type    | Default      | Description
+---                  | ---     | ---          | ---
+BUILD_SHARED_LIBS    | Boolean | OFF          | Build as a shared library.
+CMAKE_BUILD_TYPE     | String  | None         | Choose Debug, Release, or RelWithDebInfo.
+CMAKE_INSTALL_PREFIX | Path    | `/usr/local` | The prefix used in the installation step.
+MPI                  | Boolean | ON           | Build with MPI.
+PETSC                | Boolean | ON           | Build with PETSc, requires MPI=ON.
+PYTHON               | Boolean | ON           | Build support for python actions.
+PRECICE_Packages     | Boolean | ON           | Enable package configuration.
+PRECICE_InstallTest  | Boolean | ON           | Install `testprecice` and test configuration files.
+
+## Debian Packages
+
+To generate Debian packages, make sure to set the following variables:
+```
+$ cmake -DPRECICE_Packages=ON \
+        -DPRECICE_InstallTest=ON \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        $PRECICE_ROOT
+$ make -j $(nproc) package
+```
+
+The directory should now contain a `.deb` package and the corresponding checksum file.
+You can install this using your package manager (to be able to remove properly): `sudo apt install libprecicex.y.z.deb`
 
 In case you want to remove, use your package manager: `sudo apt purge libprecicex.y.z` (replace `x.y.z` with your version)
 
-**TODO:** Move these notes:
-
-Ubuntu 16.04: One can ignore the unavailable Boost dependency using `dpkg` instead of `apt`:
+### Ubuntu 16.04:
+One can ignore the unavailable Boost dependency using `dpkg` instead of `apt`:
 ```
-# Install with dpkg, ignoring boost
+#### Install with dpkg, ignoring boost
 sudo dpkg -i --ignore-depends=libboost-dev,libboost-log-dev,libboost-thread-dev,libboost-system-dev,libboost-filesystem-dev,libboost-program-options-dev,libboost-test-dev ./libprecice1.3.0-xenial.deb
 
-# Check that it is installed correctly (should show "ii" in the beginning):
+#### Check that it is installed correctly (should show "ii" in the beginning):
 dpkg -l | grep precice
 
-# Remove (completely) with dpkg
+#### Remove (completely) with dpkg
 sudo dpkg -P libprecice1.3.0
 ```
 This, of course, requires that you have a working Boost installation elsewhere.
-
-
-# A few Notes on CMake
-
-* CMake is a tool for build system configuration.  
-  It generates a chosen build system in the directory it was executed in.
-  The build system to generate can be specified using the `-G` flag which defaults to `Makefile`.
-  A list of all supported generators (e.g. for IDEs) can be found [here](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html#cmake-generators).
-* Use the console tool `ccmake` or the gui `cmake-gui`for a more comfortable configuration.
-* The generated build system automatically reconfigures cmake when necessary.
-* It respects your environment variables `CXX`, `CXX_FLAGS`, ... during configuration.  
-  Please use them to set your compiler and warning level of choice.
-* Invoke `cmake` with `-DVariable=Value` to set the cmake-internal variable `Variable` to `Value`.  
-  A complete list of variables recognised by cmake can be found [here](https://cmake.org/cmake/help/latest/manual/cmake-variables.7.html#cmake-variables-7).
-* Use `-DCMAKE_BUILD_TYPE` to specify what type of build you would like `Debug, Release, RelWithDebInfo, MinSizeRel`  
-  CMake will select appropriate flag for you (e.g. `-g`, `-O2`).
-  Specifying no `BUILD_TYPE` results in an un-optimised non-debug build.
-* The generated build system _knows_ where the source directory is.
-  It is thus possible to have multiple configurations using the same (e.g. `build/debug/`, `build/release/`)
-* Use `-DBUILD_SHARED_LIBS=ON` to build shared libraries.
-* To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
-* Use `-DCMAKE_INSTALL_PREFIX=/path/to/dir/` to specify the install prefix. Default is `/usr/local` on unix. [Read more](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html)
-
-# Preparation
-
-1. `PRECICE_ROOT` is set. _(Only necessary for running tests, but it is also convenient later on.)_
-2. If used, PETSc environment variables are setup properly:
-   * `PETSC_DIR`
-   * `PETSC_ARCH`
-
-# preCICE Configuration Options
-2. `MPI=ON|OFF`  
-   Setting `CXX=mpicxx` is usually recommended by the MPI developers, but not by cmake.
-1. `PETSC=ON|OFF`  
-   Using PETSc requires `MPI=ON`
-3. `PYTHON=ON|OFF`
-
-# Configuring the Build
-
-## Building
-1. `cd` to the folder you want to generate the build system in (e.g. `~/dev/precice-builds/debug`)
-2. `cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Debug $PRECICE_ROOT`
-3. build using `make`, `make -j4`, or `make -j$(nproc)` (default generator is Makefile)
-
-## Testing
-### Using the `compileAndTest` script
-4. create a symbolic link that links the build directory to `$PRECICE_ROOT/build/last`, by executing `$mkdir -p $PRECICE_ROOT/build && ln -s . $PRECICE_ROOT/build/last`. (workaround for [#217](https://github.com/precice/precice/issues/217)) **Todo:** This shortcut does not work on Ubuntu 16.04, as the link points to `.` and not to the `/tmp/tmp.XXXprecice`.
-5. test your build by `cd $PRECICE_ROOT` and running `python3 tools/compileAndTest.py -t --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
-**comment** If you do not want to create the symbolic link (step 6), you can also use the option `-b build` for changing the build folder that is used by `compileAndTest.py`.
-
-### Direct
-_This pollutes the build dir with event logs etc.._  
-4. `mpirun -np 4 ./testprecice --run_test="\!@MPI_Ports" --run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"` (see [Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting) for reasons, why certain tests are excluded)
-
-## Installing
-Run `make install` to install.
-Be aware that the default prefix (set via `-DCMAKE_INSTALL_PREFIX=DIR`) is `/usr/local`.
-Installing to that location usually requires root privileges.
 
 ## Troubleshooting
 
@@ -158,9 +150,24 @@ In this case, the FindPETSc module cannot locate PETSc.
 * Check the values of `PETSC_DIR` and `PETSC_ARCH`.
 * Make sure `ls $PETSC_DIR/$PETSC_ARCH/include` does not result in an error.
 
----
 
-Paramount **TLDR**
-```
-cd ~/dev/precice-build && cmake -DMPI=ON -DPETSC=ON -DPYTHON=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=~/software $PRECICE_ROOT && make -j $(nproc) && ./testprecice && mpirun -np 4 ./testprecice && make install
-```
+## General Info on CMake
+
+* CMake is a tool for build system configuration.  
+  It generates a chosen build system in the directory it was executed in.
+  The build system to generate can be specified using the `-G` flag which defaults to `Makefile`.
+  A list of all supported generators (e.g. for IDEs) can be found [here](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html#cmake-generators).
+* Use the console tool `ccmake` or the gui `cmake-gui`for a more comfortable configuration.
+* The generated build system automatically reconfigures cmake when necessary.
+* It respects your environment variables `CXX`, `CXX_FLAGS`, ... during configuration.  
+  Please use them to set your compiler and warning level of choice.
+* Invoke `cmake` with `-DVariable=Value` to set the cmake-internal variable `Variable` to `Value`.  
+  A complete list of variables recognised by cmake can be found [here](https://cmake.org/cmake/help/latest/manual/cmake-variables.7.html#cmake-variables-7).
+* Use `-DCMAKE_BUILD_TYPE` to specify what type of build you would like `Debug, Release, RelWithDebInfo, MinSizeRel`  
+  CMake will select appropriate flag for you (e.g. `-g`, `-O2`).
+  Specifying no `BUILD_TYPE` results in an un-optimised non-debug build.
+* The generated build system _knows_ where the source directory is.
+  It is thus possible to have multiple configurations using the same (e.g. `build/debug/`, `build/release/`)
+* Use `-DBUILD_SHARED_LIBS=ON` to build shared libraries.
+* To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
+* Use `-DCMAKE_INSTALL_PREFIX=/path/to/dir/` to specify the install prefix. Default is `/usr/local` on unix. [Read more](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html)
