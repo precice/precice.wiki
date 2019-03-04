@@ -144,8 +144,10 @@ You may run CGX as `cgx -v Solid/flap.frd`. We also provide a script as a shortc
 In the `precice-config.xml` we specified a [watchpoint](https://github.com/precice/precice/wiki/Watchpoint-Configuration) on the tip of the flap (in both cases):
 
 ```xml
-<watch-point mesh="Solid" name="point1" coordinate="-0.05;0;1" />
+<watch-point mesh="Solid" name="point1" coordinate="0.6; 0.2; 0." />
 ```
+
+The coordinates here correspond to the `cylinderFlap` case. 
 
 You can plot the position of this point over time using the script `plotDisplacement.sh`, which executes `gnuplot` with a set of predefined options. For the `cylinderFlap` case, you should then get the following graph, which shows that the tip of the flap oscillates with a constant frequency, after some start-up time.
 
