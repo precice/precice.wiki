@@ -72,7 +72,7 @@
 ### FSI: Perpendicular flap
 
 <ul>
-<li><details><summary><a href="https://github.com/precice/openfoam-adapter/wiki/FSI with SU2 and CalculiX">SU2|CalculiX</a> (...)</summary>
+<li><details><summary><a href="FSI-tutorial">SU2|CalculiX</a> (...)</summary>
 <p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
