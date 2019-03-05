@@ -1,1 +1,50 @@
-TODO (for now, see https://github.com/precice/precice/wiki)
+:construction: TODO (for now, see https://github.com/precice/precice/wiki) :construction:
+
+## Binary packages
+
+Start using preCICE on your Desktop.
+
+### Debian packages
+
+* [Download preCICE for Ubuntu 18.04](https://github.com/precice/precice/releases) (**recommended**)
+* [Build your own Debian package](https://github.com/precice/precice/wiki/Building:-Using-CMake#debian-packages)
+
+### Arch Linux packages
+
+* [Get preCICE from AUR](https://aur.archlinux.org/packages/precice/) (experimental)
+
+## Build from source
+
+We don't support your system with a binary package yet? You don't have root access? Are you a developer?
+
+### Build on Linux
+
+* [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-SCons) (**recommended**)
+* [Build using SCons](https://github.com/precice/precice/wiki/Building:-Using-CMake)
+
+#### Special systems
+
+* [MAC Cluster](mac_cluster) (various architectures, Munich)
+* [SuperMUC](SuperMUC) (Lenovo/Intel, Munich)
+* [MareNostrum](MareNostrum) (Lenovo/Intel, Barcelona)
+* [Hazel Hen](Hazel-Hen) (Cray/Intel, Stuttgart)
+
+### Build on other operating systems
+
+* [Build on macOS](https://github.com/precice/precice/wiki/macOS) (experimental)
+* [Build on Windows](https://github.com/precice/precice/wiki/mingw-(Windows-version)) (experimental)
+
+## Package managers
+
+Are you using preCICE on an HPC cluster?
+
+* [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (experimental)
+* [Get preCICE from EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (experimental)
+* [Get preCICE from Conda](https://github.com/precice/precice/tree/develop/tools/conda_building) (experimental / not recommended)
+
+## Containers
+
+Are you on the cloud?
+
+* [Get Docker images from DockerHub](https://hub.docker.com/u/precice)
+
