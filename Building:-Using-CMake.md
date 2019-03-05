@@ -235,9 +235,9 @@ These two commands should return (if the paths are not already known by the syst
 
 If you built preCICE and installed it into a custom prefix e.g. `~/software/`, you need to set the following environment variable first:
 ```
-$ export PKG_CONFIG_PATH="~/software/lib/pkgconf"
+$ export PKG_CONFIG_PATH="~/software/lib/pkgconfig"
 ```
-Now you can use `pkgconf` to extract the necessary flags.
+Now you can use `pkg-config` to extract the necessary flags.
 
 #### Static Linking
 
