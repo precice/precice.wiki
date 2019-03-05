@@ -84,6 +84,11 @@ sudo dpkg -P libprecice1.3.0
 ```
 This, of course, requires that you have a working Boost installation elsewhere.
 
+## Static Library
+
+To build preCICE as a static library, you can set `-DBUILD_SHARED_LIBS=OFF` or simply omit the option.
+
+
 ## Troubleshooting
 
 ### PETSc could not be found
