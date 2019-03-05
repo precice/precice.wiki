@@ -4,7 +4,7 @@
 * [Debian Packages](#debian-packages)
 * [Troubleshooting](#troubleshooting)
 * [General Info on CMake](#general-info-on-cmake)
-* [Linking preCICE](#linking-preCICE)
+* [Linking preCICE](#linking-to-preCICE)
 
 ## Main Steps
 
