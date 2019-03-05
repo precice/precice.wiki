@@ -178,4 +178,5 @@ In this case, the FindPETSc module cannot locate PETSc.
 TODO:
 * pkg-config (Debian packages + prefix == `usr/`)
 * pkg-config (Debian packages + other prefix)
+* preCICE as a static library
 * ?
