@@ -4,6 +4,7 @@
 * [Debian Packages](#debian-packages)
 * [Troubleshooting](#troubleshooting)
 * [General Info on CMake](#general-info-on-cmake)
+* [Linking preCICE](#linking-preCICE)
 
 ## Main Steps
 
@@ -171,3 +172,10 @@ In this case, the FindPETSc module cannot locate PETSc.
 * Use `-DBUILD_SHARED_LIBS=ON` to build shared libraries.
 * To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
 * Use `-DCMAKE_INSTALL_PREFIX=/path/to/dir/` to specify the install prefix. Default is `/usr/local` on unix. [Read more](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html)
+
+## Linking preCICE
+
+TODO:
+* pkg-config (Debian packages + prefix == `usr/`)
+* pkg-config (Debian packages + other prefix)
+* ?
