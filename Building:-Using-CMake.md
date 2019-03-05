@@ -219,12 +219,18 @@ See our `CMakeLists.txt` in order see how we discovered them.
 
 ### Non-CMake Project
 
-The recommended way to link preCICE to another project is by using package-config to extract the necessary flags from the generated pc file.
+The recommended way to link preCICE to another project is by using pkg-config to extract the necessary flags from the generated `liprecice.pc` file.
 
 Use the following 2 commands to fetch necessary flags:
 ```
-pkgconf --cflags libprecice
-pkgconf --libs   libprecice
+pkg-config --cflags libprecice
+pkg-config --libs   libprecice
+```
+
+These two commands should return (if the paths are not already known by the system):
+```
+-I/path/to/include
+-L/path/to/lib -lprecice
 ```
 
 If you built preCICE and installed it into a custom prefix e.g. `~/software/`, you need to set the following environment variable first:
