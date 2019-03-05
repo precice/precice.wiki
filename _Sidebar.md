@@ -1,22 +1,9 @@
 [Wiki home](Home)
 
-## 1. Building preCICE
-* [Dependencies](Dependencies)
-* [Build preCICE](Building)
-<details>
-<summary>Special cases (...)</summary><p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-   * [MAC-Cluster](mac_cluster)
-   * [SuperMUC](SuperMUC)
-   * [MareNostrum](MareNostrum)
-   * [Hazel Hen](Hazel-Hen)
-   * [macOS](macOS)
-   * [Windows](mingw-(Windows-version))
-
-</p>
-</details></li>
-
+## 1. Get preCICE
+* [Binary packages](https://github.com/precice/precice/releases)
+* [Build with CMake](https://github.com/precice/precice/wiki/Building:-Using-SCons)
+* [More options](Get-preCICE)
 
 ## 2. Getting started - Tutorials
 
