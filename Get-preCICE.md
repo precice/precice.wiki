@@ -1,6 +1,6 @@
-:construction: TODO (for now, see https://github.com/precice/precice/wiki) :construction:
+This is an overview of all the different ways you can get preCICE. If you want to install preCICE on your Linux desktop (and you have root access), we recommend that you download our Debian packages. Otherwise, try building with CMake.
 
-## Binary packages
+## Download binary packages
 
 Start using preCICE on your Desktop.
 
