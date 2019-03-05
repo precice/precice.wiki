@@ -179,10 +179,64 @@ In this case, the FindPETSc module cannot locate PETSc.
 * To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
 * Use `-DCMAKE_INSTALL_PREFIX=/path/to/dir/` to specify the install prefix. Default is `/usr/local` on unix. [Read more](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html)
 
-## Linking preCICE
+---
 
-TODO:
-* pkg-config (Debian packages + prefix == `usr/`)
-* pkg-config (Debian packages + other prefix)
-* preCICE as a static library
-* ?
+## Linking to preCICE
+
+### CMake Project
+
+To link to preCICE from a CMake project is simple.
+Use `find_package(precice)` and link `precice::precice` to your target:
+
+```cmake
+find_package(precice REQUIRED CONFIG)
+
+add_executable(myTarget main.cpp)
+target_link_libraries(myTarget PRIVATE precice::precice)
+```
+
+This works out-of-the-box if you installed preCICE using the debian package.
+
+If you built preCICE and installed it into a custom prefix e.g. `~/software/`, you can set the following cmake option:
+```
+$ cmake CMAKE_PREFIX_PATH=~/software .
+```
+
+To use preCICE directly from its build directory, set the following cmake option:
+```
+$ cmake -Dprecice_DIR=/prefice/build/bir .
+```
+
+#### Static Linking
+
+__This is not recommended by the preCICE developers!__
+
+Static linking in CMake requires you to provide all transitive dependencies of the preCICE, which __includes private dependencies__!
+Meaning that you have to find and provide the requested targets in your `CMakeLists.txt`.
+
+See our `CMakeLists.txt` in order see how we discovered them.
+
+
+### Non-CMake Project
+
+The recommended way to link preCICE to another project is by using package-config to extract the necessary flags from the generated pc file.
+
+Use the following 2 commands to fetch necessary flags:
+```
+pkgconf --cflags libprecice
+pkgconf --libs   libprecice
+```
+
+If you built preCICE and installed it into a custom prefix e.g. `~/software/`, you need to set the following environment variable first:
+```
+$ export PKG_CONFIG_PATH="~/software/lib/pkgconf"
+```
+Now you can use `pkgconf` to extract the necessary flags.
+
+#### Static Linking
+
+This is __not supported__ by the preCICE developers.
+
+You can link using `-lprecice` and add the necessary library flags of the dependencies.
+
+We hope to support this via `pkgconfig` in the future.
