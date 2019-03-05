@@ -1,8 +1,8 @@
 ## Table of contents
-* [Main steps](Building:-using-SCons#main-steps)
-* [Using SCons](Building:-using-SCons#using-scons)
-* [Targets](Building:-using-SCons#targets)
-* [Linking preCICE](Building:-using-SCons#linking-precice)
+* [Main steps](Building%3A-using-SCons#main-steps)
+* [Using SCons](Building%3A-using-SCons#using-scons)
+* [Targets](Building%3A-using-SCons#targets)
+* [Linking preCICE](Building%3A-using-SCons#linking-precice)
 
 These are the building instructions for Linux. There are also some [instructions for Windows (experimental)](https://github.com/precice/precice/wiki/mingw-(Windows-version)).
 
