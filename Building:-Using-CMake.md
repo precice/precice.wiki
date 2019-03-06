@@ -185,6 +185,8 @@ In this case, the FindPETSc module cannot locate PETSc.
 
 ## Linking to preCICE
 
+Depending on what build system your adapter/solver uses, linking to preCICE can differ, but it is very easy in every case. In every case, please include e.g. the `SolverInterface.C` file as `precice/SolverInterface.C`.
+
 ### Linking from CMake
 
 Linking to preCICE from a CMake project is simple.
