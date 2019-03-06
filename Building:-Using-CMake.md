@@ -159,7 +159,6 @@ In this case, the FindPETSc module cannot locate PETSc.
 * Check the values of `PETSC_DIR` and `PETSC_ARCH`.
 * Make sure `ls $PETSC_DIR/$PETSC_ARCH/include` does not result in an error.
 
-
 ## General information on CMake
 
 * CMake is a tool for build system configuration.  
@@ -185,7 +184,7 @@ In this case, the FindPETSc module cannot locate PETSc.
 
 ## Linking to preCICE
 
-Depending on what build system your adapter/solver uses, linking to preCICE can differ, but it is very easy in every case. In every case, please include e.g. the `SolverInterface.C` file as `precice/SolverInterface.C`.
+Depending on what build system your adapter/solver uses, linking to preCICE can differ, but it is very easy in every case. In every case, please include e.g. the `SolverInterface.hpp` file as `precice/SolverInterface.hpp`.
 
 ### Linking from CMake
 
@@ -268,3 +267,26 @@ This is __not supported__ by the preCICE developers.
 You can link using `-lprecice` and add the necessary library flags of the dependencies.
 
 We hope to support this via `pkgconfig` in the future.
+
+### Troubleshooting
+
+#### `SolverInterface.hpp` cannot be found
+
+There are two reasons you may be getting this error:
+* `pkg-config` could not find a `libprecice.pc` file (read the next paragraph)
+* you are including the file as `SolverInterface.hpp` and not as `precice/SolverInterface.hpp`
+
+#### The `SolverInterfaceC.h` cannot be found
+
+If you are using the C bindings, please note that they are now installed in `[prefix]/include/precice/`, alongside the C++ headers. If your code includes e.g. `precice/bindings/c/SolverInterfaceC.h`, please update this to `precice/SolverInterfaceC.h`.
+
+#### libprecice cannot be found (during building)
+
+If you installed preCICE in a path not known by your compiler/linker, pkg-config will try to locate the file `libprecice.pc` and extract the necessary information. However, pkg-config only looks in specific places (usually in `/usr/lib/pkgconfig`, but *not* e.g. in `/usr/local/lib/pkgconfig`). Before building, you need to set the path where pkg-config can find this file, e.g. with:
+```
+PKG_CONFIG_PATH=/path/to/lib/pkgconfig [make or anything else]
+```
+
+#### libprecice cannot be found (at runtime)
+
+If you built preCICE (as a shared library) in a non-standard path, pkg-config only helps during building. At runtime, libprecice will not be discoverable, unless you e.g. include this path in your `LD_LIBRARY_PATH`.
