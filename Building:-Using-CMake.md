@@ -224,6 +224,8 @@ Linking to preCICE from a GNU Autotools project is similarly simple. Just use th
 PKG_CHECK_MODULES(preCICE, libprecice)
 ```
 
+:construction: More steps may be needed.
+
 ### Linking from Make or other scripts
 
 The recommended way to link preCICE to another project is by embedding pkg-config commands into a building script/Makefile to extract the necessary flags from the generated `liprecice.pc` file.
