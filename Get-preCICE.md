@@ -19,8 +19,8 @@ We don't support your system with a binary package yet? You don't have root acce
 
 ### Build on Linux
 
-* [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-SCons) (**recommended**)
-* [Build using SCons](https://github.com/precice/precice/wiki/Building:-Using-CMake)
+* [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake)
+* [Build using SCons](https://github.com/precice/precice/wiki/Building:-Using-SCons) (**recommended**)
 
 #### Special systems
 
