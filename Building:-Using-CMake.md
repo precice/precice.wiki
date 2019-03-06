@@ -185,7 +185,7 @@ In this case, the FindPETSc module cannot locate PETSc.
 
 ### CMake Project
 
-To link to preCICE from a CMake project is simple.
+Linking to preCICE from a CMake project is simple.
 Use `find_package(precice)` and link `precice::precice` to your target:
 
 ```cmake
@@ -216,10 +216,17 @@ Meaning that you have to find and provide the requested targets in your `CMakeLi
 
 See our `CMakeLists.txt` in order see how we discovered them.
 
+### Autotools projects
 
-### Non-CMake Project
+Linking to preCICE from a GNU Autotools project is similarly simple. Just use the following in your `configure.ac` file:
 
-The recommended way to link preCICE to another project is by using pkg-config to extract the necessary flags from the generated `liprecice.pc` file.
+```
+PKG_CHECK_MODULES(preCICE, libprecice)
+```
+
+### Make or other building script
+
+The recommended way to link preCICE to another project is by embedding pkg-config commands into a building script/Makefile to extract the necessary flags from the generated `liprecice.pc` file.
 
 Use the following 2 commands to fetch necessary flags:
 ```
@@ -231,6 +238,15 @@ These two commands should return (if the paths are not already known by the syst
 ```
 -I/path/to/include
 -L/path/to/lib -lprecice
+```
+
+You can use backticks to evaluate a command and use its result in your script, for example: 
+```
+CFLAGS = `pkg-config --cflags libprecice`
+```
+The syntax to do the same in a Makefile is:
+```
+CFLAGS = $(shell pkg-config --cflags libprecice)
 ```
 
 If you built preCICE and installed it into a custom prefix e.g. `~/software/`, you need to set the following environment variable first:
