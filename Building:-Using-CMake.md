@@ -1,12 +1,12 @@
 ## Table of contents
 
-* [Main Steps](#main-steps)
-* [Debian Packages](#debian-packages)
+* [Main steps](#main-steps)
+* [Debian packages](#debian-packages)
 * [Troubleshooting](#troubleshooting)
-* [General Info on CMake](#general-info-on-cmake)
-* [Linking preCICE](#linking-to-preCICE)
+* [General information on CMake](#general-information-on-cmake)
+* [Linking to preCICE](#linking-to-preCICE)
 
-## Main Steps
+## Main steps
 
 1. Install the required [dependencies](Dependencies) and make sure you are using a recent CMake version.
    CMake versions can easily be added via the binaries [here](https://cmake.org/download/).
@@ -54,7 +54,7 @@ PYTHON               | Boolean | ON           | Build support for python actions
 PRECICE_Packages     | Boolean | ON           | Enable package configuration.
 PRECICE_InstallTest  | Boolean | ON           | Install `testprecice` and test configuration files.
 
-## Debian Packages
+## Debian packages
 
 To generate Debian packages, make sure to set the following variables:
 ```
@@ -70,7 +70,7 @@ You can install this using your package manager (to be able to remove properly):
 
 In case you want to remove, use your package manager: `sudo apt purge libprecicex.y.z` (replace `x.y.z` with your version)
 
-### Ubuntu 16.04:
+### Ubuntu 16.04
 One can ignore the unavailable Boost dependency using `dpkg` instead of `apt`:
 ```
 #### Install with dpkg, ignoring boost
@@ -84,7 +84,7 @@ sudo dpkg -P libprecice1.3.0
 ```
 This, of course, requires that you have a working Boost installation elsewhere.
 
-## Static Library
+## Static library
 
 To build preCICE as a static library, you can set `-DBUILD_SHARED_LIBS=OFF` or simply omit the option.
 
@@ -158,7 +158,7 @@ In this case, the FindPETSc module cannot locate PETSc.
 * Make sure `ls $PETSC_DIR/$PETSC_ARCH/include` does not result in an error.
 
 
-## General Info on CMake
+## General information on CMake
 
 * CMake is a tool for build system configuration.  
   It generates a chosen build system in the directory it was executed in.
@@ -183,7 +183,7 @@ In this case, the FindPETSc module cannot locate PETSc.
 
 ## Linking to preCICE
 
-### CMake Project
+### Linking from CMake
 
 Linking to preCICE from a CMake project is simple.
 Use `find_package(precice)` and link `precice::precice` to your target:
@@ -207,7 +207,7 @@ To use preCICE directly from its build directory, set the following cmake option
 $ cmake -Dprecice_DIR=/prefice/build/bir .
 ```
 
-#### Static Linking
+#### Static linking from CMake
 
 __This is not recommended by the preCICE developers!__
 
@@ -216,7 +216,7 @@ Meaning that you have to find and provide the requested targets in your `CMakeLi
 
 See our `CMakeLists.txt` in order see how we discovered them.
 
-### Autotools projects
+### Linking from Autotools
 
 Linking to preCICE from a GNU Autotools project is similarly simple. Just use the following in your `configure.ac` file:
 
@@ -224,7 +224,7 @@ Linking to preCICE from a GNU Autotools project is similarly simple. Just use th
 PKG_CHECK_MODULES(preCICE, libprecice)
 ```
 
-### Make or other building script
+### Linking from Make or other scripts
 
 The recommended way to link preCICE to another project is by embedding pkg-config commands into a building script/Makefile to extract the necessary flags from the generated `liprecice.pc` file.
 
@@ -255,7 +255,7 @@ $ export PKG_CONFIG_PATH="~/software/lib/pkgconfig"
 ```
 Now you can use `pkg-config` to extract the necessary flags.
 
-#### Static Linking
+#### Static linking from Make or other scripts
 
 This is __not supported__ by the preCICE developers.
 
