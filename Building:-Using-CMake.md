@@ -99,9 +99,7 @@ There are multiple problems than can lead to FindPETSc failing:
 
 1) `PETSC_DIR`and `PETSC_ARCH` not set, or set incorrectly.  
    In this case, FindPETSc fails **before** running tests.
-2) `PETSC_DIR`and `PETSC_ARCH` are set correctly, however the 
-   PETSc installation failed. This results in FindPETSc failing **before** running tests.
-3) Compiler CXX not set to the compiler wrapper provided by your MPI distribution.  
+2) Compiler CXX not set to the compiler wrapper provided by your MPI distribution.  
    In this case, FindPETSc fails **after** running tests.
 
 
