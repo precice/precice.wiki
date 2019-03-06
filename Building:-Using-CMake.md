@@ -21,7 +21,7 @@
    See [CMake Options](#options) for a list of common options to use.
    ```sh
    mkdir build && cd build
-   cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo $PRECICE_ROOT
+   cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo ..
    make -j $(nproc)
    ```
 
