@@ -40,6 +40,7 @@ To set a variable, please pass it to CMake as follows:
 ```
 $ cmake -DBUILD_SHARED_LIBS=ON -DMPI=ON $PRECICE_ROOT
 ```
+where `$PRECICE_ROOT` is e.g. `..` in the "main steps" section.
 
 We strongly recommend to build preCICE as a shared library!
 
@@ -64,6 +65,7 @@ $ cmake -DPRECICE_Packages=ON \
         $PRECICE_ROOT
 $ make -j $(nproc) package
 ```
+where `$PRECICE_ROOT` is e.g. `..` in the "main steps" section.
 
 The directory should now contain a `.deb` package and the corresponding checksum file.
 You can install this using your package manager (to be able to remove properly): `sudo apt install libprecicex.y.z.deb`
