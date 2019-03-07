@@ -1,9 +1,11 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
+**Note:** Some of these instructions were written for building preCICE with SCons and not all the steps may be necessary when building with CMake.
+
 ## Table of contents
 * [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, GCC version >= 5)
-* [SCons](Dependencies#scons)
+* [SCons](Dependencies#scons) (deprecated)
 * [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.65)
@@ -23,10 +25,14 @@ In Ubuntu 18.04, everything is available through the distribution's repositories
 
 ```
 sudo apt update && \
-sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python-dev python-numpy
+sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python-dev python-numpy
 ```
 
-You also need to add the following in your `~/.bashrc` file (modify the paths, if needed):
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+If you are building with SCons, you also need to install `scons` and to add the following in your `~/.bashrc` file (modify the paths, if needed):
 
 ```
 # Eigen
@@ -40,7 +46,8 @@ export LIBRARY_PATH=$PETSC_DIR/lib:$LIBARY_PATH
 export PYTHONPATH=$PETSC_DIR/lib:$PYTHONPATH
 ```
 
-**Note:** There is a known [test-only issue on the PETSc parallel RBF mapping](https://github.com/precice/precice/issues/115) in Ubuntu 18.04, using the PETSc packages from APT. If you want to ignore the respective tests, read the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting). There is also a problem with MPI_Ports when using OpenMPI 2 or newer.
+</p>
+</details>
 
 ### Ubuntu 16.04
 
@@ -53,7 +60,13 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    ```
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 
-3. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
+3. Get a [recent version of CMake]((Dependencies#cmake)).
+
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+4. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
    # Eigen
    export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
@@ -66,10 +79,12 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBARY_PATH
    export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib:$PYTHONPATH
    ```
-4. When running SCons to build preCICE, don't build the `tests` [target](Building#targets). For example, run it like this (specified targets, but only `solib` and `symlink`):
+5. When running SCons to build preCICE, don't build the `tests` [target](Building#targets). For example, run it like this (specified targets, but only `solib` and `symlink`):
    ```
    scons petsc=yes python=no -j 4 solib symlink
    ```
+</p>
+</details>
 
 ### Ubuntu 14.04
 
@@ -85,9 +100,17 @@ If you are using Debian/Ubuntu, the `build-essential` package will install every
 When compiling with `MPI=on`, you need to use a compatible MPI compiler/wrapper. For example, check if the `mpicxx --version` reports a compatible GCC version.
 
 ## SCons
-preCICE is built using [SCons](http://scons.org/) and the latest version should work.
+
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+preCICE can be built using [SCons](http://scons.org/) and the latest version should work.
 
 It is usually available through your package manager (e.g. `scons` in Debian/Ubuntu).
+
+</p>
+</details>
 
 ## Eigen
 preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations and the latest version should work.
