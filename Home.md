@@ -12,7 +12,7 @@ Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell 
 
 If you want to get preCICE on your Linux desktop, you may find [binary packages with out releases](https://github.com/precice/precice/releases).
 
-If the binary packages are not enough for you, you can [build preCICE using CMake](https://github.com/precice/precice/wiki/Building:-Using-SCons), or explore [more options](Get-preCICE).
+If the binary packages are not enough for you, you can [build preCICE using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake), or explore [more options](Get-preCICE).
 
 ***
 
