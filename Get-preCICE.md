@@ -6,7 +6,7 @@ Start using preCICE on your Desktop.
 
 ### Debian packages
 
-* [Download preCICE for Ubuntu 18.04](https://github.com/precice/precice/releases) (**recommended**)
+* [Download preCICE Debian packages](https://github.com/precice/precice/releases) (**recommended**)
 * [Build your own Debian package](https://github.com/precice/precice/wiki/Building:-Using-CMake#debian-packages)
 
 ### Arch Linux packages
