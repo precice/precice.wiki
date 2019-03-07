@@ -104,11 +104,7 @@ When compiling with `MPI=on`, you need to use a compatible MPI compiler/wrapper.
 ## Eigen
 preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations and the latest version should work.
 
-### Option 1: Download the Eigen headers
-
-Eigen is a header-only library, i.e. it's being compiled into preCICE. You can download the source and extract the `Eigen/` subfolder into the preCICE `src/` directory.
-
-### Option 2: Install Eigen through your package manager
+### Option 1: Install Eigen through your package manager
 
 You may as well install Eigen through your package manager (e.g. package `libeigen3-dev`).
 
@@ -123,6 +119,10 @@ CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
 ```
 </p>
 </details>
+
+### Option 2: Download the Eigen headers
+
+Eigen is a header-only library, i.e. it's being compiled into preCICE. You can download the source and extract the `Eigen/` subfolder into the preCICE `src/` directory.
 
 ## CMake
 
