@@ -8,26 +8,11 @@ Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell 
 
 ***
 
-## 1. Building preCICE
+## 1. Get preCICE
 
-* [Building on Linux with SCons](https://github.com/precice/precice/wiki/Building:-Using-SCons)
-* [Building on Linux with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) (experimental)
-* [Installing using Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (from our community)
-* [Installing preCICE using EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (from our community)
+If you want to get preCICE on your Linux desktop, you may find [binary packages with out releases](https://github.com/precice/precice/releases).
 
-If you want to use preCICE, you are currently required to build preCICE yourself (binary packages are [expected soon](https://github.com/precice/precice/issues/125)). To do this, please follow our [general building guidelines](Building). Most users and also most developers use preCICE under Linux. Some also use macOS. Both systems are, therefore, actively tested and should work smoothly. We also had already Windows users. Building on Windows is possible, but requires a little bit more effort. A successful Windows user documented his steps [here](mingw-(Windows-version)).     
-
-If you are still a Linux novice, building preCICE might take some time. Please be patient, it's worth the trouble! If you have consistent problems, please [let us know](https://www.precice.org/resources/#contact). Nevertheless, you might be keen to hear that we are currently working on binary distributions of preCICE.
-
-For specific supercomputing platforms, we give special guidelines:
-* [MAC-Cluster](mac_cluster) (various architectures, Munich)
-* [SuperMUC](SuperMUC) (Lenovo/Intel, Munich)
-* [MareNostrum](MareNostrum) (Lenovo/Intel, Barcelona)
-* [Hazel Hen](Hazel-Hen) (Cray/Intel, Stuttgart)
-
-Additionally, we are experimenting with the following:
-* [Building on macOS](macOS) (experimental)
-* [Building on Windows](mingw-(Windows-version)) (experimental)
+If the binary packages are not enough for you, you can [build preCICE using CMake](https://github.com/precice/precice/wiki/Building:-Using-SCons), or explore [more options](Get-preCICE).
 
 ***
 
