@@ -1,10 +1,8 @@
 Using preCICE on Windows is considered experimental, as it is primarily used on Linux systems. Read the [building instructions for Linux](Building).
 
-See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [Patch_1.4.0.zip](https://github.com/precice/precice/files/2940747/Patch_1.4.0.zip)
+See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [Patch_1.4.0](https://github.com/precice/precice/files/2940747/Patch_1.4.0.zip)
 
-older:
-
-[v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip), [v1.1.1](https://github.com/precice/precice/files/1929123/Patch_1.1.1.zip), [v1.2.0](https://github.com/precice/precice/files/2250927/Patch_1.2.0.zip) or [v1.3.0](https://github.com/precice/precice/files/2696516/Patch_1.3.0.zip). 
+older patches: [v1.0.3](https://github.com/precice/precice/files/1741552/precice_changes.zip), [v1.1.1](https://github.com/precice/precice/files/1929123/Patch_1.1.1.zip), [v1.2.0](https://github.com/precice/precice/files/2250927/Patch_1.2.0.zip) or [v1.3.0](https://github.com/precice/precice/files/2696516/Patch_1.3.0.zip). 
 
 Thanks, [Rafal](https://github.com/3rav), for providing this.
 
