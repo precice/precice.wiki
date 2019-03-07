@@ -5,7 +5,6 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 ## Table of contents
 * [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, GCC version >= 5)
-* [SCons](Dependencies#scons) (deprecated)
 * [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.65)
@@ -13,6 +12,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
 * [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI >= 2)
+* [SCons (deprecated)](Dependencies#scons)
 
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
@@ -98,19 +98,6 @@ If you are using the [GNU Compiler Collection](https://gcc.gnu.org/), at least v
 If you are using Debian/Ubuntu, the `build-essential` package will install everything needed.
 
 When compiling with `MPI=on`, you need to use a compatible MPI compiler/wrapper. For example, check if the `mpicxx --version` reports a compatible GCC version.
-
-## SCons
-
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-preCICE can be built using [SCons](http://scons.org/) and the latest version should work.
-
-It is usually available through your package manager (e.g. `scons` in Debian/Ubuntu).
-
-</p>
-</details>
 
 ## Eigen
 preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computations and the latest version should work.
@@ -267,3 +254,16 @@ You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passin
 Please note that OpenMPI does not fully support the MPI ports functionality. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. Additionally, the tests for MPI Ports will fail. Read more in the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
 Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI. **Make sure that PETSc, preCICE, and your solvers are all compiled with the same MPI version!**
+
+## SCons
+
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+preCICE can be built using [SCons](http://scons.org/) and the latest version should work.
+
+It is usually available through your package manager (e.g. `scons` in Debian/Ubuntu).
+
+</p>
+</details>
