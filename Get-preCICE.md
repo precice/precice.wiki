@@ -24,10 +24,10 @@ We don't support your system with a binary package yet? You don't have root acce
 
 #### Special systems
 
-* [MAC Cluster](mac_cluster) (various architectures, Munich)
 * [SuperMUC](SuperMUC) (Lenovo/Intel, Munich)
-* [MareNostrum](MareNostrum) (Lenovo/Intel, Barcelona)
 * [Hazel Hen](Hazel-Hen) (Cray/Intel, Stuttgart)
+* [MAC Cluster](mac_cluster) (various architectures, Munich) (out-of-date)
+* [MareNostrum](MareNostrum) (Lenovo/Intel, Barcelona) (out-of-date)
 
 ### Build on other operating systems
 
