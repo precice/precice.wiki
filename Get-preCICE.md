@@ -11,7 +11,7 @@ Start using preCICE on your Desktop.
 
 ### Arch Linux packages
 
-* [Get preCICE from AUR](https://aur.archlinux.org/packages/precice/) (experimental)
+* [Get preCICE from AUR](https://aur.archlinux.org/packages/precice/)
 
 ## Build from source
 
