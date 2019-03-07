@@ -31,8 +31,8 @@ We don't support your system with a binary package yet? You don't have root acce
 
 ### Build on other operating systems
 
-* [Build on macOS](https://github.com/precice/precice/wiki/macOS) (experimental)
-* [Build on Windows](https://github.com/precice/precice/wiki/mingw-(Windows-version)) (experimental)
+* [Build on macOS](https://github.com/precice/precice/wiki/macOS) (experimental, out-of-date)
+* [Build on Windows](https://github.com/precice/precice/wiki/mingw-(Windows-version)) (experimental, out-of-date)
 
 ## Package managers
 
@@ -40,7 +40,7 @@ Are you using preCICE on an HPC cluster?
 
 * [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (experimental)
 * [Get preCICE from EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (experimental)
-* [Get preCICE from Conda](https://github.com/precice/precice/tree/develop/tools/conda_building) (experimental / not recommended)
+* [Get preCICE from Conda](https://github.com/precice/precice/tree/develop/tools/conda_building) (experimental / out-of-date)
 
 ## Containers
 
