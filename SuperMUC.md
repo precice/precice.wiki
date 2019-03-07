@@ -88,9 +88,11 @@ ctest
 When using socket communication on SuperMUC (as well as other LRZ clusters), it is important to specify in the [preCICE configuration file]() that the communication should happen through the Infiniband network (`network="ib0"`), instead of the local network (`network="lo"`). 
 
 
-# Building with scons (deprecated)
+# Building with SCons (deprecated)
 
-
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
 
 ## Build
 
@@ -160,3 +162,7 @@ In the `tools/` directory, you may find a [sample job script for testing preCICE
 ## Run simulations
 
 When using socket communication on SuperMUC (as well as other LRZ clusters), it is important to specify in the [preCICE configuration file]() that the communication should happen through the Infiniband network (`network="ib0"`), instead of the local network (`network="lo"`). 
+
+
+</p>
+</details>
