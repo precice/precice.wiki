@@ -56,7 +56,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 1. Install all the available dependencies through APT:
    ```
    sudo apt update && \
-   sudo apt install build-essential scons libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
+   sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
    ```
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 
@@ -65,6 +65,8 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 <details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
 <p>
 <!-- We need the above p tag and a line break before we start formatting -->
+
+If you want to build preCICE with SCons, you need to install `scons` and also:
 
 4. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
    ```
