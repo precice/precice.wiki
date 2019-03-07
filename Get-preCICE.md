@@ -1,4 +1,4 @@
-This is an overview of all the different ways you can get preCICE. If you want to install preCICE on your Linux desktop (and you have root access), we recommend that you download our Debian packages. Otherwise, try building with CMake.
+This is an overview of all the different ways you can get preCICE. If you want to install preCICE on your Linux desktop (and you have root access), we recommend that you download our binary packages. Otherwise, try building with CMake.
 
 ## Download binary packages
 
