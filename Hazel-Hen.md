@@ -12,7 +12,7 @@ module load tools/boost/1.66.0
 ### Other dependencies
 
 #### Eigen
-Install Eigen and set the variables as described in [Building](Building)
+Install Eigen and set the variables as described in [Dependencies](https://github.com/precice/precice/wiki/Dependencies#eigen).
 
 #### PETSc
 Just load the module and use ```petsc=on``` for compilation: ```module load cray-petsc```
