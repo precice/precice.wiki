@@ -123,15 +123,21 @@ Eigen is a header-only library, i.e. it's being compiled into preCICE. You can d
 
 You may as well install Eigen through your package manager (e.g. package `libeigen3-dev`).
 
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
 If Eigen is installed but SCons cannot find it, you may need to set the `CPLUS_INCLUDE_PATH` environment variable for compilation, like this:
 
 ```
 CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
 ```
+</p>
+</details>
 
 ## CMake
 
-If you want to build preCICE using cmake, you can also do this. However, your cmake version might be to old for your boost version (see [here](https://stackoverflow.com/a/42124857/5158031) for more information). You can check your cmake version using `cmake --version`
+We recommend that you build preCICE using CMake. However, [your CMake version might be too old for your Boost version](https://stackoverflow.com/a/42124857/5158031). You can check your CMake version using `cmake --version`
 
 ### Option 1: Install cmake from your package manager
 
@@ -140,11 +146,11 @@ If you use Ubuntu, you get cmake through your distribution:
 sudo apt update && \
 sudo apt install cmake
 ```
-**Warning:** the cmake version provided by your package manager might be too old (see above). Then you have to continue with option 2.
+**Warning:** the CMake version provided by your package manager might be too old (see above). Then you have to continue with option 2.
 
-### Option 2: Install cmake from source
+### Option 2: Install CMake from source
 
-See [this page](https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line/865294#865294) for instructions.
+See [this page for instructions](https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line/865294#865294).
 
 ## Boost
 preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.65 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp.
