@@ -26,3 +26,6 @@ scons petsc=on python=off compiler=CC platform=hazelhen
 ## Executing
 ### aprun
 ```aprun``` is used instead of ```mpirun```. However, you can execute only one ```aprun``` per node, i.e. for two aprun calls you must reserve at least two nodes.
+
+### Network Interface
+Use `ipogif0` for socket communication.
