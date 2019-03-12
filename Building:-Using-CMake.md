@@ -18,7 +18,7 @@
    cd precice-x.y.z
    ```
 3. Use CMake to configure and build preCICE.
-   See [CMake Options](#options) for a list of common options to use.
+   See [CMake Options](#options) for a list of common options to use. We strongly recommend to build preCICE as a shared library.
    ```sh
    mkdir build && cd build
    cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo ..
