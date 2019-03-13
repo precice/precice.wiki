@@ -18,7 +18,7 @@ This tutorial is part of the [`precice/tutorials`](https://github.com/precice/tu
 
 ## Running
 
-For running the cas, you have to open two shells in `precice/tutorials/HT/partitioned-heat/fenics-fenics` and run the following commands:
+For running the case, you have to open two shells in `precice/tutorials/HT/partitioned-heat/fenics-fenics` and run the following commands:
 
 Run 
 ```
