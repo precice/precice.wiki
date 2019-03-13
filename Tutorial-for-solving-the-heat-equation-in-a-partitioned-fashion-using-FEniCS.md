@@ -14,7 +14,7 @@ For running this tutorial, you have to install
 
 ## Getting the code for the tutorial
 
-This tutorial is part of the [`precice/tutorials`](https://github.com/precice/tutorials) repository. Please clone the repository. You will find the setup for the structure part of the domain in [`precice/tutorials/HT/partitioned-heat/fenics-fenics`](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-fenics).
+This tutorial is part of the [`precice/tutorials`](https://github.com/precice/tutorials) repository. Please clone the repository. You will find the setup for the structure part of the domain in [`precice/tutorials/HT/partitioned-heat/fenics-fenics`](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics).
 
 ## Running
 
