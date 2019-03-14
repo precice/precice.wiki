@@ -2,7 +2,11 @@
 
 Depending on what build system your adapter/solver uses, linking to preCICE can differ, but it is very easy in every case. In any case, please include e.g. the `SolverInterface.hpp` file as `precice/SolverInterface.hpp`.
 
+## Table of contents
 
+* [Linking from CMake](Linking-to-preCICE#linking-from-cmake)
+* [Linking from Autotools](Linking-to-preCICE#linking-from-autotools)
+* [Linking from Make or other scripts](Linking-to-preCICE#linking-from-make-or-other-scripts)
 
 ## Linking from CMake
 
