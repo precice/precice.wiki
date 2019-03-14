@@ -2,7 +2,9 @@
 
 Depending on what build system your adapter/solver uses, linking to preCICE can differ, but it is very easy in every case. In any case, please include e.g. the `SolverInterface.hpp` file as `precice/SolverInterface.hpp`.
 
-### Linking from CMake
+
+
+## Linking from CMake
 
 Linking to preCICE from a CMake project is simple.
 Use `find_package(precice)` and link `precice::precice` to your target:
@@ -26,7 +28,7 @@ To use preCICE directly from its build directory, set the following cmake option
 $ cmake -Dprecice_DIR=/prefice/build/bir .
 ```
 
-#### Static linking from CMake
+### Static linking from CMake
 
 __This is not recommended by the preCICE developers!__
 
@@ -35,7 +37,7 @@ Meaning that you have to find and provide the requested targets in your `CMakeLi
 
 See our `CMakeLists.txt` in order see how we discovered them.
 
-### Linking from Autotools
+## Linking from Autotools
 
 Linking to preCICE from a GNU Autotools project is similarly simple. Just use the following in your `configure.ac` file:
 
@@ -50,7 +52,7 @@ my_cxx_flags += @preCICE_CFLAGS@
 my_ldadd += @preCICE_LIBS@
 ```
 
-### Linking from Make or other scripts
+## Linking from Make or other scripts
 
 The recommended way to link preCICE to another project is by embedding pkg-config commands into a building script/Makefile to extract the necessary flags from the generated `liprecice.pc` file.
 
@@ -81,7 +83,7 @@ $ export PKG_CONFIG_PATH="~/software/lib/pkgconfig"
 ```
 Now you can use `pkg-config` to extract the necessary flags.
 
-#### Static linking from Make or other scripts
+### Static linking from Make or other scripts
 
 This is __not supported__ by the preCICE developers.
 
@@ -89,25 +91,25 @@ You can link using `-lprecice` and add the necessary library flags of the depend
 
 We hope to support this via `pkgconfig` in the future.
 
-### Troubleshooting
+## Troubleshooting
 
-#### `SolverInterface.hpp` cannot be found
+### `SolverInterface.hpp` cannot be found
 
 There are two reasons you may be getting this error:
 * `pkg-config` could not find a `libprecice.pc` file (read the next paragraph)
 * you are including the file as `SolverInterface.hpp` and not as `precice/SolverInterface.hpp`
 
-#### `SolverInterfaceC.h` cannot be found
+### `SolverInterfaceC.h` cannot be found
 
 If you are using the C bindings, please note that they are now installed in `[prefix]/include/precice/`, alongside the C++ headers. If your code includes e.g. `precice/bindings/c/SolverInterfaceC.h`, please update this to `precice/SolverInterfaceC.h`.
 
-#### libprecice cannot be found (during building)
+### libprecice cannot be found (during building)
 
 If you installed preCICE in a path not known by your compiler/linker, pkg-config will try to locate the file `libprecice.pc` and extract the necessary information. However, pkg-config only looks in specific places (usually in `/usr/lib/pkgconfig`, but *not* e.g. in `/usr/local/lib/pkgconfig`). Before building, you need to set the path where pkg-config can find this file, e.g. with:
 ```
 PKG_CONFIG_PATH=/path/to/lib/pkgconfig [make or anything else]
 ```
 
-#### libprecice cannot be found (at runtime)
+### libprecice cannot be found (at runtime)
 
 If you built preCICE (as a shared library) in a non-standard path, pkg-config only helps during building. At runtime, libprecice will not be discoverable, unless you e.g. include this path in your `LD_LIBRARY_PATH`.
