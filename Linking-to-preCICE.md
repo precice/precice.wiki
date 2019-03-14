@@ -7,6 +7,7 @@ Depending on what build system your adapter/solver uses, linking to preCICE can 
 * [Linking from CMake](Linking-to-preCICE#linking-from-cmake)
 * [Linking from Autotools](Linking-to-preCICE#linking-from-autotools)
 * [Linking from Make or other scripts](Linking-to-preCICE#linking-from-make-or-other-scripts)
+* [Troubleshooting](Linking-to-preCICE#troubleshooting)
 
 ## Linking from CMake
 
