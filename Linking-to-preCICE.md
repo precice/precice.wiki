@@ -43,7 +43,12 @@ Linking to preCICE from a GNU Autotools project is similarly simple. Just use th
 PKG_CHECK_MODULES(preCICE, libprecice)
 ```
 
-:construction: More steps may be needed.
+This will extract the `CFLAGS` and `LIBS` into `preCICE_CFLAGS` and `preCICE_LIBS`, which you can then use in your `Makefile.am` as:
+
+```
+my_cxx_flags += @preCICE_CFLAGS@
+my_ldadd += @preCICE_LIBS@
+```
 
 ### Linking from Make or other scripts
 
