@@ -38,6 +38,8 @@ Afterwards, depending on your interests, you may continue here:
       * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
    * Cylinder with a flap
       * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
+   * Three-dimensional expanding tube
+      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
 ### Structure-Structure Coupling
    * Partitioned beam
       * [CalculiX + CalculiX](Tutorial-for-SSI-with-CalculiX) (**new**)
