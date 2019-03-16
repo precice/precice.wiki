@@ -6,7 +6,7 @@ You may also find [more tutorials on the preCICE wiki](https://github.com/precic
 
 ## Case setup
 
-Two cases are discussed here, both with a channel flow. In the first case, an elastic flap is attached perpendicularly to the flow. In the second case, the fluid flows around a cylinder and a horizontal flap downstream, making the flap oscillate.
+Three cases are discussed here. In the first case, an elastic flap is attached perpendicularly to the flow. In the second case, the fluid flows around a cylinder and a horizontal flap downstream, making the flap oscillate. In the third case, the fluid flows through a tube that expands due to the fluid pressure.  
 
 ### Perpendicular flap
 
@@ -30,6 +30,12 @@ The setup for this tutorial is based on the the cylinder with a flap benchmarkin
 The flow in the domain is determined by a fixedValue velocity at the inlet (uniform). In the time interval [0-2] seconds, the inlet velocity is linearly increased from 0 to 2 m/s, leading to a Reynolds number of 200, where the diameter of the cylinder is used as the characteristic length scale.
 
 Note that **the inflow condition is not parabolic**, in contrast to what specified at the original benchmarking case [1]. A parabolic inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition. These packages are **not** required for this tutorial.
+
+### Expanding tube
+
+The expanding tube test case involves a cylinder fluid domain surrounded by a solid domain. A pressure inlet boundary condition is applied at the inlet for 3 milliseconds, and then 0 set to zero for a further 7 millisecond. The pressure of the fluid expands the tube which then relaxes once the pressure decreases.
+
+The expanding tube test case comes with the interface surface mesh connectivity of the solid domain. This allows the use of nearest-projection mapping of the displacements of the solid domain. In order to run the example with nearest projection mapping, the "node-mesh-with-connectivity" must be specified in the config.yml file. The steps to perform [nearest-projection mapping](https://github.com/precice/calculix-adapter) are provided in the CalculiX adapter.
 
 ## Used solvers
 
