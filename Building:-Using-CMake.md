@@ -4,7 +4,6 @@
 * [Debian packages](#debian-packages)
 * [Troubleshooting](#troubleshooting)
 * [General information on CMake](#general-information-on-cmake)
-* [Linking to preCICE](#linking-to-preCICE)
 
 ## Main steps
 
@@ -32,6 +31,8 @@
 
 5. To install preCICE to the prefix, run `make install`.
    You may have to add `<prefix>/lib/pkconfig` to your `PKG_CONFIG_PATH` in order for pkgconfig to be able to locate it.
+
+6. To use preCICE in your project, see the page [Linking to preCICE](Linking-to-preCICE).
 
 ## Options
 
@@ -179,9 +180,3 @@ In this case, the FindPETSc module cannot locate PETSc.
 * Use `-DBUILD_SHARED_LIBS=ON` to build shared libraries.
 * To use `ccache`or `distcc`with cmake please set the variable [CXX_COMPILER_LAUNCHER](https://cmake.org/cmake/help/latest/prop_tgt/LANG_COMPILER_LAUNCHER.html#prop_tgt:%3CLANG%3E_COMPILER_LAUNCHER).
 * Use `-DCMAKE_INSTALL_PREFIX=/path/to/dir/` to specify the install prefix. Default is `/usr/local` on unix. [Read more](https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html)
-
----
-
-## Linking to preCICE
-
-In order to link your (own) solver to preCICE, have a look at our page [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE)
