@@ -1,4 +1,4 @@
-**Note:** here it is assumed that you installed a binary package for yoru linux distribution or [built preCICE with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) and installed it.
+**Note:** here it is assumed that you installed a binary package for your linux distribution or [built preCICE with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) and installed it.
 
 Depending on what build system your adapter/solver uses, linking to preCICE can differ, but it is very easy in every case. In any case, please include e.g. the `SolverInterface.hpp` file as `precice/SolverInterface.hpp`.
 
