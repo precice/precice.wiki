@@ -4,10 +4,24 @@ Depending on what build system your adapter/solver uses, linking to preCICE can 
 
 ## Table of contents
 
+* [Summary](Summary)
 * [Linking from CMake](Linking-to-preCICE#linking-from-cmake)
 * [Linking from Autotools](Linking-to-preCICE#linking-from-autotools)
 * [Linking from Make or other scripts](Linking-to-preCICE#linking-from-make-or-other-scripts)
 * [Troubleshooting](Linking-to-preCICE#troubleshooting)
+
+## Summary
+
+You have now installed preCICE somewhere on your system, either with e.g. a Debian package or with running `make install`. As you want to use preCICE in your solver, your project/adapter should know where preCICE is installed. This mainly means:
+* where are the header files that I need? (namely `precice/SolverInterface.hpp` or `precice/SolverInterfaceC.h` etc).
+* where is the library binary (namely `libprecice.so` or `libprecice.a`).
+* in case I am using preCICE as a static library (not recommended if you don't know why you need it), which other dependencies do I need to link against?
+
+Since preCICE is a CMake project, [other CMake projects can easily use it](Linking-to-preCICE#linking-from-cmake), if they know where it is installed. For [Autotools](Linking-to-preCICE#linking-from-autotools) or [any other build system](Linking-to-preCICE#linking-from-make-or-other-scripts), you can get all the information you need through [`pkg-config`](https://www.freedesktop.org/wiki/Software/pkg-config/), a simple and widely used tool for this purpose.
+
+When installing preCICE, you also get a file named `libprecice.pc`, which mainly provides two important variables: the `CFLAGS` (where to find the headers) and the `LIBS` (where to find the library and dependencies). Running `pkg-config --cflags --libs libprecice` should give you this information, *if pkg-config can find `libprecice.pc`*. In case you installed preCICE in a directory different than `/usr/lib/`, you need to set your `PKG_CONFIG_PATH` variable to point to the path where `libprecice.pc` is located.
+
+Please note that, as of preCICE v1.4.0, we don't yet provide the dependency information there yet, so linking to a static `libprecice.a` may require some tinkering.
 
 ## Linking from CMake
 
