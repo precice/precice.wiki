@@ -21,6 +21,8 @@ Since preCICE is a CMake project, [other CMake projects can easily use it](Linki
 
 When installing preCICE, you also get a file named `libprecice.pc`, which mainly provides two important variables: the `CFLAGS` (where to find the headers) and the `LIBS` (where to find the library and dependencies). Running `pkg-config --cflags --libs libprecice` should give you this information, *if pkg-config can find `libprecice.pc`*. In case you installed preCICE in a directory different than `/usr/lib/`, you need to set your `PKG_CONFIG_PATH` variable to point to the path where `libprecice.pc` is located.
 
+If, at runtime, the shared library cannot be found, have a look into the [troubleshooting](#libprecice-cannot-be-found-at-runtime).
+
 Please note that, as of preCICE v1.4.0, we don't yet provide the dependency information there yet, so linking to a static `libprecice.a` may require some tinkering.
 
 ## Linking from CMake
