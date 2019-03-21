@@ -1,7 +1,7 @@
 ### modules and environment
 ```sh
 module unload compilerwrappers
-module load Boost/1.65.1-foss-2017b-Python-2.7.14 blas/netlib/gnu lapack/netlib/gnu eigen
+module load Boost/1.65.1-foss-2017b-Python-2.7.14 blas/netlib/gnu lapack/netlib/gnu
 
 export PETSC_DIR=
 export PETSC_ARCH=arch-linux
@@ -9,6 +9,7 @@ export PRECICE_ROOT=
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SURFSARA_LIBRARY_PATH:$PETSC_DIR/$PETSC_ARCH/lib:$PRECICE_ROOT/build
 export LIBRARY_PATH=$LIBRARY_PATH:$LD_LIBRARY_PATH
 export CPATH=$CPATH:$SURFSARA_INCLUDE_PATH:$PRECICE_ROOT/src
+export PATH=$PATH:/hpc/eb/RedHatEnterpriseServer7/CMake/3.12.1-GCCcore-6.4.0/bin
 ```
 
 Set `PETSC_DIR` and `PRECICE_ROOT` as locations where you want to build PETSc and preCICE, respectively.
@@ -21,20 +22,11 @@ Extract PETSc into `$PETSC_DIR` and from there,
 make all test
 ```
 
-### cmake
-`cmake` on cartesius is too old. Download, and from the extracted folder,
-```sh
-./bootstrap --prefix=$PWD
-make
-make install
-export PATH=$PATH:$PWD/bin
-```
-
 ### preCICE
 From `$PRECICE_ROOT`,
 ```sh
 mkdir build && cd build
-cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release -DEIGEN3_INCLUDE_DIR:String=$EIGEN3_ROOT/include/eigen3 ..
+CXX=mpicxx cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release -DEIGEN3_INCLUDE_DIR:String=/hpc/sw/eigen-3.3.3-intel/include/eigen3 ..
 make
 ```
 
