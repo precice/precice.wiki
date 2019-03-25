@@ -13,7 +13,7 @@ With `directory`, you can give an extra folder to write the VTK files to, relati
 Of course, this is only the data at the coupling surface. So the main purpose of this feature is to debug, not to analyze physical results.
 
 Optional parameters:
-* `timestep-interval="{integer}"`: Use this if you want output only every x timesteps
+* `timestep-interval="{integer}"`: Use this if you want to output only every x timesteps
 * `every-iteration="true"`: Use this if you want output for every coupling iteration (for an implicit coupling scheme)
 
 # Visualization with ParaView
