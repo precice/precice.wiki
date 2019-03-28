@@ -142,7 +142,7 @@ sudo apt install cmake
 See [this page for instructions](https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line/865294#865294).
 
 ## Boost
-preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.65.1 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp.
+preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.65.1 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp. Note that users have experienced problems building Boost 1.69 with some compilers.
 
 You might save some time and space by installing only the necessary libraries:
 * `boost_log`
