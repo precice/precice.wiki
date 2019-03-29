@@ -40,6 +40,16 @@ output = precice.log
 ```
 The ```[SectionHeaders]``` are just for distingushing the sections, the names are not used. This is the way to configure logging when working with ```binprecice``` or ```testprecice```.
 
+## Additional Attributes
+Additional attributes available to the filter and the formatter are:
+
+Attribute |  Description
+--- | ---
+`File` | The absolute path to the file at the log location.
+`Line` | The line number of the log location.
+`Function` | The function at the log location.
+`Module` | The module at the log location. This is mostly the class holding the logger.
+
 ## Examples
 * All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if the coupled simulation crashes in preCICE or in your solver. 
 ```
