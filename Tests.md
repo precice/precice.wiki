@@ -1,7 +1,7 @@
 # Tests
 The tests are implemented using the Boost Test unit testing framework. 
 
-**Note:** This page assumes that `testprecice` is available at `$PRECICE_ROOT/build/last/testprecice`, which used to be the default until preCICE 1.4.0. See also the page [Building: Using CMake](Building:-Using-CMake).
+**Note:** This page assumes that `testprecice` is available at `$PRECICE_ROOT/build/last/testprecice`, which used to be the default until preCICE 1.4.0. See also the page [Building: Using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake).
 
 ## Tests for preCICE users
 After building preCICE, we strongly suggest that you test it. Fortunately, there is a python 3 script that does this automatically for you!
