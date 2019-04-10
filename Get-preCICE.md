@@ -40,7 +40,7 @@ We don't support your system with a binary package yet? You don't have root acce
 
 Are you using preCICE on an HPC cluster?
 
-* [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (experimental)
+* [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (experimental / currently under improvement)
 * [Get preCICE from EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (experimental)
 * [Get preCICE from Conda](https://github.com/precice/precice/tree/develop/tools/conda_building) (experimental / out-of-date)
 
