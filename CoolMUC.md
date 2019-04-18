@@ -75,3 +75,34 @@ CC=mpicc CXX=mpicxx cmake -DPETSC=ON -DPYTHON=OFF -DCMAKE_INSTALL_PREFIX=/path/t
 make -j 12
 make install
 ```
+
+## Run tests
+Since the preCICE tests also need mpi, you need to start an interactive job as described above:
+```
+salloc --ntasks=12
+cd $SCRATCH/precice/build
+ctest
+```
+Don't forget to source your paths and modules, if you don't specify them in your `.bashrc`.
+
+Another option is the usage of a jobscript. An exemplary script might look like this:
+```
+#!/bin/bash
+#SBATCH -o $SCRATCH/clusteroutput.out 
+#SBATCH -D $SCRATCH
+#SBATCH -J precice_tests 
+#SBATCH --get-user-env 
+#SBATCH --clusters=mpp2
+#SBATCH --ntasks=28 
+#SBATCH --mail-type=end 
+#SBATCH --mail-user=examplemail@domain.de 
+#SBATCH --export=NONE 
+#SBATCH --time=08:00:00 
+source /etc/profile.d/modules.sh
+cd $SCRATCH/
+source modules.txt
+cd $SCRATCH/precice/build
+ctest
+```
+
+More information are on the [lrz webpage](https://doku.lrz.de/display/PUBLIC/Running+parallel+jobs+on+the+Linux-Cluster). Start the job with `sbatch name_of_jobscript.job`.
