@@ -58,7 +58,7 @@ salloc --ntasks=12
 ```
 As mentioned above, we want to use `mpi.intel/2018_gcc`. You may get an error message, if you run the configure script without specifying the `mpi-dir`. If you use another version, you can look it up with `module show` under `I_MPI_ROOT`. Then, run the configure script and follow the instructions:
 ```
-./configure --with-mpi-dir=/lrz/sys/intel/studio2018_p4/impi/2018.4.274 
+./configure --with-mpi-dir=/lrz/sys/intel/studio2018_p4/impi/2018.4.274 --download-fblaslapack=1
 ```
 You may additionally specify a `--prefix` for the target directory. Then, you just need to set `PETSC_DIR= prefix`.
 If you don't specify it, you need to set `PETSC_DIR=/path/to/petsc` and `PETSC_ARCH`. Additionally, export your paths:
@@ -106,3 +106,21 @@ ctest
 ```
 
 More information are on the [lrz webpage](https://doku.lrz.de/display/PUBLIC/Running+parallel+jobs+on+the+Linux-Cluster). Start the job with `sbatch name_of_jobscript.job`.
+
+# Notes on OpenFOAM
+
+There are several OpenFOAM versions available. A full can be found in the directory `/lrz/sys/applications/OpenFOAM`. In order to load one specific version, source the `bashrc` file. In this example, we make use of OpenFOAM -v1812+.impi.gcc. This corresponds to our used mpi version `mpi.intel/2018_gcc`. To source the OpenFOAM environment, run:
+```
+source /lrz/sys/applications/OpenFOAM/OpenFOAM-v1812+.impi.gcc/OpenFOAM-v1812/etc/bashrc_impi.gcc_dbg
+```
+
+For the Openfoam-adapter, yaml-cpp is needed. As mentioned above, you probably get linking errors for yaml-cpp >= 0.6. Hence, we [download version 0.5.2](https://github.com/jbeder/yaml-cpp/archive/release-0.5.3.tar.gz) and copy it to CoolMUC. Then, run
+```
+tar -xzvf yaml-cpp-yaml-cpp-0.5.3.tar.gz
+cd yaml-cpp-yaml-cpp-0.5.3
+mkdir build && cd build
+cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=path/to/install/target ..
+make -j 12
+make install
+```
+You need to add the target to your `LD_LIBRARY_PATH`. Afterwards, compile the adapter as described in the [building instructions](https://github.com/precice/openfoam-adapter/wiki/Building).
