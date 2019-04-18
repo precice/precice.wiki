@@ -114,7 +114,7 @@ There are several OpenFOAM versions available. A full can be found in the direct
 source /lrz/sys/applications/OpenFOAM/OpenFOAM-v1812+.impi.gcc/OpenFOAM-v1812/etc/bashrc_impi.gcc_dbg
 ```
 
-For the Openfoam-adapter, yaml-cpp is needed. As mentioned above, you probably get linking errors for yaml-cpp >= 0.6. Hence, we [download version 0.5.2](https://github.com/jbeder/yaml-cpp/archive/release-0.5.3.tar.gz) and copy it to CoolMUC. Then, run
+For the Openfoam-adapter, yaml-cpp is needed. As mentioned above, you probably get linking errors for yaml-cpp >= 0.6. Hence, we [download version 0.5.3](https://github.com/jbeder/yaml-cpp/archive/release-0.5.3.tar.gz) and copy it to CoolMUC. Then, run
 ```
 tar -xzvf yaml-cpp-yaml-cpp-0.5.3.tar.gz
 cd yaml-cpp-yaml-cpp-0.5.3
