@@ -30,6 +30,7 @@ Afterwards, depending on your interests, you may continue here:
    * Flow over a heated plate
       * [OpenFOAM + OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
       * [OpenFOAM + FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS) (**new**)
+      * [OpenFOAM + Nutils](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-nutils) (**new**)
    * Shell-and-tubes heat exchanger
       * [OpenFOAM + CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
 ### Fluid-Structure Interaction
