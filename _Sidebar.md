@@ -42,6 +42,7 @@
 </details></li>
 
 <li><a href="https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS">OpenFOAM|FEniCS</a></li>
+<li><a href="https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-nutils">OpenFOAM|Nutils</a></li>
 </ul>
 
 ### CHT: Heat exchanger
