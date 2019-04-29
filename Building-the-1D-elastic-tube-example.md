@@ -10,6 +10,8 @@ Additionally you need to take care of the following:
 
 ## Compilation using `cmake`
 
+Execute 'cmake .' on the command line in the root directory of this tutorial. Afterwards, type 'make all'.  After successful compilation you should be able to run the the example as described [here](https://github.com/precice/precice/wiki/Running-the-1D-elastic-tube-example).
+
 **TODO**
 
 ## Compilation using `scons` (deprecated)
