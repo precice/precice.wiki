@@ -103,7 +103,7 @@ void writeBlockVectorData (int dataID, int size, int* vertexIDs, double* values)
 
 `writeVectorData` writes vector data to the preCICE data structure.
 
-`writeBlockVectorData` writes multiple vector data a once for performance reasons. 
+`writeBlockVectorData` writes multiple vector data at once for performance reasons. 
 
 Similarly, there are methods for reading coupling data: `readVectorData` and `readBlockVectorData`. Furthermore,
 preCICE distinguishes between scalar and vector data. For scalar data, similar methods exist (please refer to the [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp)).
