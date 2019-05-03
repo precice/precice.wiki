@@ -10,7 +10,7 @@ Most of the necessary dependencies for a basic building are available via module
 ```
 module load gcc/7
 module load mpi.intel/2018_gcc
-module load boost/1.68.0
+module load boost/1.68.0 # Read below if you need yaml-cpp
 module load cmake/3.12.1
 ```
 Steps for the Eigen dependency are described in the [wiki page for SuperMUC](SuperMUC). Afterwards, follow the usual [building instructions for CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake):
@@ -20,6 +20,13 @@ cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF -DPYTHON=OFF -DCMAKE_INSTALL_PREFIX=/pa
 make -j 12
 make install
 ```
+
+After installing, make sure you add your preCICE installation path to your `PKG_CONFIG_PATH`, so that other programs can find it:
+```
+export PKG_CONFIG_PATH="/my/precice/install/prefix/lib/pkgconfig"
+```
+
+#### Boost and yaml-cpp
 
 If you want to install a solver/adapter which depends on **yaml-cpp** (e.g. OpenFOAM-adapter or CalculiX-adapter), its compilation will probably lead to linking errors for yaml-cpp versions >= 0.6. Since a yaml-cpp < 0.6 requires boost < 1.67 and preCICE needs at least a boost version >= 1.65.1, we need to compile Boost from source. Therefore, download the desired (in your case 1.65.1) boost version from the [boost version history](https://www.boost.org/users/history/) and copy it to CoolMUC.
 ```
@@ -36,11 +43,6 @@ export CPLUS_INCLUDE_PATH="$SCRATCH/local/include:${CPLUS_INCLUDE_PATH}"
 export BOOST_ROOT='/gpfs/scratch/pr63so/ge29liv3/local'`
 ```
 Then, follow the description above (without loading the boost module).
-
-After installing, make sure you add your preCICE installation path to your `PKG_CONFIG_PATH`, so that other programs can find it:
-```
-export PKG_CONFIG_PATH="/my/precice/install/prefix/lib/pkgconfig"
-```
 
 ### PETSc
 
