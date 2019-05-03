@@ -28,7 +28,7 @@ export PKG_CONFIG_PATH="/my/precice/install/prefix/lib/pkgconfig"
 
 #### Boost and yaml-cpp
 
-If you want to install a solver/adapter which depends on **yaml-cpp** (e.g. OpenFOAM adapter or CalculiX adapter), its compilation will probably lead to linking errors for yaml-cpp versions >= 0.6. Since a yaml-cpp < 0.6 requires boost < 1.67 and preCICE needs at least a boost version >= 1.65.1, we need to compile Boost from source. Therefore, download the desired (in your case 1.65.1) boost version from the [boost version history](https://www.boost.org/users/history/) and copy it to CoolMUC.
+If you want to install a solver/adapter which depends on **yaml-cpp** (e.g. OpenFOAM adapter or CalculiX adapter), its compilation will probably lead to linking errors for yaml-cpp versions >= 0.6. Since a yaml-cpp < 0.6 requires boost < 1.67 and preCICE needs at least a boost version >= 1.65.1, we need to compile Boost from source. Therefore, download the desired (in your case 1.65.1) boost version from the [boost version history](https://www.boost.org/users/history/) and [copy it to the cluster](https://www.lrz.de/services/compute/ssh/).
 ```
 tar -xzvf boost_1_65_1.tar.gz
 cd boost_1_65_1
@@ -116,7 +116,7 @@ There are several OpenFOAM versions available. The complete list can be found in
 source /lrz/sys/applications/OpenFOAM/OpenFOAM-v1812+.impi.gcc/OpenFOAM-v1812/etc/bashrc_impi.gcc_dbg
 ```
 
-For the OpenFOAM adapter, yaml-cpp is needed. As mentioned above, you probably get linking errors for yaml-cpp >= 0.6. Hence, we [download version 0.5.3](https://github.com/jbeder/yaml-cpp/archive/release-0.5.3.tar.gz) and copy it to CooLMUC2. Then, run
+For the OpenFOAM adapter, yaml-cpp is needed. As mentioned above, you probably get linking errors for yaml-cpp >= 0.6. Hence, we [download version 0.5.3](https://github.com/jbeder/yaml-cpp/archive/release-0.5.3.tar.gz) and [copy it to the cluster](https://www.lrz.de/services/compute/ssh/). Then, run
 ```
 tar -xzvf yaml-cpp-yaml-cpp-0.5.3.tar.gz
 cd yaml-cpp-yaml-cpp-0.5.3
