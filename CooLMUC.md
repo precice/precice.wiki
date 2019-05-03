@@ -2,7 +2,7 @@
 
 ## Build
 
-Building preCIC on the [LRZ Linux Cluster](https://www.lrz.de/services/compute/linux-cluster/overview/) (here CooLMUC2) is similar building it on other supercomputers. If you load modules for any preCICE related installation, make sure the used mpi versions are consistent. This is also relevant for any solver you want to couple with preCICE. Therefore, it might be helpful to have a look in your solvers module installation before you start compiling preCICE. You can use `module show` to get information about specific modules.
+Building preCIC on the [LRZ Linux Cluster](https://www.lrz.de/services/compute/linux-cluster/overview/) (here CooLMUC2) is similar building it on other supercomputers. If you load modules for any preCICE related installation, make sure the used MPI versions are consistent. This is also relevant for any solver you want to couple with preCICE. Therefore, it might be helpful to have a look in your solvers module installation before you start compiling preCICE. You can use `module show` to get information about specific modules.
 
 ### Basic building (without PETSc or Python)
 
@@ -28,7 +28,7 @@ export PKG_CONFIG_PATH="/my/precice/install/prefix/lib/pkgconfig"
 
 #### Boost and yaml-cpp
 
-If you want to install a solver/adapter which depends on **yaml-cpp** (e.g. OpenFOAM-adapter or CalculiX-adapter), its compilation will probably lead to linking errors for yaml-cpp versions >= 0.6. Since a yaml-cpp < 0.6 requires boost < 1.67 and preCICE needs at least a boost version >= 1.65.1, we need to compile Boost from source. Therefore, download the desired (in your case 1.65.1) boost version from the [boost version history](https://www.boost.org/users/history/) and copy it to CoolMUC.
+If you want to install a solver/adapter which depends on **yaml-cpp** (e.g. OpenFOAM adapter or CalculiX adapter), its compilation will probably lead to linking errors for yaml-cpp versions >= 0.6. Since a yaml-cpp < 0.6 requires boost < 1.67 and preCICE needs at least a boost version >= 1.65.1, we need to compile Boost from source. Therefore, download the desired (in your case 1.65.1) boost version from the [boost version history](https://www.boost.org/users/history/) and copy it to CoolMUC.
 ```
 tar -xzvf boost_1_65_1.tar.gz
 cd boost_1_65_1
