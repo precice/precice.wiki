@@ -79,7 +79,6 @@ Attribute |  Description
 * Filter according to participant and put the messages into different files.
 ```
   <log>
-
     <sink type="file" output="debug_Fluid.log" filter="%Participant% = Fluid" />
     <sink type="file" output="debug_Solid.log" filter="%Participant% = Solid" />
   </log>
