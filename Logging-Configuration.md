@@ -49,6 +49,7 @@ Attribute |  Description
 `Line` | The line number of the log location.
 `Function` | The function at the log location.
 `Module` | The module at the log location. This is mostly the class holding the logger.
+`Participant` | The name of the current participant, e.g., `Fluid`
 
 ## Examples
 * All info messages, but also trace and debug logging for the interface of preCICE. This logging is very useful if you want to find out if the coupled simulation crashes in preCICE or in your solver. 
@@ -75,3 +76,12 @@ Attribute |  Description
     <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% contains PetRadialBasisFctMapping)" enabled="true" />	
 </log> 
 ```
+* Filter according to participant and put the messages into different files.
+```
+  <log>
+
+    <sink type="file" output="debug_Fluid.log" filter="%Participant% = Fluid" />
+    <sink type="file" output="debug_Solid.log" filter="%Participant% = Solid" />
+  </log>
+```
+Note, that the files `debug_Fluid.log` and `debug_Solid.log` are created in any case, so you may end up with empty files if everything has been filtered out.
