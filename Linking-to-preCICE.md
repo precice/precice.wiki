@@ -23,7 +23,7 @@ When installing preCICE, you also get a file named `libprecice.pc`, which mainly
 
 If, at runtime, the shared library cannot be found, have a look into the [troubleshooting](#libprecice-cannot-be-found-at-runtime).
 
-Please note that, as of preCICE v1.4.0, we don't yet provide the dependency information there yet, so linking to a static `libprecice.a` may require some tinkering.
+Please note that, as of preCICE v1.4.0, we don't yet provide the dependency information there yet, so linking to a static `libprecice.a` may require some tinkering. You may [contribute here](https://github.com/precice/precice/pull/343)
 
 ## Linking from CMake
 
@@ -51,7 +51,7 @@ $ cmake -Dprecice_DIR=/prefice/build/bir .
 
 ### Static linking from CMake
 
-__This is not recommended by the preCICE developers!__
+__This is not recommended or supported by the preCICE developers!__ You may [contribute here](https://github.com/precice/precice/pull/343)
 
 Static linking in CMake requires you to provide all transitive dependencies of the preCICE, which __includes private dependencies__!
 Meaning that you have to find and provide the requested targets in your `CMakeLists.txt`.
@@ -106,7 +106,7 @@ Now you can use `pkg-config` to extract the necessary flags.
 
 ### Static linking from Make or other scripts
 
-This is __not supported__ by the preCICE developers.
+__This is not recommended or supported by the preCICE developers!__ You may [contribute here](https://github.com/precice/precice/pull/343)
 
 You can link using `-lprecice` and add the necessary library flags of the dependencies.
 
