@@ -5,9 +5,8 @@ In this page you can find information about features that we plan to introduce i
 If you are looking for features introduced already in the past, have a look at our [Changelog](https://github.com/precice/precice/blob/develop/CHANGELOG.md).
 
 ## Mid-future (preCICE 1.x and adapters)
-* **Structure-structure coupling with CalculiX**, e.g. the linear with the non-linear solver. 
 * **Fluid-fluid module for the OpenFOAM adapter.** This will allow to couple different fluid solvers with each other.
-* Use **single MPI inter-communicator**, instead of multiple ones for communication between participants.
+* There are even more features coming, stay tuned!
 
 ## Long-term (preCICE 2.x or later)
 * **3D-1D and 3D-2D data mapping**, e.g. to couple a 3D fluid solver with a 1D model.  
