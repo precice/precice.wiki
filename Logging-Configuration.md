@@ -40,11 +40,12 @@ output = precice.log
 ```
 The ```[SectionHeaders]``` are just for distingushing the sections, the names are not used. This is the way to configure logging when working with ```binprecice``` or ```testprecice```.
 
-## Additional Attributes
-Additional attributes available to the filter and the formatter are:
+## Attributes
+Attributes available to the filter and the formatter are:
 
 Attribute |  Description
 --- | ---
+`Severity` | Severity, can be `trace`, `debug` , `info`, `warn`, `error` 
 `File` | The absolute path to the file at the log location.
 `Line` | The line number of the log location.
 `Function` | The function at the log location.
