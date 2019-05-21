@@ -92,6 +92,7 @@ This, of course, requires that you have a working Boost installation elsewhere.
 
 To build preCICE as a static library, you can set `-DBUILD_SHARED_LIBS=OFF` or simply omit the option.
 
+__This is not recommended or supported by the preCICE developers!__ You may [contribute here](https://github.com/precice/precice/pull/343)
 
 ## Troubleshooting
 
