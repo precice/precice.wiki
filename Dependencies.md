@@ -19,9 +19,9 @@ If you want build preCICE on your own computer and you are using one of the foll
 
 Other modern versions of popular Linux distributions are also perfectly compatible. Since our users have tried preCICE on various distributions, you may as well ask on our [mailling list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) for any questions.
 
-### Ubuntu 18.04
+### Ubuntu 18.04 or newer
 
-In Ubuntu 18.04, everything is available through the distribution's repositories:
+In Ubuntu 18.04 or newer, everything is available through the distribution's repositories:
 
 ```
 sudo apt update && \
