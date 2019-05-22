@@ -139,6 +139,8 @@ In this case the library, includes, etc. were found, however, the tests do not c
 Check that the compiler is set to the compiler wrapper provided by your MPI distribution (e.g. with `CXX=mpicxx cmake [options]`). You may need to delete and recreate the `build` directory.
 For further information check the log file `./CMakeFiles/CMakeError.log` for the error thrown by the compiler invocation.
 
+This is fixed in preCICE v1.5.0. Please let us know if you still get this error.
+
 #### No tests run
 
 The end of your log output looks like this:
