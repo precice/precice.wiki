@@ -88,10 +88,6 @@ If you want to build preCICE with SCons, you need to install `scons` and also:
 </p>
 </details>
 
-### Ubuntu 14.04
-
-Ubuntu 14.04 has very old versions of the required dependencies. Therefore, you will need to build most of them (even the compiler) from source. As 14.04 is approaching its end-of-life in 2019, please consider upgrading, if possible.
-
 ## C++ compiler
 A C++ compiler with C++11 features is needed to build preCICE.
 
