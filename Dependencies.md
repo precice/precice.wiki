@@ -4,7 +4,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 
 ## Table of contents
 * [The easy way](Dependencies#the-easy-way)
-* [C++ compiler](Dependencies#c-compiler) (with support for C++11, GCC version >= 5)
+* [C++ compiler](Dependencies#c-compiler) (with support for C++11, e.g. GCC version >= 5)
 * [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.65.1)
@@ -89,7 +89,7 @@ If you want to build preCICE with SCons, you need to install `scons` and also:
 </details>
 
 ## C++ compiler
-A C++ compiler with C++11 features is needed to build preCICE.
+A [C++ compiler with full  support for C++11](https://en.cppreference.com/w/cpp/compiler_support#cpp11) is needed to build preCICE. We plan to increase this requirement to C++14 soon.
 
 If you are using the [GNU Compiler Collection](https://gcc.gnu.org/), at least version 5 is required.
 
