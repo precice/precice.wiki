@@ -13,9 +13,9 @@ Start the two solvers, preferably in two seperate shells for output monitoring
 
    **For parallel mode**:
 
-	   mpiexec -np <nprocs> ./StructureSolver ./ConfigurationFiles/precice-config-parallel.xml N
+	   mpiexec -np <nprocs> ./StructureSolverParallel ./ConfigurationFiles/precice-config-parallel.xml N
 
-	   mpiexec -np <nprocs> ./FluidSolver ./ConfigurationFiles/precice-config-parallel.xml N tau kappa
+	   mpiexec -np <nprocs> ./FluidSolverParallel ./ConfigurationFiles/precice-config-parallel.xml N tau kappa
 
 Use the same directory to start from to ensure that preCICE can set up the communication.
 
