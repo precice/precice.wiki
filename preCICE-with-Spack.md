@@ -147,6 +147,16 @@ In most cases, you should be able to resolve this by downgrading your Boost vers
 spack install precice ^boost@1.68.0
 ```
 
+## Freezing during calls to MPI
+
+If you build preCICE with a different version/implementation of MPI than you used for your solver, you may encounter unexpected behavior early at runtime, e.g. during configuration. In that case, make sure to build preCICE with the same version, e.g.:
+
+```
+spack install precice ^openmpi@1.10.2
+```
+
+You could also use the MPI library installed in your system (see above).
+
 ## Cannot find build/last link
 
 (update: this should be fixed by now and no workaround should be required)
