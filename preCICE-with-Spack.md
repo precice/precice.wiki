@@ -132,6 +132,21 @@ spack install of-precice ^openfoam@5.0 ^/dlukq7q
 
 # Troubleshooting
 
+## Boost-related errors
+
+By default, Spack will use the latest version of Boost. As Boost changes frequently, it is possible to get an error either because of a change that we have not yet incorporated, or because your compiler is too old.
+
+Typical example (GCC 5.4.0, Boost 1.70.0, preCICE 1.5.0):
+```
+error: 'stream_socket_service' in namespace 'boost::asio' does not name a template type
+```
+
+In most cases, you should be able to resolve this by downgrading your Boost version, e.g.:
+
+```
+spack install precice ^boost@1.68.0
+```
+
 ## Cannot find build/last link
 
 (update: this should be fixed by now and no workaround should be required)
