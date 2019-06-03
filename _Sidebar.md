@@ -75,9 +75,12 @@
 <li><a href="https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-OpenFOAM-and-CalculiX">OpenFOAM|CalculiX</a></li>
 </ul>
 
+* [deal.II|OpenFOAM](Tutorial-for-FSI-with-deal.II-and-OpenFOAM#perpendicular-flap)
+
 ### FSI: Cylinder with flap
 
 * [OpenFOAM|CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
+* [deal.II|OpenFOAM](Tutorial-for-FSI-with-deal.II-and-OpenFOAM#cylinder-with-a-flap)
 
 ### SSI: Partitioned beam
 
