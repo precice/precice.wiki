@@ -52,9 +52,10 @@ After the simulation has finished, you could visualize your results by using e.g
 Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model looses validity the more the displacements increase.
 
 # Cylinder with a Flap
+This tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
 
 ## Case setup
-The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
+The setup is shown schematically here:
 
 [[images/FSI_OF_CCX/cylinderFlap.png]]
 
