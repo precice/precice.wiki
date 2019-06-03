@@ -24,5 +24,31 @@ This is a quasi-2D simulation, with one cell in width and empty conditions are i
 On the structural side, the flap is clamped at the bottom. For all points, movement in z-direction and rotation about the x- and y-axis is prohibited. A 3D mesh is used for deal.II, although this is a 2D simulations, since a Finite Element discretization is coupled with a Finite Volume grid. Theoretically, it would be possible to use a real 2D mesh for this coupling, but it is not yet implemented. Have a look at issue [precice/dealii-adapter#5](https://github.com/precice/dealii-adapter/issues/5) for more information.
 
 ## Running the Simulation
+1. Preparation:
+   To run the coupled simulation, copy the deal.II executable `coupled_elasto_dynamics` in the simulation folder,      where the `precice-config.xml` file is located as well. Afterwards, create there a directory for the deal.II result   files, which must be named `dealii_output`
+   ```
+   mkdir dealii_output
+   ```
+   For OpenFOAM: The name of your solver might differ, depending on your OpenFOAM version. Have a look in the `Fluid/system/controlDict` file and set the appropriate solver name.
+2. Starting:
+   We prepared a shell script to start the `Fluid` participant. Run
+   ```
+   ./runFluid
+   ```
+   to start OpenFOAM in serial or
+   ```
+   ./runFluid -parallel
+   ```
+   for a parallel run.
+   The Solid participant is only designed for serial runs. Therefore, open another terminal, navigate to the simulation directory and execute the deal.II binary file:
+   ```
+   ./coupled_elasto_dynamics 
+   ```
+## Postprocessing
+After the simulation has finished, you could visualize your results by using e.g. paraView. Therefore, open paraView and open the `Fluid.foam` file. Solid results are in `vtk` format and located in the `dealii_output` directory. In addition, a watchpoint has been defined in the `precice-config.xml` file, which allows one to track coupling data at a specific point at the coupling interface. We chose the y-displacement of the flap tip:
+
+![flap_tip](https://user-images.githubusercontent.com/33414590/58786669-62eb3780-85e8-11e9-81a0-5432c3e251c3.png)
+
+Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model looses validity the more the displacements increase.
 
 # Cylinder with a Flap
