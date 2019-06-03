@@ -54,6 +54,13 @@ Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph sho
 # Cylinder with a Flap
 
 ## Case setup
+The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
+
+[[images/FSI_OF_CCX/cylinderFlap.png]]
+
+The flow in the domain is determined by a fixedValue velocity at the inlet (uniform). In the time interval [0-2] seconds, the inlet velocity is linearly increased from 0 to 2 m/s, leading to a Reynolds number of 200, where the diameter of the cylinder is used as the characteristic length scale.
+
+Note that **the inflow condition is not parabolic**, in contrast to what specified at the original benchmarking case [1]. A parabolic inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition. These packages are **not** required for this tutorial.
 
 ## Running the Simulation
 Running the simulation is the same procedure as described above and therefore not repeated here.
@@ -64,3 +71,7 @@ Visualizing simulation data is the described above as well. Since this tutorial 
 ![fsi_3_comp](https://user-images.githubusercontent.com/33414590/58789906-882f7400-85ef-11e9-968a-082b33493f34.png)
 
 The dashed line illustrates the displacement amplitude of the reference data. It can be seen clearly, that the linear structural mechanics overestimate the displacements, since the deformations are relative large.
+
+# References
+
+[1]  S. Turek, J. Hron, M. Madlik, M. Razzaq, H. Wobker, and J. Acker. Numerical simulation and benchmarking of a monolithic multigrid solver for fluid-structure interaction problems with application to hemodynamics. In H.-J. Bungartz, M. Mehl, and M. Schäfer, editors, Fluid Structure Interaction II: Modelling, Simulation, Optimization, page 432. Springer Berlin Heidelberg, 2010.
