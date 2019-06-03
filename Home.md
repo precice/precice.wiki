@@ -40,6 +40,7 @@ Afterwards, depending on your interests, you may continue here:
       * [deal.II + OpenFOAM](Tutorial-for-FSI-with-deal.II-and-OpenFOAM) (**new**)
    * Cylinder with a flap
       * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
+      * [deal.II + OpenFOAM](Tutorial-for-FSI-with-deal.II-and-OpenFOAM) (**new**)
    * Three-dimensional expanding tube
       * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
 ### Structure-Structure Coupling
