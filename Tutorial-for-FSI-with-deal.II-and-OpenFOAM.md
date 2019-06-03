@@ -52,3 +52,15 @@ After the simulation has finished, you could visualize your results by using e.g
 Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model looses validity the more the displacements increase.
 
 # Cylinder with a Flap
+
+## Case setup
+
+## Running the Simulation
+Running the simulation is the same procedure as described above and therefore not repeated here.
+
+## Postprocessing
+Visualizing simulation data is the described above as well. Since this tutorial case originates from the FSI3 tutorial case, we defined a watchpoint at the flap tip and observed the perpendicular displacement. 
+
+![fsi_3_comp](https://user-images.githubusercontent.com/33414590/58789906-882f7400-85ef-11e9-968a-082b33493f34.png)
+
+The dashed line illustrates the displacement amplitude of the reference data. It can be seen clearly, that the linear structural mechanics overestimate the displacements, since the deformations are relative large.
