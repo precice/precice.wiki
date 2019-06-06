@@ -14,6 +14,8 @@ If you want to get preCICE on your Linux desktop, you may find [binary packages 
 
 If the binary packages are not enough for you, you can [build preCICE using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake), or explore [more options to get preCICE](Get-preCICE).
 
+After installing preCICE, you may need to have a look at the page [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE).
+
 ***
 
 ## 2. Getting started - Tutorials
