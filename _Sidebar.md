@@ -3,6 +3,7 @@
 ## 1. Get preCICE
 * [Binary packages](https://github.com/precice/precice/releases)
 * [Build with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake)
+* [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE)
 * [More options](Get-preCICE)
 
 ## 2. Getting started - Tutorials
