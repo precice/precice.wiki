@@ -68,6 +68,8 @@ Last, the data used for a convergence measure needs to be exchanged within the c
 
 Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on the [Post-Processing Configuration page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. 
 
+Additionally, you can speed up an implicit coupling by using an extrapolated value from previous timesteps as initial guess, `<extrapolation-order value="2"/>`. This tag is optional and requires some trial-and-error tuning as extrapolation does not always result in fewer iterations. Use with care!   
+
 For implicit coupling, the tags `first` and `second` do not only determine the order of execution (for serial coupling), but they also determine where preCICE computes the convergence measures and the post-processing: Both are executed on the `second` participant. 
 
 Besides `parallel-implicit`, you can also use a `serial-implicit` coupling. However, for performance reasons, we recommend to use `parallel-implicit`. To explain this is beyond the scope of this documentation. We refer, instead, to the respective [publications](Literature-guide).
