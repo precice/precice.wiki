@@ -58,6 +58,7 @@ Find out more details on how to configure preCICE.
 * [Communication](Communication-Configuration)
 * [Coupling Scheme](Coupling-Scheme-Configuration)
    * [Multi-coupling](Multi-Coupling-Configuration)
+   * [Mesh Exchange](Mesh-Exchange-Configuration)
 * [Post-Processing](Post-Processing-Configuration)
 * [Logging](Logging-Configuration)
 * [Exports](Exports-Configuration)
