@@ -40,7 +40,7 @@ Finally, with `exchange`, you need to define which data values should be exchang
 ```xml
 <exchange data="Forces" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
 ```
-`mesh` needs to be a mesh that both participant `use`, typically one participant provides the mesh and the other receives it, as we explained [earlier](Basic-Configuration).
+`mesh` needs to be a mesh that both participant `use`, typically one participant provides the mesh and the other receives it, as we explained [earlier](Basic-Configuration). If this still confuses you have a look at our [mesh exchange summary](Mesh-Exchange-Configuration).
 
 # Implicit Coupling Schemes
 
