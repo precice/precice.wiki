@@ -5,7 +5,7 @@ People that are new to preCICE typically struggle with the same things in the co
 
 All this sounds complicated at first, but is relatively clear once you draw the right picture. Let's do this here exemplary for the following configuration file:
 
-```
+```xml
 ...
 <participant name="MySolver1"> 
     <use-mesh name="MyMesh1" provide="yes"/> 
@@ -33,8 +33,10 @@ All this sounds complicated at first, but is relatively clear once you draw the 
 ```
 
 
+[[images/mesh-exchange.png]]
 
-**Why do we make all this so complicated?**
+
+## Why do we make all this so complicated?
 
 We want to give the user as much freedom as possible to adjust the setup to her specific needs. Typical constraints / wishes are:
 * Communication of coupling data on the coarser mesh
