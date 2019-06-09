@@ -95,7 +95,7 @@ The other option is to receive the mesh coordinates from another participant (wh
 ```
 If a participant uses at least two meshes, you can define a data mapping between both:
 ```xml
-    <mapping:nearest-neighbor direction="read" from="MyMesh1" to="MyMesh2" constraint="consistent"/> 
+    <mapping:nearest-neighbor direction="read" from="MyMesh2" to="MyMesh1" constraint="consistent"/> 
 ```
 `nearest-neighbor` means that the nearest-neighbor mapping method is used to map data from `MyMesh1` to `MyMesh2`. 
 
