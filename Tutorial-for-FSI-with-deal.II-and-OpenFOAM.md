@@ -25,7 +25,7 @@ On the structural side, the flap is clamped at the bottom. For all points, movem
 
 ## Running the Simulation
 1. Preparation:
-   To run the coupled simulation, copy the deal.II executable `coupled_elasto_dynamics` in the simulation folder,      where the `precice-config.xml` file is located as well. Afterwards, create there a directory for the deal.II result   files, which must be named `dealii_output`
+   To run the coupled simulation, copy the deal.II executable `coupled_elasto_dynamics` in the `Solid` folder.       Afterwards, create there a directory for the deal.II result files, which must be named `dealii_output`
    ```
    mkdir dealii_output
    ```
@@ -40,10 +40,11 @@ On the structural side, the flap is clamped at the bottom. For all points, movem
    ./runFluid -parallel
    ```
    for a parallel run.
-   The Solid participant is only designed for serial runs. Therefore, open another terminal, navigate to the simulation directory and execute the deal.II binary file:
+   The Solid participant is only designed for serial runs. Therefore, open another terminal, navigate to the simulation directory and execute the deal.II binary file by:
    ```
-   ./coupled_elasto_dynamics 
+   ./Solid/coupled_elasto_dynamics ./Solid/parameters.prm
    ```
+   It is important to start both solvers in the same directory.
 ## Postprocessing
 After the simulation has finished, you could visualize your results by using e.g. paraView. Therefore, open paraView and open the `Fluid.foam` file. Solid results are in `vtk` format and located in the `dealii_output` directory. In addition, a watchpoint has been defined in the `precice-config.xml` file, which allows one to track coupling data at a specific point at the coupling interface. We chose the y-displacement of the flap tip:
 
