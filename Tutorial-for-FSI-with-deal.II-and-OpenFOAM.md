@@ -1,12 +1,12 @@
-These tutorial cases provide examples for fluid-structure interaction simulations with deal.II and OpenFOAM. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI). The upper section covers the [perpendicular flap](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM/#perpendicular-flap), the bottom section the FSI3 similar [cylinder with a flap](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM/#cylinder-with-a-flap).
+These tutorial cases provide examples for fluid-structure interaction simulations with deal.II and OpenFOAM. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI). The first section covers the [perpendicular flap](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM/#perpendicular-flap), while the second section the FSI3 similar [cylinder with a flap](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM/#cylinder-with-a-flap).
 
-Specific information about each solver/adapter can be found in the [deal.II-adapter wiki](https://github.com/precice/dealii-adapter/wiki) and the [OpenFOAM-adapter wiki](https://github.com/precice/openfoam-adapter). It is assumed, that both adapters have been built successfully.
+Specific information about each solver/adapter can be found in the [deal.II-adapter wiki](https://github.com/precice/dealii-adapter/wiki) and in the [OpenFOAM-adapter wiki](https://github.com/precice/openfoam-adapter). It is assumed that both adapters have been built successfully.
 
 # Perpendicular Flap
 
 In the following tutorial we model a fluid flowing through a channel. 
 A solid, elastic flap is fixed to the floor of this channel.
-This flap oscillates due to the fluid pressure building up on its surface.
+The flap oscillates due to the fluid pressure building up on its surface.
 
 ## Case Setup
 
@@ -21,7 +21,7 @@ At the outlet, pressure is set to zero and velocity to `zeroGradient`.
 The top, bottom and flap are walls with the `noslip` condition. 
 This is a quasi-2D simulation, with one cell in width and empty conditions are imposed on the front and back.
 
-On the structural side, the flap is clamped at the bottom. For all points, movement in z-direction and rotation about the x- and y-axis is prohibited. A 3D mesh is used for deal.II, although this is a 2D simulations, since a Finite Element discretization is coupled with a Finite Volume grid. Theoretically, it would be possible to use a real 2D mesh for this coupling, but it is not yet implemented. Have a look at issue [precice/dealii-adapter#5](https://github.com/precice/dealii-adapter/issues/5) for more information.
+On the structural side, the flap is clamped at the bottom. For all points, movement in z-direction and rotation about the x- and y-axis is prohibited. A 3D mesh is used for deal.II, although this is a 2D simulations, since a Finite Element discretization is coupled with a Finite Volume grid. Theoretically, it would be possible to use a real 2D mesh for this coupling, but it is not yet implemented. Have a look at the issue [precice/dealii-adapter#5](https://github.com/precice/dealii-adapter/issues/5) for more information.
 
 ## Running the Simulation
 1. Preparation:
@@ -68,7 +68,7 @@ Visualizing simulation data is the described above as well. Since this tutorial 
 
 ![fsi_3_comp](https://user-images.githubusercontent.com/33414590/58789906-882f7400-85ef-11e9-968a-082b33493f34.png)
 
-The dashed line illustrates the displacement amplitude of the reference data. It can be seen clearly, that the linear structural mechanics overestimate the displacements, since the deformations are relative large.
+The dashed line illustrates the displacement amplitude of the reference data. It can be seen clearly, that the linear structural mechanics overestimates the displacements, since the deformations are relative large.
 
 # References
 
