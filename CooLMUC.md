@@ -2,7 +2,7 @@
 
 ## Build
 
-Building preCIC on the [LRZ Linux Cluster](https://www.lrz.de/services/compute/linux-cluster/overview/) (here CooLMUC2) is similar building it on other supercomputers. If you load modules for any preCICE related installation, make sure the used MPI versions are consistent. This is also relevant for any solver you want to couple with preCICE. Therefore, it might be helpful to have a look in your solvers module installation before you start compiling preCICE. You can use `module show` to get information about specific modules.
+Building preCICE on the [LRZ Linux Cluster](https://www.lrz.de/services/compute/linux-cluster/overview/) (here CooLMUC2) is similar to building it on other supercomputers. If you load modules for any preCICE related installation, make sure the used MPI versions are consistent. This is also relevant for any solver you want to couple with preCICE. Therefore, it might be helpful to have a look in your solvers module installation before you start compiling preCICE. You can use `module show` to get information about specific modules.
 
 ### Basic building (without PETSc or Python)
 
@@ -13,6 +13,7 @@ module load mpi.intel/2018_gcc
 module load boost/1.68.0 # Read below if you need yaml-cpp
 module load cmake/3.12.1
 ```
+Before running the command `module load mpi.intel/2018_gcc` the user has to run `module unload mpi.intel` to unload the preloaded mpi version.
 Steps for the Eigen dependency are described in the [wiki page for SuperMUC](SuperMUC). Afterwards, follow the usual [building instructions for CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake):
 ```
 mkdir build && cd build
@@ -21,9 +22,12 @@ make -j 12
 make install
 ```
 
-After installing, make sure you add your preCICE installation path to your `PKG_CONFIG_PATH`, so that other programs can find it:
+After installing, make sure you add the preCICE installation paths to your `.bashrc`, so that other programs can find it:
 ```
-export PKG_CONFIG_PATH="/my/precice/install/prefix/lib/pkgconfig"
+export PRECICE_ROOT="path/to/precice_install"
+export PKG_CONFIG_PATH="path/to/precice_install/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export CPLUS_INCLUDE_PATH="path/to/precice_install/include:${CPLUS_INCLUDE_PATH}"
+export LD_LIBRARY_PATH="path/to/precice_install/lib:${LD_LIBRARY_PATH}"
 ```
 
 #### Boost and yaml-cpp
@@ -36,11 +40,12 @@ cd boost_1_65_1
 ./b2 install
 ```
 This installs Boost in your prefix directory. You need to add the `prefix/lib` path to your `LD_LIBRARY_PATH` and your `prefix/include` path to your `CPLUS_INCLUDE_PATH`. Additionally, set the `BOOST_ROOT` according to your 
-prefix. If your prefix is `$SCRATCH/local`, the result might look like:
+prefix. If the boost installation is done in a separate folder, result might look like:
 ```
-export LD_LIBRARY_PATH="$SCRATCH/local/lib:${LD_LIBRARY_PATH}"
-export CPLUS_INCLUDE_PATH="$SCRATCH/local/include:${CPLUS_INCLUDE_PATH}"
-export BOOST_ROOT='/gpfs/scratch/pr63so/ge29liv3/local'`
+export LIBRARY_PATH="path/to/boost_install/lib:${LIBRARY_PATH}"
+export LD_LIBRARY_PATH="path/to/boost_install/lib:${LD_LIBRARY_PATH}"
+export CPLUS_INCLUDE_PATH="path/to/boost_install/include:${CPLUS_INCLUDE_PATH}"     
+export BOOST_ROOT='path/to/boost_install'
 ```
 Then, follow the description above (without loading the boost module).
 
@@ -106,8 +111,16 @@ source modules.txt
 cd $SCRATCH/precice/build
 ctest
 ```
+For running coupled simulations the user can launch both the solvers from a single job script, for example:
+```
+mpirun -np 4 ${Solver1} -parallel -case ${Participant1} > ${Participant1}.log 2>&1 &
+mpirun -np 4 ${Solver2} -parallel -case ${Participant2} > ${Participant2}.log 2>&1 &
+```
+Alternatively the user can write a `Allrun_parallel` then the script can be directly launched from the job script.
 
-More information can be found on the [LRZ documentation](https://doku.lrz.de/display/PUBLIC/Running+parallel+jobs+on+the+Linux-Cluster). Start the job with `sbatch name_of_jobscript.job`.
+More information about running parallel jobs on this cluster can be found on the [LRZ documentation](https://doku.lrz.de/display/PUBLIC/Running+parallel+jobs+on+the+Linux-Cluster). 
+
+Start the job with `sbatch name_of_jobscript.job`.
 
 # Notes on OpenFOAM
 
