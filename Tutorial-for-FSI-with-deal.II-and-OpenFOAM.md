@@ -42,11 +42,11 @@ On the structural side, the flap is clamped at the bottom. For all points, movem
    ```
    It is important to start both solvers in the same directory.
 ## Postprocessing
-After the simulation has finished, you could visualize your results by using e.g. paraView. Therefore, open paraView and open the `Fluid.foam` file. Solid results are in `vtk` format and located in the `dealii_output` directory. In addition, a watchpoint has been defined in the `precice-config.xml` file, which allows one to track coupling data at a specific point at the coupling interface. We chose the y-displacement of the flap tip:
+After the simulation has finished, you can visualize your results using e.g. ParaView. Fluid results are in the OpenFOAM format and you may load the `Fluid.foam` file. Solid results are in VTK format and located in the `dealii_output` directory. In addition, a watchpoint has been defined in the `precice-config.xml` file, which allows one to track coupling data at a specific point at the coupling interface. We chose the y-displacement of the flap tip:
 
 ![flap_tip](https://user-images.githubusercontent.com/33414590/58786669-62eb3780-85e8-11e9-81a0-5432c3e251c3.png)
 
-Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model looses validity the more the displacements increase.
+Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model in less accurate in high displacements.
 
 # Cylinder with a Flap
 This tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
@@ -64,11 +64,11 @@ Note that **the inflow condition is not parabolic**, in contrast to what specifi
 Running the simulation is the same procedure as described above and therefore not repeated here.
 
 ## Postprocessing
-Visualizing simulation data is the described above as well. Since this tutorial case originates from the FSI3 tutorial case, we defined a watchpoint at the flap tip and observed the perpendicular displacement. 
+Visualizing simulation data is described above as well. Since this tutorial case originates from the FSI3 tutorial case, we defined a watchpoint at the flap tip and observed the perpendicular displacement. 
 
 ![fsi_3_comp](https://user-images.githubusercontent.com/33414590/58789906-882f7400-85ef-11e9-968a-082b33493f34.png)
 
-The dashed line illustrates the displacement amplitude of the reference data. It can be seen clearly, that the linear structural mechanics overestimates the displacements, since the deformations are relative large.
+The dashed lines illustrates the displacement amplitude of the reference data. It can be seen clearly that the linear structural mechanics overestimates the displacements, since the deformations are relatively large.
 
 # References
 
