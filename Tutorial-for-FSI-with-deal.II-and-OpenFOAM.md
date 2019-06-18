@@ -42,7 +42,9 @@ On the structural side, the flap is clamped at the bottom. For all points, movem
    ```
    It is important to start both solvers in the same directory.
 ## Postprocessing
-After the simulation has finished, you can visualize your results using e.g. ParaView. Fluid results are in the OpenFOAM format and you may load the `Fluid.foam` file. Solid results are in VTK format and located in the `dealii_output` directory. In addition, a watchpoint has been defined in the `precice-config.xml` file, which allows one to track coupling data at a specific point at the coupling interface. We chose the y-displacement of the flap tip:
+After the simulation has finished, you can visualize your results using e.g. ParaView. Fluid results are in the OpenFOAM format and you may load the `Fluid.foam` file. Solid results are in VTK format and located in the `dealii_output` directory. If you want to plot both domains with ParaView, keep in mind that the deal.II solver we presented here writes results every few timesteps, while the OpenFOAM solver writes in reference to simulated time. For this reason, make sure that you use compatible write intervals. You may also need to convert the OpenFOAM results to VTK (with the command `foamToVTK`).
+
+Apart from the usual result files, a watchpoint has been defined in the `precice-config.xml` file, which allows one to track coupling data at a specific point at the coupling interface. We chose the y-displacement of the flap tip:
 
 ![flap_tip](https://user-images.githubusercontent.com/33414590/58786669-62eb3780-85e8-11e9-81a0-5432c3e251c3.png)
 
