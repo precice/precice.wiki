@@ -8,13 +8,13 @@ Additionally you need to take care of the following:
 
 * **LAPACK**. You need to install LAPACK. For linux you can simply use ```$ sudo apt-get install liblapack-dev``` to install LAPACK from the official repositories.
 
-## Compilation using `cmake`
+## Compilation using CMake
 
 Execute `cmake .` on the command line in the root directory of this tutorial. Afterwards, type `make all`.  After successful compilation you should be able to run the the example as described [here](https://github.com/precice/precice/wiki/Running-the-1D-elastic-tube-example).
 
 In case you CMake cannot find preCICE, make sure to read the page [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE#linking-from-cmake).
 
-## Compilation using `scons` (deprecated)
+## Compilation using SCons (deprecated)
 
 <details><summary>Please consider using CMake (see above). If not, keep reading (...)</summary>
 <p>
