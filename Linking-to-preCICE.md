@@ -46,8 +46,11 @@ $ cmake CMAKE_PREFIX_PATH=~/software .
 
 To use preCICE directly from its build directory, set the following cmake option:
 ```
-$ cmake -Dprecice_DIR=/precice/build/dir .
+$ cmake -Dprecice_DIR=<DIR> .
 ```
+where `<DIR>` is either:
+* the installation directory `prefix/lib/cmake/precice` or
+* the binary directory where precice was configured and build e.g.`precice/dir/build`.
 
 ### Static linking from CMake
 
