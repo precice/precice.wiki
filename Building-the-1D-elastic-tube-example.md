@@ -16,6 +16,10 @@ In case you CMake cannot find preCICE, make sure to read the page [Linking to pr
 
 ## Compilation using `scons` (deprecated)
 
+<details><summary>Please consider using CMake (see above). If not, keep reading (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
 Execute `scons` on the command line in the root directory of this tutorial. Follow the instructions on the screen to set boolean variables as required. The following boolean variables are of particular interest:
 
 1) *parallel*: set to "on" to compile the parallel version of the tutorial
@@ -27,3 +31,5 @@ In case you link preCICE statically and you use Python (action interface) or PET
 ```
 $ scons petsc=off python=on
 ```
+</p>
+</details>
