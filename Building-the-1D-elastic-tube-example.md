@@ -33,3 +33,5 @@ $ scons petsc=off python=on
 ```
 </p>
 </details>
+
+[Back to the tutorial](https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube)
