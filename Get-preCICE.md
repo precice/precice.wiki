@@ -37,6 +37,7 @@ We don't support your system with a binary package yet? You don't have root acce
 
 * [Build on macOS](https://github.com/precice/precice/wiki/macOS) (experimental, out-of-date)
 * [Build on Windows](https://github.com/precice/precice/wiki/mingw-(Windows-version)) (experimental, out-of-date)
+   * [Ubuntu on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Windows Subsystem for Linux) is also known to work
 
 ## Package managers
 
