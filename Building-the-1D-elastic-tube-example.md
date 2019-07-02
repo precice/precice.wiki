@@ -4,7 +4,7 @@ First, clone the [1D elastic tube repository](https://github.com/precice/elastic
 
 Additionally you need to take care of the following:
 
-* **preCICE** See the [preCICE repository](https://github.com/precice/precice) for details. Building instructions for preCICE can be found [here](https://github.com/precice/precice/wiki/Building). Make sure that the environment variable `PRECICE_ROOT` points to the preCICE root directory.
+* **preCICE** See the [preCICE repository](https://github.com/precice/precice) for details. Building instructions for preCICE can be found [here](https://github.com/precice/precice/wiki/Building).
 
 * **LAPACK**. You need to install LAPACK. For linux you can simply use ```$ sudo apt-get install liblapack-dev``` to install LAPACK from the official repositories.
 
