@@ -50,6 +50,7 @@ Attribute |  Description
 `Line` | The line number of the log location.
 `Function` | The function at the log location.
 `Module` | The module at the log location. This is mostly the class holding the logger.
+`Rank` | The MPI rank producing the log
 `Participant` | The name of the current participant, e.g., `Fluid`
 
 ## Examples
