@@ -4,7 +4,7 @@
 
 Building preCICE on SuperMUC or other LRZ systems is very similar to building it locally. The main differences are that we can easily get most of the dependencies through the module system.
 
-### Basic building (without PETSc or Python)
+### Basic building (without Python)
 
 You may build preCICE without PETSc or Python and still use most of its features. See also the [general build instructions](Get-preCICE).
 
@@ -12,22 +12,20 @@ You may build preCICE without PETSc or Python and still use most of its features
 ```
 module load gcc/6
 module swap mpi.ibm mpi.intel/5.1
-
+module load petsc/3.8
 module load boost/1.65_gcc
-export LIBRARY_PATH=$BOOST_LIBDIR:$LIBRARY_PATH
-export CPLUS_INCLUDE_PATH=$BOOST_INCDIR:$CPLUS_INCLUDE_PATH
 export BOOST_ROOT=$BOOST_BASE
 ``` 
 
 (2) Get Eigen: [Download the latest version of Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and copy it to SuperMUC. Specify the path in your `.bashrc`, e.g. 
 ```
-export EIGEN3_ROOT_DIR="$HOME/eigen3"
+export EIGEN3_ROOT="$HOME/eigen3"
 ```
 
 * Don't only get the `eigen/Eigen` folder, copy the complete archive. 
 * Don't copy it to your `precice/src`, copy it to a separate direction (e.g. `eigen3`)
 
-(3) Get cmake. The newest version on SuperMUC (3.8) is, unfortunately, too old. We need >= 3.9. [Download the latest stable version](https://cmake.org/download/) and copy it to SuperMUC. Then, e.g. 
+(3) Get cmake. The newest version on SuperMUC (3.8) is, unfortunately, too old. We need >= 3.10.2. [Download the latest stable version](https://cmake.org/download/) and copy it to SuperMUC. Then, e.g. 
 ```
 tar -xzvf cmake-3.13.4.tar.gz
 ./bootstrap
@@ -37,19 +35,18 @@ export PATH=$PATH:$HOME/cmake-3.13.4/bin
 
 (4) Build preCICE. In the root directory of preCICE:
 ```
-mkdir build/no_petsc_no_python
-cd build/no_petsc_no_python
-CXX=mpicxx cmake -DPETSC=OFF -DPYTHON=OFF -DCMAKE_BUILD_TYPE=Release ../..
+mkdir build/no_python
+cd build/no_python
+CXX=mpicxx cmake -DPYTHON=OFF -DCMAKE_BUILD_TYPE=Release ../..
 make -j28
 ```
 
-### PETSc
+### Without PETSc
 
 ```
-mkdir build/no_python
-cd build/no_python
-module load petsc/3.8
-CXX=mpicxx cmake -DPETSC=ON -DPYTHON=OFF -DCMAKE_BUILD_TYPE=Release ../..
+mkdir build/no_petsc_no_python
+cd build/no_petsc_no_python
+CXX=mpicxx cmake -DPETSC=OFF -DPYTHON=OFF -DCMAKE_BUILD_TYPE=Release ../..
 make -j28
 ```
 
