@@ -40,6 +40,7 @@ Afterwards, depending on your interests, you may continue here:
       * [SU2 + CalculiX](FSI-tutorial)
       * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
       * [OpenFOAM + deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM) (**new**)
+      * [OpenFOAM + FEniCS](Tutorial-for-FSI-with-FEniCS-and-OpenFOAM) (*under construction*)
    * Cylinder with a flap
       * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
       * [OpenFOAM + deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM) (**new**)
