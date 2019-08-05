@@ -107,6 +107,7 @@
 * [Output files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
+* [Performance Measurements](Performance-Measurements)
 
 ## 5. Troubleshooting
 * [Problems running the tests](Tests#troubleshooting)
