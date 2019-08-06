@@ -171,8 +171,8 @@ In this case, the FindPETSc module cannot locate PETSc.
 
 preCICE implements the installation policies defined by the [Extreme-scale Scientific Software Development Kit (xSDK)](https://xsdk.info).
 
-### Use XSDK defaults
-To use the xsdk defaults, pass `USE_XSDK_DEFAULTS=YES` to CMake:
+### Use xSDK defaults
+To use the xSDK defaults, pass `USE_XSDK_DEFAULTS=YES` to CMake:
 ```
 cmake -DUSE_XSDK_DEFAULTS=YES [...]
 ```
