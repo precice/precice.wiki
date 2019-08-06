@@ -3,6 +3,7 @@
 * [Main steps](#main-steps)
 * [Debian packages](#debian-packages)
 * [Troubleshooting](#troubleshooting)
+* [xSDK Compliance](#xsdk-compliance)
 * [General information on CMake](#general-information-on-cmake)
 
 ## Main steps
@@ -165,6 +166,60 @@ See also "/.../.../CMakeFiles/CMakeError.log".
 In this case, the FindPETSc module cannot locate PETSc.
 * Check the values of `PETSC_DIR` and `PETSC_ARCH`.
 * Make sure `ls $PETSC_DIR/$PETSC_ARCH/include` does not result in an error.
+
+## xSDK Compliance
+
+preCICE implements the installation policies defined by the [Extreme-scale Scientific Software Development Kit (xSDK)](https://xsdk.info).
+
+### Use XSDK defaults
+To use the xsdk defaults, pass `USE_XSDK_DEFAULTS=YES` to CMake:
+```
+cmake -DUSE_XSDK_DEFAULTS=YES [...]
+```
+
+### `CPP` / `CPPFLAGS`
+preCICE checks the environment `CPP` for a compiler if `CXX` is not defined.
+The project also adds the content of `CPPFLAGS` to the C/C++ compiler flags.
+
+### Overrides for Dependencies
+
+We provide _TPL_ overrides for all dependencies of preCICE.
+Enabling such an override forces CMake to use a given installation and fail if it cannot use it instead of looking for alternatives.
+It will assert that the required variables are defined and validate their correctness by compiling a mini program.
+The required variables per dependency are:
+
+#### BOOST
+* `TPL_ENABLE_BOOST=ON`
+* `BOOST_ROOT` as described in the [CMake documentation](https://cmake.org/cmake/help/v3.10/module/FindBoost.html)
+
+#### Eigen3
+* `TPL_ENABLE_EIGEN3`
+* `EIGEN3_INCLUDE_DIR` being the root of the repository.
+
+#### LibXML2
+* `TPL_ENABLE_LIBXML2=ON`
+* `LIBXML2_LIBRARIES` and `LIBXML2_INCLUDE_DIRS`k
+
+#### JSON
+* `TPL_ENABLE_JSON=ON` to overide the checked-in version.
+* `JSON_INCLUDE_DIR` this expects the scoped include to work `#include <nlohmann/json.hpp`
+
+#### Prettyprint
+* `TPL_ENABLE_PRETTYPRINT=ON` to overide the checked-in version.
+* `PRETTYPRINT_INCLUDE_DIR` this expects the scoped include to work `#include <prettyprint/prettyprint.hpp`
+
+#### PETSc
+* `TPL_ENABLE_PETSC=ON` will also enable petsc
+* `PETSC_DIR` and `PETSC_ARCH`. __CMake will internally remove the environment variables!__
+
+#### Python
+* `TPL_ENABLE_PYTHON=ON` will also enable python
+* `PYTHON_LIBRARY`, `PYTHON_INCLUDE_DIR`, `NumPy_INCLUDE_DIR` (the two latter are often identical)
+
+#### MPI
+* `TPL_ENABLE_MPI=ON` will simply enable MPI
+* Set `CXX` to the compiler wrapper if you want to be sure that the right installation is picked.
+
 
 ## General information on CMake
 
