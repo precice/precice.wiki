@@ -193,12 +193,12 @@ The required variables per dependency are:
 * `BOOST_ROOT` as described in the [CMake documentation](https://cmake.org/cmake/help/v3.10/module/FindBoost.html)
 
 #### Eigen3
-* `TPL_ENABLE_EIGEN3`
+* `TPL_ENABLE_EIGEN3=ON`
 * `EIGEN3_INCLUDE_DIR` being the root of the repository.
 
 #### LibXML2
 * `TPL_ENABLE_LIBXML2=ON`
-* `LIBXML2_LIBRARIES` and `LIBXML2_INCLUDE_DIRS`k
+* `LIBXML2_LIBRARIES` and `LIBXML2_INCLUDE_DIRS`
 
 #### JSON
 * `TPL_ENABLE_JSON=ON` to overide the checked-in version.
