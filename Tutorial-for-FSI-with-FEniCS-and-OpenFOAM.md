@@ -1,3 +1,5 @@
+# Perpendicular Flap
+
 ## Case Setup
 
 The case setup of is the same as [this FSI tutorial](https://github.com/precice/precice/wiki/FSI-tutorial). 
@@ -23,3 +25,17 @@ To run the tutorial open two terminals. In one type ```bash ./runFluid```, in th
 
 ## Visualize
 Both OpenFOAM and FEniCS generate files for paraview. Open ```Fluid/Fluid.foam``` and ```Solid/FSI-S/u_fsi.pvd``` in paraview.  Apply a "Warp by Vector" filter on the structure to see the deformation.
+
+## Results
+
+# FSI3 with linear-elastic Flap
+The FSI3 Case is described in the [
+
+
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.
+
+
+
+
