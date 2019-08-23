@@ -99,6 +99,11 @@ __This is not recommended or supported by the preCICE developers!__ You may [con
 
 ## Troubleshooting
 
+### Finding Boost
+
+* Boost versions prior to 1.70.0 use the [`FindBoost` module](https://cmake.org/cmake/help/latest/module/FindBoost.html). For custom install prefixes, simply set the `BOOST_ROOT=/path/to/prefix` CMake option or environment variable.
+* Boost version 1.70.0 and later ship with their own config module, which you can find in `<prefix>/lib/cmake/Boost-x.xx.x/`. To detect it in custom prefixes, set the `Boost_DIR=<prefix>/lib/cmake/Boost-x.xx.x/`. Have a look at `<prefix>/lib/cmake/Boost-x.xx.x/BoostConfig.cmake` for additional options.
+
 ### PETSc could not be found
 
 There are multiple problems than can lead to FindPETSc failing:
