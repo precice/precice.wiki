@@ -4,6 +4,24 @@ The tests are implemented using the Boost Test unit testing framework.
 **Note:** This page assumes that `testprecice` is available at `$PRECICE_ROOT/build/last/testprecice`, which used to be the default until preCICE 1.4.0. See also the page [Building: Using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake).
 
 ## Tests for preCICE users
+
+### Testing the installation
+After installing preCICE, you can test the installed binary and libraries.
+You have to set the environment variable `PRECICE_ROOT` and start the binary `testprecice`. If you build preCICE with MPI, you have execute the binary with MPI and 4 ranks.
+
+_Note: The tests produce a lot of output files. So be careful where you want to run them!_
+
+**Test the binary packages:**
+```
+PRECICE_ROOT=/usr/share/precice mpirun -np 4 testprecice
+```
+
+**To for a different prefix:**
+```
+PRECICE_ROOT=<prefix>/share/precice mpirun -np 4 <prefix>/bin/testprecice
+```
+
+### Testing a build
 After building preCICE, we strongly suggest that you test it. Fortunately, there is a python 3 script that does this automatically for you!
 
 Prerequisite: The environment variable `PRECICE_ROOT` needs to point to the preCICE root directory. Then run:
