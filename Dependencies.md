@@ -118,7 +118,21 @@ CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
 
 ### Option 2: Download the Eigen headers
 
-Eigen is a header-only library, i.e. it's being compiled into preCICE. You can download the source and extract the `Eigen/` subfolder into the preCICE `src/` directory.
+Eigen is a header-only library, i.e. it's being compiled into preCICE.
+Download the source from [their website](http://eigen.tuxfamily.org) and extract it to some folder.
+Set the environment variable `Eigen3_ROOT` to the extracted folder.
+
+<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+For building with SCons, please add the above folder to the include path.
+
+```
+export CPLUS_INCLUDE_PATH=/path/to/eigen:$CPLUS_INCLUDE_PATH
+```
+</p>
+</details>
 
 ## CMake
 
@@ -227,6 +241,8 @@ Finally, in some cases you may need to have PETSc in your `CPATH`, `LIBRARY_PATH
    export PETSC_DIR=/path/to/petsc
    export PETSC_ARCH=arch-linux2-c-debug
    export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
+
+   # Especially for SCons
    export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
    export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBRARY_PATH
    export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib
