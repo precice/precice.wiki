@@ -29,7 +29,7 @@
 4. To test preCICE, run `make test_base`
    This executes the base test set.
 
-   To execute all tests, including tests known to hang or fail due to dependency issues, run `make test`.
+   To execute all tests, including tests known to hang or fail due to dependency issues, run `make test`. In case of any issues, please refer to the [Tests troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
 5. To install preCICE to the prefix, run `make install`.
    You may have to add `<prefix>/lib/pkconfig` to your `PKG_CONFIG_PATH` in order for pkgconfig to be able to locate it.
