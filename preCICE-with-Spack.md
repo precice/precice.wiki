@@ -106,7 +106,7 @@ packages:
   openfoam-org:
       paths: 
         openfoam-org@5.0: /opt/openfoam5
-              buildable: False
+      buildable: False
 ``` 
 
 Openfoam is a [virtual dependency](https://spack.readthedocs.io/en/latest/basic_usage.html#virtual-dependencies)  (meaning it can satisfied both by openfoam-com and openfoam-org), so we want to select the provider for it. 
