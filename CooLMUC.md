@@ -111,6 +111,8 @@ source modules.txt
 cd $SCRATCH/precice/build
 ctest
 ```
+## Run simulations
+
 For running coupled simulations the user can launch both the solvers from a single job script, for example:
 ```
 mpirun -np 4 ${Solver1} -parallel -case ${Participant1} > ${Participant1}.log 2>&1 &
