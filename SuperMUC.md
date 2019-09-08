@@ -23,7 +23,7 @@ export EIGEN3_ROOT="$HOME/eigen3"
 ```
 
 * Don't only get the `eigen/Eigen` folder, copy the complete archive. 
-* Don't copy it to your `precice/src`, copy it to a separate direction (e.g. `eigen3`)
+* Don't copy it to your `precice/src`, copy it to a separate directory (e.g. `eigen3`)
 
 (3) Get cmake. The newest version on SuperMUC (3.8) is, unfortunately, too old. We need >= 3.10.2. [Download the latest stable version](https://cmake.org/download/) and copy it to SuperMUC. Then, e.g. 
 ```
