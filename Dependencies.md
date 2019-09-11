@@ -165,7 +165,7 @@ You might save some time and space by installing only the necessary libraries:
 
 These libraries may also depend on other Boost libraries. Make sure that these get installed, too.
 
-The following header-only Boost libraries are also needed: `vmd`, `geometry`, `signals2`.
+The following header-only Boost libraries are also needed: `vmd`, `geometry`, `signals2`, `container`, `ranges`.
 
 ### Option 1: Install Boost from your package manager
 If you use Ubuntu, at least version 18.04, you get a suitable version through your distribution:
