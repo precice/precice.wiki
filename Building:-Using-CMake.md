@@ -34,7 +34,7 @@
 5. To install preCICE to the prefix, run `make install`.
    You may have to add `<prefix>/lib/pkconfig` to your `PKG_CONFIG_PATH` in order for pkgconfig to be able to locate it.
    
-   Starting from preCICE v1.6.0 you will also be able to do `make uninstall` to remove the files. However, this may not work as expected. For that case, we recommend to [build packages](#debian-packages) and install them using your package manager instead.
+   You can run `make uninstall` to remove the files (v1.6.0 and later). However, this may not always work as expected. If possible, we recommend to [build packages](#debian-packages) and install them using your package manager instead.
 
 6. To use preCICE in your project, see the page [Linking to preCICE](Linking-to-preCICE).
 
