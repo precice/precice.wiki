@@ -2,7 +2,10 @@ This is a standard issue that many users face. You start both solver of your cou
 ```
 (0) 18:57:09 [impl::SolverInterfaceImpl]:253 in initialize: Setting up master communication to coupling partner/s
 ```
-What could be the problem? Let's take one step back and have a look how preCICE sets up the communication. In order to establish the communication between the master ranks of both solvers, preCICE exchanges initial communication data by writing it to a hidden file called something like `.MySolver1-MySolver2.address`. You can define the location where this file is written and read in the configuration (_exchange-directory_). 
+What could be the problem? Let's take one step back and have a look how preCICE sets up the communication. In order to establish the communication between the master ranks of both solvers, preCICE exchanges initial communication data by writing them into the directory `precice-run/`. You can define the location where this file is written and read in the configuration (_exchange-directory_). 
+
+Note: Before v1.6.0, this data were written to a hidden file called `.MySolver1-MySolver2.address`.
+
 Several things can go wrong now: 
 
 ## Problem 1: Wrong relative folders
@@ -18,9 +21,9 @@ Do you have write and read permissions on the exchange directory? What does `ls 
 
 ## Problem 3: Dirty files from last run
 
-If your simulation crashes during initialization, there might leftover address files from the last run. We normally clean them up, but if your simulation just crashes at the wrong moment, we might have had no chance to do that for you. Go look for old address files and remove them. 
+If your simulation crashes during initialization, there might leftover address files from the last run. We normally clean them up, but if your simulation just crashes at the wrong moment, we might have had no chance to do that for you. Go look for old address files and remove them, i.e. **delete the directory `precice-run`**.
 
-They look like `.Participant1-Participant2.address`.
+Before preCICE v1.6.0, these files used to be named `.Participant1-Participant2.address`.
 
 ## Problem 4: Network-related issues
 
