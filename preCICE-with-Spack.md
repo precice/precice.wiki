@@ -42,34 +42,6 @@ Where are the packages installed? Just inside the `spack/` directory! Deleting t
 
 # New users
 
-## Spack installation
-
-This section shortly summarises some important points of the [Spack - Getting Started](https://spack.readthedocs.io/en/latest/getting_started.html) documentation.
-
-Spack is installed by simply cloning the [spack repository](https://github.com/spack/spack):
-
-```bash
-$ git clone https://github.com/spack/spack.git
-```
-_Note_: It might be useful to use the `develop` branch rather than the latest `release` branch, as package URLs change over time and are more frequently updated there.
-
-To enable spack commands in your shell, source the setup script corresponding to your shell or add the command to your bashrc/zshrc/etc. config file:
-
-```bash
-# For bash/zsh users
-export SPACK_ROOT=/path/to/spack
-. $SPACK_ROOT/share/spack/setup-env.sh
-
-# For tcsh or csh users (note you must set SPACK_ROOT)
-setenv SPACK_ROOT /path/to/spack
-source $SPACK_ROOT/share/spack/setup-env.csh
-```
-
-With spack installed and shell commands set up, you can install packages with `spack install <package>`. **Using packages installed through spack requires a _module manager_**, either [Environment Modules](http://modules.sourceforge.net/) or [Lmod](https://lmod.readthedocs.io/en/latest/). A convenient way to get one is to execute `spack bootstrap`, which installs the latest version Environment Modules. Of course, you can always install a module manager manually as well.
-
-If you have Environment Modules installed, packages can be enabled with the command `spack load <package>` and are then directly usable. Similarly, to disable a package, use `spack unload <package>`. Not that these commands are specific to Environment Modules, see the [Spack documentation](https://spack.readthedocs.io/en/latest/module_file_support.html) for additional information.
-
-
 ## Package installation
 
 When you first try to install a package with spack, a lot of dependency packages would also be installed, even if they are already installed on your local machine. You can view this list by:
