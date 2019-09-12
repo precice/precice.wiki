@@ -248,7 +248,7 @@ This means that either no module manager is installed or no shell support is ena
 ```
 spack bootstrap
 ```
-which will install the latest version of Environment Modules directly.
+which will install the latest version of Environment Modules directly. Make sure to reload Spack afterwards (e.g. open a new terminal).
 
 If you already have a module manager installed, be sure to check the related documentation and README files for instructions on how to enable shell commands. 
 
