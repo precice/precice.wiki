@@ -18,6 +18,8 @@ spack install precice
 spack load precice
 ```
 
+You can now use preCICE normally and build any adapter following their respective instructions.
+
 If you want to uninstall preCICE, `spack uninstall precice` or delete the complete `spack/` directory to remove everything.
 
 Problems? See the [Troubleshooting](#Troubleshooting) section below.
