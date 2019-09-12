@@ -13,7 +13,7 @@ spack bootstrap
 ```bash
 spack install precice
 ```
-3. Load the preCICE module
+3. Load the preCICE module:
 ```bash
 spack load precice
 ```
@@ -22,15 +22,25 @@ If you want to uninstall preCICE, `spack uninstall precice` or delete the comple
 
 Problems? See the [Troubleshooting](#Troubleshooting) section below.
 
-# New users
+# What can I do with Spack?
 
-In case if you have not used Spack before, you might want to give it a try. Here is a good [start](
-https://spack.readthedocs.io/en/latest/getting_started.html).
-
-It is a
+[Spack](https://spack.io/) is a
 > multi-platform package manager that builds and installs multiple versions and configurations of software. It works on Linux, macOS, and many supercomputers.
   Spack is non-destructive: installing a new version of a package does not break existing installations, so many configurations of the same package can coexist.
 
+It also has [amazing documentation](https://spack.readthedocs.io/en/latest/)!
+
+You can install Spack locally, without root permissions and in an environment that will not affect the rest of your system. It will build preCICE and all its depedencies from source automatically, giving you a module which you can load whenever you need and get rid of when you don't need anymore.
+
+A few hints to get you started:
+* `spack info precice` displays the package info, versions, variants, and dependencies.
+* `spack edit precice` edits the package/recipe.
+* `spack spec precice` displays all the dependencies that will be built.
+* Want to build something special? If you ran `spack install precice@develop%gcc@7.3.0 ^openmpi@3.1.2 build_type=RelWithDebInfo`, this would install the `develop` version of preCICE, with the compiler GCC 7.3.0, OpenMPI version 3.1.2 and in `RelWithDebInfo` mode.
+
+Where are the packages installed? Just inside the `spack/` directory! Deleting this directory will remove everything.
+
+# New users
 
 ## Spack installation
 
