@@ -40,17 +40,16 @@ A few hints to get you started:
 
 Where are the packages installed? Just inside the `spack/` directory! Deleting this directory will remove everything.
 
-# New users
+# Advanced tips
 
-## Package installation
+## Use dependencies from your system
 
-When you first try to install a package with spack, a lot of dependency packages would also be installed, even if they are already installed on your local machine. You can view this list by:
+You can instruct spack to recognize specific dependencies that are already installed on your system.
+<details><summary>How? (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
 
-```bash
-$ spack spec precice
-```
-
-However, you can instruct spack to recognize specific dependencies that are already installed on your system. This is done by modifying your preferences in `~/.spack/packages.yaml`(_Note_: If this is the first time you set preferences, the file might not exist and you have to create it yourself).
+This is done by modifying your preferences in `~/.spack/packages.yaml`(_Note_: If this is the first time you set preferences, the file might not exist and you have to create it yourself).
 
  For example, to specify a locally installed MPI version, you could write:
 
@@ -62,11 +61,16 @@ packages:
         buildable: False
 ```
 Here we specify that a local install of OpenMPI version 3.1.2 exists in `/opt/local`. The `buildable` flag specifies that spack is allowed to look for and build newer versions of the package if they exist instead of using the locally available one. Here we set it to `false` to prevent spack from trying to build a newer version and add unnecessary installation time.
+</p>
+</details>
 
-
-## Installing precice and disabling non-essential dependency extensions
+## Install preCICE without non-essential dependency extensions
 
 You might want to opt out some default install options for some dependencies of precice as they can cause conflicts. Specifically the extensions of Eigen and Boost are known to cause errors (see Troubleshooting).
+<details><summary>How? (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
 Dependencies and additional information can be queried with `spack info boost` and `spack info eigen`. Another useful command here is `spack edit <package>`, which lets you directly view the package installation source code.
 
 To install only the essential boost libraries that are used by preCICE, you can strip away some default options of the Eigen and Boost packages:
@@ -86,9 +90,8 @@ autoconf@2.69    boost@1.60.0  boost@1.67.0  cmake@3.12.3   eigen@3.3.1  hwloc@1
 automake@1.16.1  boost@1.60.0  bzip2@1.0.6   diffutils@3.6  gdbm@1.14.1  libpciaccess@0.13.5  libtool@2.4.6    m4@1.4.18      numactl@2.0.11  openssl@1.0.2o  pkgconf@1.4.2  readline@7.0     xz@5.2.4
 ```
 Note that `spack find` has several optional flags for additionally showing filepaths/compiler version/etc. , see `spack find --help` for more.
-
-
-
+</p>
+</details>
 
 # Troubleshooting
 
