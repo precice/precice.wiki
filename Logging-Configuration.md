@@ -66,6 +66,12 @@ Attribute |  Description
     <sink type="stream" output="stdout"  filter= "%Severity% > debug" format="preCICE: %ColorizedSeverity% %Message%" enabled="true" />	
 </log> 
 ```
+* To debug where initialization hangs:
+```
+<log>
+    <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= debug and %Module% contains SolverInterfaceImpl) or (%Severity% >= debug and %Module% contains partition) or (%Severity% >= debug and %Module% contains PointToPointCommunication)"  enabled="true" />	
+</log> 
+```
 * You want to look at your output in an editor and the colors ([ANSI escape codes](https://en.wikipedia.org/wiki/ANSI_escape_code)) destroy the formatting. 
 ```   
 <log>
