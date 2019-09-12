@@ -1,6 +1,3 @@
-
-**This page is under construction!**
-
 # Easy!
 
 1. Get and configure [Spack](https://spack.io/) on your laptop / supercomputer (no sudo required!):
