@@ -18,7 +18,7 @@ Keep in mind that, by default, Spack will use the default compiler of your syste
 
 ## Boost-related errors
 
-By default, Spack will use the latest version of Boost. As Boost changes frequently, it is possible to get an error either because of a change that we have not yet incorporated, or because your compiler is too old.
+By default, Spack will use the latest version of Boost. As Boost changes frequently, it is possible to get an error either because of a change that we have not yet incorporated, or because your compiler is too old. In that case, please [open an issue](https://github.com/precice/precice/issues).
 
 Typical example (GCC 5.4.0, Boost 1.70.0, preCICE 1.5.0):
 ```
