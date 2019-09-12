@@ -1,6 +1,27 @@
 
 **This page is under construction!**
 
+# Easy!
+
+1. Get and configure [Spack](https://spack.io/) (no sudo required!):
+```bash
+git clone https://github.com/spack/spack.git
+. spack/share/spack/setup-env.sh # Maybe put this in your ~/.bashrc
+spack bootstrap
+```
+2. Install preCICE:
+```bash
+spack install precice
+```
+3. Load the preCICE module
+```bash
+spack load precice
+```
+
+If you want to uninstall preCICE, `spack uninstall precice` or delete the complete `spack/` directory to remove everything.
+
+Problems? See the [Troubleshooting](#Troubleshooting) section below.
+
 # Existing users
 
 If you are a user of [Spack](https://github.com/spack/spack) you might be glad to hear that preCICE and [ openFOAM
