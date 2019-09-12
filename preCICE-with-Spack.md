@@ -68,7 +68,7 @@ Here we specify that a local install of OpenMPI version 3.1.2 exists in `/opt/lo
 
 ## Install preCICE without non-essential dependency extensions
 
-You might want to opt out some default install options for some dependencies of precice as they can cause conflicts. Specifically the extensions of Eigen and Boost are known to cause errors (see Troubleshooting).
+You might want to opt out some default install options for some dependencies of precice as they can cause conflicts. Specifically the extensions of Eigen and Boost are known to cause errors (see [Troubleshooting](#Troubleshooting)).
 <details><summary>How? (...)</summary>
 <p>
 <!-- We need the above p tag and a line break before we start formatting -->
@@ -158,7 +158,7 @@ The script `compileAndTest.py`, as well as the binary `testprecice` are currentl
 
 ## Fixed issues
 
-The following issues used to be part of this Troubleshooting, but they have now been resolved in the latest versions of preCICE/Spack.
+The following issues used to be part of this [Troubleshooting](#Troubleshooting), but they have now been resolved in the latest versions of preCICE/Spack.
 
 <details><summary>Click to read more (...)</summary>
 <p>
