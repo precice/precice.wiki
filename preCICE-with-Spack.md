@@ -22,6 +22,8 @@ If you want to uninstall preCICE, `spack uninstall precice` or delete the comple
 
 Problems? See the [Troubleshooting](#Troubleshooting) section below.
 
+:tada:
+
 # What can I do with Spack?
 
 [Spack](https://spack.io/) is a
