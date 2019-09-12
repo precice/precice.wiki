@@ -12,11 +12,6 @@ Therefore they can be readily used e.g:
 ```bash
 $ spack install precice ^boost@1.65.1
 ```
-to fetch the latest development version of preCICE.
-And for the openFOAM adapter:
-```bash
-$ spack install of-precice
-```
 
 # New users
 
