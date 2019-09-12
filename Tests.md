@@ -105,7 +105,7 @@ ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at 
 
 There is a [known error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions [when using PETSc from the distributions repository](https://github.com/precice/precice/issues/115#issuecomment-438406529).
 
-If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`.
+If you want to ignore this test suite so that you can execute the rest of the tests, you can run `make test_base`.
 
 ### Known TCP/IP test failures
 Tests using TCP/IP sockets sometimes fail if run without network connection. [We are investigating the problem](https://github.com/precice/precice/issues/187). 
@@ -114,6 +114,12 @@ Tests using TCP/IP sockets sometimes fail if run without network connection. [We
 There is one mesh test that currently fails on Ubuntu 16.04, see [issue](https://github.com/precice/precice/issues/186).
 
 ### if you use `compileAndTest.py` `version < v2.0.0`
+
+### Known PETSc RBF test failures 
+
+There is a [known error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions [when using PETSc from the distributions repository](https://github.com/precice/precice/issues/115#issuecomment-438406529).
+
+If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`.
 
 #### Invalid path argument
 If you get the following error:
