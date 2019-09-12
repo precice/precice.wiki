@@ -151,32 +151,6 @@ spack install precice ^openmpi@1.10.2
 
 You could also use the MPI library installed in your system (see above).
 
-## Cannot find build/last link
-
-(update: this should be fixed by now and no workaround should be required)
-
-It seems like the current development version of preCICE does not get built succesfully with Spack, returning an error message like:
-
-```
-CMake Error: failed to create symbolic link '[spack dir]/var/spack/stage/precice-master-[hash]/precice/build/last': no such file or directory
-```
-
-This is due to important changes we are introducing to CMake, trying to offer closer to the standard behavior. Until we fix this issue, you might install preCICE package from the working commit. Edit the file `[spack directory]/var/spack/repos/builtin/packages/precice/package.py` and add an alternative version:
-
-```python  
-
-version('develop', branch='develop')
-# this line should be added
-version('working', branch='develop', commit='f00c1866cfa950f7dcdf9c802d6f34fa52e98d98')
-
-```
-
-And then use `precice@working` instead of `precice` in the instructions above. For example:
-
-```
-./bin/spack install precice@working ^boost@1.65.1  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
-```
-
 ## Error: Conflicts in concretized spec
 
 There might be conflicts between dependencies. If conflicts are detected, Spack prints a large error message starting with `Error: Conflicts in concretized spec` when attempting to execute `spack install` or `spack spec`. This can likely be remedied by removing optional extensions of dependency packages.
@@ -235,3 +209,38 @@ If you already have a module manager installed, be sure to check the related doc
 
 The script `compileAndTest.py`, as well as the binary `testprecice` are currently not provided with the package.
 
+## Fixed issues
+
+The following issues used to be part of this Troubleshooting, but they have now been resolved in the latest versions of preCICE/Spack.
+
+<details><summary>Click to read more (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+### Cannot find build/last link
+
+(update: this should be fixed by now and no workaround should be required)
+
+It seems like the current development version of preCICE does not get built succesfully with Spack, returning an error message like:
+
+```
+CMake Error: failed to create symbolic link '[spack dir]/var/spack/stage/precice-master-[hash]/precice/build/last': no such file or directory
+```
+
+This is due to important changes we are introducing to CMake, trying to offer closer to the standard behavior. Until we fix this issue, you might install preCICE package from the working commit. Edit the file `[spack directory]/var/spack/repos/builtin/packages/precice/package.py` and add an alternative version:
+
+```python  
+
+version('develop', branch='develop')
+# this line should be added
+version('working', branch='develop', commit='f00c1866cfa950f7dcdf9c802d6f34fa52e98d98')
+
+```
+
+And then use `precice@working` instead of `precice` in the instructions above. For example:
+
+```
+./bin/spack install precice@working ^boost@1.65.1  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
+```
+</p>
+</details>
