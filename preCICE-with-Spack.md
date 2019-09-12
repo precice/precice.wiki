@@ -5,7 +5,7 @@
 
 1. Get and configure [Spack](https://spack.io/) (no sudo required!):
 ```bash
-git clone https://github.com/spack/spack.git
+git clone -b develop https://github.com/spack/spack.git
 . spack/share/spack/setup-env.sh # Maybe put this in your ~/.bashrc
 spack bootstrap
 ```
@@ -21,18 +21,6 @@ spack load precice
 If you want to uninstall preCICE, `spack uninstall precice` or delete the complete `spack/` directory to remove everything.
 
 Problems? See the [Troubleshooting](#Troubleshooting) section below.
-
-# Existing users
-
-If you are a user of [Spack](https://github.com/spack/spack) you might be glad to hear that preCICE and [ openFOAM
-adapter for preCICE ](https://github.com/precice/openfoam-adapter) made their way in the Spack repository, starting
-from this  [commit](https://github.com/spack/spack/commit/f946a83c8cb929dd0021d8a5a2a0a1d99ba2e47d).
-
-Therefore they can be readily used e.g:
-
-```bash
-$ spack install precice ^boost@1.65.1
-```
 
 # New users
 
@@ -121,6 +109,16 @@ Note that `spack find` has several optional flags for additionally showing filep
 
 
 # Troubleshooting
+
+## Spack cannot find preCICE
+
+If you use an old Spack version, you may run into the following error:
+
+```
+==> Error: Package precice not found.
+```
+
+preCICE is shipped with Spack since Spack v0.12.0 (commit [f946a8](https://github.com/spack/spack/commit/f946a83c8cb929dd0021d8a5a2a0a1d99ba2e47d), early version). Please use the `develop` branch of Spack, where we keep the preCICE versions up to date.
 
 ## Mixing up dependencies from system and Spack
 
