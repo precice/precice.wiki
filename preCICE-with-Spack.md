@@ -3,7 +3,7 @@
 
 # Easy!
 
-1. Get and configure [Spack](https://spack.io/) (no sudo required!):
+1. Get and configure [Spack](https://spack.io/) on your laptop / supercomputer (no sudo required!):
 ```bash
 git clone -b develop https://github.com/spack/spack.git
 . spack/share/spack/setup-env.sh # Maybe put this in your ~/.bashrc
