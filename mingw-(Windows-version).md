@@ -6,7 +6,7 @@ older patches: [v1.0.3](https://github.com/precice/precice/files/1741552/precice
 
 Thanks, [Rafal](https://github.com/3rav), for providing this.
 
-UPDATE: Since version 1.6.1 no modifications to the source code are required for mingw64.
+UPDATE: Since version 1.6.1 no modifications to the source code are required for cmake (mingw64).
 
 # 1. Download msys2 installer
 * [msys2](http://www.msys2.org)
@@ -63,7 +63,7 @@ scons compiler=g++ petsc=no python=no build=Release spirit2=no platform=mingw -j
 
 ### 4.2 cmake (**recommended**):
 ```
-cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES=-lws2_32 -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DMPI=OFF -DPETSC=OFF -DPYTHON=OFF
+cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES=-lws2_32 -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DMPI=OFF -DPETSC=OFF -DPYTHON=OFF -DCMAKE_INSTALL_PREFIX=/mingw64
 ```
 
 ***
