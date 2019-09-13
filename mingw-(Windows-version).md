@@ -6,6 +6,8 @@ older patches: [v1.0.3](https://github.com/precice/precice/files/1741552/precice
 
 Thanks, [Rafal](https://github.com/3rav), for providing this.
 
+UPDATE: Since version 1.6.1 no modifications to the source code are required for mingw64.
+
 # 1. Download msys2 installer
 * [msys2](http://www.msys2.org)
 # 2. Install msys2, selecting the packages necessary to compile the source code
