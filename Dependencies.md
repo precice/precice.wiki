@@ -88,6 +88,20 @@ If you want to build preCICE with SCons, you need to install `scons` and also:
 </p>
 </details>
 
+### CentOS 7
+It is assumed that the basic CentOS 7 is installed along with a GNOME-Desktop GUI. 
+1. The dependencies can be installed as follows:
+
+```
+sudo yum groupinstall 'Development Tools'
+sudo yum update
+sudo yum install cmake libxml2-devel eigen3
+```
+
+2. Boost installation through the standard `yum` does not work for preCICE and hence an installation via source is necessary. Boost installation via source is shown in one of the sections below.
+
+3. For Red Hat Distribution systems the user needs to ensure that the latest C++ compiler is installed and being used.
+
 ## C++ compiler
 A [C++ compiler with full  support for C++11](https://en.cppreference.com/w/cpp/compiler_support#cpp11) is needed to build preCICE. We plan to increase this requirement to C++14 soon.
 
