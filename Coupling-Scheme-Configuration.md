@@ -66,7 +66,7 @@ To control the number of sub-iterations within an implicit coupling loop, you ca
 If multiple convergence measure are combined they all need to be fulfilled to go to the next timestep. Alternatively, you can specify `suffices="yes"` within any convergence measure. 
 Last, the data used for a convergence measure needs to be exchanged within the coupling-scheme (tag `exchange`). 
 
-Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on the [Post-Processing Configuration page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. 
+Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on the [Post-Processing Configuration page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. You can only define one post-processing per coupling scheme. 
 
 Additionally, you can speed up an implicit coupling by using an extrapolated value from previous timesteps as initial guess, `<extrapolation-order value="2"/>`. This tag is optional and requires some trial-and-error tuning as extrapolation does not always result in fewer iterations. Use with care!   
 
