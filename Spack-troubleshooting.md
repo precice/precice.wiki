@@ -98,7 +98,7 @@ List of matching conflicts for spec:
 ```
 **Solution**: The install succeeds when disabling the `scotch` option of the `eigen` package:
 ```bash
-spack install precice ^eigen@3.3.1 -scotch ^openmpi@3.1.3
+spack install precice ^eigen@3.3.1 -scotch
 ```
 
 ## Fixed issues
