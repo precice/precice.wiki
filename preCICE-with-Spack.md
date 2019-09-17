@@ -72,8 +72,6 @@ You might want to opt out some default install options for some dependencies of 
 <p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
-Dependencies and additional information can be queried with `spack info boost` and `spack info eigen`. Another useful command here is `spack edit <package>`, which lets you directly view the package installation source code.
-
 To install only the essential boost libraries that are used by preCICE, you can strip away some default options of the Eigen and Boost packages:
 
 ```bash
