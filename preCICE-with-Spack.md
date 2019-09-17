@@ -45,7 +45,7 @@ Where are the packages installed? Just inside the `spack/` directory! Deleting t
 
 ## Use dependencies from your system
 
-You can instruct spack to recognize specific dependencies that are already installed on your system.
+You can instruct Spack to recognize specific dependencies that are already installed on your system.
 <details><summary>How? (...)</summary>
 <p>
 <!-- We need the above p tag and a line break before we start formatting -->
@@ -61,7 +61,7 @@ packages:
             openmpi@3.1.2: /opt/local
         buildable: False
 ```
-Here we specify that a local install of OpenMPI version 3.1.2 exists in `/opt/local`. The `buildable` flag specifies that spack is allowed to look for and build newer versions of the package if they exist instead of using the locally available one. Here we set it to `false` to prevent spack from trying to build a newer version and add unnecessary installation time.
+Here we specify that a local install of OpenMPI version 3.1.2 exists in `/opt/local`. The `buildable` flag specifies that Spack is allowed to look for and build newer versions of the package if they exist instead of using the locally available one. Here we set it to `false` to prevent Spack from trying to build a newer version and add unnecessary installation time.
 </p>
 </details>
 
@@ -77,7 +77,7 @@ To install only the essential boost libraries that are used by preCICE, you can 
 ```bash
 $ spack install precice ^boost@1.65.1  -atomic -chrono -date_time -exception -graph -iostreams -locale -math -random -regex -serialization -signals -timer -wave ^eigen@3.3.1 -fftw -metis -mpfr -scotch -suitesparse ^openmpi@3.1.2
 ```
-Note that we install preCICE specifically with boost 1.65.1 and eigen 3.3.1. We also demand openmpi 3.1.2 as this allows spack to use the local openmpi install we specified in the example `packages.yaml` above. This is not required, however, feel free to use other openmpi versions or just fully omit the `^openmpi` argument to let spack decide.
+Note that we install preCICE specifically with boost 1.65.1 and eigen 3.3.1. We also demand OpenMPI version 3.1.2 as this allows Spack to use the local OpenMPI install we specified in the example `packages.yaml` above. This is not required, however, feel free to use other OpenMPI versions or just fully omit the `^openmpi` argument to let Spack decide.
 
 After some installation time, preCICE will be installed in the folder `$SPACK_ROOT/opt/spack/<system-name>/<compiler-name>/` based on the compiler and the system. 
 
