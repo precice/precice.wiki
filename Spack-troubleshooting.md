@@ -45,13 +45,13 @@ You could also use the MPI library installed in your system (see above).
 
 ## Module: Command not found
 
-This means that either no module manager is installed or no shell support is enabled. Spack works with either [Environment Modules](http://modules.sourceforge.net/) or [Lmod](https://lmod.readthedocs.io/en/latest/), but requires one to be installed to load the modulefiles. You can either install one of them by hand or use the command
+This means that either no module manager is installed or no shell support is enabled. Spack works with either [Environment Modules](http://modules.sourceforge.net/) or [Lmod](https://lmod.readthedocs.io/en/latest/), but requires one of them to be installed in order to load the modulefiles. You can either install one by hand or use the command
 ```
 spack bootstrap
 ```
-which will install the latest version of Environment Modules directly. Make sure to reload Spack afterwards (e.g. open a new terminal).
+which will install the latest version of Environment Modules directly and enables shell support. Make sure to reload Spack afterwards (e.g. open a new terminal).
 
-If you already have a module manager installed, be sure to check the related documentation and README files for instructions on how to enable shell commands. 
+If you already have a module manager installed, be sure to check the related documentation and any  included README files for instructions on how to enable shell commands. 
 
 [This page](https://spack.readthedocs.io/en/latest/module_file_support.html) and [this answer for Ubuntu](https://askubuntu.com/a/533636/142834) might also prove useful.
 
