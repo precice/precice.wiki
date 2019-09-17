@@ -59,7 +59,7 @@ If you already have a module manager installed, be sure to check the related doc
 
 The script `compileAndTest.py`, as well as the binary `testprecice` are currently not provided with the package.
 
-### Error: Conflicts in concretized spec
+## Error: Conflicts in concretized spec
 
 There might be conflicts between dependencies. If conflicts are detected, Spack prints a large error message starting with `Error: Conflicts in concretized spec` when attempting to execute `spack install` or `spack spec`. This can likely be remedied by removing optional extensions of dependency packages.
 
