@@ -114,6 +114,7 @@
 * [Problems with communication](Problems-with-Establishing-the-Communication)
 * [Error while loading shared libraries: libprecice.so](Building#linking-precice)
 * [preCICE error messages](Error-Messages)
+* [Problems with language bindings](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs#troubleshooting)
 
 ## 6. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/)
