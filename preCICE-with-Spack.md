@@ -38,6 +38,7 @@ A few hints to get you started:
 * `spack edit precice` edits the package/recipe.
 * `spack spec precice` displays all the dependencies that will be built.
 * Want to build something special? If you ran `spack install precice@develop%gcc@7.3.0 ^openmpi@3.1.2 build_type=RelWithDebInfo`, this would install the `develop` version of preCICE, with the compiler GCC 7.3.0, OpenMPI version 3.1.2 and in `RelWithDebInfo` mode.
+* Want to use a system-installed compiler (e.g. Intel)? Try [`spack compiler find`](https://spack.readthedocs.io/en/latest/getting_started.html#spack-compiler-find).
 
 Where are the packages installed? Just inside the `spack/` directory! Deleting this directory will remove everything.
 
