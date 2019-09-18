@@ -20,7 +20,7 @@ wget -q https://bootstrap.pypa.io/get-pip.py -O get-pip.py && python3 get-pip.py
 
 Check your version of pip via `pip3 --version`. For version 8.1.1 and 9.0.1 we know that this problem occurs. *Remark:* you get versions 8.1.1 of pip if you use `sudo apt install python3-pip` on Ubuntu 16.04 (pip version 9.0.1 on Ubuntu 18.04)
 
-### python bindings: cython is installed via pip and apt
+### python bindings: cython is installed via pip, not apt
 
 If you try to install `cython` via `pip3 install --user cython` the following error might occur:
 
