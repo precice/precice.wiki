@@ -60,6 +60,10 @@ PYTHON               | Boolean | ON           | Build support for python actions
 PRECICE_Packages     | Boolean | ON           | Enable package configuration.
 PRECICE_InstallTest  | Boolean | ON           | Install `testprecice` and test configuration files.
 
+### Build preCICE using non-default MPI implementation
+
+*coming soon*
+
 ## Debian packages
 
 To generate Debian packages, make sure to set the following variables:
