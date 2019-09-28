@@ -49,20 +49,26 @@ where `$PRECICE_ROOT` is e.g. `..` in the [main steps](https://github.com/precic
 
 We strongly recommend to build preCICE as a shared library!
 
-Option               | Type    | Default      | Description
----                  | ---     | ---          | ---
-BUILD_SHARED_LIBS    | Boolean | OFF          | Build as a shared library.
-CMAKE_BUILD_TYPE     | String  | None         | Choose Debug, Release, or RelWithDebInfo.
-CMAKE_INSTALL_PREFIX | Path    | `/usr/local` | The prefix used in the installation step.
-MPI                  | Boolean | ON           | Build with MPI.
-PETSC                | Boolean | ON           | Build with PETSc, requires MPI=ON.
-PYTHON               | Boolean | ON           | Build support for python actions.
-PRECICE_Packages     | Boolean | ON           | Enable package configuration.
-PRECICE_InstallTest  | Boolean | ON           | Install `testprecice` and test configuration files.
+Option               | Type    | Default            | Description
+---                  | ---     | ---                | ---
+BUILD_SHARED_LIBS    | Boolean | OFF                | Build as a shared library.
+CMAKE_BUILD_TYPE     | String  | None               | Choose Debug, Release, or RelWithDebInfo.
+CMAKE_INSTALL_PREFIX | Path    | `/usr/local`       | The prefix used in the installation step.
+MPI                  | Boolean | ON                 | Build with MPI.
+MPIEXEC_EXECUTABLE   | Path    | `/usr/bin/mpiexec` | Executable for the MPI implementation
+PETSC                | Boolean | ON                 | Build with PETSc, requires MPI=ON.
+PYTHON               | Boolean | ON                 | Build support for python actions.
+PRECICE_Packages     | Boolean | ON                 | Enable package configuration.
+PRECICE_InstallTest  | Boolean | ON                 | Install `testprecice` and test configuration files.
 
 ### Build preCICE using non-default MPI implementation
 
-*coming soon*
+For using a non-default MPI implementation one can tell CMake in advance which `mpicxx` compiler to use, and then specify the `mpiexec` executable in its corresponding option. For example for building with MPICH:
+
+```
+$ export CXX=/usr/bin/mpicxx.mpich
+$ cmake -DBUILD_SHARED_LIBS=ON -DMPI=ON -DMPIEXEC_EXECUTABLE=/usr/bin/mpiexec.mpich $PRECICE_ROOT
+```
 
 ## Debian packages
 
