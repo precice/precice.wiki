@@ -73,7 +73,7 @@ For more information, have a look at our [literature guide](Literature-guide) an
 ## 4. Using preCICE
 If you want to set up your own coupled case, you should know about these basic features.
 * [Using Tests](Tests)
-* [Starting a coupled simulation](Starting-a-Coupled-Simulation)
+* [Start a coupled simulation](Starting-a-Coupled-Simulation)
 * [Output Files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
