@@ -1,4 +1,4 @@
-There are multiple ways to start a coupled simulation with preCICE. We want to give you some best practices here. As an example, let's say you want to couple a fluid solver written in [Nutils](http://www.nutils.org/en/latest/) to an in-house solid solver called Solidz for a fluid-strcuture interaction.  
+There are different ways to start a coupled simulation with preCICE and arrange your folder structure. We want to give you some best practices here. As an example, let's say you want to couple a fluid solver written in [Nutils](http://www.nutils.org/en/latest/) to an in-house solid solver called Solidz for a fluid-strcuture interaction.  
 
 Your **folder structure** could look as follows: 
 
@@ -24,7 +24,9 @@ Here, `runNutils` is a script starting Nutils (e.g. `python3 nutils.py`) and `ru
 
 Of course, you can also just open two terminals and start both solvers individually.
 
-As you start the solvers from the sub-folders, be sure to set the **exchange-directory** to the parent folder. In your `precice-config.xml`:
+As you start the solvers from the sub-folders, be sure to use the relative ```../precice-config.xml` when you **configuring** preCICE.
+
+Last, be sure to set the **exchange-directory** to the parent folder. In your `precice-config.xml`:
 
 ```xml
 <m2n:sockets from="SOLIDZ" to="Nutils" exchange-directory=".." />
