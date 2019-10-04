@@ -104,6 +104,7 @@
 
 ## 4. Using preCICE
 * [Using tests](Tests)
+* [Start a coupled simulation](Starting-a-Coupled-Simulation)
 * [Output files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
