@@ -16,7 +16,7 @@ As the ports functionality is not a highly used feature of MPI, it has robustnes
 
 Which participant is `from` and which one is `to` makes almost no difference and cannot lead to deadlock. Only for massively parallel runs, it can make a performance difference at initialization. For such cases, [ask us for advice](https://www.precice.org/resources/#contact).
 
-The `exchange-directory` should point to the same location for both participants. We use this location to exchange hidden files with initial connection information. It defaults to `"."`, i.e. both participants need to be started in the same folder. 
+The `exchange-directory` should point to the same location for both participants. We use this location to exchange hidden files with initial connection information. It defaults to `"."`, i.e. both participants need to be started in the same folder. We give some best practices on how to arrange your folder structure and start the coupled solvers [here](Starting-a-Coupled-Simulation).  
 
 Finally, if at least one of both participants runs in serial, you need to specify:
 ```xml
