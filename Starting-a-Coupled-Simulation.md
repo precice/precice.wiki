@@ -24,7 +24,7 @@ Here, `runNutils` is a script starting Nutils (e.g. `python3 nutils.py`) and `ru
 
 Of course, you can also just open two terminals and start both solvers individually.
 
-As you start the solvers from the sub-folders, be sure to use the relative `../precice-config.xml` when you **configuring** preCICE.
+As you start the solvers from the sub-folders, be sure to use the relative `../precice-config.xml` when you **configure** preCICE.
 
 Last, be sure to set the **exchange-directory** to the parent folder. In your `precice-config.xml`:
 
