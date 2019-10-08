@@ -13,7 +13,9 @@ cd precice/build
 make test
 ``` 
 
-This executes all the boost tests on 4 MPI ranks. 
+This executes all the boost tests on 4 MPI ranks.
+
+Some MPI implementations such as OpenMPI do not allow oversubscription of cores by default. In case you run into issues on 2-Core machines, you can pass additional flags to disable this behaviour to `mpiexec` via the CMake variable `PRECICE_CTEST_MPI_FLAGS` when configuring preCICE.
 
 Apart from the screen output, running the tests will create the `precice/build/TestOutput` directory with several output files.
 
