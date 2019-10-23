@@ -17,18 +17,24 @@ For running this tutorial, you have to install
 This tutorial is part of the [`precice/tutorials`](https://github.com/precice/tutorials) repository. Please clone the repository. You will find the setup for the structure part of the domain in [`precice/tutorials/HT/partitioned-heat/fenics-fenics`](https://github.com/precice/tutorials/tree/master/HT/partitioned-heat/fenics-fenics).
 
 ## Running
+For running the case, you have to open two shells in `precice/tutorials/HT/partitioned-heat/fenics-fenics`. There are multiple flags to control the geometry of the domain used and the boundary conditions implemented on the interface of these domains:
+* `-i simple` flag in both instances will implement a linear interface which is parallel to the Y-axis
+* `-i complex` flag in both instances will implement a circular closed interface bounded in a rectangular domain
+* `-d` flag will enforce Dirichlet boundary conditions on the interface and `-n` will enforce Neumann conditions
+* Along with `-i simple` you can also optionally specify `-dom left` and `-dom right` to customize which side of the interface computes the Dirichlet boundary condition and which side computes the Neumann conditions. Similarly with `-i complex` you can optionally specify `-dom circular` and `-dom rectangle`.
 
-For running the case, you have to open two shells in `precice/tutorials/HT/partitioned-heat/fenics-fenics` and run the following commands:
-
-Run 
+For running the complex interface case (circular hole bounded in a rectangular domain) you need to use the `-a` flag which uses a RBF interpolation strategy instead of the linear interpolation strategy used for the linear interface.
+ 
+Following commands show how to trigger the default case for the simple linear interface:
+Run:
 ```
-python3 heat.py -d
+python3 heat.py -d -i simple
 ```
-in the first shell to start the solver that computes the Dirichlet problem (left part of domain) and run
+in the first shell to start the solver that computes the Dirichlet problem (by default left part of domain) and run
 ```
-python3 heat.py -n
+python3 heat.py -n -i simple
 ```
-to start the solver that computes the Neumann problem (right part of domain). 
+to start the solver that computes the Neumann problem (by default right part of domain). 
 
 Please note that preCICE configuration file must have the following name: `precice-config.xml` and must be located in the working directory.
 
