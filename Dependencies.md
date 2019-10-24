@@ -99,7 +99,7 @@ sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel python-devel
 export PATH=/usr/lib64/openmpi/bin:$PATH
 ```
 
-2. Using the pre-installed Boost package is not sufficient for preCICE because it is an old version. An installation via source is necessary and is shown in [this section](https://github.com/precice/precice/wiki/Dependencies#option-2-build-boost-from-source).
+2. Boost library installation is done as follows:
 ```
 sudo yum install boost169-devel
 export BOOST_LIBRARYDIR=/usr/lib64/boost169/
