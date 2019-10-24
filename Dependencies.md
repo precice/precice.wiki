@@ -97,6 +97,7 @@ sudo yum update
 sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel python-devel
 
 export PATH=/usr/lib64/openmpi/bin:$PATH
+export CC=/opt/rh/devtoolset-7/root/usr/bin/gcc
 ```
 
 2. Boost library installation is done as follows:
