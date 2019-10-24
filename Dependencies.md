@@ -94,10 +94,17 @@ If you want to build preCICE with SCons, you need to install `scons` and also:
 ```
 sudo yum groupinstall 'Development Tools'
 sudo yum update
-sudo yum install cmake libxml2-devel eigen3
+sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel
+
+export PATH=/usr/lib64/openmpi/bin:$PATH
 ```
 
 2. Using the pre-installed Boost package is not sufficient for preCICE because it is an old version. An installation via source is necessary and is shown in [this section](https://github.com/precice/precice/wiki/Dependencies#option-2-build-boost-from-source).
+```
+sudo yum install boost169-devel
+export BOOST_LIBRARYDIR=/usr/lib64/boost169/
+export BOOST_INCLUDEDIR=/usr/include/boost169/
+```
 
 3. The pre-installed gcc compiler is an older version which leads to the following [known error](https://stackoverflow.com/questions/14136833/stdput-time-implementation-status-in-gcc/14142342). Multiple versions of gcc can be installed:
 * Installing a newer version of gcc via a software development package:
@@ -109,6 +116,8 @@ sudo yum install devtoolset-7
 ```
 scl enable devtoolset-7 bash
 ```
+
+5. Use `cmake3` instead of `cmake` for the configuration of preCICE.
 
 ## C++ compiler
 A [C++ compiler with full  support for C++11](https://en.cppreference.com/w/cpp/compiler_support#cpp11) is needed to build preCICE. We plan to increase this requirement to C++14 soon.
