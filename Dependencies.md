@@ -94,7 +94,7 @@ If you want to build preCICE with SCons, you need to install `scons` and also:
 ```
 sudo yum groupinstall 'Development Tools'
 sudo yum update
-sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel
+sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel python-devel
 
 export PATH=/usr/lib64/openmpi/bin:$PATH
 ```
