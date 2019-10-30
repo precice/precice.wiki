@@ -185,7 +185,7 @@ Then, navigate to the python_future bindings script.
 cd /path/to/precice/src/precice/bindings/python_future
 ```
 Append the following to the head of the file to allow Python2 to run Python3 code. Note that
-importing future unicode_literals will cause errors in the setuptools package_data method.
+importing `unicode_literals` from `future` will cause errors in the setuptools package_data method.
 ```
 from __future__ import (absolute_import, division,
                         print_function)
