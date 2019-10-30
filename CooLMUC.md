@@ -142,7 +142,7 @@ make install
 ```
 You need to add the target to your `LD_LIBRARY_PATH`. Afterwards, compile the adapter as described in the [building instructions](https://github.com/precice/openfoam-adapter/wiki/Building).
 
-### Building the Python Bindings for Python 2.7.13
+### Installing the Python Bindings for Python 2.7.13
 
 <details><summary>Guide to installing the Python bindings for 2.7.13 (...)</summary>
 <p>
@@ -185,7 +185,8 @@ Then, navigate to the python_future bindings script.
 cd /path/to/precice/src/precice/bindings/python_future
 ```
 Append the following to the head of the file to allow Python2 to run Python3 code. Note that
-importing `unicode_literals` from `future` will cause errors in the setuptools package_data method.
+importing `unicode_literals` from `future` will cause errors in `setuptools` methods as string literals 
+in code are interpreted as `unicode` with this import.
 ```
 from __future__ import (absolute_import, division,
                         print_function)
@@ -195,7 +196,7 @@ from builtins import (
          pow, round, super,
          filter, map, zip)
 ```
-Then modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
+Modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
 Run the setup file using the default Python 2.7.13.
 ```
 python setup.py install --user
