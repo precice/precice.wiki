@@ -198,7 +198,7 @@ from builtins import (
 Then modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
 Run the setup file using the default Python 2.7.13.
 ```
-python setup.py install
+python setup.py install --user
 ```
 </p>
 </details>
