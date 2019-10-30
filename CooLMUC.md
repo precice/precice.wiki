@@ -141,3 +141,64 @@ make -j 12
 make install
 ```
 You need to add the target to your `LD_LIBRARY_PATH`. Afterwards, compile the adapter as described in the [building instructions](https://github.com/precice/openfoam-adapter/wiki/Building).
+
+### Building the Python Bindings for Python 2.7.13
+
+<details><summary>Guide to installing the Python bindings for 2.7.13 (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
+
+This guide provides steps to install python bindings for precice-1.6.1 for the default Python 2.7.13 on the CoolMUC. Note that preCICE no longer supports Python 2 after v1.4.0. Hence, some modifications to the python setup code was necessary. Most steps are similar if not identical to the basic guide without petsc or python above. This guide assumes that the Eigen dependencies have already been installed.
+
+Load the prerequisite libraries:
+```
+module load gcc/7
+module unload mpi.intel
+module load mpi.intel/2018_gcc
+module load cmake/3.12.1
+```
+At the time of this writing `module load boost/1.68.0` is no longer available. Instead
+boost 1.65.1 was installed per the `boost and yaml-cpp` guide above. 
+
+When attempting to run the CMAKE command, numpy will not be found via the preCICE makefile configurations.
+Instead, we can install Numpy 1.16.5 with 
+```
+python -m pip install --force-reinstall numpy
+```
+The rest of the installation continues as expected
+```
+mkdir build && cd build
+cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF -DPYTHON=ON -DCMAKE_INSTALL_PREFIX=/path/to/precice/installation -DCMAKE_BUILD_TYPE=RelWithDebInfo ..
+make -j 12
+make install
+```
+
+After installing, make sure you add the preCICE installation paths to your `.bashrc`, so that other programs can find it:
+```
+export PRECICE_ROOT="path/to/precice_install"
+export PKG_CONFIG_PATH="path/to/precice_install/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export CPLUS_INCLUDE_PATH="path/to/precice_install/include:${CPLUS_INCLUDE_PATH}"
+export LD_LIBRARY_PATH="path/to/precice_install/lib:${LD_LIBRARY_PATH}"
+```
+Then, navigate to the python_future bindings script.
+```
+cd /path/to/precice/src/precice/bindings/python_future
+```
+Append the following to the head of the file to allow Python2 to run Python3 code. Note that
+importing future unicode_literals will cause errors in the setuptools package_data method.
+```
+from __future__ import (absolute_import, division,
+                        print_function)
+from builtins import (
+         bytes, dict, int, list, object, range, str,
+         ascii, chr, hex, input, next, oct, open,
+         pow, round, super,
+         filter, map, zip)
+```
+Then modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
+Run the setup file using the default Python 2.7.13.
+```
+python setup.py install
+```
+</p>
+</details>
