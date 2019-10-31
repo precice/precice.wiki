@@ -202,7 +202,7 @@ from builtins import (
          filter, map, zip)
 ```
 Modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
-Run the setup file using the default Python 2.7.13.
+Run the setup file using the default Python 2.7.17.
 ```
 python setup.py install --user
 ```
