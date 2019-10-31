@@ -139,27 +139,72 @@ When running a test case with a large number of cores on the $WORK disk you shou
 export LD_LIBRARY_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib64:$LD_LIBRARY_PATH
 ```
 
-## Run the tests
+### Installing the Python Bindings for Python 2.7.17
 
-The `compileAndTest.py` script requires Python 3. Since the default python module is `python/2.7_anaconda_nompi`, we will also load the `python/3.3_anaconda_nompi`. However, we need to unload the old one first.
+<details><summary>Guide to installing the Python bindings for 2.7.17 (...)</summary>
+<p>
+<!-- We need the above p tag and a line break before we start formatting -->
 
-Additionally, keep in mind that the environment that the Anaconda modules load conflicts with gcc. Therefore, do the following, only for the tests:
+This guide provides steps to install python bindings for precice-1.6.1 for a packaged conda environment Python 2.7.17 on the SuperMUC. Note that preCICE no longer supports Python 2 after v1.4.0. Hence, some modifications to the python setup code was necessary. Most steps are similar if not identical to the basic guide without petsc or python above. This guide assumes that the Eigen dependencies have already been installed.
 
+Load the prerequisite libraries:
 ```
-module unload python
-module unload gcc
-module load python/3.3_anaconda_nompi
-module load gcc/5
+module load gcc/7
+module unload mpi.intel
+module load mpi.intel/2018_gcc
+module load cmake/3.12.1
+```
+At the time of this writing `module load boost/1.68.0` is no longer available. Instead
+boost 1.65.1 was installed per the `boost and yaml-cpp` guide above. 
+
+A packaged conda environment was used as there were several dependencies required. The required
+dependencies for preCICE are:
+- numpy
+- mpi4py
+
+Note that mpi4py may result in conda pack falsely detecting clobbering. If this is the case, separately
+install mpi4py on SuperMUC.
+
+We pass the right directories so that the CMAKE modules can find Python and Numpy. Note
+that you can swap out `libpython2.7.so` to the required python version depending on your default
+python version.
+The rest of the installation continues as expected
+```
+mkdir build && cd build
+cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF -DPYTHON=ON -DCMAKE_INSTALL_PREFIX=/path/to/precice -DCMAKE_BUILD_TYPE=RelWithDebInfo .. -DPYTHON_INCLUDE_DIR=$(python -c "from distutils.sysconfig import get_python_inc; print(get_python_inc())")  -DPYTHON_LIBRARY=$(python -c "import distutils.sysconfig as sysconfig; print(sysconfig.get_config_var('LIBDIR')+'/libpython2.7.so')") -DNumPy_INCLUDE_DIR=$(python -c "import numpy; print(numpy.get_include())")
+make -j 12
+make install
 ```
 
-The tests run in parallel, using 4 MPI processes. Therefore, we need to run the tests on a compute node.
-
-In the `tools/` directory, you may find a [sample job script for testing preCICE](https://github.com/precice/precice/blob/develop/tools/JobCommandFiles/testJob.supermuc).
-
-## Run simulations
-
-When using socket communication on SuperMUC (as well as other LRZ clusters), it is important to specify in the [preCICE configuration file]() that the communication should happen through the Infiniband network (`network="ib0"`), instead of the local network (`network="lo"`). 
-
-
+After installing, make sure you add the preCICE installation paths to your `.bashrc`, so that other programs can find it:
+```
+export PRECICE_ROOT="path/to/precice_install"
+export PKG_CONFIG_PATH="path/to/precice_install/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export CPLUS_INCLUDE_PATH="path/to/precice_install/include:${CPLUS_INCLUDE_PATH}"
+export LD_LIBRARY_PATH="path/to/precice_install/lib:${LD_LIBRARY_PATH}"
+```
+Then, navigate to the python_future bindings script.
+```
+cd /path/to/precice/src/precice/bindings/python_future
+```
+Append the following to the head of the file to allow Python2 to run Python3 code. Note that
+importing `unicode_literals` from `future` will cause errors in `setuptools` methods as string literals 
+in code are interpreted as `unicode` with this import.
+```
+from __future__ import (absolute_import, division,
+                        print_function)
+from builtins import (
+         bytes, dict, int, list, object, range, str,
+         ascii, chr, hex, input, next, oct, open,
+         pow, round, super,
+         filter, map, zip)
+```
+Modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
+Run the setup file using the default Python 2.7.13.
+```
+python setup.py install --user
+```
 </p>
 </details>
+
+
