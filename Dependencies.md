@@ -308,15 +308,65 @@ Please note that OpenMPI does not currently fully support the MPI ports function
 
 Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI. **Make sure that PETSc, preCICE, and your solvers are all compiled with the same MPI version!**
 
-## SCons
 
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
+### Installing the Python Bindings for Python 2.7.17
+
+<details><summary>Guide to installing the Python bindings for 2.7.17 (...)</summary>
 <p>
 <!-- We need the above p tag and a line break before we start formatting -->
 
-preCICE can be built using [SCons](http://scons.org/) and the latest version should work.
+This guide provides steps to install python bindings for precice-1.6.1 for a conda environment Python 2.7.17 on the CoolMUC. Note that preCICE no longer supports Python 2 after v1.4.0. Hence, some modifications to the python setup code was necessary. Most steps are similar if not identical to the basic guide without petsc or python above. This guide assumes that the Eigen dependencies have already been installed.
 
-It is usually available through your package manager (e.g. `scons` in Debian/Ubuntu).
+Load the prerequisite libraries:
+```
+module load gcc/7
+module unload mpi.intel
+module load mpi.intel/2018_gcc
+module load cmake/3.12.1
+```
+At the time of this writing `module load boost/1.68.0` is no longer available. Instead
+boost 1.65.1 was installed per the `boost and yaml-cpp` guide above. 
 
+In order to have the right python dependencies, a packaged conda environment was transferred to
+SuperMUC. The following dependencies were installed:
+- numpy
+- mpi4py
+
+With the python environment active, we have to feed the right python file directories to the cmake command.
+Note that -DPYTHON_LIBRARY expects a python shared library. You can likely modify the version to fit what is required.
+```
+mkdir build && cd build
+cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF -DPYTHON=ON -DCMAKE_INSTALL_PREFIX=/path/to/precice -DCMAKE_BUILD_TYPE=RelWithDebInfo .. -DPYTHON_INCLUDE_DIR=$(python -c "from distutils.sysconfig import get_python_inc; print(get_python_inc())")  -DPYTHON_LIBRARY=$(python -c "import distutils.sysconfig as sysconfig; print(sysconfig.get_config_var('LIBDIR')+'/libpython2.7.so')") -DNumPy_INCLUDE_DIR=$(python -c "import numpy; print(numpy.get_include())")
+make -j 12
+make install
+```
+After installing, make sure you add the preCICE installation paths to your `.bashrc`, so that other programs can find it:
+```
+export PRECICE_ROOT="path/to/precice_install"
+export PKG_CONFIG_PATH="path/to/precice_install/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export CPLUS_INCLUDE_PATH="path/to/precice_install/include:${CPLUS_INCLUDE_PATH}"
+export LD_LIBRARY_PATH="path/to/precice_install/lib:${LD_LIBRARY_PATH}"
+```
+Then, navigate to the python_future bindings script.
+```
+cd /path/to/precice/src/precice/bindings/python_future
+```
+Append the following to the head of the file to allow Python2 to run Python3 code. Note that
+importing `unicode_literals` from `future` will cause errors in `setuptools` methods as string literals 
+in code are interpreted as `unicode` with this import.
+```
+from __future__ import (absolute_import, division,
+                        print_function)
+from builtins import (
+         bytes, dict, int, list, object, range, str,
+         ascii, chr, hex, input, next, oct, open,
+         pow, round, super,
+         filter, map, zip)
+```
+Modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
+Run the setup file using the default Python 2.7.17.
+```
+python setup.py install --user
+```
 </p>
 </details>
