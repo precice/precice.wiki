@@ -138,7 +138,7 @@ When running a test case with a large number of cores on the $WORK disk you shou
 ```
 export LD_LIBRARY_PATH=/lrz/sys/tools/python/2.7_anaconda_nompi/lib64:$LD_LIBRARY_PATH
 ```
-
+</p>
 ### Installing the Python Bindings for Python 2.7.17
 
 <details><summary>Guide to installing the Python bindings for 2.7.17 (...)</summary>
