@@ -6,7 +6,7 @@ Start using preCICE on your Desktop.
 
 ### Debian packages
 
-* [Download preCICE Debian packages](https://github.com/precice/precice/releases) (**recommended**)
+* [Download preCICE Debian packages](https://github.com/precice/precice/releases) (:star2: **recommended** :star2: )
 * [Build your own Debian package](https://github.com/precice/precice/wiki/Building:-Using-CMake#debian-packages)
 
 ### Arch Linux packages
@@ -19,7 +19,7 @@ We don't support your system with a binary package yet? You don't have root acce
 
 ### Build on Linux
 
-* [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) (**recommended**)
+* [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) (:star2: **recommended** :star2: )
    * [Linking to preCICE](Linking-to-preCICE)
 * [Build using SCons](https://github.com/precice/precice/wiki/Building:-Using-SCons)
 
@@ -43,7 +43,7 @@ We don't support your system with a binary package yet? You don't have root acce
 
 Are you using preCICE on an HPC cluster?
 
-* [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (experimental / currently under improvement)
+* [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (:star2: **recommended** :star2: )
 * [Get preCICE from EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (experimental)
 * [Get preCICE from Conda](https://github.com/precice/precice/tree/develop/tools/conda_building) (experimental / out-of-date)
 
