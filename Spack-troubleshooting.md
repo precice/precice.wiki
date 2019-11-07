@@ -49,7 +49,7 @@ This means that either no module manager is installed or no shell support is ena
 ```
 spack bootstrap
 ```
-which will install the latest version of Environment Modules directly and enables shell support. Make sure to reload Spack afterwards (e.g. open a new terminal).
+which will install the latest version of Environment Modules directly and enables shell support. **Make sure to reload Spack afterwards** (i.e. by opening a new terminal or sourcing the `spack/share/spack/setup-env.sh` file again).
 
 If you already have a module manager installed, be sure to check the related documentation and any  included README files for instructions on how to enable shell commands. 
 
