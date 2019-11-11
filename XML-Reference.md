@@ -1,5 +1,9 @@
-A recent copy of the xml configuration reference.
+Don't forget, you can generate the reference yourself like this:
+```
+./binprecice xml > reference.xml
+```
 
+A recent copy of the xml configuration reference: 
 ```xml
 <!-- TAG precice-configuration
      Main tag containing preCICE configuration.
