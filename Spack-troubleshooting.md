@@ -1,5 +1,9 @@
 Did you have any issues while [building or using preCICE with Spack](preCICE-with-Spack)? Maybe these common issues will help.
 
+## Where are the Python bindings?
+
+Please get the [Python bindings](https://github.com/precice/precice/tree/develop/src/precice/bindings) from the preCICE source and build them separately. We [plan](https://github.com/precice/precice/issues/512) to move them into a separate repository.
+
 ## Spack cannot find preCICE
 
 If you use an old Spack version, you may run into the following error:
