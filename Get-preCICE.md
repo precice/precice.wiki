@@ -4,6 +4,8 @@ This is an overview of all the different ways you can get preCICE. If you want t
 
 Start using preCICE on your Desktop.
 
+:bulb: Do you need the [Python bindings](https://github.com/precice/precice/tree/develop/src/precice/bindings)? Please get them from the preCICE source and build them separately. We [plan](https://github.com/precice/precice/issues/512) to move them into a separate repository.
+
 ### Debian packages
 
 * [Download preCICE Debian packages](https://github.com/precice/precice/releases) (:star2: **recommended** :star2: )
