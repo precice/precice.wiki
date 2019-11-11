@@ -1,5 +1,7 @@
 [Wiki home](Home)
 
+[Search the wiki](https://github.com/search/advanced?r=precice%2Fprecice&type=Wikis)
+
 ## 1. Get preCICE
 * [Binary packages](https://github.com/precice/precice/releases)
 * [Build with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake)
