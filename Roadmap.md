@@ -12,6 +12,7 @@ If you are looking for features introduced already in the past, have a look at o
 
 ## Long-term (preCICE 3.x or later)
 * There are even more features coming, stay tuned!
+* Support for dynamic adaptive meshes.
 
 ## Adapter-related plans
 * **Fluid-fluid module for the OpenFOAM adapter.** This will allow to couple different fluid solvers with each other.
