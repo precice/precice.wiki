@@ -31,7 +31,34 @@ module load gcc
 CXX=mpicxx cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Debug -DPETSC=OFF -DPYTHON=OFF
 ```
 
-(5) Run tests ...
+(5) Run tests. Create a `job.cmd` with 
+```bash
+#!/bin/bash
+#SBATCH --time=00:10:00
+#SBATCH -J tests
+#Output and error (also --output, --error):
+#SBATCH -o ./%x.%j.out
+#SBATCH -e ./%x.%j.err
+#Initial working directory (also --chdir):
+#SBATCH -D ./
+#SBATCH --exclusive
+#SBATCH --partition=test
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=48
+#SBATCH --account=pn56se
+#SBATCH --get-user-env
+
+module load slurm_setup
+
+rm -rf tests
+mkdir tests
+cd tests
+mpiexec -np 4 ../../Software/precice-1.6.1/build/debug/testprecice --log_level=test_suite --run_test="\!@MPI_Ports"
+
+```
+ 
+
+
 
 
 
