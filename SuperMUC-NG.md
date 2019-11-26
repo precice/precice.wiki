@@ -1,3 +1,43 @@
+Login: [LRZ page](https://doku.lrz.de/display/PUBLIC/Access+and+Login+to+SuperMUC-NG)
+
+## Building
+
+(1) [Download Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) and copy it to SuperMUC. Put in your `.bashrc`.
+```
+export EIGEN3_ROOT="$HOME/Software/eigen3"
+```
+
+(2) [Download latest boost](), copy it to SuperMUC and build yourself:
+```
+./bootstrap.sh --with-libraries=log,thread,system,filesystem,program_options,test --prefix=$HOME/Software/boost-install
+./b2 install
+``` 
+Then, in your `.bashrc`:
+```bash
+export BOOST_ROOT=$HOME/Software/boost-install
+export LIBRARY_PATH=$BOOST_ROOT/lib:$LIBRARY_PATH
+export LD_LIBRARY_PATH=$BOOST_ROOT/lib:$LD_LIBRARY_PATH
+export CPLUS_INCLUDE_PATH=$BOOST_ROOT/include:$CPLUS_INCLUDE_PATH
+```
+
+(3) Some further modules you need:
+```bash
+module load cmake
+module load gcc
+```
+
+(4) Build
+```
+CXX=mpicxx cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Debug -DPETSC=OFF -DPYTHON=OFF
+```
+
+(5) Run tests ...
+
+
+
+
+
+
 ## Job script
 ```
 
