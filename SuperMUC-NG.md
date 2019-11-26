@@ -57,6 +57,37 @@ mpiexec -np 4 ../../Software/precice-1.6.1/build/debug/testprecice --log_level=t
 
 ```
  
+## Notes on OpenFOAM
+
+To get OpenFOAM and the OpenFOAM adapter to work, some hacks are needed. 
+
+(1) **OpenFOAM**: None of the OpenFOAM modules seem to work, but you can directly:
+```bash
+source /lrz/sys/applications/OpenFOAM/OpenFOAM-v1812+.impi.gcc/OpenFOAM-v1812/etc/bashrc_impi.gcc
+```
+
+Afterwards, you might need to reload 
+```
+module load intel/19.0
+```
+and you also need to change
+```
+module swap mpi.intel/2019_gcc mpi.intel/2018_gcc
+```
+
+(2) **yaml-cpp**
+
+Copy [yaml-cpp](https://github.com/jbeder/yaml-cpp) to SuperMUC, 0.6.3 seems to work.
+* From `yaml-cpp-yaml-cpp-0.6.3` path: `mkdir build` and `cd build`  
+* `CXX=gcc CC=gcc cmake -DYAML_BUILD_SHARED_LIBS=ON ..`
+* `make yaml-cpp`
+* and add to your `.bashrc`
+```bash
+export CPLUS_INCLUDE_PATH="$HOME/Software/yaml-cpp-yaml-cpp-0.6.3/include:${CPLUS_INCLUDE_PATH}"
+export LD_LIBRARY_PATH="$HOME/Software/yaml-cpp-yaml-cpp-0.6.3/build:${LD_LIBRARY_PATH}"
+```
+
+(3) Build the **OpenFOAM adapter**
 
 
 
@@ -65,7 +96,8 @@ mpiexec -np 4 ../../Software/precice-1.6.1/build/debug/testprecice --log_level=t
 
 
 
-## Job script
+
+## Job script for Ateles
 ```
 
 #!/bin/bash
