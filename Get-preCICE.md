@@ -28,7 +28,7 @@ We don't support your system with a binary package yet? You don't have root acce
 #### Special systems
 
 * [SuperMUC](SuperMUC) (Lenovo/Intel, Munich)
-* [SuperMUC-NG](SuperMUC-NG) 
+* [SuperMUC-NG](SuperMUC-NG) (Lenovo/Intel, Munich)
 * [CooLMUC](CooLMUC) (LRZ Linux Cluster, Munich)
 * [Hazel Hen](Hazel-Hen) (Cray/Intel, Stuttgart)
 * [Cartesius](Cartesius) (Dutch national supercomputer)
