@@ -24,7 +24,6 @@ This example divides the force values by the respective element area, transformi
 * `on-timestep-complete-post`: At the end of every timestep, before `read` data is mapped, but _after_ data might be received and after post-processing.
 
 Pre-implemented actions are:
-* `add-to-coordinates` / `subtract-from-coordinates`: Modify mesh coordinates by coupling data
 * `multiply-by-area` / `divide-by-area`: Modify coupling data by mesh area
 * `scale-by-computed-dt-ratio` / `scale-by-computed-dt-part-ratio` / `scale-by-dt`: Modify coupling data by timestep size
 * `compute-curvature`: Compute curvature values at vertices
