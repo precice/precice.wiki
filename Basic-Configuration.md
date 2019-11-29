@@ -21,6 +21,9 @@ There is also a recent copy of the [XML Reference in this wiki](XML-Reference).
 
 In this page you will also find references to the preCICE API. If you are only using (and not developing) an adapter, don't panic: you can use these references to get a better understanding, but you don't need to change anything in your adapter.
 
+**Note**
+The parsing of floating point numbers in the configuration files depends on your system [locale](https://docs.oracle.com/cd/E19455-01/806-0169/overview-9/index.html).
+If you get errors emitted by `xml::XMLAttribute`, then please set the locale to `export LANG=en_US.UTF-8`.
 ***
 
 The configuration consists, in general, of the following five parts:
