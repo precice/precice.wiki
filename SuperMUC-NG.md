@@ -89,7 +89,12 @@ export LD_LIBRARY_PATH="$HOME/Software/yaml-cpp-yaml-cpp-0.6.3/build:${LD_LIBRAR
 
 (3) Build the **OpenFOAM adapter**
 
+### Notes on SWAK
 
+* `ln -s swakConfiguration.automatic swakConfiguration`
+* `export WM_NCOMPPROCS=16`
+* `module load python/3.6_intel`
+* download bison (`wget http://ftp.gnu.org/gnu/bison/bison-3.0.4.tar.gz`) and copy it to `privateRequirements/sources`
 
 
 
