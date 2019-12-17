@@ -3,7 +3,7 @@ In the directory [elastictube1d/PythonTube](https://github.com/precice/elastictu
 # Setup
 
 * build preCICE like explained [here](https://github.com/precice/precice/wiki/Building).
-* build the [Python bindings](https://github.com/precice/precice/blob/develop/src/precice/bindings/python/README.md).
+* build the [Python bindings](https://github.com/precice/python-bindings).
 * clone the [1D elastic tube repository](https://github.com/precice/elastictube1d).
 
 # Additional Python Dependencies
