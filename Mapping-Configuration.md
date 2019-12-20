@@ -85,4 +85,6 @@ A deprecated radial-basis function mapping with a direct solver is also still av
 As stated above, for parallel participants only `read`-`consistent` and `write`-`conservative` are valid combinations. If want to find out why, have a look at [Benjamin's thesis](https://mediatum.ub.tum.de/doc/1320661/document.pdf), page 85. But what to do if you want a `write`-`consistent` mapping? The trick is to move the mapping to the other participant, then `write` becomes `read`:
 * Move the mapping, adjust `write` to `read`
 * Be sure that the other participant also uses both meshes. Probably you need an additional `<use-mesh name="MyMesh1" from="MySolver1"/>`. This means another mesh is communicated at initialization, which can increase initialization time. 
-* Last, be sure to update the `exchange` tags in the coupling scheme, compare the [coupling scheme configuration](Coupling-Scheme-Configuration).   
+* Last, be sure to update the `exchange` tags in the coupling scheme, compare the [coupling scheme configuration](Coupling-Scheme-Configuration).
+
+After applying these changes, you can use the [preCICE Config Visualizer](https://github.com/precice/config-visualizer) to visually validate your updated configuration file. 
