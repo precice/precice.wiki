@@ -51,7 +51,7 @@ For simulating the described case, the following software is necessary:
 
 * [CalculiX](http://www.dhondt.de/cgx_2.13.all.tar.bz2): the package that provides the solid solver. See our [building instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX) or the [official building instructions](http://www.dhondt.de/cgx_2.13.INSTALL). You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). If you have it installed as e.g. `cgx_2.13`, adjust the run scripts or create an alias/link to it.
 
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library. **Important:** Build it with PETSc enabled! (PETSc-enabled RBF mapping)
+* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library. **Important:** Build it with PETSc enabled! (PETSc-enabled RBF mapping) In case you have problems running this tutorial, check if [this PETSc-related known problem](https://github.com/precice/precice/wiki/Tests#known-petsc-rbf-test-failures) applies to you (e.g. try running with nearest-neighbor mapping instead of RBF).
 
 After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.13](https://github.com/precice/calculix-adapter/). We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
 
