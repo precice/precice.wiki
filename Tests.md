@@ -79,10 +79,17 @@ If you are a preCICE developer, you may prefer to use the `testprecice` binary d
 
 ## Troubleshooting
 
-### If you tests (seem to) hang
+### If tests (seem to) hang
 
-You use the `-V` option for verbose output (`ctest -V`). If you tests still seem to hang, remove the folder `precice-run` in `TestOutput/Base/`, where `Base` denotes the testsuite that hangs. Then try `ctest -V` again.
+You can use the `-V` option for verbose output (`ctest -V`). If the tests still seem to hang, remove the folder `precice-run` in `TestOutput/Base/`, where `Base` denotes the testsuite that hangs. Then try `ctest -V` again.
 
+### Tests give warnings 
+
+Don't worry if you see warnings, such as 
+```
+(0) 19:02:09 [mapping::NearestProjectionMapping]:131 in computeMapping: WARNING: 3D Mesh "InMesh" does not contain triangles. Nearest projection mapping will map to primitives of lower dimension.
+``` 
+Some tests are supposed to throw warnings. [We are currently working on a mechanism to catch and test those](https://github.com/precice/precice/issues/280).
 ### Known MPI Port test failures
 
 There is a known error triggered when using OpenMPI (and maybe other MPI implementations, please [inform us](https://www.precice.org/resources/#contact)):
