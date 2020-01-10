@@ -56,10 +56,10 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 1. Install all the available dependencies through APT:
    ```
    sudo apt update && \
-   sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev python-dev python-numpy
+   sudo apt install build-essential cmake libxml2-dev petsc-dev python-dev python-numpy
    ```
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
-
+3. [Get Eigen from source](Dependencies#eigen). You could alternatively install the package `libeigen3-dev`, but you may face [issues with nearest-projection mapping](https://github.com/precice/precice/issues/603#issuecomment-573139840).
 3. Get a [recent version of CMake]((Dependencies#cmake)).
 
 <details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
