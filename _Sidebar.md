@@ -8,6 +8,7 @@
 * [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE)
 * [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack)
 * [More options](Get-preCICE)
+* [Dependencies](Dependencies)
 
 ## 2. Getting started - Tutorials
 
