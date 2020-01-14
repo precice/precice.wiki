@@ -2,7 +2,7 @@
 
 ## Case Setup
 
-The case setup of is the same as [this FSI tutorial](https://github.com/precice/precice/wiki/FSI-tutorial). 
+The case setup is the same as [this FSI tutorial](https://github.com/precice/precice/wiki/FSI-tutorial).
 
 
 ## Solvers
@@ -18,7 +18,7 @@ To run the tutorial you need
 - OpenFOAM Adapter ([building instructions](https://github.com/precice/openfoam-adapter/wiki/Building))
 - FEniCS in your active python environment
 - [preCICE python bindings](https://github.com/precice/precice/blob/develop/src/precice/bindings/python/README.md) in your active python environment
-- fenics-adapter for FSI (currently on [this branch](https://github.com/richahert/fenics-adapter/tree/fsi-pr))
+- [fenics-adapter](https://github.com/precice/fenics-adapter)
 
 ## Run
 To run the tutorial open two terminals. In one type ```bash ./runFluid```, in the other ```python3 Solid/flap-perp.py``` 
@@ -26,10 +26,24 @@ To run the tutorial open two terminals. In one type ```bash ./runFluid```, in th
 ## Visualize
 Both OpenFOAM and FEniCS generate files for paraview. Open ```Fluid/Fluid.foam``` and ```Solid/FSI-S/u_fsi.pvd``` in paraview.  Apply a "Warp by Vector" filter on the structure to see the deformation.
 
-## Results
 
-# FSI3 with linear-elastic Flap
-The FSI3 Case is described in the [
+# FSI3: Cylinder with a flap
+
+The setup for this tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
+
+[[images/FSI_OF_CCX/cylinderFlap.png]]
+
+The flow in the domain is determined by a fixedValue velocity at the inlet (uniform). In the time interval [0-2] seconds, the inlet velocity is linearly increased from 0 to 2 m/s, leading to a Reynolds number of 200, where the diameter of the cylinder is used as the characteristic length scale.
+
+Note that **the inflow condition is not parabolic**, in contrast to what specified at the original benchmarking case [1]. A parabolic inflow is easy to recreate, using for example the third-party package [swak4foam](https://openfoamwiki.net/index.php/Contrib/swak4Foam) that adds the [groovyBC](https://openfoamwiki.net/index.php/Contrib/groovyBC) boundary condition. These packages are **not** required for this tutorial.
+
+Note that **the structure solver uses a linear elastic model** in contrast to [1], where a hyperelastic model is used.
+
+## Running and Visualization
+
+Run the tutorial in two terminals: ```bash ./runFluid``` in one and ```python3 Solid/cyl-flap.py``` in the other. The simualation takes much longer to compute than the perpendicular flap in a channel.
+
+Open ```Fluid/Fluid.foam``` and ```Solid/FSI-S/u_fsi.pvd```in paraview to visualize the results. A ```Warp-by-vector``` filter reveals the deformation of the flap.
 
 
 ## Disclaimer
@@ -37,5 +51,8 @@ The FSI3 Case is described in the [
 This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.
 
 
+## References
+
+[1]  S. Turek, J. Hron, M. Madlik, M. Razzaq, H. Wobker, and J. Acker. Numerical simulation and benchmarking of a monolithic multigrid solver for fluid-structure interaction problems with application to hemodynamics. In H.-J. Bungartz, M. Mehl, and M. Schäfer, editors, Fluid Structure Interaction II: Modelling, Simulation, Optimization, page 432. Springer Berlin Heidelberg, 2010.
 
 
