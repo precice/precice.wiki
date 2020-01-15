@@ -9,5 +9,5 @@ Small scripts or programs that simplify your day. All located in `tools/`
 * `structure0815` is a 6-dof rigid-body solver 
 * `communication dummies` is a simple functionality test for the parallel communication of preCICE
 * `mpi` are simple programs to test the setup of MPI communicators
-* `solver proxies` are empty solvers that can be coupled via preCICE, e.g. to test a new adapter against them. Available in c++, c, and Fortran.
+* `solver dummies` are empty solvers that can be coupled via preCICE, e.g. to test a new adapter against them. Available in c++, c, and Fortran.
 * `travis-install-dependencies` installs dependencies for Travis
