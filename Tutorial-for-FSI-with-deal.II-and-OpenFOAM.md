@@ -49,7 +49,7 @@ Apart from the usual result files, a watchpoint has been defined in the `precice
 
 ![flap_tip](https://user-images.githubusercontent.com/33414590/58786669-62eb3780-85e8-11e9-81a0-5432c3e251c3.png)
 
-Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model in less accurate in high displacements.
+Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model is less accurate in high displacements.
 
 # Cylinder with a Flap
 This tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
