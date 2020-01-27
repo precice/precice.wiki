@@ -6,6 +6,28 @@ In any case, we always recommend using the latest stable versions of preCICE and
 
 # preCICE API
 
-## Language bindings
+## Single-step setup
+
+This is described in detail in [#614](https://github.com/precice/precice/pull/614) and was done to simplify the setup. Change:
+```diff
+-  SolverInterface interface(solverName, commRank, commSize);
+-  interface.configure(configFileName);
++  SolverInterface interface(solverName, configFileName, commRank, commSize);
+```
+
+Typical error message that should lead you here:
+```
+error: no matching function for call to ‘precice::SolverInterface::SolverInterface(std::__cxx11::string&, int, Foam::label)’
+         precice_ = new precice::SolverInterface(participantName_, Pstream::myProcNo(), Pstream::nProcs());
+```
+and
+```
+note: candidate: precice::SolverInterface::SolverInterface(const string&, const string&, int, int)
+   SolverInterface(
+   ^
+.../SolverInterface.hpp:52:3: note:   candidate expects 4 arguments, 3 provided
+```
+
+# Language bindings
 
 # preCICE configuration file
