@@ -105,6 +105,7 @@ If you want to set up your own coupled case, you should know about these basic f
 * [Non-C++ APIs](Non–standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
 * [Initializing preCICE in an existing MPI environment](Initializing-preCICE-in-an-existing-MPI-environment)
+* [Porting adapters from preCICE 1.x to 2.x](Porting-adapters-from-preCICE-1.x-to-2.x)
 
 ***
 
