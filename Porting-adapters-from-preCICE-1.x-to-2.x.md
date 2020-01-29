@@ -30,6 +30,8 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 
 # Language bindings
 
+* [python bindings migration guide](https://github.com/precice/python-bindings/blob/develop/docs/MigrationGuide.md)
+
 ## Location
 
 (TODO)
