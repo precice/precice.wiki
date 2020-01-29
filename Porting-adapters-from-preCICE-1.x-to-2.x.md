@@ -6,6 +6,10 @@ In any case, we always recommend using the latest stable versions of preCICE and
 
 # preCICE API
 
+## Sort out duplicated meaning of timestep 
+
+- Renamed API function `isTimestepComplete` to `isTimeWindowComplete`
+
 ## Single-step setup
 
 This is described in detail in [#614](https://github.com/precice/precice/pull/614) and was done to simplify the setup. Change:
@@ -28,9 +32,18 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 .../SolverInterface.hpp:52:3: note:   candidate expects 4 arguments, 3 provided
 ```
 
+## Configuration
+
+  - Renamed `cplscheme` configuration option `timestep-length` to `time-window-size`
+  - Renamed `cplscheme` configuration option `max-timesteps` to `max-time-windows`
+  - Renamed `acceleration` configuration option `timesteps-reused` to `time-windows-reused`
+  - Renamed `acceleration` configuration option `reused-timesteps-at-restart` to `reused-time-windows-at-restart`
+  - Renamed `export` configuration option `timestep-interval` to `frequency`
+
 # Language bindings
 
 * [python bindings migration guide](https://github.com/precice/python-bindings/blob/develop/docs/MigrationGuide.md)
+
 
 ## Location
 
