@@ -159,16 +159,9 @@ module load cmake/3.12.1
 ```
 At the time of this writing `module load boost/1.68.0` is no longer available. Instead
 boost 1.65.1 was installed per the `boost and yaml-cpp` guide above. 
-
-When attempting to run the CMAKE command, numpy will not be found via the preCICE makefile configurations.
-Instead, we can install Numpy 1.16.5 with 
-```
-python -m pip install --force-reinstall numpy
-```
-The rest of the installation continues as expected
 ```
 mkdir build && cd build
-cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF -DPYTHON=ON -DCMAKE_INSTALL_PREFIX=/path/to/precice/installation -DCMAKE_BUILD_TYPE=RelWithDebInfo ..
+cmake -DBUILD_SHARED_LIBS=ON -DPETSC=OFF -DPYTHON=OFF -DCMAKE_INSTALL_PREFIX=/path/to/precice/installation -DCMAKE_BUILD_TYPE=RelWithDebInfo ..
 make -j 12
 make install
 ```
@@ -184,7 +177,17 @@ Then, navigate to the python_future bindings script.
 ```
 cd /path/to/precice/src/precice/bindings/python_future
 ```
-Append the following to the head of the file to allow Python2 to run Python3 code. Note that
+Install pip for the local python version:
+```
+wget https://bootstrap.pypa.io/get-pip.py
+module load python/2.7_intel
+python get-pip.py --user
+```
+Install the future library
+```
+python -m pip install future --user
+```
+Then, append the following to the head of the file to allow Python2 to run Python3 code. Note that
 importing `unicode_literals` from `future` will cause errors in `setuptools` methods as string literals 
 in code are interpreted as `unicode` with this import.
 ```
@@ -195,9 +198,34 @@ from builtins import (
          ascii, chr, hex, input, next, oct, open,
          pow, round, super,
          filter, map, zip)
+import numpy
 ```
-Modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line 100.
+Modify `mpicompiler_default = "mpic++"` to `mpicompiler_default = "mpicxx"` in line ~100-102.
 Run the setup file using the default Python 2.7.13.
+
+Add the numpy headers to the Extension to ensure that Numpy headers are detectable when loading precice
+Update lines ~80-100
+```
+        Extension(
+                APPNAME,
+                sources=bindings_sources,
+                libraries=[],
+                include_dirs=[numpy.get_include()],
+                language="c++",
+                extra_compile_args=compile_args,
+                extra_link_args=link_args
+            ),
+        Extension(
+                "test_bindings_module",
+                sources=test_sources,
+                libraries=[],
+                include_dirs=[numpy.get_include()],
+                language="c++",
+                extra_compile_args=compile_args,
+                extra_link_args=link_args
+            )
+```
+Then run the setup script to install the bindings
 ```
 python setup.py install --user
 ```
