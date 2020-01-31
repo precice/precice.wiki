@@ -1,3 +1,5 @@
+:warning: This page needs updates for preCICE v2 :warning:
+
 # Writing module files for `preCICE` (Lmod)
 
 There are good reasons than one wants to keep several variants of `preCICE` available. Examples would be different `preCICE` versions or `preCICE` compiled with different compile options. One way to achieve this is to use an environment module system such as `Lmod`, see [https://lmod.readthedocs.io](https://lmod.readthedocs.io). 
