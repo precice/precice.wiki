@@ -23,7 +23,6 @@ We don't support your system with a binary package yet? You don't have root acce
 
 * [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) (:star2: **recommended** :star2: )
    * [Linking to preCICE](Linking-to-preCICE)
-* [Build using SCons](https://github.com/precice/precice/wiki/Building:-Using-SCons)
 
 #### Special systems
 
