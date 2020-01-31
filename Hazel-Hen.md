@@ -1,3 +1,5 @@
+:warning: This page needs updates for preCICE v2 :warning:
+
 # Hazel Hen
 
 ## Building 
