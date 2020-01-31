@@ -1,4 +1,4 @@
-:warning: Since preCICE v1.4.0, we consider building with SCons deprecated, although it still works. [Please consider using CMake instead.](https://github.com/precice/precice/wiki/Building:-Using-CMake) :warning: 
+:warning: Since preCICE v1.4.0, we consider building with SCons deprecated, although it still works with preCICE 1.x. [Please consider using CMake instead.](https://github.com/precice/precice/wiki/Building:-Using-CMake) We completely dropped SCons support in preCICE v2.0.0. :warning: 
 
 ## Table of contents
 * [Main steps](#main-steps)
