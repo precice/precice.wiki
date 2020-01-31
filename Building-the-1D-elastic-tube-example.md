@@ -14,24 +14,4 @@ Execute `cmake .` on the command line in the root directory of this tutorial. Af
 
 In case you CMake cannot find preCICE, make sure to read the page [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE#linking-from-cmake).
 
-## Compilation using SCons (deprecated)
-
-<details><summary>Please consider using CMake (see above). If not, keep reading (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-Execute `scons` on the command line in the root directory of this tutorial. Follow the instructions on the screen to set boolean variables as required. The following boolean variables are of particular interest:
-
-1) *parallel*: set to "on" to compile the parallel version of the tutorial
-2) *supermuc*: set to "on" if executing on SuperMUC (www.lrz.de)
-
-In case you link preCICE statically and you use Python (action interface) or PETSc in preCICE, you can control linking of these libraries here similarly to preCICE with the option *python* (default off) and *petsc* (default on).
-
-**Example building command:**
-```
-$ scons petsc=off python=on
-```
-</p>
-</details>
-
 [Back to the tutorial](https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube)
