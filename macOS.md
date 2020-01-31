@@ -1,3 +1,5 @@
+:warning: This page needs updates for preCICE v2 :warning:
+
 Building preCICE on macOS is essentially the same as on [Linux](Building), except some minor difference with dependencies. Here we will consider macOS **High Sierra** (Version 10.13.6).
 
 ## Dependencies
