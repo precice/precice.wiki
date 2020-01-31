@@ -1,7 +1,5 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
-**Note:** Some of these instructions were written for building preCICE with SCons and not all the steps may be necessary when building with CMake.
-
 ## Table of contents
 * [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, e.g. GCC version >= 5)
@@ -12,7 +10,6 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
 * [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI >= 2)
-* [SCons (deprecated)](Dependencies#scons)
 
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
@@ -28,27 +25,6 @@ sudo apt update && \
 sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python-dev python-numpy
 ```
 
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-If you are building with SCons, you also need to install `scons` and to add the following in your `~/.bashrc` file (modify the paths, if needed):
-
-```
-# Eigen
-export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
-
-# PETSc
-export PETSC_DIR=/usr/lib/petscdir/3.7/
-export LD_LIBRARY_PATH=$PETSC_DIR/lib:$LD_LIBRARY_PATH
-export CPATH=$PETSC_DIR/include:$CPATH
-export LIBRARY_PATH=$PETSC_DIR/lib:$LIBARY_PATH
-export PYTHONPATH=$PETSC_DIR/lib:$PYTHONPATH
-```
-
-</p>
-</details>
-
 ### Ubuntu 16.04
 
 In Ubuntu 16.04, almost everything is available through the distribution's repositories. You only have to install Boost in another way, since only an older, incompatible version is available.
@@ -61,32 +37,6 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 3. [Get Eigen from source](Dependencies#eigen). You could alternatively install the package `libeigen3-dev`, but you may face [issues with nearest-projection mapping](https://github.com/precice/precice/issues/603#issuecomment-573139840).
 3. Get a [recent version of CMake]((Dependencies#cmake)).
-
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-If you want to build preCICE with SCons, you need to install `scons` and also:
-
-4. Add the following in your `~/.bashrc` (e.g. with `gedit ~/.bashrc`):
-   ```
-   # Eigen
-   export CPLUS_INCLUDE_PATH="/usr/include/eigen3:$CPLUS_INCLUDE_PATH"
-   
-   # PETSc
-   export PETSC_DIR=/usr/lib/petscdir/3.6.2/. # if you are using OpenFOAM adater, edit this line for yousrself
-   export PETSC_ARCH=x86_64-linux-gnu-real
-   export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
-   export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
-   export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBARY_PATH
-   export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib:$PYTHONPATH
-   ```
-5. When running SCons to build preCICE, don't build the `tests` [target](Building#targets). For example, run it like this (specified targets, but only `solib` and `symlink`):
-   ```
-   scons petsc=yes python=no -j 4 solib symlink
-   ```
-</p>
-</details>
 
 ### CentOS 7
 1. Packages are installed as follows:
@@ -136,35 +86,11 @@ preCICE uses [Eigen](http://eigen.tuxfamily.org/) for linear algebra computation
 
 You may as well install Eigen through your package manager (e.g. package `libeigen3-dev`).
 
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-If Eigen is installed but SCons cannot find it, you may need to set the `CPLUS_INCLUDE_PATH` environment variable for compilation, like this:
-
-```
-CPLUS_INCLUDE_PATH="/usr/include/eigen3" scons [...]
-```
-</p>
-</details>
-
 ### Option 2: Download the Eigen headers
 
 Eigen is a header-only library, i.e. it's being compiled into preCICE.
 Download the source from [their website](http://eigen.tuxfamily.org) and extract it to some folder.
 Set the environment variable `Eigen3_ROOT` to the extracted folder.
-
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-For building with SCons, please add the above folder to the include path.
-
-```
-export CPLUS_INCLUDE_PATH=/path/to/eigen:$CPLUS_INCLUDE_PATH
-```
-</p>
-</details>
 
 ## CMake
 
@@ -244,7 +170,7 @@ preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration fi
 Most likely, the library is already installed. In order to compile preCICE, you also need the development package (`libxml2-dev` on Debian/Ubuntu).
 
 ## PETSc (optional)
-You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `petsc=off` when using SCons.
+You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `PETSC=off`.
 
 We require at least version 3.6.
 
@@ -273,32 +199,14 @@ Finally, in some cases you may need to have PETSc in your `CPATH`, `LIBRARY_PATH
    export PETSC_DIR=/path/to/petsc
    export PETSC_ARCH=arch-linux2-c-debug
    export LD_LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LD_LIBRARY_PATH
-
-   # Especially for SCons
-   export CPATH=$PETSC_DIR/include:$PETSC_DIR/$PETSC_ARCH/include:$CPATH
-   export LIBRARY_PATH=$PETSC_DIR/$PETSC_ARCH/lib:$LIBRARY_PATH
-   export PYTHONPATH=$PETSC_DIR/$PETSC_ARCH/lib
    ```
 
 ## Python (optional) 
 
-You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications). If you don't need this feature, you may specify `python=off` when using SCons.
+You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications). If you don't need this feature, you may specify `PYTHON=off` (default).
 In particular, you don't need to build with Python if you only want to use the Python bindings.
 
 You probably already have Python installed. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python and NumPy. On Debian/Ubuntu, install the packages `python-numpy` and `python-dev`.
-
-<details><summary>Please consider building with CMake, or click here to see more details for SCons (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-**Note:** you may specify custom paths for Python and NumPy, although **this is normally _not_ needed**, like this:
-```
-export PRECICE_PYTHON_LIB="python2.7"
-export PRECICE_PYTHON_INC_PATH="/usr/include/python2.7/"
-export PRECICE_NUMPY_INC_PATH="/usr/include/python2.7/numpy/"
-```
-</p>
-</details>
 
 ## MPI (optional)
 
