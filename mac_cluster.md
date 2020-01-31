@@ -1,4 +1,6 @@
-**Note:** The MAC Cluster no longer exists. However, these instructions may also be useful for users of other HPC systems.
+:warning: This page needs updates for preCICE v2 :warning:
+
+:information_source: The MAC Cluster was shut down in 2018. However, these instructions may also be useful for users of other HPC systems.
 
 ## General Information
 Read first some information about the [MAC-Cluster](http://www.mac.tum.de/wiki/index.php/MAC_Cluster) and about [Running parallel jobs with SLURM](https://www.lrz.de/services/compute/linux-cluster/batch_parallel/).
