@@ -1,3 +1,5 @@
+:warning: This page needs updates for preCICE v2 :warning:
+
 ### Build
 
 See also the [general build instructions](Building).
