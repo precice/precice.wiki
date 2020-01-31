@@ -1,3 +1,5 @@
+:warning: This page needs updates for preCICE v2 :warning:
+
 Using preCICE on Windows is considered experimental, as it is primarily used on Linux systems. Read the [building instructions for Linux](Building).
 
 See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [Patch_1.4.0](https://github.com/precice/precice/files/2940747/Patch_1.4.0.zip)
