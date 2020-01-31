@@ -8,30 +8,3 @@ As preCICE is written in C++, using it with your C++ solver is straightforward: 
 All the language bindings are calling the C++ API of preCICE and some of them are interdependent. Here is an overview of what uses what:
 
 ![Overview of the preCICE language bindings](images/Bindings/Bindings.png)
-
-## Troubleshooting
-
-### python bindings: version of pip3 is too old
-
-If you see the following error
-```
-error: option --single-version-externally-managed not recognized
-```
-your version of pip might be too old. Please update pip and try again. One possible way for updating pip is to run the following commands:
-```
-wget -q https://bootstrap.pypa.io/get-pip.py -O get-pip.py && python3 get-pip.py
-```
-*Be aware that `python3 get-pip.py` might require root privileges.*
-
-Check your version of pip via `pip3 --version`. For version 8.1.1 and 9.0.1 we know that this problem occurs. *Remark:* you get versions 8.1.1 of pip if you use `sudo apt install python3-pip` on Ubuntu 16.04 (pip version 9.0.1 on Ubuntu 18.04)
-<!---
-### python bindings: cython is installed via pip, not apt
-
-If you try to install `cython` via `pip3 install --user cython` the following error might occur:
-
-```
-Add error msg!!!
-```
-
-Try to install `cython` via `sudo apt install cython3` instead.
--->
