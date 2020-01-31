@@ -1,8 +1,6 @@
 # Tests
 The tests are implemented using the Boost Test unit testing framework. 
 
-**Note `version < v2.0.0`:** If you want to use `compileAndTest.py` this page assumes that `testprecice` is available at `$PRECICE_ROOT/build/last/testprecice`, which used to be the default until preCICE 1.4.0. See also the page [Building: Using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake).
-
 ## Tests for preCICE users
 
 ### Testing a build
@@ -27,55 +25,11 @@ cd precice/build
 make test_install
 ```
 
-### Testing the installation (if you use `SCons`, `version < v2.0.0`)
-After installing preCICE, you can test the installed binary and libraries.
-You have to set the environment variable `PRECICE_ROOT` and start the binary `testprecice`. If you build preCICE with MPI, you have execute the binary with MPI and 4 ranks.
-
-_Note: The tests produce a lot of output files. So be careful where you want to run them!_
-
-**Test the binary packages:**
-```
-PRECICE_ROOT=/usr/share/precice mpirun -np 4 testprecice
-```
-
-**To for a different prefix:**
-```
-PRECICE_ROOT=<prefix>/share/precice mpirun -np 4 <prefix>/bin/testprecice
-```
-
-### Testing a build (if you use `SCons`, `version < v2.0.0`)
-After building preCICE, we strongly suggest that you test it. Fortunately, there is a python 3 script that does this automatically for you!
-
-Prerequisite: The environment variable `PRECICE_ROOT` needs to point to the preCICE root directory. Then run:
-
-```
-$PRECICE_ROOT/tools/compileAndTest.py -t
-``` 
-
-This executes all the boost tests on 4 MPI ranks. 
-
-**Note `version < v1.1.0`:** Before preCICE v1.1.0, the `-t` option was named `-b`.
-
-Apart from the screen output, this script will try to create the `$PRECICE_ROOT/tests/` directory with several output files.
-
-## Tests for preCICE developers (if you use `SCons`, `version < v2.0.0`)
-
-If you are a preCICE developer, you may prefer to use the `testprecice` binary directly, with the options you prefer:
-
-`$PRECICE_ROOT/build/last/testprecice -x` runs boost test with colored output.
-
-`$PRECICE_ROOT/build/last/testprecice -x -r detailed -t "*/*PetRadial*"` runs all PetRadial* tests from all test suites using colored output and detailed reporting.
-
 ## FAQ
 
 * **How to configure logging for the tests?** Use a file `log.conf` as described in [[Logging-Configuration]].
 * **How to get more information on the progress of the tests?** Use the option `-V` or even `-VV`, i.e. `ctest -V`. 
 * **How to filter test cases?** Use the option `-R` for running a specific test or `-E` to exclude a test, i.e. `ctest -R Base`.
-
-## FAQ (`version < v2.0.0`)
-
-* **How to get more information on the progress of the tests?** If you use `compileAndTest.py` use e.g. the option `--log_level=unit_scope`.
-* **How to filter test cases?** You may filter the test cases that are executed using Boost's `--run_test=""` option. You may specify specific test suites/cases (they are nested, separated by `/`), or use directly a tag (`@tag`), if available. You may exclude tests using `!` and you may use multiple filter, separated by `:`. See, for example, the [documentation for Boost 1.66](https://www.boost.org/doc/libs/1_66_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/run_test.html) and the Troubleshooting section, below. Note that you may need to escape the `!` in your shell, like this: `\!`.
 
 ## Troubleshooting
 
@@ -101,9 +55,6 @@ PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
 
 If you want to ignore this test case so that you can execute the rest of the tests, you can run `ctest -E MPI_Ports`.
 
-**Note for `version < v2.0.0`, if you are using `compileAndTest.py`**
-If you want to ignore this test case so that you can execute the rest of the tests, you can use the option `--run_test="\!@MPI_Ports"`.
-
 A similar error message that can also be bypassed in the same way is:
 
 ```
@@ -121,8 +72,6 @@ Tests using TCP/IP sockets sometimes fail if run without network connection. [We
 
 ### Known mesh test failure
 There is one mesh test that currently fails on Ubuntu 16.04, see [issue](https://github.com/precice/precice/issues/186).
-
-### if you use `compileAndTest.py` `version < v2.0.0`
 
 ### Known PETSc RBF test failures 
 
