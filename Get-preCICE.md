@@ -4,7 +4,7 @@ This is an overview of all the different ways you can get preCICE. If you want t
 
 Start using preCICE on your Desktop.
 
-:bulb: Do you need the [Python bindings](https://github.com/precice/precice/tree/develop/src/precice/bindings)? Please get them from the preCICE source and build them separately. We [plan](https://github.com/precice/precice/issues/512) to move them into a separate repository.
+:information_source: Are you looking for the [Python bindings](https://github.com/precice/python-bindings) or the [Fortran (2003) module](https://github.com/precice/fortran-module)? Since preCICE v2.0.0, they are in separate repositories.
 
 ### Debian packages
 
@@ -46,8 +46,6 @@ Archived systems:
 ## Package managers
 
 Are you using preCICE on an HPC cluster?
-
-:bulb: Do you need the [Python bindings](https://github.com/precice/precice/tree/develop/src/precice/bindings)? Please get them from the preCICE source and build them separately. We [plan](https://github.com/precice/precice/issues/512) to move them into a separate repository.
 
 * [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack) (:star2: **recommended** :star2: )
 * [Get preCICE from EasyBuild](https://github.com/easybuilders/easybuild-easyconfigs/pull/7532) (experimental)
