@@ -34,12 +34,20 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 
 # Language bindings
 
-* [python bindings migration guide](https://github.com/precice/python-bindings/blob/develop/docs/MigrationGuide.md)
+## C
 
+- Moved to `extras/bindings/c`.
+- Separated into `include` (header) and `src` (implementation).
+- Renamed `precicec_isCouplingTimestepComplete` to `precicec_isTimeWindowComplete`.
 
-## Location
+## Fortran
 
-(TODO)
+- Moved the intrinsic Fortran bindings to `extras/bindings/fortran`.
+- Renamed the "Fortran 2003 bindings" to "Fortran module" and `Precice_solver_if_module` to `precice`. Moved them to [precice/fortran-module](https://github.com/precice/fortran-module).
+
+## Python
+
+- [python bindings migration guide](https://github.com/precice/python-bindings/blob/develop/docs/MigrationGuide.md)
 
 # preCICE configuration file
 
