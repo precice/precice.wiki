@@ -6,10 +6,6 @@ In any case, we always recommend using the latest stable versions of preCICE and
 
 # preCICE API
 
-## Sort out duplicated meaning of timestep 
-
-- Renamed API function `isTimestepComplete` to `isTimeWindowComplete`
-
 ## Single-step setup
 
 This is described in detail in [#614](https://github.com/precice/precice/pull/614) and was done to simplify the setup. Change:
@@ -31,6 +27,14 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
    ^
 .../SolverInterface.hpp:52:3: note:   candidate expects 4 arguments, 3 provided
 ```
+
+## Sorted out duplicate meaning of timestep 
+
+- Renamed API function `isTimestepComplete` to `isTimeWindowComplete` ([#619](https://github.com/precice/precice/pull/619))
+
+## Clarified `fulfilledAction`
+
+- `fulfilledAction` was renamed to `markActionFulfilled` ([#631](https://github.com/precice/precice/pull/631))
 
 # Language bindings
 
@@ -64,4 +68,4 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
    - `PETSC` to `PRECICE_PETScMapping`
    - `PYTHON` to `PRECICE_PythonActions`
 - CMake `CMAKE_BUILD_TYPE` is automatically set to `Debug`, if empty
-- Removed SCons completely
+- Removed SCons completely. You can do everything and much more with [CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake).
