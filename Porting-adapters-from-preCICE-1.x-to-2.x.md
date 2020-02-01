@@ -64,7 +64,7 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 # Building
 
 - Renamed CMake variables ([#609](https://github.com/precice/precice/pull/609))
-   - `MPI` to `PRECICE_MPICommunicator`
+   - `MPI` to `PRECICE_MPICommunication`
    - `PETSC` to `PRECICE_PETScMapping`
    - `PYTHON` to `PRECICE_PythonActions`
 - CMake `CMAKE_BUILD_TYPE` is automatically set to `Debug`, if empty
