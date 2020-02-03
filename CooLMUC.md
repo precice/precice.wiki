@@ -173,11 +173,8 @@ export PKG_CONFIG_PATH="path/to/precice_install/lib/pkgconfig:${PKG_CONFIG_PATH}
 export CPLUS_INCLUDE_PATH="path/to/precice_install/include:${CPLUS_INCLUDE_PATH}"
 export LD_LIBRARY_PATH="path/to/precice_install/lib:${LD_LIBRARY_PATH}"
 ```
-Then, navigate to the python_future bindings script.
-```
-cd /path/to/precice/src/precice/bindings/python_future
-```
-Install pip for the local python version:
+
+Ensure that pip is installed. If not, install pip for the local python version:
 ```
 wget https://bootstrap.pypa.io/get-pip.py
 module load python/2.7_intel
@@ -187,7 +184,11 @@ Install the future library
 ```
 python -m pip install future --user
 ```
-Then, append the following to the head of the file to allow Python2 to run Python3 code. Note that
+Then, navigate to the python_future bindings script.
+```
+cd /path/to/precice/src/precice/bindings/python_future/setup.py
+```
+Open the `setup.py` installation script and make the following modifications. Firstly, append the following to the head of the file to allow Python2 to run Python3 code. Note that
 importing `unicode_literals` from `future` will cause errors in `setuptools` methods as string literals 
 in code are interpreted as `unicode` with this import.
 ```
