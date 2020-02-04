@@ -40,9 +40,7 @@
 
 ### Checking your installation
 
-You can quickly check your installation using the bundled examples. Copy the folder `examples/` (e.g. from `usr/share/precice`) to a local directory and build and run one of our [solver dummies](https://github.com/precice/precice/tree/master/examples/solverdummies).
-
-When building from source, you can run `make test_install`. This will attempt to build the cpp solverdummy using the **installed** library. (This requires you to run `make install` first.)
+When building from source, you can run `make test_install` to check your installation. This will attempt to build the cpp solverdummy using the **installed** library. (This requires you to run `make install` first.)
 
 ## Options
 
