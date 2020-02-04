@@ -38,6 +38,10 @@
 
 6. To use preCICE in your project, see the page [Linking to preCICE](Linking-to-preCICE).
 
+### Checking your installation
+
+You can quickly check your installation using the bundled examples. Copy the folder `examples/` (e.g. from `usr/share/precice`) to a local directory and build and run one of our [solver dummies](https://github.com/precice/precice/tree/master/examples/solverdummies).
+
 ## Options
 
 The following options are important for configuring preCICE using CMake.
