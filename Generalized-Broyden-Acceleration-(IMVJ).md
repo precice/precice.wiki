@@ -17,7 +17,7 @@ To use Generalized Broyden method as acceleration, the tag ```<acceleration:IQN-
  * ```<time-windows-reused value="0"/>``` specifies the number of reused time windows **R**. This number is highly problem dependent.
  * ```<filter type="QR2" limit="1e-2"/>``` This tag allows to define a [filter](Filter Alternatives for the Least Squares System) that maintains good conditioning of the least-squares system, i.e., deletes linear dependent or contradicting columns in the matrices **V** and **W**. 
  * ```<preconditioner type="constant"/>``` A [preconditioner](Preconditioner for the Least-Squares System) is only needed for the vectorial coupling scheme.
- * ```<imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>``` The IMVJ method comes with a number of restart variants with different convergence properties that allow for a Jacobian alternative to the IMVJ method.
+ * ```<imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-time-windows-at-restart="0"/>``` The IMVJ method comes with a number of restart variants with different convergence properties that allow for a Jacobian alternative to the IMVJ method.
 
 A generic configuration of the IMVJ as acceleration could read as follows
 ```xml
@@ -29,7 +29,7 @@ A generic configuration of the IMVJ as acceleration could read as follows
   <time-windows-reused value="0"/>
   <preconditioner type="constant"/>
   <filter type="QR2" limit="1e-2"/>
-  <imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-timesteps-at-restart="0"/>
+  <imvj-restart-mode type="RS-SVD" chunk-size="8" truncation-threshold="1e-4" reused-time-windows-at-restart="0"/>
 </acceleration:IQN-IMVJ>
 ```
 
@@ -68,7 +68,7 @@ The update **dx** is computed as follows:
 There are three different alternatives for the restart of the IMVJ after **M** time windows, that differ in the amount of information that is transferred across chunk borders:
 
 * RS-0 (restart-ZERO): All matrices **Wtil^q** and **Z^q** are dropped and IMVJ is restarted with **J_prev = 0** and zero information.
-* RS-LS (restart-LeastSquares): All matrices are dropped. A initial guess **J_prev = W(V^TV)^-1V^T** is computed from the IQN-ILS Jacobian update, explicitly re-using past information in the matrices **V_RS** and **W_RS**. The attribute ```reused-timesteps-at-restart``` controls the number of reused time steps in the least-squares system at restart. We do only use the five initial iterations from each time window. If a filter is specified for the least-squares system of the acceleration method, the same filter is applied for the LS system of the restart. 
+* RS-LS (restart-LeastSquares): All matrices are dropped. A initial guess **J_prev = W(V^TV)^-1V^T** is computed from the IQN-ILS Jacobian update, explicitly re-using past information in the matrices **V_RS** and **W_RS**. The attribute ```reused-time-windows-at-restart``` controls the number of reused time windows in the least-squares system at restart. We do only use the five initial iterations from each time window. If a filter is specified for the least-squares system of the acceleration method, the same filter is applied for the LS system of the restart. 
 * RS-SVD (restart-SingularValueDecomposition): All matrices are dropped. Though, a truncated SVD factorization of the Jacobian is maintained and updated by rank-k updates at restart, i.e.,
 
 
