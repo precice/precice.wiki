@@ -132,7 +132,7 @@ At last, you need to define how the two participants exchange data. If you want 
 <coupling-scheme:parallel-explicit> 
     <participants first="MySolver1" second="MySolver2"/> 
     <max-time value="1.0"/> 
-    <timestep-length value="1e-2"/> 
+    <time-window-size value="1e-2"/> 
     <exchange data="Forces" mesh="MyMesh2" from="MySolver1" to="MySolver2"/>
     <exchange data="Temperature" mesh="MyMesh2" from="MySolver2" to="MySolver1"/>
 </coupling-scheme:parallel-explicit>    
@@ -142,10 +142,10 @@ At last, you need to define how the two participants exchange data. If you want 
 ```c++
 precice.isCouplingOngoing()
 ```
-will return `false`. The `timestep-length`, is the coupling timestep length. This means if a solver uses a smaller timestep size, he subcycles, i.e. needs more smaller timesteps untill data is exchanged.
+will return `false`. The `time-window-size`, is the coupling time window (= coupling time step) length. This means if a solver uses a smaller time step size, he subcycles, i.e. needs more smaller time steps until data is exchanged.
 
 Both participants need to `use` the mesh over which data is `exchanged` (here `MyMesh2`). 
 
-For implicit coupling, i.e. both solver subiterate in every timestep until convergence, the configuration looks a bit more complicated. 
+For implicit coupling, i.e. both solver subiterate in every time window until convergence, the configuration looks a bit more complicated. 
 
 Read more about the [coupling scheme configuration](Coupling-Scheme-Configuration).
