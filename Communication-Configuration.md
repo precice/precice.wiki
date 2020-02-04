@@ -18,24 +18,15 @@ Which participant is `from` and which one is `to` makes almost no difference and
 
 The `exchange-directory` should point to the same location for both participants. We use this location to exchange hidden files with initial connection information. It defaults to `"."`, i.e. both participants need to be started in the same folder. We give some best practices on how to arrange your folder structure and start the coupled solvers [here](Starting-a-Coupled-Simulation).  
 
-Finally, if at least one of both participants runs in serial, you need to specify:
-```xml
-distribution-type="gather-scatter"
-```
-If both run in parallel, do not set this option as it leads to performance degradation. We are currently working on an automatic choice. 
+# Advanced: the master tag
 
-# The master tag
-
-For parallel participants, you not only need communication between participants, but you also need communication within each participant. You can specify this with:
+If you build preCICE without MPI (and only in this case) you might also need to change the communication preCICE uses to communicate between ranks of a single parallel participant. You can specify to use TCP/IP sockets with:
 ```xml
 <participant name="MySolver1"> 
 ...
-<master:mpi-single/>   
+<master:sockets/>   
 ...
 </participant>
 ``` 
-The choice `mpi-single` will simply copy the participant's MPI communicator. We recommend to use this option. Only if you built preCICE without MPI at all (due to incompatibility) you could use `sockets` here as well. 
-
-If you **run a participant in serial** do not set the `master` tag at all. Again, we are currently working on an automatic choice.
 
 If you face any problems with establishing the communication, have a look [here](https://github.com/precice/precice/wiki/Problems-with-Establishing-the-Communication). 
