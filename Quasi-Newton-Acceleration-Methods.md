@@ -8,7 +8,7 @@ Based on input/output relations, these methods try to approximate the inverse Ja
 
 * Anderson Acceleration (IQN-ILS)
 * [Generalized Broyden (IQN-IMVJ)](Generalized-Broyden-Post-Processing-(IMVJ))
-* [Manifold Mapping - A Multi-Level Post Processing Method](Manifold-Mapping)
+* [Manifold Mapping - A Multi-Level Acceleration Method](Manifold-Mapping)
 
 **Anderson Acceleration** assumes a initial guess **J_inv^0 = 0** and solves the least squares problem 
 
