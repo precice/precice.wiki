@@ -1,0 +1,1 @@
+"Post-processing" was renamed to "acceleration" in preCICE v2. Go to the page [Quasi Newton Acceleration Methods](Quasi-Newton-Acceleration-Methods)
