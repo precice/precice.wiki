@@ -95,7 +95,7 @@ old version
       <coupling-scheme:parallel-implicit>
          <participants first="Fluid_Solver" second="Structure_Solver"/>
          <max-time value="40.0"/>
-         <timestep-length value="1e-3" valid-digits="8"/>
+         <time-window-size value="1e-3" valid-digits="8"/>
          <checkpoint timestep-interval="10"/>
          <max-iterations value="40"/>
          <exchange data="Stresses"        mesh="WetSurface" from="Fluid_Solver"/>
@@ -107,7 +107,7 @@ old version
             <data name="Stresses" mesh="WetSurface" scaling="1e7">
             <initial-relaxation value="0.001"/>
             <max-used-iterations value="50"/>
-            <timesteps-reused value="8"/>
+            <time-windows-reused value="8"/>
             <singularity-limit value="1e-10"/>
          </post-processing:IQN-ILS>
          <extrapolation-order value="2"/>
@@ -119,7 +119,7 @@ new version
       <coupling-scheme:parallel-implicit>
          <participants first="Fluid_Solver" second="Structure_Solver"/>
          <max-time value="40.0"/>
-         <timestep-length value="1e-3" valid-digits="8"/>
+         <time-window-size value="1e-3" valid-digits="8"/>
          <checkpoint timestep-interval="10"/>
          <max-iterations value="40"/>
          <exchange data="Forces"        mesh="Structure_Nodes" from="Fluid_Solver"/>
@@ -131,7 +131,7 @@ new version
             <data name="Forces" mesh="Structure_Nodes" scaling="1e7">
             <initial-relaxation value="0.001"/>
             <max-used-iterations value="50"/>
-            <timesteps-reused value="8"/>
+            <time-windows-reused value="8"/>
             <singularity-limit value="1e-10"/>
          </post-processing:IQN-ILS>
          <extrapolation-order value="2"/>
