@@ -18,12 +18,5 @@ This error means that you have defined the `<master: ... />` tag in the `precice
 
 Note: One user has reported falsely getting this error while using MPICH, which they solved by changing to OpenMPI. We are investigating this.
 
-## Trying to use parallel RBF mapping without PETSc
-
-```
-ERROR: Unknown mapping type!
-```
-
-Are you trying to use an option such as `mapping:petrbf-thin-plate-splines` in your configuration? You need to have preCICE built with PETSc support for this.
 
 More will follow soon
