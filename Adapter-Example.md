@@ -35,16 +35,14 @@ The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de
 As a first preparation step, you need to include the preCICE library headers. In C++, you need to include the file [SolverInterface.hpp](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). Again, see also the [instructions for other programming languages](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs).
 
 ## Steering methods
-The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, and the `rank` and `size` of the current thread. Once the basic preCICE interface is set up, we can *steer* the behaviour of preCICE. The following calls to the API are introduced:
+The API is located in `precice::SolverInterface`, and its constructor requires the participant's name, the preCICE configuration file's name and the `rank` and `size` of the current thread. Once the basic preCICE interface is set up, we can *steer* the behaviour of preCICE. The following calls to the API are introduced:
 
 ```cpp
-SolverInterface( String participantName, int rank, int size );
-configure( String configuration );
+SolverInterface( String participantName, String configurationFileName, int rank, int size );
 double initialize();
 double advance ( double computedTimestepLength ); 
 void finalize();
 ```
-`configure` reads an xml file to configure the coupling features at run-time. 
 
 `initialize` establishes communication channels, sets up data structures of preCICE, and returns the maximum timestep length the solver should compute next.
 
@@ -193,7 +191,7 @@ Here, use the following `precice-config.xml`:
       <read-data  name="Forces" mesh="StructureMesh" />
     </participant>
 
-    <m2n:sockets distribution-type="gather-scatter" from="fluidSolver" to="structureSolver" />
+    <m2n:sockets from="FluidSolver" to="StructureSolver" />
 
     <coupling-scheme:serial-explicit>
       <participants first="FluidSolver" second="StructureSolver" />
@@ -221,7 +219,7 @@ bool isCouplingOngoing()
 
 `isActionRequired` inquires the necessity of a certain action. It takes a string argument to reference the action.
 
-`markActionFulfilled` tells preCICE the action is fulfilled. 
+`markActionFulfilled` tells preCICE that the action is fulfilled. 
 
 `isCouplingOngoing` lets preCICE steer the end of the coupled simulation
 
@@ -292,8 +290,8 @@ At this state, you can again test your adapted solver against a proxy. Make sure
       <participants first="FluidSolver" second="StructureSolver" />
       <max-time-windows value="10" />
       <time-window-size value="1.0" />
-      <max-iterations value="3" />
-      <min-iteration-convergence-measure min-iterations="5" data="Forces" mesh="StructureSolver"/>
+      <max-iterations value="15" />
+      <relative-convergence-measure limit="1e-3" data="Displacements" mesh="StructureSolver"/>
       <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
       <exchange data="Displacements" mesh="StructureMesh" from="StructureSolver" to="FluidSolver"/>
     </coupling-scheme:serial-implicit>
