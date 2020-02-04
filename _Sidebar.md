@@ -100,7 +100,7 @@
 * [Coupling Scheme](Coupling-Scheme-Configuration)
     * [Multi Coupling](Multi-Coupling-Configuration)
     * [Mesh Exchange Configuration](Mesh-Exchange-Configuration) 
-* [Post-Processing](Post-Processing-Configuration)
+* [Acceleration](Acceleration-Configuration)
 * [Logging](Logging-Configuration)
 * [Export](Exports-Configuration)
 * [Action](Actions-Configuration)
@@ -134,6 +134,6 @@
 ## 7. Information on numerical methods
 * [Literature guide](Literature-guide)
 * [Manifold mapping](Manifold-Mapping)
-* [Quasi-Newton post-processing methods](Quasi-Newton-Post-Processing-Methods)
-    * [Generalized Broyden Post-Processing (IMVJ)](Generalized-Broyden-Post-Processing-(IMVJ))
+* [Quasi-Newton acceleration methods](Quasi-Newton-Acceleration-Methods)
+    * [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
 
