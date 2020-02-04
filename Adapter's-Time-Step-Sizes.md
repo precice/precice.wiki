@@ -4,7 +4,7 @@ In principle your adapter should do the following:
 ```cpp
 ...
 double dt; // solver timestep size
-double precice_dt; // maximum precice timestep size
+double precice_dt; // maximum precice time window size
 
 precice_dt = precice.initialize();
 while (not simulationDone()){ // time loop
@@ -26,7 +26,7 @@ For serial coupling `method` can be either `"fixed"` or `"first-participant"`. F
 
 # Fixed Time-Stepping
 
-For this variant, you define a fixed window timestep size in the preCICE configuration (`value`). Both coupled participants can use smaller timestep sizes, but then they subcycle, i.e. coupling data is only exchanged at the end of each window. The figure below illustrates this procedure (k is the subcycling index, the dashed lines mark the window): 
+For this variant, you define a fixed time window size in the preCICE configuration (`value`). Both coupled participants can use smaller timestep sizes, but then they subcycle, i.e. coupling data is only exchanged at the end of each window. The figure below illustrates this procedure (k is the subcycling index, the dashed lines mark the window): 
 * After each (sub) timestep, each participant tells preCICE which timestep size `dt` it just used. This way, preCICE can keep track of the total time and returns the remainder time to the next window `dt_precice`. Be aware that only the timestep size and no coupling data is exchanged for substeps; coupling data is only exchanged at the end of the window (dashed line).
 * The participant computes its next (adaptive) timestep size. This can now be larger or smaller than the remainder. 
   * If it is larger, the remainder `dt_precice` is used instead (orange participant below, dark orange is used).
