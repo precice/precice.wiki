@@ -4,7 +4,7 @@ On this page, we give a brief first overview of the configuration file. After re
 * [Mapping Configuration](Mapping-Configuration)
 * [Communication Configuration](Communication-Configuration)
 * [Coupling Scheme Configuration](Coupling-Scheme-Configuration) 
-* [Post-Processing Configuration](Post-Processing-Configuration)
+* [Acceleration Configuration](Acceleration-Configuration)
 * [Logging Configuration](Logging-Configuration)
 * [Exports Configuration](Exports-Configuration)
 * [Action Configuration](Actions-Configuration)
