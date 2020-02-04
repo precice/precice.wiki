@@ -57,8 +57,7 @@ The following code shows your fluid solver extended with the preCICE steering me
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
 
-precice::SolverInterface precice("FluidSolver",rank,size); // constructor
-precice.configure("precice-config.xml"); // configure coupling settings
+precice::SolverInterface precice("FluidSolver","precice-config.xml",rank,size); // constructor
 
 double dt; // solver timestep size
 double precice_dt; // maximum precice timestep size
@@ -113,8 +112,7 @@ The following code shows how the mesh & data access API is incorporated.
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
 
-precice::SolverInterface precice("FluidSolver",rank,size); // constructor
-precice.configure("precice-config.xml"); // configure coupling settings
+precice::SolverInterface precice("FluidSolver","precice-config.xml",rank,size); // constructor
 
 int dim = precice.getDimensions();
 int meshID = precice.getMeshID("FluidMesh");
@@ -234,8 +232,7 @@ The following code shows an example of an adapter with the aforementioned steps 
 ```cpp
 turnOnSolver(); //e.g. setup and partition mesh 
 
-precice::SolverInterface precice("FluidSolver",rank,size); // constructor
-precice.configure("precice-config.xml"); // configure coupling settings
+precice::SolverInterface precice("FluidSolver","precice-config.xml",rank,size); // constructor
 
 const std::string& coric = precice::constants::actionReadIterationCheckpoint(); 
 const std::string& cowic = precice::constants::actionWriteIterationCheckpoint();
