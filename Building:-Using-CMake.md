@@ -65,6 +65,8 @@ PRECICE_PETScMapping | Boolean | ON                 | Build with PETSc (for RBF 
 PRECICE_PythonActions | Boolean | ON                | Build support for python actions.
 PRECICE_Packages     | Boolean | ON                 | Enable package configuration.
 PRECICE_InstallTest  | Boolean | OFF                | Install `testprecice` and test configuration files.
+PRECICE_ENABLE_C     | Boolean | ON                 | Enable the native C bindings.
+PRECICE_ENABLE_FORTRAN | Boolean | ON                 | Enable the native Fortran bindings.
 
 ### Build preCICE using non-default MPI implementation
 
@@ -74,6 +76,14 @@ Example - building with MPICH:
 ```
 $ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON -DMPI_CXX_COMPILER=/usr/bin/mpicxx.mpich ..
 ```
+
+### Disabling Native Bindings
+
+The library provides native bindings for C and Fortran.
+They are called native as they are compiled into the resulting library.
+If you know what you are doing, you can disable them by specifying `-DPRECICE_ENABLE_C=OFF`, or `-DPRECICE_ENABLE_FORTRAN=OFF`.
+
+**We highly discourage you to do this, as the resulting binaries will not be compatible with some adapters!**
 
 ## Debian packages
 
