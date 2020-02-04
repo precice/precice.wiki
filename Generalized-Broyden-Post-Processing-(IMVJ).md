@@ -1,0 +1,1 @@
+"Post-processing" was renamed to "acceleration" in preCICE v2. Go to the page [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
