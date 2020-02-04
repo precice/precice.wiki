@@ -69,8 +69,8 @@ The communication between the two solvers is done via TCP/IP socket communicatio
 ```xml
       <coupling-scheme:serial-implicit>
              <participants first="SU2_CFD" second="Calculix"/>
-             <max-timesteps value="400"/>
-             <timestep-length value="1e-2" />
+             <max-time-windows value="400"/>
+             <time-window-size value="1e-2" />
              <exchange data="Forces0" mesh="Calculix_Mesh" from="SU2_CFD" to="Calculix"/>
              <exchange data="DisplacementDeltas0" mesh="Calculix_Mesh" from="Calculix" to="SU2_CFD" />
              <max-iterations value="50"/>
@@ -86,7 +86,7 @@ The communication between the two solvers is done via TCP/IP socket communicatio
   
         </coupling-scheme:serial-implicit>
 ```
-The coupling between the above specified participants is done in an implicit fashion. We set the timestep-length and the number of timesteps to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the timestep length. The implicit coupling is solved via a fixed-point iteration. 
+The coupling between the above specified participants is done in an implicit fashion. We set the `time-window-size` and the number of time windows to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the time window size. The implicit coupling is solved via a fixed-point iteration. 
 Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
 In order to improve the convergence rate we use [aitken relaxation method](http://onlinelibrary.wiley.com/doi/10.1002/nme.1620010306/abstract) which adapts the relaxation factor in each iteration based on the previous iterations. We need to specify the convergence criterion, a maximum number of iterations and the fixed-point iteration method. On serial coupling scenarios, the post-processing is done by the second participant, i.e. on the data that are directly available to it (here: `DisplacementDeltas0`).
 
@@ -103,7 +103,7 @@ and the post-processing block with:
                 <filter type="QR1" limit="1e-6"/>
                 <initial-relaxation value="0.5"/>
                 <max-used-iterations value="40"/>
-                <timesteps-reused value="10"/>
+                <time-windows-reused value="10"/>
             </post-processing:IQN-ILS>
 ```
 Note that in parallel schemes, the post-processing can happen on more data (here: `DisplacementDeltas0` and `Forces0`), as all the coupling data correspond to the same time state.
