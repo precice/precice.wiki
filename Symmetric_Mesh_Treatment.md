@@ -96,7 +96,6 @@ old version
          <participants first="Fluid_Solver" second="Structure_Solver"/>
          <max-time value="40.0"/>
          <time-window-size value="1e-3" valid-digits="8"/>
-         <checkpoint timestep-interval="10"/>
          <max-iterations value="40"/>
          <exchange data="Stresses"        mesh="WetSurface" from="Fluid_Solver"/>
          <exchange data="Displacements" mesh="WetSurface" from="Structure_Solver"/>
