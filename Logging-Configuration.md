@@ -63,7 +63,7 @@ Attribute |  Description
 * The standard preCICE info output, but in a more compact format. This can be useful if preCICE works fine and you simply want to focus on your solver's output.
 ```
 <log>
-    <sink type="stream" output="stdout"  filter= "%Severity% > debug" format="preCICE: %ColorizedSeverity% %Message%" enabled="true" />	
+    <sink type="stream" output="stdout"  filter= "%Severity% > debug and %Rank% = 0" format="preCICE: %ColorizedSeverity% %Message%" enabled="true" />	
 </log> 
 ```
 * To debug where initialization hangs:
@@ -75,13 +75,13 @@ Attribute |  Description
 * You want to look at your output in an editor and the colors ([ANSI escape codes](https://en.wikipedia.org/wiki/ANSI_escape_code)) destroy the formatting. 
 ```   
 <log>
-    <sink type="file" output="precice.log"  filter= "%Severity% > debug" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
+    <sink type="file" output="precice.log"  filter= "%Severity% > debug and %Rank% = 0" format="(%Rank%) [%Module%]:%Line% in %Function%: %Severity% %Message%" enabled="true" />	
 </log> 
 ```
 * You develop in preCICE and want also trace output for ```PetRadialBasisFctMapping```.
 ```
 <log>
-    <sink type="stream" output="stdout"  filter= "(%Severity% > debug) or (%Severity% >= trace and %Module% contains PetRadialBasisFctMapping)" enabled="true" />	
+    <sink type="stream" output="stdout"  filter= "(%Severity% > debug and %Rank% = 0) or (%Severity% >= trace and %Module% contains PetRadialBasisFctMapping)" enabled="true" />	
 </log> 
 ```
 * Filter according to participant and put the messages into different files.
