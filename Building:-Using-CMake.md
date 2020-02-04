@@ -67,6 +67,10 @@ PRECICE_Packages     | Boolean | ON                 | Enable package configurati
 PRECICE_InstallTest  | Boolean | OFF                | Install `testprecice` and test configuration files.
 PRECICE_ENABLE_C     | Boolean | ON                 | Enable the native C bindings.
 PRECICE_ENABLE_FORTRAN | Boolean | ON                 | Enable the native Fortran bindings.
+PRECICE_ALWAYS_VALIDATE_LIBS | Boolean | OFF | Force CMake to always validate required libraries.
+PRECICE_TEST_TIMEOUT_LONG | Integer | 180 | Timeout for big test suites
+PRECICE_TEST_TIMEOUT_SHORT | Integer | 20 | Timout for small test suites
+PRECICE_CTEST_MPI_FLAGS | String |  | Additional flags to pass to `mpiexec` when running the tests.
 
 ### Build preCICE using non-default MPI implementation
 
