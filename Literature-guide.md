@@ -12,7 +12,7 @@ Benjamin Uekermann introduced inter- and intra-solver parallelization in his dis
 
 ## Coupling schemes
 
-For an introduction to explicit and implicit coupling, as well as the various post-processing techniques, have a look at the dissertations of Bernhard Gatzhammer (Sections 2.3 and 4.1) and Benjamin Uekermann (Chapter 3). 
+For an introduction to explicit and implicit coupling, as well as the various acceleration / post-processing techniques, have a look at the dissertations of Bernhard Gatzhammer (Sections 2.3 and 4.1) and Benjamin Uekermann (Chapter 3). 
 
 ## Data Mapping
 
