@@ -22,7 +22,7 @@
 
    ```sh
    mkdir build && cd build
-   cmake -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Debug ..
+   cmake -DBUILD_SHARED_LIBS=ON ..
    make -j $(nproc)
    ```
 
