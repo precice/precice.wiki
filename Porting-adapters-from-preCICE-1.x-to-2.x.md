@@ -55,15 +55,16 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 
 # preCICE configuration file
 
-- Renamed `mapping:petrbf` to `mapping:rbf` (see [#572](https://github.com/precice/precice/pull/572)). **todo: update the wiki**
-- The option `master:mpi-single` is now the default (see [#572](https://github.com/precice/precice/pull/572)). **todo: update the wiki**
-- No need to specify `gather-scatter` anymore (see [#572](https://github.com/precice/precice/pull/572)) **todo: update the wiki**
+- Renamed `mapping:petrbf` to `mapping:rbf` (see [#572](https://github.com/precice/precice/pull/572)).
+- The option `master:mpi-single` is now the default (see [#572](https://github.com/precice/precice/pull/572)). 
+- No need to specify `gather-scatter` anymore (see [#572](https://github.com/precice/precice/pull/572)) 
 - Renamed `cplscheme` configuration option `timestep-length` to `time-window-size`
 - Renamed `cplscheme` configuration option `max-timesteps` to `max-time-windows`
 - Renamed `post-processing` to `acceleration`
 - Renamed `acceleration` configuration option `timesteps-reused` to `time-windows-reused`
 - Renamed `acceleration` configuration option `reused-timesteps-at-restart` to `reused-time-windows-at-restart`
 - Renamed `export` configuration option `timestep-interval` to `every-n-time-windows`
+- Reneamed `action` configuration option `on-timestep-complete-post` to `on-time-window-complete-post`
 
 # Building
 
@@ -72,4 +73,5 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
    - `PETSC` to `PRECICE_PETScMapping`
    - `PYTHON` to `PRECICE_PythonActions`
 - CMake `CMAKE_BUILD_TYPE` is automatically set to `Debug`, if empty
+- CMake variables for enabling C and Fortran
 - Removed SCons completely. You can do everything and much more with [CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake).
