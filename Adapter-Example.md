@@ -215,7 +215,7 @@ So far, we've dealt with explicit coupling. Let's now move onto implicit couplin
 
 ```cpp
 bool isActionRequired(const std::string& action)
-void fulfilledAction(const std::string& action)
+void markActionFulfilled(const std::string& action)
 const std::string& constants::actionReadIterationCheckpoint()
 const std::string& constants::actionWriteIterationCheckpoint()
 bool isCouplingOngoing()
@@ -223,7 +223,7 @@ bool isCouplingOngoing()
 
 `isActionRequired` inquires the necessity of a certain action. It takes a string argument to reference the action.
 
-`fulfilledAction` tells preCICE the action is fulfilled. 
+`markActionFulfilled` tells preCICE the action is fulfilled. 
 
 `isCouplingOngoing` lets preCICE steer the end of the coupled simulation
 
@@ -262,7 +262,7 @@ precice_dt = precice.initialize();
 while (precice.isCouplingOngoing()){
 	if(precice.isActionRequired(cowic)){
 		saveOldState(); // save checkpoint
-		precice.fulfilledAction(cowic);
+		precice.markActionFulfilled(cowic);
 	}
         precice.readBlockVectorData(displID, vertexSize, vertexIDs, displacements);
 	setDisplacements(displacements);
@@ -274,7 +274,7 @@ while (precice.isCouplingOngoing()){
 	precice_dt = precice.advance(dt);
 	if(precice.isActionRequired(coric)){ // timestep not converged
 		reloadOldState(); // set variables back to checkpoint
-		precice.fulfilledAction(coric);
+		precice.markActionFulfilled(coric);
 	}
 	else{ // timestep converged
 		endTimeStep(); // e.g. update variables, increment time
@@ -327,7 +327,7 @@ precice_dt = precice.initialize();
 
 if(precice.isActionRequired(cowid)){
 	precice.writeBlockVectorData(forceID, vertexSize, vertexIDs, forces);
-	precice.fulfilledAction(cowid);
+	precice.markActionFulfilled(cowid);
 }
 precice.initializeData();
 
