@@ -67,7 +67,7 @@ Find out more details on how to configure preCICE.
 * [Coupling Scheme](Coupling-Scheme-Configuration)
    * [Multi-coupling](Multi-Coupling-Configuration)
    * [Mesh Exchange](Mesh-Exchange-Configuration)
-* [Post-Processing](Post-Processing-Configuration)
+* [Acceleration](Acceleration)
 * [Logging](Logging-Configuration)
 * [Exports](Exports-Configuration)
 * [Actions](Actions-Configuration)
@@ -112,7 +112,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ## 7. Information on numerical methods
 For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/). Our [literature guide](Literature-guide) will help you start.
 * [Manifold Mapping](Manifold-Mapping)
-* [Quasi-Newton Post-Processing Methods](Quasi-Newton-Post-Processing-Methods)
+* [Quasi-Newton Acceleration Methods](Quasi-Newton-Acceleration-Methods)
 
 ***
 
