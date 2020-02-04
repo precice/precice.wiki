@@ -1,16 +1,6 @@
 # Setup of preCICE
 
-preCICE is set up via a `precice-config.xml` file. There are two files available in the tutorial repo. `precice-config-serial.xml` and `precice-config-parallel.xml`. The first corresponds to a simulation using one process for the fluid domain, while the second file refers to a simulation setup, in which SU2 is executed with several processes. Use
-```
-ln -sf precice-config-serial.xml precice-config.xml
-```
-or
-```
-ln -sf precice-config-parallel.xml precice-config.xml
-```
-to choose the serial or parallel configuration file. Note that the repo includes two bash scripts, which simplify the execution. They automatically set the above link appropriately.
-
-A preCICE configuration file contains all the settings preCICE needs to run the coupled simulation.
+preCICE is set up via a `precice-config.xml` file. This file contains all the settings preCICE needs to run the coupled simulation.
 For example, we need to specify the participants of the simulation, and if the coupling should be done implicitly or explicitly.
 The configuration for our test case is described in the following:
 ```xml
@@ -22,7 +12,7 @@ All of the following settings are set in the `<solver-interface>` element. We sp
       <data:vector name="Forces0"/>
       <data:vector name="DisplacementDeltas0"/>
 ```
-The vectors for the transferred data are initialized here. We want to send the forces from the fluid to the solid part and in return get the mesh displacement. The names "Forces0" and "DisplacementDeltas0" are default values and fixed in the SU2-adapter. They can not be changed by the user. The names should also be set accordingly in the `config.yml` as explained [here](https://github.com/precice/precice/wiki/CalculiX_setup).
+The vectors for the transferred data are initialized here. We want to send the forces from the fluid to the solid part and in return get the mesh displacement. The names "Forces0" and "DisplacementDeltas0" are default values and fixed in the SU2-adapter. They cannot be changed by the user. The names should also be set accordingly in the `config.yml` as explained [here](https://github.com/precice/precice/wiki/CalculiX_setup).
  ```xml
       <mesh name="SU2_Mesh0">
          <use-data name="Forces0"/>
@@ -34,10 +24,9 @@ The vectors for the transferred data are initialized here. We want to send the f
          <use-data name="Forces0"/>
       </mesh>
 ```
-In this section we specify the mesh names. The name of the SU2 mesh is again fixed to "SU2_Mesh0" and can not be changed. The name of the CalculiX mesh has to match the one specified in the `config.yml`. The comment toggled around the second line needs to be removed, in case one wants to solve the fluid domain in parallel using SU2's intrinsic mesh decomposition procedure. Thus, this line (without comments toggled) exists in `precice-config-parallel.xml` while it is removed from `precice-config-serial.xml`.
+In this section we specify the mesh names. The name of the SU2 mesh is again fixed to "SU2_Mesh0" and cannot be changed. The name of the CalculiX mesh has to match the one specified in the `config.yml`. 
  ```xml
-      <participant name="SU2_CFD">
-         <!-- <master:mpi-single/> -->
+      <participant name="SU2_CFD">    
          <use-mesh name="Calculix_Mesh" from="Calculix"/>
          <use-mesh name="SU2_Mesh0" provide="yes"/>
          <write-data name="Forces0" mesh="SU2_Mesh0"/>
@@ -63,9 +52,9 @@ Here, the information about the communication to and from the SU2 solver is give
 Similar settings are chosen for CalculiX. The displacements are written and the forces are read.
 The watch-point is added so that preCICE outputs displacement information at the given point -- the top of the flap. This is helpful for [visualizing](https://github.com/precice/precice/wiki/Visualization) the flap oscillation.
 ```xml
-      <m2n:sockets from="SU2_CFD" to="Calculix" distribution-type="gather-scatter"/>
+      <m2n:sockets from="SU2_CFD" to="Calculix" />
 ```
-The communication between the two solvers is done via TCP/IP socket communication in a gather-scatter manner.
+The communication between the two solvers is done via TCP/IP socket communication.
 ```xml
       <coupling-scheme:serial-implicit>
              <participants first="SU2_CFD" second="Calculix"/>
