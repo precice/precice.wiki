@@ -113,6 +113,7 @@ If you want to set up your own coupled case, you should know about these basic f
 For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/). Our [literature guide](Literature-guide) will help you start.
 * [Manifold Mapping](Manifold-Mapping)
 * [Quasi-Newton Acceleration Methods](Quasi-Newton-Acceleration-Methods)
+   * [Generalized Broyden Acceleration (IMVJ)](https://github.com/precice/precice/wiki/Generalized-Broyden-Acceleration-(IMVJ))
 
 ***
 
