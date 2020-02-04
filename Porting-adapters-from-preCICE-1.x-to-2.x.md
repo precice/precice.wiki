@@ -57,6 +57,7 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 
 - Renamed `cplscheme` configuration option `timestep-length` to `time-window-size`
 - Renamed `cplscheme` configuration option `max-timesteps` to `max-time-windows`
+- Renamed `post-processing` to `acceleration`
 - Renamed `acceleration` configuration option `timesteps-reused` to `time-windows-reused`
 - Renamed `acceleration` configuration option `reused-timesteps-at-restart` to `reused-time-windows-at-restart`
 - Renamed `export` configuration option `timestep-interval` to `every-n-time-windows`
