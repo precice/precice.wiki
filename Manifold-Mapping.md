@@ -118,14 +118,14 @@ For the coupling scheme configuration there are a couple of new features. First 
 ```
 Here, it is absolutely crucial for the manifold mapping algorithm to converge that the convergence measure for the coarse model optimization is stricter than the convergence measure for the overall coupling iteration.
 
-For the configuration of the manifold mapping post processing, the namespace `post-processing:MM` is introduced, offering some distinctions compared to the configuration options for the quasi-Newton solvers:
+For the configuration of the manifold mapping post processing, the namespace `acceleration:MM` is introduced, offering some distinctions compared to the configuration options for the quasi-Newton solvers:
 * there is no initial relaxation needed for manifold mapping, therefore this tag does not exist
 * there is a additional tag `<estimate-jacobian />` that switches between the explicit representation and estimation of the manifold mapping Jacobian matrix and the pure matrix-vector product based approach. In particular, the former allows for an implicit re-use of information from previous time windows, similar to the IQN-IMVJ multi-vector method.
 
 The coarse model optimization technique is defined like a post processing method. This recursive configuration allows for a true multi-level approach. Please note, that the data for the manifold mapping is exactly the fine coupling data vectors, while for the coarse model optimization the coarse data vectors are used.
 
 ```xml
-<post-processing:MM> 
+<acceleration:MM> 
   <!-- PostProcessing always done on the second solver -->
   <data name="Displacements" mesh="Structure_Nodes" scaling="1.0">
   <data name="Stresses" mesh="Structure_Nodes" scaling="1e7">
@@ -134,15 +134,15 @@ The coarse model optimization technique is defined like a post processing method
   <time-windows-reused value="0"/>
    
   <!-- coarse model optimization method -->         
-  <post-processing:IQN-ILS>           
+  <acceleration:IQN-ILS>           
   <data mesh="Structure_Nodes" name="Coarse_Displacements" />
   <data mesh="Structure_Nodes" name="Coarse_Stresses" scaling="1e7" />
   <initial-relaxation value="0.001" enforce="false" />
   <max-used-iterations value="50" />
   <time-windows-reused value="0" />
   <filter name="QR1-filter" singularity-limit="1e-13 "/>
-  </post-processing:IQN-ILS>
-</post-processing:MM>
+  </acceleration:IQN-ILS>
+</acceleration:MM>
 ```
 
 ***
