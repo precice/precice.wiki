@@ -28,7 +28,7 @@ In a fully-implicit multi-coupling, an arbitrary number of solvers are executed 
   ...
 </coupling-scheme:multi>
 ```
-Exactly one participants needs to have `control`. preCICE computes the convergence measures and the post-processing on this participant. Be careful: this participant needs to have `m2n` connections to all other participants and the `exchange` tags needs to be properly configured. If you have troubles, please [contact us](https://www.precice.org/resources/#contact).
+Exactly one participants needs to have `control`. preCICE computes the convergence measures and the acceleration on this participant. Be careful: this participant needs to have `m2n` connections to all other participants and the `exchange` tags needs to be properly configured. If you have troubles, please [contact us](https://www.precice.org/resources/#contact).
 
 All other tags are similar to a normal [implicit coupling](https://github.com/precice/precice/wiki/Coupling-Scheme-Configuration#implicit-coupling-schemes).
 
