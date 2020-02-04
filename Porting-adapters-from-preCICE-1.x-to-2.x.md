@@ -55,6 +55,9 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 
 # preCICE configuration file
 
+- Renamed `mapping:petrbf` to `mapping:rbf` (see [#572](https://github.com/precice/precice/pull/572)). **todo: update the wiki**
+- The option `master:mpi-single` is now the default (see [#572](https://github.com/precice/precice/pull/572)). **todo: update the wiki**
+- No need to specify `gather-scatter` anymore (see [#572](https://github.com/precice/precice/pull/572)) **todo: update the wiki**
 - Renamed `cplscheme` configuration option `timestep-length` to `time-window-size`
 - Renamed `cplscheme` configuration option `max-timesteps` to `max-time-windows`
 - Renamed `post-processing` to `acceleration`
