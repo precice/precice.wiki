@@ -16,7 +16,7 @@ For simulating the described case, the following software is necessary:
 
 * CalculiX (`ccx`) and its graphical interface (`cgx`). You can find installation instructions for [ccx](http://www.dhondt.de/ccx_2.13.README.INSTALL) and [cgx](http://www.dhondt.de/cgx_2.15.INSTALL) in the website. 
 
-* preCICE. The coupling library. Build it according to [this guide](https://github.com/precice/precice/wiki/Building),  with `PETSc=on` if you need [RBF Mapping](https://github.com/precice/precice/wiki/Mapping-Configuration).
+* preCICE. The coupling library. Build it according to [this guide](https://github.com/precice/precice/wiki/Building),  with PETSc enabled, if you need [RBF Mapping](https://github.com/precice/precice/wiki/Mapping-Configuration).
 
 * The preCICE adapter for CalculiX version 2.13. The building of the adapter, along with CalculiX itself, is described in the [wiki of the preCICE adapter for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX). Note that if you have `cgx` installed as e.g. `cgx_2.13`, you will need to adjust the run scripts or create an alias/link to it.
 
