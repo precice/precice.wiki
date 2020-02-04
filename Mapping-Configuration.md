@@ -65,20 +65,16 @@ Radial basis function mapping also behaves as a second-order method just as `nea
 
 The configuration might look like this: 
 ```xml
-<mapping:petrbf-thin-plate-splines direction="read" from="MyMesh2" to="MyMesh1" constraint="consistent"/>
+<mapping:rbf-thin-plate-splines direction="read" from="MyMesh2" to="MyMesh1" constraint="consistent"/>
 ```
 `thin-plate-splines` is the type of basis function used. preCICE offers basis function with global and local support:
 * Basis function with global support (such as `thin-plate-splines`) are easier to configure as no further parameter needs to be set. For larger meshes, however, such functions lead to performance issues in terms of algorithmic complexity, numerical condition, and scalability.  
-* Basis functions with local support need either the definition of a `support-radius` (such as for `petrbf-compact-tps-c2`) or a `shape-parameter` (such as for `gaussian`). To have a good trade-off between accuracy and efficiency, the support of each basis function should cover three to five vertices in every direction. You can use the tool [rbfShape.py](https://github.com/precice/precice/tree/develop/extras/rbfShape) to get a good estimate of `shape-parameter`.
+* Basis functions with local support need either the definition of a `support-radius` (such as for `rbf-compact-tps-c2`) or a `shape-parameter` (such as for `gaussian`). To have a good trade-off between accuracy and efficiency, the support of each basis function should cover three to five vertices in every direction. You can use the tool [rbfShape.py](https://github.com/precice/precice/tree/develop/extras/rbfShape) to get a good estimate of `shape-parameter`.
 
 For a complete overview of all basis function, refer to [this paper](https://www.sciencedirect.com/science/article/pii/S0045793016300974), page 5. 
 
 The interpolation problem might not be well-defined if you map along an axis-symmetric surface or if you work with quasi-3D solvers. This means, preCICE tries to compute, for example, a 3D interpolant out of 2D information. If so, preCICE throws an error `RBF linear system has not converged` or `Interpolation matrix C is not invertible`. In this case, you can restrict the interpolation problem by ignoring certain coordinates, e.g. `x-dead="true"` to ignore the x coordinate. 
 
-A deprecated radial-basis function mapping with a direct solver is also still available, however only for sequential participants, e.g. 
-```xml
-<mapping:rbf-thin-plate-splines ... />
-```
 
 # Restrictions for Parallel Participants
 
