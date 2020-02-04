@@ -56,22 +56,22 @@ We strongly recommend to build preCICE as a shared library!
 Option               | Type    | Default            | Description
 ---                  | ---     | ---                | ---
 BUILD_SHARED_LIBS    | Boolean | OFF                | Build as a shared library.
-CMAKE_BUILD_TYPE     | String  | `Debug`            | Choose Debug, Release, or RelWithDebInfo.
-CMAKE_INSTALL_PREFIX | Path    | `/usr/local`       | The prefix used in the installation step.
+[CMAKE_BUILD_TYPE](https://cmake.org/cmake/help/v3.10/variable/CMAKE_BUILD_TYPE.html)     | String  | `Debug`            | Choose Debug, Release, or RelWithDebInfo.
+[CMAKE_INSTALL_PREFIX](https://cmake.org/cmake/help/v3.10/variable/CMAKE_INSTALL_PREFIX.html) | Path    | `/usr/local`       | The prefix used in the installation step.
 PRECICE_MPICommunication | Boolean | ON             | Build with MPI.
-MPIEXEC_EXECUTABLE   | Path    | `/usr/bin/mpiexec` | Executable for the MPI implementation
+[MPI_CXX_COMPILER](https://cmake.org/cmake/help/v3.10/module/FindMPI.html#variables-for-locating-mpi)   | Path    |  | MPI compiler wrapper to use for detection.
 PRECICE_PETScMapping | Boolean | ON                 | Build with PETSc (for RBF mapping), requires PRECICE_MPICommunication=ON.
-PRECICE_PythonActions | Boolean | ON                 | Build support for python actions.
+PRECICE_PythonActions | Boolean | ON                | Build support for python actions.
 PRECICE_Packages     | Boolean | ON                 | Enable package configuration.
-PRECICE_InstallTest  | Boolean | ON                 | Install `testprecice` and test configuration files.
+PRECICE_InstallTest  | Boolean | OFF                | Install `testprecice` and test configuration files.
 
 ### Build preCICE using non-default MPI implementation
 
-For using a non-default MPI implementation one can tell CMake in advance which `mpicxx` compiler to use, and then specify the `mpiexec` executable in its corresponding option. For example for building with MPICH:
+For using a non-default MPI implementation one can steer the [CMake MPI discovery](https://cmake.org/cmake/help/v3.10/module/FindMPI.html#variables-for-locating-mpi) by setting the variable `MPI_CXX_COMPILER` to the path to the `mpicxx` compiler wrapper shipped with your MPI distribution of choice.
 
+Example - building with MPICH:
 ```
-$ export CXX=/usr/bin/mpicxx.mpich
-$ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON -DMPIEXEC_EXECUTABLE=/usr/bin/mpiexec.mpich $PRECICE_ROOT
+$ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON -DMPI_CXX_COMPILER=/usr/bin/mpicxx.mpich .
 ```
 
 ## Debian packages
