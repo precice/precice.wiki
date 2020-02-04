@@ -42,14 +42,15 @@
 
 You can quickly check your installation using the bundled examples. Copy the folder `examples/` (e.g. from `usr/share/precice`) to a local directory and build and run one of our [solver dummies](https://github.com/precice/precice/tree/master/examples/solverdummies).
 
+When building from source, you can run `make test_install`. This will attempt to build the cpp solverdummy using the **installed** library. (This requires you to run `make install` first.)
+
 ## Options
 
 The following options are important for configuring preCICE using CMake.
 To set a variable, please pass it to CMake as follows:
 ```
-$ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON $PRECICE_ROOT
+$ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON ..
 ```
-where `$PRECICE_ROOT` is e.g. `..` in the [main steps](https://github.com/precice/precice/wiki/Building:-Using-CMake#main-steps) section.
 
 We strongly recommend to build preCICE as a shared library!
 
@@ -71,20 +72,18 @@ For using a non-default MPI implementation one can steer the [CMake MPI discover
 
 Example - building with MPICH:
 ```
-$ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON -DMPI_CXX_COMPILER=/usr/bin/mpicxx.mpich .
+$ cmake -DBUILD_SHARED_LIBS=ON -DPRECICE_MPICommunication=ON -DMPI_CXX_COMPILER=/usr/bin/mpicxx.mpich ..
 ```
 
 ## Debian packages
 
+_Prefer to use the [provided packages](https://github.com/precice/precice/releases) attached to our releases._
+
 To generate Debian packages, make sure to set the following variables:
 ```
-$ cmake -DPRECICE_Packages=ON \
-        -DPRECICE_InstallTest=ON \
-        -DCMAKE_INSTALL_PREFIX=/usr \
-        $PRECICE_ROOT
+$ cmake -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release ..
 $ make -j $(nproc) package
 ```
-where `$PRECICE_ROOT` is e.g. `..` in the "main steps" section.
 
 The directory should now contain a `.deb` package and the corresponding checksum file.
 You can install this using your package manager (to be able to remove properly): `sudo apt install libprecicex.y.z.deb`
