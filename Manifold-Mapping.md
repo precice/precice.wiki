@@ -1,4 +1,4 @@
-**Manifold Mapping is a beta feature of preCICE. Please use with care** 
+**Manifold Mapping is a beta feature of preCICE. Please use with care.** 
 
 ### Algorithmic Level, Concept ###
 The manifold mapping method is a stabilizing and accelerating post processing method of the applied coupling scheme, based on a multi-level approach. It follows the general defect correction idea/concept. With a two level approach, it basically consists of two major steps that are repeated until convergence is achieved: First, solving a optimization problem with respect to a certain design specification `q_k` on a surrogate or reduced order model `c(x)` of the original problem which is assumed to be cheap.
