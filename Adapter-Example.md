@@ -197,8 +197,8 @@ Here, use the following `precice-config.xml`:
 
     <coupling-scheme:serial-explicit>
       <participants first="FluidSolver" second="StructureSolver" />
-      <max-timesteps value="10" />
-      <timestep-length value="1.0" />
+      <max-time-windows value="10" />
+      <time-window-size value="1.0" />
       <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
       <exchange data="Displacements" mesh="StructureMesh" from="StructureSolver" to="FluidSolver"/>
     </coupling-scheme:serial-explicit>
@@ -290,8 +290,8 @@ At this state, you can again test your adapted solver against a proxy. Make sure
 [...]
     <coupling-scheme:serial-implicit>
       <participants first="FluidSolver" second="StructureSolver" />
-      <max-timesteps value="10" />
-      <timestep-length value="1.0" />
+      <max-time-windows value="10" />
+      <time-window-size value="1.0" />
       <max-iterations value="3" />
       <min-iteration-convergence-measure min-iterations="5" data="Forces" mesh="StructureSolver"/>
       <exchange data="Forces" mesh="StructureMesh" from="FluidSolver" to="StructureSolver" />
