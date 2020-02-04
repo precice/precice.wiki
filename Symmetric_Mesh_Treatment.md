@@ -102,14 +102,14 @@ old version
          <exchange data="Displacements" mesh="WetSurface" from="Structure_Solver"/>
          <relative-convergence-measure data="Stresses"             mesh="WetSurface" limit="1e-5"/>
          <relative-convergence-measure data="Displacements" mesh="WetSurface" limit="1e-5"/>
-         <post-processing:IQN-ILS>
+         <acceleration:IQN-ILS>
             <data name="Displacements" mesh="WetSurface" scaling="1.0">
             <data name="Stresses" mesh="WetSurface" scaling="1e7">
             <initial-relaxation value="0.001"/>
             <max-used-iterations value="50"/>
             <time-windows-reused value="8"/>
             <singularity-limit value="1e-10"/>
-         </post-processing:IQN-ILS>
+         </acceleration:IQN-ILS>
          <extrapolation-order value="2"/>
       </coupling-scheme:parallel-implicit>
 ```
@@ -126,14 +126,14 @@ new version
          <exchange data="Displacements" mesh="Structure_Nodes" from="Structure_Solver"/>
          <relative-convergence-measure data="Forces"        mesh="Structure_Nodes" limit="1e-5"/>
          <relative-convergence-measure data="Displacements" mesh="Structure_Nodes" limit="1e-5"/>
-         <post-processing:IQN-ILS>
+         <acceleration:IQN-ILS>
             <data name="Displacements" mesh="Structure_Nodes" scaling="1.0">
             <data name="Forces" mesh="Structure_Nodes" scaling="1e7">
             <initial-relaxation value="0.001"/>
             <max-used-iterations value="50"/>
             <time-windows-reused value="8"/>
             <singularity-limit value="1e-10"/>
-         </post-processing:IQN-ILS>
+         </acceleration:IQN-ILS>
          <extrapolation-order value="2"/>
       </coupling-scheme:parallel-implicit>
 ```
