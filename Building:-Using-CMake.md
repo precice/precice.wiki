@@ -52,7 +52,7 @@ We strongly recommend to build preCICE as a shared library!
 Option               | Type    | Default            | Description
 ---                  | ---     | ---                | ---
 BUILD_SHARED_LIBS    | Boolean | OFF                | Build as a shared library.
-CMAKE_BUILD_TYPE     | String  | None               | Choose Debug, Release, or RelWithDebInfo.
+CMAKE_BUILD_TYPE     | String  | Debug              | Choose Debug, Release, or RelWithDebInfo.
 CMAKE_INSTALL_PREFIX | Path    | `/usr/local`       | The prefix used in the installation step.
 PRECICE_MPICommunication | Boolean | ON             | Build with MPI.
 MPIEXEC_EXECUTABLE   | Path    | `/usr/bin/mpiexec` | Executable for the MPI implementation
