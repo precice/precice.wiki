@@ -11,7 +11,7 @@
 1. Install the required [dependencies](Dependencies) and make sure you are using a recent CMake version.
    CMake versions can easily be added via the binaries [here](https://cmake.org/download/).
 
-2. Download and unpack the [latest release](https://github.com/precice/precice/releases/latest) of preCICE (replace `x.y.z` with the actual version):
+2. Download and unpack the _source code_ of the [latest release](https://github.com/precice/precice/releases/latest) of preCICE (replace `x.y.z` with the actual version):
    ```sh
    wget https://github.com/precice/precice/archive/vx.y.z.tar.gz
    tar -xzvf vx.y.z.tar.gz
