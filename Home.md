@@ -23,6 +23,8 @@ If the binary packages are not enough for you, you can [build preCICE using CMak
 
 After installing preCICE, you may need to have a look at the page [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE).
 
+You can quickly check your installation using the bundled examples. Copy the folder `examples/` (e.g. from `usr/share/precice`) to a local directory and build and run one of our [solver dummies](https://github.com/precice/precice/tree/master/examples/solverdummies).
+
 ***
 
 ## 2. Getting started - Tutorials
