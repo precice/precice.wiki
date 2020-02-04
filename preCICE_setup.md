@@ -78,25 +78,25 @@ The communication between the two solvers is done via TCP/IP socket communicatio
              <relative-convergence-measure limit="1e-3" data="Forces0" mesh="Calculix_Mesh"/>
              <extrapolation-order value="2"/>
              
-             <post-processing:aitken>
+             <acceleration:aitken>
                 <data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
                 <initial-relaxation value="0.8"/>
-            </post-processing:aitken>
+            </acceleration:aitken>
 
   
         </coupling-scheme:serial-implicit>
 ```
 The coupling between the above specified participants is done in an implicit fashion. We set the `time-window-size` and the number of time windows to be the same as in the SU2 configuration. This does not have to be the case. We could, for example, also do the coupling only every second iteration by doubling the time window size. The implicit coupling is solved via a fixed-point iteration. 
 Sometimes the convergence of fixed-point iteration can be slow, especially when the interaction between the fluid and the structure is strong due to a high fluid/structure density ration or incompressibility of the flow.
-In order to improve the convergence rate we use [aitken relaxation method](http://onlinelibrary.wiley.com/doi/10.1002/nme.1620010306/abstract) which adapts the relaxation factor in each iteration based on the previous iterations. We need to specify the convergence criterion, a maximum number of iterations and the fixed-point iteration method. On serial coupling scenarios, the post-processing is done by the second participant, i.e. on the data that are directly available to it (here: `DisplacementDeltas0`).
+In order to improve the convergence rate we use [aitken relaxation method](http://onlinelibrary.wiley.com/doi/10.1002/nme.1620010306/abstract) which adapts the relaxation factor in each iteration based on the previous iterations. We need to specify the convergence criterion, a maximum number of iterations and the fixed-point iteration method. On serial coupling scenarios, the acceleration is done by the second participant, i.e. on the data that are directly available to it (here: `DisplacementDeltas0`).
 
-Note that the convergence rate of the fixed-point iteration can be further improved by Quasi-Newton method [IQN-ILS](https://github.com/precice/precice/wiki/Quasi-Newton-Post-Processing-Methods). Using a parallel coupling scheme can also help. To use this coupling scheme with IQN post-processing, replace the coupling scheme line with:
+Note that the convergence rate of the fixed-point iteration can be further improved by Quasi-Newton method [IQN-ILS](https://github.com/precice/precice/wiki/Quasi-Newton-Acceleration-Methods). Using a parallel coupling scheme can also help. To use this coupling scheme with IQN acceleration, replace the coupling scheme line with:
  ```xml
  <coupling-scheme:parallel-implicit>
  ```
-and the post-processing block with:
+and the acceleration block with:
  ```xml   
-            <post-processing:IQN-ILS>
+            <acceleration:IQN-ILS>
                 <data name="DisplacementDeltas0" mesh="Calculix_Mesh"/>
                 <data name="Forces0" mesh="Calculix_Mesh"/>
                 <preconditioner type="residual-sum"/>
@@ -104,6 +104,6 @@ and the post-processing block with:
                 <initial-relaxation value="0.5"/>
                 <max-used-iterations value="40"/>
                 <time-windows-reused value="10"/>
-            </post-processing:IQN-ILS>
+            </acceleration:IQN-ILS>
 ```
-Note that in parallel schemes, the post-processing can happen on more data (here: `DisplacementDeltas0` and `Forces0`), as all the coupling data correspond to the same time state.
+Note that in parallel schemes, the acceleration can happen on more data (here: `DisplacementDeltas0` and `Forces0`), as all the coupling data correspond to the same time state.
