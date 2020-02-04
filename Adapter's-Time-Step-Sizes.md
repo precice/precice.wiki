@@ -15,10 +15,10 @@ while (not simulationDone()){ // time loop
 	endTimeStep(); // e.g. update variables, increment time
 }
 ```
-In the [coupling scheme configuration](Coupling-Scheme-Configuration), you can choose whether a serial or parallel coupling is applied. For this, you do not have to alter the above code. Furthermore, you can choose among two options how timestep sizes are treated:
+In the [coupling scheme configuration](Coupling-Scheme-Configuration), you can choose whether a serial or parallel coupling is applied. For this, you do not have to alter the above code. Furthermore, you can choose among two options how time window (= coupling time step) sizes are treated:
 
 ```xml
-<timestep-length value="..." method="..."/>
+<time-window-size value="..." method="..."/>
 ```    
 For serial coupling `method` can be either `"fixed"` or `"first-participant"`. For parallel coupling, only `"fixed"` is possible, which is also always the default. Again, to switch between variants, you do not have to alter the above adapter code. 
 
