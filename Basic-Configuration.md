@@ -104,13 +104,6 @@ If a participant uses at least two meshes, you can define a data mapping between
 
 Read more about the [mapping configuration](Mapping-Configuration).
 
-If the participant runs in parallel (e.g. started with `mpiexec -np ...`), you need to further define:
-```xml
-<master:mpi-single/>
-```
-
-Read more about the [master tag](Communication-Configuration#the-master-tag).
-
 ***
 
 # 4. Communication
