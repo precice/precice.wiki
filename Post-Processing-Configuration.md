@@ -1,0 +1,1 @@
+"Post-processing" was renamed to "acceleration" in preCICE v2. Go to the page [Acceleration Configuration](Acceleration-Configuration)
