@@ -54,9 +54,9 @@ For implicit coupling, you need to specify several additional options:
   <max-iterations value="100"/>
   <relative-convergence-measure limit="1e-4" data="Displacements" mesh="MyMesh2"/>
   <relative-convergence-measure limit="1e-4" data="Forces" mesh="MyMesh2"/>
-  <post-processing:IQN-ILS>
+  <acceleration:IQN-ILS>
             ...
-  </post-processing:IQN-ILS>
+  </acceleration:IQN-ILS>
 </coupling-scheme:parallel-implicit>
 ```
 To control the number of sub-iterations within an implicit coupling loop, you can specify the maximum number of iterations, `max-iterations` and you can specify one or several **convergence measures**:
@@ -66,11 +66,11 @@ To control the number of sub-iterations within an implicit coupling loop, you ca
 If multiple convergence measure are combined they all need to be fulfilled to go to the next time window. Alternatively, you can specify `suffices="yes"` within any convergence measure. 
 Last, the data used for a convergence measure needs to be exchanged within the coupling-scheme (tag `exchange`). 
 
-Most important for implicit coupling is to use a **post-processing scheme**, i.e. to let preCICE modify the exchanged data. We give more details on the [Post-Processing Configuration page](Post-Processing-Configuration). For numerical reasons, you should always use a post-processing for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. You can only define one post-processing per coupling scheme. 
+Most important for implicit coupling is to use a **acceleration scheme**, i.e. to let preCICE modify the exchanged data. We give more details on the [Acceleration Configuration page](Acceleration-Configuration). For numerical reasons, you should always use a acceleration for implicit coupling. Otherwise, an implicit coupling has no benefit over an explicit coupling. You can only define one acceleration per coupling scheme. 
 
 Additionally, you can speed up an implicit coupling by using an extrapolated value from previous time windows as initial guess, `<extrapolation-order value="2"/>`. This tag is optional and requires some trial-and-error tuning as extrapolation does not always result in fewer iterations. Use with care!   
 
-For implicit coupling, the tags `first` and `second` do not only determine the order of execution (for serial coupling), but they also determine where preCICE computes the convergence measures and the post-processing: Both are executed on the `second` participant. 
+For implicit coupling, the tags `first` and `second` do not only determine the order of execution (for serial coupling), but they also determine where preCICE computes the convergence measures and the acceleration: Both are executed on the `second` participant. 
 
 Besides `parallel-implicit`, you can also use a `serial-implicit` coupling. However, for performance reasons, we recommend to use `parallel-implicit`. To explain this is beyond the scope of this documentation. We refer, instead, to the respective [publications](Literature-guide).
 
