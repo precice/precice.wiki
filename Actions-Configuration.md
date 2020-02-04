@@ -18,10 +18,10 @@ This example divides the force values by the respective element area, transformi
 
 `timing` defines _when_ the action is executed. Options are:
 * `regular-prior`: In every `advance` call (also for subcycling) and in `initializeData`, after `write` data is mapped, but _before_ data might be sent. 
-* `regular-post`: In every `advance` call (also for subcycling), in `initializeData` and in `initialize`, before `read` data is mapped, but _after_ data might be received and after post-processing.
+* `regular-post`: In every `advance` call (also for subcycling), in `initializeData` and in `initialize`, before `read` data is mapped, but _after_ data might be received and after acceleration.
 * `on-exchange-prior`: Only in those `advance` calls which lead to data exchange (and in `initializeData`), after `write` data is mapped, but _before_ data might be sent.  
 * `on-exchange-post`: Only in those `advance` calls which lead to data exchange (and in `initializeData` and `ìnitialize`), before `read` data is mapped, but _after_ data might be received.
-* `on-timestep-complete-post`: At the end of every timestep, before `read` data is mapped, but _after_ data might be received and after post-processing.
+* `on-timestep-complete-post`: At the end of every timestep, before `read` data is mapped, but _after_ data might be received and after acceleration.
 
 Pre-implemented actions are:
 * `multiply-by-area` / `divide-by-area`: Modify coupling data by mesh area
