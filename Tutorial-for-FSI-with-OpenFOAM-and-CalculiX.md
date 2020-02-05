@@ -117,9 +117,9 @@ In order to run the coupled simulation, you can simply use the scripts `./Allrun
 You can cleanup the simulation using `Allclean`.
 
 The parallel version differs in the following way:
-* It uses the `precice-config_parallel.xml` instead of the `precice-config_serial.xml`
 * It decomposes the OpenFOAM cases before the run and reconstructs them after it
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
+* It reconstructs the OpenFOAM case at the end.
 
 Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`.
 
