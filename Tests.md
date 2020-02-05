@@ -33,6 +33,12 @@ make test_install
 
 ## Troubleshooting
 
+To enable test output on failure use `export CTEST_OUTPUT_ON_FAILURE=ON`.
+To display more information, set the ENV `BOOST_TEST_LOG_LEVEL` to set the boost testing log level, which propagtes down to the preCICE logger. Options are:
+```
+all|success|test_suite|unit_scope|message|warning|error|cpp_exception|system_error|fatal_error|nothing
+```
+
 ### If tests (seem to) hang
 
 You can use the `-V` option for verbose output (`ctest -V`). If the tests still seem to hang, remove the folder `precice-run` in `TestOutput/Base/`, where `Base` denotes the testsuite that hangs. Then try `ctest -V` again.
