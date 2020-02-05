@@ -79,12 +79,6 @@ Tests using TCP/IP sockets sometimes fail if run without network connection. [We
 ### Known mesh test failure
 There is one mesh test that currently fails on Ubuntu 16.04, see [issue](https://github.com/precice/precice/issues/186).
 
-### Known PETSc RBF test failures 
-
-There is a [known error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions [when using PETSc from the distributions repository](https://github.com/precice/precice/issues/115#issuecomment-438406529).
-
-If you want to ignore this test suite so that you can execute the rest of the tests, you can use the option `--run_test="\!MappingTests/PetRadialBasisFunctionMapping/Parallel/*"`.
-
 #### Invalid path argument
 If you get the following error:
 ```
