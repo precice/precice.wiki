@@ -58,8 +58,7 @@ The OpenFOAM cases include a `precice-adapter-config.yml` file in their director
 In order to run the coupled simulation, you can simply use the scripts `./Allrun` for a serial run, or `./Allrun_parallel` for a parallel run. Remember that before the first time you run the simulation, you need to download a few extra files using `./Download_meshes`.
 
 The parallel version differs in the following way:
-* It uses the `precice-config_parallel.xml` instead of the `precice-config_serial.xml`
-* It decomposes the OpenFOAM cases before the run and reconstructs them after it
+* It decomposes the OpenFOAM cases before the run and reconstructs them after it.
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
 
 The simulation will need approximately one hour on a modern laptop to end (t=500). All the solvers' output is redirected to log files. In order to watch the progress of the simulation, you can use e.g. `tail -f Inner-Fluid.log` in another terminal.
