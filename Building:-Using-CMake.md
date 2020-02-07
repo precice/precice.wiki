@@ -59,6 +59,7 @@ BUILD_SHARED_LIBS    | Boolean | OFF                | Build as a shared library.
 [CMAKE_INSTALL_PREFIX](https://cmake.org/cmake/help/v3.10/variable/CMAKE_INSTALL_PREFIX.html) | Path    | `/usr/local`       | The prefix used in the installation step.
 PRECICE_MPICommunication | Boolean | ON             | Build with MPI.
 [MPI_CXX_COMPILER](https://cmake.org/cmake/help/v3.10/module/FindMPI.html#variables-for-locating-mpi)   | Path    |  | MPI compiler wrapper to use for detection.
+PYTHON_EXECUTABLE    | Path    |                    | Path to the python interpreter to use.
 PRECICE_PETScMapping | Boolean | ON                 | Build with PETSc (for RBF mapping), requires PRECICE_MPICommunication=ON.
 PRECICE_PythonActions | Boolean | ON                | Build support for python actions.
 PRECICE_Packages     | Boolean | ON                 | Enable package configuration.
@@ -128,6 +129,17 @@ __This is not recommended or supported by the preCICE developers!__ You may [con
 
 * Boost versions prior to 1.70.0 use the [`FindBoost` module](https://cmake.org/cmake/help/latest/module/FindBoost.html). For custom install prefixes, simply set the `BOOST_ROOT=/path/to/prefix` CMake option or environment variable.
 * Boost version 1.70.0 and later ship with their own config module, which you can find in `<prefix>/lib/cmake/Boost-x.xx.x/`. To detect it in custom prefixes, set the `Boost_DIR=<prefix>/lib/cmake/Boost-x.xx.x/`. Have a look at `<prefix>/lib/cmake/Boost-x.xx.x/BoostConfig.cmake` for additional options.
+
+### Finding Python and NumPy
+
+The NumPy detection is directly connected to the detected python interpreter.
+The easiest solution to force CMake to use a python installation is to set the CMake Variable `PYTHON_EXECUTABLE` when configuring preCICE for the first time.
+This is also the method of choice when using a [virtual environment](https://docs.python.org/3/library/venv.html#venv-def) or `pyenv`.
+
+Example:
+```
+cmake -DPRECICE_PythonActions=ON -DPYTHON_EXECUTABLE=/usr/bin/python3.8 .
+```
 
 ### PETSc could not be found
 
