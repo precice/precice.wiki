@@ -51,7 +51,7 @@ All the cases are already configured. If you want to learn more about the config
 
 You may also refer to our [other tutorials](https://github.com/precice/precice/wiki) for more information.
 
-The OpenFOAM cases include a `precice-adapter-config.yml` file in their directories. The CalculiX case requires the file `config.yml`, located in the parent directory, in which the configuration for the adapter of the Solid participant is provided. All the participants require the same `precice-config.xml` file (also same for serial and (MPI) parallel cases).
+The OpenFOAM cases include a `system/preciceDict` file in their directories. The CalculiX case requires the file `config.yml`, located in the parent directory, in which the configuration for the adapter of the Solid participant is provided. All the participants require the same `precice-config.xml` file (also same for serial and (MPI) parallel cases).
 
 ## Step 3: Simulate
 

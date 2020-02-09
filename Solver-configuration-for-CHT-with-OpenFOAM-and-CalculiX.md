@@ -67,25 +67,40 @@ functions
 
 ### The OpenFOAM adapter's configuration file
 
-Each OpenFOAM case needs to have its own adapter configuration file in its case directory, named `precice-adapter-config.xml`. In this case, it contains the following:
+Each OpenFOAM case needs to have its own adapter configuration file in its case `system` directory, named `preciceDict`. In this case, it contains the following:
 
-```yml
-participant: Inner-Fluid
+```c++
+preciceConfig "precice-config.xml";
 
-precice-config-file: precice-config.xml
+participant Inner-Fluid;
 
-interfaces:
-    - mesh: Inner-Fluid-to-Solid
-      patches: [interface]
-      read-data: [Sink-Temperature-Solid, Heat-Transfer-Coefficient-Solid]
-      write-data: [Sink-Temperature-Inner-Fluid, Heat-Transfer-Coefficient-Inner-Fluid]
+modules (CHT);
 
-CHTenabled: true
+interfaces
+{
+  Interface1
+  {
+    mesh              Inner-Fluid-to-Solid;
+    patches           (interface);
+    
+    readData
+    (
+      Sink-Temperature-Solid
+      Heat-Transfer-Coefficient-Solid
+    );
+    
+    writeData
+    (
+      Sink-Temperature-Inner-Fluid
+      Heat-Transfer-Coefficient-Inner-Fluid
+    );
+  };
+};
 ```
 
 Notice the following:
 * The `patches` list contains the patch `interface`, which was also used in the `0/T` file.
-* The `read-data` and `write-data` contain two entries, as both the Sink Temperature and the Heat Transfer Coefficient are needed for both the participants.
+* The `readData` and `writeData` contain two entries, as both the Sink Temperature and the Heat Transfer Coefficient are needed for both the participants.
 * We define a different set of coupled variables for the two participants (`*-Solid` and `*-Inner-Fluid`). Read more in the [OpenFOAM adapter configuration page](https://github.com/precice/openfoam-adapter/wiki/Configuration).
 * All the information (apart from the `patches`) needs to be in accordance to the `precice-config.xml`.
 

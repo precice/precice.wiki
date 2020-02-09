@@ -66,20 +66,43 @@ Both cases are already configured. If you want to learn more about the configura
 
 Compared to the SU2-CalculiX tutorial, in this case we use two interface meshes on the `Fluid` participant. In particular, we use the centers-based mesh `Fluid-Mesh-Faces`, over which OpenFOAM writes forces, and the nodes-based mesh `Fluid-Mesh-Nodes`, over which it reads displacements.
 
-This is defined in the OpenFOAM adapter's configuration file `Fluid/precice-adapter-config.yml` as:
+This is defined in the OpenFOAM adapter's configuration file `Fluid/system/preciceDict` as:
 
-```yaml
-interfaces:
-- mesh: Fluid-Mesh-Faces
-  locations: faceCenters
-  patches:
-  - flap
-  write-data: Forces0
-- mesh: Fluid-Mesh-Nodes
-  locations: faceNodes
-  patches:
-  - flap
-  read-data: Displacements0
+```c++
+interfaces
+{
+  Interface1
+  {
+    mesh              Fluid-Mesh-Faces;
+    patches           (flap);
+    locations         faceCenters;
+    
+    readData
+    (
+    );
+    
+    writeData
+    (
+      Forces0
+    );
+  };
+  
+  Interface2
+  {
+    mesh              Fluid-Mesh-Nodes;
+    patches           (flap);
+    locations         faceNodes;
+    
+    readData
+    (
+      Displacements0
+    );
+    
+    writeData
+    (
+    );
+  };
+};
 ```
 
 In the preCICE configuration file (`precice-config.xml`), each of the fluid meshes uses only one of the defined data objects, while the solid mesh uses both:
