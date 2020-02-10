@@ -56,15 +56,17 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 # preCICE configuration file
 
 - Renamed `mapping:petrbf` to `mapping:rbf` (see [#572](https://github.com/precice/precice/pull/572)).
-- The option `master:mpi-single` is now the default (see [#572](https://github.com/precice/precice/pull/572)). 
-- No need to specify `gather-scatter` anymore (see [#572](https://github.com/precice/precice/pull/572)) 
+- Remove `master:mpi-single` tags.  
+  preCICE defaults to `master:mpi-single` for parallel participants (see [#572](https://github.com/precice/precice/pull/572)).
+- Remove `distribution-type="..."` from `m2n` tags.  
+  It now defaults to `point-to-point`, use the attribute `enforce-gather-scatter=1` if this is not desired (see [#572](https://github.com/precice/precice/pull/572)).
 - Renamed `cplscheme` configuration option `timestep-length` to `time-window-size`
 - Renamed `cplscheme` configuration option `max-timesteps` to `max-time-windows`
 - Renamed `post-processing` to `acceleration`
 - Renamed `acceleration` configuration option `timesteps-reused` to `time-windows-reused`
 - Renamed `acceleration` configuration option `reused-timesteps-at-restart` to `reused-time-windows-at-restart`
 - Renamed `export` configuration option `timestep-interval` to `every-n-time-windows`
-- Reneamed `action` configuration option `on-timestep-complete-post` to `on-time-window-complete-post`
+- Renamed `action` configuration option `on-timestep-complete-post` to `on-time-window-complete-post`
 
 # Building
 
