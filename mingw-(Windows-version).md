@@ -1,5 +1,3 @@
-:warning: This page needs updates for preCICE v2 :warning:
-
 Using preCICE on Windows is considered experimental, as it is primarily used on Linux systems. Read the [building instructions for Linux](Building).
 
 See also [this issue](https://github.com/precice/precice/issues/94) and changed files: [Patch_1.4.0](https://github.com/precice/precice/files/2940747/Patch_1.4.0.zip)
@@ -63,9 +61,14 @@ Install Microsoft MPI (MS-MPI): [MS-MPI](http://www.math.ucla.edu/~wotaoyin/wind
 scons compiler=g++ petsc=no python=no build=Release spirit2=no platform=mingw -j6
 ```
 
-### 4.2 cmake (**recommended**):
+### 4.2 cmake for 1.6.1 vrsion (**recommended**):
 ```
 cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES=-lws2_32 -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DMPI=OFF -DPETSC=OFF -DPYTHON=OFF -DCMAKE_INSTALL_PREFIX=/mingw64
+```
+
+### 4.2.1 cmake for 2.0.0 version (**recommended**):
+```
+cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES=-lws2_32 -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DPRECICE_MPICommunication=OFF -DPRECICE_PETScMapping=OFF -DPRECICE_PythonActions=OFF -DCMAKE_INSTALL_PREFIX=/mingw64
 ```
 
 ***
