@@ -61,7 +61,7 @@ Install Microsoft MPI (MS-MPI): [MS-MPI](http://www.math.ucla.edu/~wotaoyin/wind
 scons compiler=g++ petsc=no python=no build=Release spirit2=no platform=mingw -j6
 ```
 
-### 4.2 cmake for 1.6.1 vrsion (**recommended**):
+### 4.2 cmake for 1.6.1 version (**recommended**):
 ```
 cmake -G "MSYS Makefiles" -DCMAKE_CXX_STANDARD_LIBRARIES=-lws2_32 -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DMPI=OFF -DPETSC=OFF -DPYTHON=OFF -DCMAKE_INSTALL_PREFIX=/mingw64
 ```
