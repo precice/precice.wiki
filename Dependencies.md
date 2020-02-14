@@ -22,7 +22,7 @@ In Ubuntu 18.04 or newer, everything is available through the distribution's rep
 
 ```
 sudo apt update && \
-sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python-dev python-numpy
+sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python3-dev python-numpy
 ```
 
 ### Ubuntu 16.04
@@ -32,7 +32,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 1. Install all the available dependencies through APT:
    ```
    sudo apt update && \
-   sudo apt install build-essential cmake libxml2-dev petsc-dev python-dev python-numpy
+   sudo apt install build-essential cmake libxml2-dev petsc-dev python3-dev python3-numpy
    ```
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 3. [Get Eigen from source](Dependencies#eigen). You could alternatively install the package `libeigen3-dev`, but you may face [issues with nearest-projection mapping](https://github.com/precice/precice/issues/603#issuecomment-573139840).
@@ -44,7 +44,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 ```
 sudo yum groupinstall 'Development Tools'
 sudo yum update
-sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel python-devel
+sudo yum install cmake3 libxml2-devel eigen3 openmpi-devel python3-devel
 
 export PATH=/usr/lib64/openmpi/bin:$PATH
 export CC=/opt/rh/devtoolset-7/root/usr/bin/gcc
@@ -206,7 +206,7 @@ Finally, in some cases you may need to have PETSc in your `CPATH`, `LIBRARY_PATH
 You only need [Python](https://www.python.org/) if you want to use the Python action interface (only used for rare applications). If you don't need this feature, you may specify `PRECICE_PythonActions=off` (default).
 In particular, you don't need to build with Python if you only want to use the Python bindings.
 
-You probably already have Python installed. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python and NumPy. On Debian/Ubuntu, install the packages `python-numpy` and `python-dev`.
+You probably already have Python installed. Howewer, in order to use the Python interface, you also need to install NumPy and the header files for Python and NumPy. On Debian/Ubuntu, install the packages `python3-numpy` and `python3-dev`.
 
 ## MPI (optional)
 
