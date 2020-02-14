@@ -77,3 +77,11 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
 - CMake `CMAKE_BUILD_TYPE` is automatically set to `Debug`, if empty
 - CMake variables for enabling C and Fortran
 - Removed SCons completely. You can do everything and much more with [CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake).
+
+# Side-changes
+
+All the tutorials are now adapted for preCICE v2. You can still find a [version compatible with preCICE v1.6.1 here](https://github.com/precice/tutorials/tree/precice-v1.6).
+
+Most of the adapters (all apart from the "under initial development" ones) are now only supporting the latest version of preCICE. Make sure also that you are using the correct branch: an adapter's `develop` is supposed to work with preCICE `develop`, and similar for `master`.
+
+At the same time as preCICE v2, we also changed the configuration format of the OpenFOAM adapter: Instead of a yaml file, it is now an OpenFOAM dictionary, making installation even easier. Please refer to the [Configuration](https://github.com/precice/openfoam-adapter/wiki/Configuration) page for more details and to the [Notes on OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM) for the currently supported versions.
