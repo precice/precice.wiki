@@ -60,8 +60,8 @@ note: candidate: precice::SolverInterface::SolverInterface(const string&, const 
   preCICE defaults to `master:mpi-single` for parallel participants (see [#572](https://github.com/precice/precice/pull/572)).
 - Remove `distribution-type="..."` from `m2n` tags.  
   It now defaults to `point-to-point`, use the attribute `enforce-gather-scatter=1` if this is not desired (see [#572](https://github.com/precice/precice/pull/572)).
-- Renamed `cplscheme` configuration option `timestep-length` to `time-window-size`
-- Renamed `cplscheme` configuration option `max-timesteps` to `max-time-windows`
+- Renamed `coupling-scheme` configuration option `timestep-length` to `time-window-size`
+- Renamed `coupling-scheme` configuration option `max-timesteps` to `max-time-windows`
 - Renamed `post-processing` to `acceleration`
 - Renamed `acceleration` configuration option `timesteps-reused` to `time-windows-reused`
 - Renamed `acceleration` configuration option `reused-timesteps-at-restart` to `reused-time-windows-at-restart`
