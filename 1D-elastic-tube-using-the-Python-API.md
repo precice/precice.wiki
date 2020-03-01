@@ -20,5 +20,5 @@ For running the 1D elastic tube example, you need the following Python modules:
 
 # Running
 
-* go to ```elastictube1d/PythonTube```.
+* go to ```elastictube1d/python```.
 * run ```python FluidSolver.py precice-config.xml``` and ```python StructureSolver.py precice-config.xml```, each in a different shell.
