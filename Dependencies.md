@@ -22,7 +22,7 @@ In Ubuntu 18.04 or newer, everything is available through the distribution's rep
 
 ```
 sudo apt update && \
-sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python3-dev python-numpy
+sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python3-dev python3-numpy
 ```
 
 ### Ubuntu 16.04
