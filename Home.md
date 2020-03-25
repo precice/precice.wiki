@@ -1,6 +1,4 @@
-:beers: **1st preCICE Workshop, February 17-18, 2020 in Munich, Germany** :beers: 
-
-:rocket: Registration is now open! [Read more](https://www.precice.org/preCICE2020/). :rocket: 
+:movie_camera: Did you miss the [1st preCICE Workshop](https://www.precice.org/preCICE2020/)? You can now find the recorded talks on [YouTube](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A). :movie_camera:
 
 ***
 
