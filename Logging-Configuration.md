@@ -1,5 +1,7 @@
 Logging in preCICE is based on [boost.log](http://www.boost.org/doc/libs/1_61_0/libs/log/doc/html/index.html). By default, preCICE provides a meaningful logging output to stdout. In case you want to modify the default logging, this page describes how to do this. 
 
+For debug logging, you need to [build preCICE in debug mode](https://github.com/precice/precice/wiki/Building:-Using-CMake#options). Please note that the Debian packages are not built in debug mode. 
+
 In principle, to modify the logging, you simply define your own logging. This is done in the preCICE configuration file. We start here with a dummy example. Further below, you can find useful examples for certain use cases: 
 
 ```
