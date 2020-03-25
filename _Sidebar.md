@@ -125,7 +125,7 @@
 * [Available adapters](https://www.precice.org/codes/)
 * [Adapter Example](Adapter-Example)
 * [C++ API (Doxygen)](http://xgm.de/precice/docs/develop/classprecice_1_1SolverInterface.html)
-* [C++ Dummy Solver](https://github.com/precice/precice/tree/develop/tools/solverdummies/cpp)
+* [C++ Dummy Solver](https://github.com/precice/precice/tree/develop/examples/solverdummies/cpp)
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
 * [Initializing preCICE in an existing MPI environment](Initializing-preCICE-in-an-existing-MPI-environment)
