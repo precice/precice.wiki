@@ -67,7 +67,7 @@ Find out more details on how to configure preCICE.
 * [Coupling Scheme](Coupling-Scheme-Configuration)
    * [Multi-coupling](Multi-Coupling-Configuration)
    * [Mesh Exchange](Mesh-Exchange-Configuration)
-* [Acceleration](Acceleration)
+* [Acceleration](Acceleration-Configuration)
 * [Logging](Logging-Configuration)
 * [Exports](Exports-Configuration)
 * [Actions](Actions-Configuration)
