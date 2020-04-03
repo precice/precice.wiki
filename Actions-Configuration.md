@@ -28,6 +28,7 @@ Pre-implemented actions are:
 * `scale-by-computed-dt-ratio` / `scale-by-computed-dt-part-ratio` / `scale-by-dt`: Modify coupling data by timestep size
 * `compute-curvature`: Compute curvature values at vertices
 * `summation`: Sums up the data from source participants and writes to target participant
+
 For more details, please refer to the [XML reference](XML-Reference).
 
 ***
