@@ -47,13 +47,13 @@ Structure deformation: **CalculiX**, a free three-dimensional finite element sol
 
 For simulating the described case, the following software is necessary:
 
-* [OpenFOAM](https://www.openfoam.com/releases/openfoam-v1806/): the package that provides the fluid solver. Using OpenFOAM under Docker is **not** recommended in this case, because you would need to build CalculiX and preCICE inside the same container. So better build OpenFOAM on your Linux machine or look for packages for your distribution. See also our [notes on OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM).
+* [OpenFOAM](https://www.openfoam.com/): the package that provides the fluid solver. Using OpenFOAM under Docker is **not** recommended in this case, because you would need to build CalculiX and preCICE inside the same container. So better build OpenFOAM on your Linux machine or look for packages for your distribution. See also our [notes on OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM).
 
-* [CalculiX](http://www.dhondt.de/cgx_2.13.all.tar.bz2): the package that provides the solid solver. See our [building instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX) or the [official building instructions](http://www.dhondt.de/cgx_2.13.INSTALL). You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). If you have it installed as e.g. `cgx_2.13`, adjust the run scripts or create an alias/link to it.
+* [CalculiX](http://calculix.de/): the package that provides the solid solver. See our [building instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX). You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). If you have it installed as e.g. `cgx_2.13`, adjust the run scripts (`runFluid`,`runSolid`,`Allrun`) or create an alias/link to it. In case you have troubles installing CGX, you can also skip it (look for comments later).
 
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library. **Important:** Build it with PETSc enabled! (PETSc-enabled RBF mapping) In case you have problems running this tutorial, check if [this PETSc-related known problem](https://github.com/precice/precice/wiki/Tests#known-petsc-rbf-test-failures) applies to you (e.g. try running with nearest-neighbor mapping instead of RBF).
+* [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library. **Important:** Build it with PETSc enabled! (PETSc-enabled RBF mapping) In case you have problems running this tutorial, check if [this PETSc-related known problem](https://github.com/precice/precice/wiki/Tests#known-petsc-rbf-test-failures) applies to you (e.g. try running with nearest-neighbor mapping instead of RBF).
 
-After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.13](https://github.com/precice/calculix-adapter/).
+After installing both solvers and preCICE, you need to [build the OpenFOAM adapter (for your OpenFOAM version)](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter (for your CalculiX version)](https://github.com/precice/calculix-adapter/).
 
 ## Step 2: Setup solvers
 
@@ -99,13 +99,13 @@ In the preCICE configuration file (`precice-config.xml`), each of the fluid mesh
 </mesh>
 ```
 
-Similarly, we can use all the defined meshes in the `Fluid` participant, write and read data from the respective meshes and do the mappings there (in this case, [RBF mapping](https://github.com/precice/precice/wiki/Mapping-Configuration), which requires preCICE to be [built with PETSc enabled](https://github.com/precice/precice/wiki/Building)). You may change these tags to `mapping:nearest-neighbor` if you don't have PETSc installed.
+Similarly, we can use all the defined meshes in the `Fluid` participant, write and read data from the respective meshes and do the mappings there (in this case, [RBF mapping](https://github.com/precice/precice/wiki/Mapping-Configuration), which requires preCICE to be [built with PETSc enabled](https://github.com/precice/precice/wiki/Building)). You may change these tags to `mapping:nearest-neighbor` if you don't have PETSc installed, but expect less accurate results.
 
 ```xml
 <write-data name="Forces0" mesh="Fluid-Mesh-Faces"/>
 <read-data name="Displacements0" mesh="Fluid-Mesh-Nodes"/>
-<mapping:petrbf-thin-plate-splines direction="write" from="Fluid-Mesh-Faces" to="Solid" constraint="conservative" y-dead="true" />
-<mapping:petrbf-thin-plate-splines direction="read" from="Solid" to="Fluid-Mesh-Nodes" constraint="consistent"/>
+<mapping:rbf-thin-plate-splines direction="write" from="Fluid-Mesh-Faces" to="Solid" constraint="conservative" y-dead="true" />
+<mapping:rbf-thin-plate-splines direction="read" from="Solid" to="Fluid-Mesh-Nodes" constraint="consistent"/>
 ```
 
 Concerning the coupling scheme, the perpendicular flap case is configured for explicit coupling by default, as it is meant to be a quick simulation through which you can learn using preCICE. The implicit coupling configuration is also available as a commented-out snippet in the same file. For the cylinder-flap case, however, we have to use implicit coupling due to instabilities that an explicit scheme would cause.
@@ -121,7 +121,7 @@ The parallel version differs in the following way:
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
 * It reconstructs the OpenFOAM case at the end.
 
-Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`.
+Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`. In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory.
 
 **Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`.
 
