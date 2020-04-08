@@ -1,5 +1,7 @@
 :movie_camera: Did you miss the [1st preCICE Workshop](https://www.precice.org/preCICE2020/)? You can now find the recorded talks on [YouTube](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A). :movie_camera:
 
+:telephone_receiver: [Meet preCICE: 1st community hour on April 15, 2020](https://precice.discourse.group/t/meet-precice-1st-community-hour-videoconference-april-15-2020/196) :woman_technologist: :earth_africa: :man_technologist:
+
 ***
 
 
