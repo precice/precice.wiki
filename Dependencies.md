@@ -7,7 +7,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.65.1)
 * [libxml2](Dependencies#libxml2)
-* [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6)
+* [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6, recommended >=3.12)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
 * [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI >= 2)
 
@@ -172,7 +172,7 @@ Most likely, the library is already installed. In order to compile preCICE, you 
 ## PETSc (optional)
 You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `PRECICE_PETScMapping=off`.
 
-We require at least version 3.6.
+We require at least version 3.6. Since [older PETSc packages often cause problems](https://github.com/precice/precice/issues/115), we recommend at least version 3.12.
 
 ### Option 1: Install PETSc through your package manager
 In Debian/Ubuntu, install the packages `libpetsc3.6` and `petsc-dev`.
