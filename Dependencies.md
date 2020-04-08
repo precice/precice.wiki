@@ -5,7 +5,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, e.g. GCC version >= 5)
 * [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
-* [Boost](Dependencies#boost) (version >= 1.65.1)
+* [Boost](Dependencies#boost) (version >= 1.65.1) (currently issues with 1.72, planned to fix)
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6, recommended >=3.12)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
