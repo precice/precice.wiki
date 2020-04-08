@@ -18,12 +18,14 @@ Other modern versions of popular Linux distributions are also perfectly compatib
 
 ### Ubuntu 18.04 or newer
 
-In Ubuntu 18.04 or newer, everything is available through the distribution's repositories:
+In Ubuntu 18.04 or newer, almost everything is available through the distribution's repositories:
 
 ```
 sudo apt update && \
-sudo apt install build-essential cmake libeigen3-dev libxml2-dev petsc-dev libboost-all-dev python3-dev python3-numpy
+sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev python3-dev python3-numpy
 ```
+
+Please [build PETSc from source to avoid problems with the Ubuntu PETSc packages](https://github.com/precice/precice/issues/115).
 
 ### Ubuntu 16.04
 
@@ -172,7 +174,7 @@ Most likely, the library is already installed. In order to compile preCICE, you 
 ## PETSc (optional)
 You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `PRECICE_PETScMapping=off`.
 
-We require at least version 3.6. Since [older PETSc packages often cause problems](https://github.com/precice/precice/issues/115), we recommend at least version 3.12.
+We require at least version 3.6. Since [older PETSc packages often cause problems](https://github.com/precice/precice/issues/115), we recommend at least version 3.12. If you want to use a version between 3.6 and 3.12, please build PETSc with 64bit index sizes.
 
 ### Option 1: Install PETSc through your package manager
 In Debian/Ubuntu, install the packages `libpetsc3.6` and `petsc-dev`.
