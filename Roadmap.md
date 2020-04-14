@@ -15,29 +15,31 @@ If you are looking for features introduced already in the past, have a look at o
 - Keep investing on **[Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack)**
 - Extend **documentation on "How to write an adapter"** (e.g. for mesh generation and moving meshes)
 - Develop a **tutorial on electromagnetics**
-- Develop **mapping with higher order shape functions**
+- Allow **solver-based data mapping** to support higher order shape functions
 - Create videos and upload them on **YouTube**
     * Already created a [YouTube channel](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A/)
     * Create video tutorials
 - Organize a **preCICE workshop again in 2021**
-    * Add a talk on documentation (online resources) and community ("How to become a good user") in the main part
-    * Offer again an optional (longer!) introductory course on the first day (e.g. Monday)
-    * Start with an evening event (e.g. Monday dinner)
-    * More presentations (and training) from users
+    * Offer again an optional (potentially longer) introductory course on the first day (e.g. Monday)
+    * Add an overview talk on documentation ("Where is what") and community ("How to become a good user") 
+    * Start main part with an evening event (e.g. Monday dinner)
+    * More presentations (and training) from users (open call)
     * More presentations on new and future features
+    * Offer again optional hands-on user support to close the workshop
 
 ## Mid-future (preCICE 2.x or later)
 
 - [macOS support](https://github.com/precice/precice/issues/519)
 - [`watch-integral`](https://github.com/precice/precice/issues/342)
 - [Contiguous mapping](https://github.com/precice/precice/issues/489)
-- [Nearest-Projection mapping with quadratic elements](https://github.com/precice/precice/issues/153)
+- [Nearest-Projection mapping for quad meshes](https://github.com/precice/precice/issues/153)
 - [RBF mapping without PETSc](https://github.com/precice/precice/issues/718)
 - [Non-mesh-related global data exchange](https://github.com/precice/precice/issues/202)
 - [Improved error messages](https://github.com/precice/precice/issues/698)
 - [Windows support](https://github.com/precice/precice/issues/200)
 - [Brute-force re-initialization](https://github.com/precice/precice/issues/225)
 - [Spliting interface into patches](https://github.com/precice/precice/issues/374)
+- [Global non-mesh-associated coupling data](https://github.com/precice/precice/issues/202) 
 - [Two-level initialization enabled by default](https://github.com/precice/precice/issues/633)
   * Currently, we perform the mesh initialization in preCICE in a gather-scatter approach: The communicated mesh is gathered on one side and scattered on the other. This limits the size of the coupling mesh and the scalability (for very large cases). We plan to replace this technique with a two-level approach: Exchanging bounding boxes first and do a parallel mesh initialization afterwards. Ultimately, this will also allow to handle dynamically changing meshes efficiently. This feature was introduced in preCICE v2.0, but is currently switched off by default.
 
@@ -47,7 +49,6 @@ If you are looking for features introduced already in the past, have a look at o
 * Support for **dynamic adaptive meshes**
 * Full support for [Volume coupling](https://github.com/precice/precice/issues/468)
 * Dimensionalized coupling data
-* High-order data mapping
 
 There are even more features coming, stay tuned!
 
