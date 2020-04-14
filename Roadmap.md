@@ -48,7 +48,6 @@ If you are looking for features introduced already in the past, have a look at o
 * **3D-1D and 3D-2D data mapping**, e.g. to couple a 3D fluid solver with a 1D model.  
 * Support for **dynamic adaptive meshes**
 * Full support for [Volume coupling](https://github.com/precice/precice/issues/468)
-* Dimensionalized coupling data
 * Solver-based data mapping to support higher order shape functions
 
 There are even more features coming, stay tuned!
