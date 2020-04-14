@@ -14,7 +14,7 @@ If you are looking for features introduced already in the past, have a look at o
 - Provide a reference **virtual machine image** with preCICE already installed (e.g. implement this with [Vagrant](https://www.vagrantup.com/))
 - Keep investing on **[Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack)**
 - Extend **documentation on "How to write an adapter"** (e.g. for mesh generation and moving meshes)
-- Develop a **tutorial on electromagnetics** (potential student topic)
+- Develop a **tutorial on electromagnetics**
 - Develop **mapping with higher order shape functions**
 - Create videos and upload them on **YouTube**
     * Already created a [YouTube channel](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A/)
