@@ -49,6 +49,7 @@ If you are looking for features introduced already in the past, have a look at o
 * Support for **dynamic adaptive meshes**
 * Full support for [Volume coupling](https://github.com/precice/precice/issues/468)
 * Dimensionalized coupling data
+* Solver-based data mapping to support higher order shape functions
 
 There are even more features coming, stay tuned!
 
