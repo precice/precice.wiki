@@ -20,7 +20,6 @@ If you are looking for features introduced already in the past, have a look at o
     * Already created a [YouTube channel](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A/)
     * Create video tutorials
 - Organize a **preCICE workshop again in 2021**
-    * Offer more optional points at the beginning
     * Add a talk on documentation (online resources) and community ("How to become a good user") in the main part
     * Offer again an optional (longer!) introductory course on the first day (e.g. Monday)
     * Start with an evening event (e.g. Monday dinner)
