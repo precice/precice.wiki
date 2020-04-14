@@ -11,7 +11,7 @@ If you are looking for features introduced already in the past, have a look at o
     * All user documentation in one place (not in different wikis, READMEs, ...)
     * Create a Community section to better communicate the size and contributions of the community, provide contribution guides
     * Getting preCICE: first choose the target system, then get instructions for the specific system
-- Provide a reference **virtual machine image** with preCICE already installed (e.g. implement this with [Vagrant](https://www.vagrantup.com/))
+- Provide a reference **virtual machine image** with preCICE already installed
 - Keep investing on **[Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack)**
 - Extend **documentation on "How to write an adapter"** (e.g. for mesh generation and moving meshes)
 - Develop a **tutorial on electromagnetics**
