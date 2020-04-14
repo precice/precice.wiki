@@ -4,6 +4,43 @@ In this page you can find information about features that we plan to introduce i
 
 If you are looking for features introduced already in the past, have a look at our [Changelog](https://github.com/precice/precice/blob/develop/CHANGELOG.md).
 
+## Main feedback from the [1st preCICE Workshop](https://precice.discourse.group/t/precice-workshop-2020-updates/40/7)
+
+- Restructure the **[precice.org](https://www.precice.org/) website** and **documentation**
+    * Get faster to the first steps for users
+    * All user documentation in one place (not in different wikis, READMEs, ...)
+    * Create a Community section to better communicate the size and contributions of the community, provide contribution guides
+    * Getting preCICE: first choose the target system, then get instructions for the specific system
+- Provide a reference **virtual machine image** with preCICE already installed (e.g. implement this with [Vagrant](https://www.vagrantup.com/))
+- Keep investing on **[Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack)**
+- Extend **documentation on "How to write an adapter"** (e.g. for mesh generation and moving meshes)
+- Develop a **tutorial on electromagnetics** (potential student topic)
+- Develop **mapping with higher order shape functions**
+- Create videos and upload them on **YouTube**
+    * Already created a [YouTube channel](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A/)
+    * Create video tutorials
+- Organize a **preCICE workshop again in 2021**
+    * Offer more optional points at the beginning
+    * Add a talk on documentation (online resources) and community ("How to become a good user") in the main part
+    * Offer again an optional (longer!) introductory course on the first day (e.g. Monday)
+    * Start with an evening event (e.g. Monday dinner)
+    * More presentations (and training) from users
+    * More presentations on new and future features
+
+## Coming next (preCICE v2.1 / v2.2)
+
+- [macOS support](https://github.com/precice/precice/issues/519)
+- [`watch-integral`](https://github.com/precice/precice/issues/342)
+- [Contiguous mapping](https://github.com/precice/precice/issues/489)
+- [Nearest-Projection mapping with quadratic elements](https://github.com/precice/precice/issues/153)
+- [RBF mapping without PETSc](https://github.com/precice/precice/issues/718)
+- [Non-mesh-related global data exchange](https://github.com/precice/precice/issues/202)
+- [Improved error messages](https://github.com/precice/precice/issues/698)
+- [Windows support](https://github.com/precice/precice/issues/200)
+- [Brute-force re-initialization](https://github.com/precice/precice/issues/225)
+- [Spliting interface into patches](https://github.com/precice/precice/issues/374)
+- [Two-level initialization enabled by default](https://github.com/precice/precice/issues/633)
+
 ## Mid-future (preCICE 2.x or later)
 * **3D-1D and 3D-2D data mapping**, e.g. to couple a 3D fluid solver with a 1D model.  
 * **Parallel Initialization** Currently, we perform the mesh initialization in preCICE in a gather-scatter approach: The communicated mesh is gathered on one side and scattered on the other. This limits the size of the coupling mesh and the scalability (for very large cases). We plan to replace this technique with a two-level approach: Exchanging bounding boxes first and do a parallel mesh initialization afterwards. Ultimately, this will also allow to handle dynamically changing meshes efficiently. This feature was introduced in preCICE v2.0, but is currently switched off by default.
