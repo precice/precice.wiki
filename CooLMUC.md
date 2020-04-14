@@ -49,6 +49,8 @@ export BOOST_ROOT='path/to/boost_install'
 ```
 Then, follow the description above (without loading the boost module).
 
+You can also try not installing Boost, but directly using the `path/to/boost_source/libs` and `path/to/boost_source/boost` directories instead.
+
 ### PETSc
 
 There are some available versions of PETSc. You might want to pick one of them and install preCICE. In our case, the available versions are unfortunately not compatible with our (above) chosen MPI version and the compilation fails. Hence, we install our own PETSc version: 
