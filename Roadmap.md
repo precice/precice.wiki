@@ -39,7 +39,6 @@ If you are looking for features introduced already in the past, have a look at o
 - [Windows support](https://github.com/precice/precice/issues/200)
 - [Brute-force re-initialization](https://github.com/precice/precice/issues/225)
 - [Spliting interface into patches](https://github.com/precice/precice/issues/374)
-- [Global non-mesh-associated coupling data](https://github.com/precice/precice/issues/202) 
 - [Two-level initialization enabled by default](https://github.com/precice/precice/issues/633)
   * Currently, we perform the mesh initialization in preCICE in a gather-scatter approach: The communicated mesh is gathered on one side and scattered on the other. This limits the size of the coupling mesh and the scalability (for very large cases). We plan to replace this technique with a two-level approach: Exchanging bounding boxes first and do a parallel mesh initialization afterwards. Ultimately, this will also allow to handle dynamically changing meshes efficiently. This feature was introduced in preCICE v2.0, but is currently switched off by default.
 
