@@ -14,11 +14,20 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
 
-Other modern versions of popular Linux distributions are also perfectly compatible. Since our users have tried preCICE on various distributions, you may as well ask on our [mailling list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice) for any questions.
+Other modern versions of popular Linux distributions are also perfectly compatible, here we just list a few popular options. Since our users have tried preCICE on various distributions, you may as well ask on our [forum](https://precice.discourse.group/) for any questions.
 
-### Ubuntu 18.04 or newer
+### Ubuntu 20.04
 
-In Ubuntu 18.04 or newer, almost everything is available through the distribution's repositories:
+In Ubuntu 20.04, everything is available through the distribution's repositories:
+
+```
+sudo apt update && \
+sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev petsc-dev python3-dev python3-numpy
+```
+
+### Ubuntu 18.04
+
+In Ubuntu 18.04, almost everything is available through the distribution's repositories:
 
 ```
 sudo apt update && \
