@@ -1,4 +1,4 @@
-In the directory [elastictube1d/PythonTube](https://github.com/precice/elastictube1d/tree/master/PythonTube), you can find the 1D elastic tube example implemented using the Python API of preCICE. **Be aware that this is currently an experimental tool!**
+In the directory [elastictube1d/python](https://github.com/precice/elastictube1d/tree/master/python) of the [elastictube1d repository](https://github.com/precice/elastictube1d), you can find the 1D elastic tube example implemented using the Python API of preCICE. **Be aware that this is currently an experimental tool!**
 
 # Setup
 
