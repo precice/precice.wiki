@@ -148,7 +148,8 @@ If, for any reason, the dependencies of Boost on itself are not resolved correct
 ### Option 2: Build Boost from source
 If your distribution provides an older version of Boost, you need to build it from source. Here is an example for Ubuntu 16.04 and Boost 1.66:
 1. [Download](http://www.boost.org/users/download/) and extract Boost into any directory. Switch to that directory.
-2. Prepare the installation, selecting only the libraries that need to be built (this does not affect the header-only libraries). We will later move these files to the system directory `/usr/local`. Execute: 
+2. Prepare the installation, selecting only the libraries that need to be built (this does not affect the header-only libraries). We will later move these files to the system directory `/usr/local`. On systems using modules, we recommend to specify the toolset manually by additionally passing `--with-toolset=gcc` (or `intel`).  
+Execute: 
    ```
    ./bootstrap.sh --with-libraries=log,thread,system,filesystem,program_options,test --prefix=/usr/local
    ```
