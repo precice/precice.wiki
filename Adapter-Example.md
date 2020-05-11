@@ -105,6 +105,8 @@ void writeBlockVectorData (int dataID, int size, int* vertexIDs, double* values)
 Similarly, there are methods for reading coupling data: `readVectorData` and `readBlockVectorData`. Furthermore,
 preCICE distinguishes between scalar and vector data. For scalar data, similar methods exist (please refer to the [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp)).
 
+Note that the `vertexID`/`vertexIDs` get values defined by preCICE and should not be assumed to be ordered or in any other way predictable. In order to read and write data, always use the `vertexID`/`vertexIDs` that you got from `setMeshVertex`/`setMeshVertices`.
+
 The following code shows how the mesh & data access API is incorporated.
 
 ```cpp
