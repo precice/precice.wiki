@@ -149,10 +149,7 @@ turnOffSolver();
 
 Note that your solver needs to provide `computeForces` and `setDisplacements` (or similar methods).  
 
-Once your adapter reaches this point you may test your adapter against one of our [dummies](https://github.com/precice/precice/tree/develop/tools/solverdummies), e.g. [the one in Fortran](https://github.com/precice/precice/tree/develop/tools/solverdummies/fortran), started with 
-```
-./SolverProxy precice-config.xml StructureSolver StructureMesh
-``` 
+Once your adapter reaches this point you may test your adapter against one of our [dummies](https://github.com/precice/precice/tree/develop/examples/solverdummies).
 
 Here, use the following `precice-config.xml`: 
 
@@ -282,7 +279,7 @@ turnOffSolver();
 
 Note that the methods `saveOldState` and `reloadOldState` need to be provided by the solvers. At each time step, preCICE performs sub-iterations for implicit coupling, hence the solvers must be able to save the state at the current time step and reload it. The variables that need to be stored in a checkpoint depend highly on your solver. Storing complete volume data of all variables is the brute-force methods. Sometimes, however, it might be sufficient to only store boundary values.  
 
-At this state, you can again test your adapted solver against a proxy. Make sure to adjust the config file for implicit coupling scheme:
+At this state, you can again test your adapted solver against a [solver dummy](https://github.com/precice/precice/tree/develop/examples/solverdummies). Make sure to adjust the config file for implicit coupling scheme:
 
 ```xml
 [...]
