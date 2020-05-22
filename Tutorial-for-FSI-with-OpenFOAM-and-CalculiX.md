@@ -123,7 +123,7 @@ The parallel version differs in the following way:
 
 Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`. In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory.
 
-**Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`.
+**Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`. In the `cylinderFlap` case, you may want to enable `residualControl`, which also depends on the OpenFOAM version you are using.
 
 In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
