@@ -22,7 +22,7 @@ At the outlet, pressure is set to zero and velocity to `zeroGradient`.
 The top, bottom and flap are walls with the `noslip` condition. 
 This is a quasi-2D simulation, with one cell in width and empty conditions are imposed on the front and back.
 
-On the structural side, the flap is clamped at the bottom. For all points, movement in z-direction and rotation about the x- and y-axis is prohibited. A 3D mesh is used for deal.II, although this is a 2D simulations, since a Finite Element discretization is coupled with a Finite Volume grid. Theoretically, it would be possible to use a real 2D mesh for this coupling, but it is not yet implemented. Have a look at the issue [precice/dealii-adapter#5](https://github.com/precice/dealii-adapter/issues/5) for more information.
+On the structural side, the flap is clamped at the bottom. 
 
 ## Running the Simulation
 1. Preparation:
@@ -37,9 +37,9 @@ On the structural side, the flap is clamped at the bottom. For all points, movem
    ./runFluid -parallel
    ```
    for a parallel run.
-   The Solid participant is only designed for serial runs. Therefore, open another terminal, navigate to the simulation directory and execute the deal.II binary file by:
+   The Solid participant is only designed for serial runs. Therefore, open another terminal, navigate to the simulation directory and execute the deal.II binary file e.g. by:
    ```
-   ./Solid/coupled_elasto_dynamics ./Solid/parameters.prm
+   ./linear_elasticity ./Solid/linear_elasticity.prm
    ```
    It is important to start both solvers in the same directory.
 ## Postprocessing
@@ -49,7 +49,7 @@ Apart from the usual result files, a watchpoint has been defined in the `precice
 
 ![flap_tip](https://user-images.githubusercontent.com/33414590/58786669-62eb3780-85e8-11e9-81a0-5432c3e251c3.png)
 
-Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model is less accurate in high displacements.
+Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model is not sufficient for large displacements. Therefore, it is recommended to use the nonlinear solver.
 
 # Cylinder with a Flap
 This tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
