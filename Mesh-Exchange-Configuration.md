@@ -19,8 +19,8 @@ All this sounds complicated at first, but is relatively clear once you draw the 
 
 <participant name="MySolver2"> 
     <use-mesh name="MyMesh2" provide="yes"/> 
-    <read-data name="Forces" mesh="MyMesh1"/> 
-    <write-data name="Temperature" mesh="MyMesh1"/> 
+    <read-data name="Forces" mesh="MyMesh2"/> 
+    <write-data name="Temperature" mesh="MyMesh2"/> 
 ...
 </participant>
 
