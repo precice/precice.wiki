@@ -130,6 +130,7 @@
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
 * [Initializing preCICE in an existing MPI environment](Initializing-preCICE-in-an-existing-MPI-environment)
+* [Dealing with distributed meshes](https://github.com/precice/precice/wiki/Dealing-with-distributed-meshes)
 * [Porting adapters from preCICE 1.x to 2.x](Porting-adapters-from-preCICE-1.x-to-2.x)
 
 ## 7. Information on numerical methods
