@@ -8,9 +8,9 @@ We will focus on distributed meshes as they are often used in parallelized finit
 
 This setup is not only relevant for the internal degrees of freedom, but also for the coupling mesh of preCICE: The ranks have to call `precice::setMeshVertex(...)` or `precice::setMeshVertices(...)` to define the coupling mesh. In the following we want to discuss strategies how preCICE can be used in such a situation and how we can deal with "ghost vertices".
 
-## Use a `read_mesh` and a `write_mesh`
+## Define two separate meshes as `read_mesh` and `write_mesh`
 
-We create a `write_mesh` where we *only* call `precice::setMeshVertex(...)` for vertices owned by the rank. We do no add "ghost vertices" to the `write_mesh`, since they are owned by another rank and only the owning rank is allowed to write values (e.g. via `precice::writeBlockScalarData(...)`) to that mesh. 
+We create a `write_mesh` where we call `precice::setMeshVertex(...)` *only* for the vertices owned by the rank. We do no add "ghost vertices" to the `write_mesh`, since they are owned by another rank and only the rank having ownership is allowed to write values (e.g. via `precice::writeBlockScalarData(...)`) to that mesh. 
 
 Additionally, we create a `read_mesh`, where we call `precice::setMeshVertex(...)` for vertices owned by the rank *and* "ghost vertices". This allows the rank to read the values for "ghost vertices", if required (e.g. via `precice::readBlockScalarData(...)`).
 
@@ -22,12 +22,12 @@ Discussion of this approach:
 
 ## Use a single `mesh` and duplicate ghost vertices
 
-Each rank can only access the vertices that it has also defined. Therefore, in this approach we have to call `precice::setMeshVertex(...)` for all vertices owned by the rank *and* "ghost vertices", since we will have to read coupling data from "ghost vertices". Note that we will additionally have to write data to "ghost vertices", even though, the rank does per definition not own the "ghost vertices". Here, it becomes especially important to make sure that the values written by the rank that owns the vertices and the rank(s) where the vertices are only "ghost vertices" are consistent, since otherwise problems will occur.
+Each rank can only access the vertices that it has previously defined. Therefore, in this approach we have to call `precice::setMeshVertex(...)` for all vertices owned by the rank *and* "ghost vertices", since we will have to read coupling data from "ghost vertices". Note that we will additionally have to write data to "ghost vertices", even though, the rank does per definition not own the "ghost vertices". Here, it becomes especially important to make sure that the values written by the rank that owns the vertices and the rank(s) where the vertices are only "ghost vertices" are consistent, otherwise problems will occur.
 
 Discussion of this approach:
 
 * Only one mesh.
-* Same `precice-config.xml` like for serial case.
+* Same `precice-config.xml` as for serial case.
 * Duplication of "ghost vertices" with possible inconsistencies.
 
 ## Use a single `mesh` and communicate ghost vertices inside adapter
@@ -37,5 +37,5 @@ In this approach we do not define "ghost vertices" in preCICE, but only the vert
 Discussion of this approach:
 
 * Only one mesh.
-* Same `precice-config.xml` like for serial case.
+* Same `precice-config.xml` as for serial case.
 * Solver API required to communicate values of "ghost vertices".
