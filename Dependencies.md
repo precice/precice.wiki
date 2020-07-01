@@ -9,7 +9,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6, recommended >=3.12)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
-* [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI >= 2)
+* [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI, but you probably don't need this feature)
 
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
