@@ -63,6 +63,7 @@ Afterwards, depending on your interests, you may continue here:
 ## 3. Configuration of preCICE
 Find out more details on how to configure preCICE. 
 * [Basics](Basic-Configuration)
+   * [XML Reference](XML-Reference)
 * [Mapping](Mapping-Configuration)
 * [Communication](Communication-Configuration)
 * [Coupling Scheme](Coupling-Scheme-Configuration)
