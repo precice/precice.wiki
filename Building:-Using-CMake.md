@@ -6,6 +6,8 @@
 * [xSDK Compliance](#xsdk-compliance)
 * [General information on CMake](#general-information-on-cmake)
 
+:information_source: Struggling to install dependencies or build preCICE from source? You can also [get a binary package](https://github.com/precice/precice/releases) or [get everything built with Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack). :information_source: 
+
 ## Main steps
 
 1. Install the required [dependencies](Dependencies) and make sure you are using a recent CMake version.
