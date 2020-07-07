@@ -7,7 +7,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [Eigen](Dependencies#eigen)
 * [Boost](Dependencies#boost) (version >= 1.65.1, version < 1.73.0 up to preCICE 2.0.2)
 * [libxml2](Dependencies#libxml2)
-* [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.6, recommended >=3.12)
+* [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.12)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
 * [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI, but you probably don't need this feature)
 
@@ -43,11 +43,12 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 1. Install all the available dependencies through APT:
    ```
    sudo apt update && \
-   sudo apt install build-essential cmake libxml2-dev petsc-dev python3-dev python3-numpy
+   sudo apt install build-essential cmake libxml2-dev python3-dev python3-numpy
    ```
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 3. [Get Eigen from source](Dependencies#eigen). You could alternatively install the package `libeigen3-dev`, but you may face [issues with nearest-projection mapping](https://github.com/precice/precice/issues/603#issuecomment-573139840).
-3. Get a [recent version of CMake](Dependencies#cmake).
+4. Get a [recent version of CMake](Dependencies#cmake).
+5. [Get PETSc from source](Dependencies#petsc)
 
 ### CentOS 7
 1. Packages are installed as follows:
@@ -185,14 +186,15 @@ Most likely, the library is already installed. In order to compile preCICE, you 
 ## PETSc (optional)
 You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `PRECICE_PETScMapping=off`.
 
-We require at least version 3.6. Since [older PETSc packages often cause problems](https://github.com/precice/precice/issues/115), we recommend at least version 3.12. If you want to use a version between 3.6 and 3.12, please build PETSc with 64bit index sizes.
+We require at least version 3.12. Older version between 3.6 and 3.12 might still work, but need to be build with 64bit index sizes. In particular on [Ubuntu 18.04, we require at least 3.12](https://github.com/precice/precice/issues/115).
+
 
 ### Option 1: Install PETSc through your package manager
-In Debian/Ubuntu, install the packages `libpetsc3.6` and `petsc-dev`.
+In Debian/Ubuntu, install the package `petsc-dev`. For version 3.12, you need at least Ubuntu 20.04. 
 
 Then set the environment variables `PETSC_DIR` and `PETSC_ARCH` in your `~/.bashrc`. For *example*:
 ```
-export PETSC_DIR=/usr/lib/petscdir/3.6.2/
+export PETSC_DIR=/usr/lib/petscdir/3.12.4/
 export PETSC_ARCH=x86_64-linux-gnu-real
 ```
 
