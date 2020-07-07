@@ -1,5 +1,7 @@
 This page describes the dependencies used by preCICE and how to build them. After you install them, you may proceed with [building preCICE](https://github.com/precice/precice/wiki/Building).
 
+:information_source: Struggling to install dependencies? Try also [getting preCICE and its dependencies from Spack](preCICE-with-Spack). :information_source:
+
 ## Table of contents
 * [The easy way](Dependencies#the-easy-way)
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, e.g. GCC version >= 5)
