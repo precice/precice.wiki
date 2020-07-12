@@ -4,7 +4,6 @@
 ```bash
 git clone -b develop https://github.com/spack/spack.git
 source spack/share/spack/setup-env.sh # Maybe put this in your ~/.bashrc
-spack bootstrap
 ```
 2. Install preCICE:
 ```bash
