@@ -49,6 +49,8 @@ You could also use the MPI library installed in your system (see above).
 
 ## `module: Command not found`
 
+:information_source: Only relevant for Spack versions < v0.15.0 (see [change](https://github.com/spack/spack/issues/15145)).
+
 This means that either no module manager is installed or no shell support is enabled. Spack works with either [Environment Modules](http://modules.sourceforge.net/) or [Lmod](https://lmod.readthedocs.io/en/latest/), but requires one of them to be installed in order to load the modulefiles. You can either install one by hand or use the command
 ```
 spack bootstrap
