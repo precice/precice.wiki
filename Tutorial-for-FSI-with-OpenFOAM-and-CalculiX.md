@@ -33,7 +33,7 @@ Note that **the inflow condition is not parabolic**, in contrast to what specifi
 
 The expanding tube test case involves a cylinder fluid domain surrounded by a solid domain. A pressure inlet boundary condition is applied at the inlet for 3 milliseconds, and then 0 set to zero for a further 7 millisecond. The pressure of the fluid expands the tube which then relaxes once the pressure decreases.
 
-The expanding tube test case comes with the interface surface mesh connectivity of the solid domain. This allows the use of nearest-projection mapping of the displacements of the solid domain. In order to run the example with nearest projection mapping, the "node-mesh-with-connectivity" must be specified in the config.yml file. The steps to perform [nearest-projection mapping](https://github.com/precice/calculix-adapter) are provided in the CalculiX adapter.
+The expanding tube test case comes with the interface surface mesh connectivity of the solid domain. This allows the use of nearest-projection mapping of the displacements of the solid domain. In order to run the example with nearest projection mapping, the "node-mesh-with-connectivity" must be specified in the config.yml file. Read more about [nearest-projection mapping and the CalculiX adapter](https://github.com/precice/calculix-adapter/wiki/Running-Simulations#nearest-projection-mapping).
 
 ## Used solvers
 
