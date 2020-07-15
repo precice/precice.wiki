@@ -67,20 +67,35 @@ functions
 
 ### The OpenFOAM adapter's configuration file
 
-Each OpenFOAM case needs to have its own adapter configuration file in its case directory, named `precice-adapter-config.xml`. In this case, it contains the following:
+Each OpenFOAM case needs to have its own adapter configuration file in its case directory, `system/preciceDict`. In this case, it contains the following:
 
 ```yml
-participant: Inner-Fluid
+preciceConfig "precice-config.xml";
 
-precice-config-file: precice-config.xml
+participant Inner-Fluid;
 
-interfaces:
-    - mesh: Inner-Fluid-to-Solid
-      patches: [interface]
-      read-data: [Sink-Temperature-Solid, Heat-Transfer-Coefficient-Solid]
-      write-data: [Sink-Temperature-Inner-Fluid, Heat-Transfer-Coefficient-Inner-Fluid]
+modules (CHT);
 
-CHTenabled: true
+interfaces
+{
+  Interface1
+  {
+    mesh              Inner-Fluid-to-Solid;
+    patches           (interface);
+    
+    readData
+    (
+      Sink-Temperature-Solid
+      Heat-Transfer-Coefficient-Solid
+    );
+    
+    writeData
+    (
+      Sink-Temperature-Inner-Fluid
+      Heat-Transfer-Coefficient-Inner-Fluid
+    );
+  };
+};
 ```
 
 Notice the following:
