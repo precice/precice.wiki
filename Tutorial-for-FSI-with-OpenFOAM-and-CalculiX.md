@@ -1,6 +1,4 @@
-_This is a new tutorial, please [give us your feedback!](https://www.precice.org/resources/#contact)_
-
-This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/) and are prepared for OpenFOAM v1812 and CalculiX 2.13. Newer versions should work, as well. See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
+This tutorial describes how to run a fluid-structure interaction simulation with OpenFOAM and CalculiX. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI/).
 
 You may also find [more tutorials on the preCICE wiki](https://github.com/precice/precice/wiki). In particular, see the previous tutorials "[FSI with SU2 and CalculiX](https://github.com/precice/precice/wiki/FSI-tutorial)" and "[CHT with OpenFOAM: Flow over a heated plate](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)". They describe the configuration of preCICE and of the OpenFOAM adapter in more details.
 
@@ -39,21 +37,18 @@ The expanding tube test case comes with the interface surface mesh connectivity 
 
 ## Used solvers
 
-Fluid flow: **OpenFOAM**, solver pimpleFoam (pimpleDyMFoam in older versions). This is a free transient solver for incompressible, turbulent flow of Newtonian fluids on a moving mesh. See the OpenFOAM website for more: [ESI Group variant](https://www.openfoam.com/), [The OpenFOAM Foundation variant](https://openfoam.org/). See also our [notes on compatibility with OpenFOAM versions.](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM)
-
-Structure deformation: **CalculiX**, a free three-dimensional finite element solver for structural deformation. See the [CalculiX website](http://www.calculix.de/) for more.
+- Fluid flow: **OpenFOAM**, solver pimpleFoam (pimpleDyMFoam in older versions). This is a free transient solver for incompressible, turbulent flow of Newtonian fluids on a moving mesh.
+- Structure deformation: **CalculiX**, a free three-dimensional finite element solver for structural deformation. See the [CalculiX website](http://www.calculix.de/) for more.
 
 ## Step 1: Install required software
 
 For simulating the described case, the following software is necessary:
 
-* [OpenFOAM](https://www.openfoam.com/): the package that provides the fluid solver. Using OpenFOAM under Docker is **not** recommended in this case, because you would need to build CalculiX and preCICE inside the same container. So better build OpenFOAM on your Linux machine or look for packages for your distribution. See also our [notes on OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM).
-
-* [CalculiX](http://calculix.de/): the package that provides the solid solver. See our [building instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX). You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). If you have it installed as e.g. `cgx_2.13`, adjust the run scripts (`runFluid`,`runSolid`,`Allrun`) or create an alias/link to it. In case you have troubles installing CGX, you can also skip it (look for comments later).
-
-* [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library. **Important:** Build it with PETSc enabled! (PETSc-enabled RBF mapping) In case you have problems running this tutorial, check if [this PETSc-related known problem](https://github.com/precice/precice/wiki/Tests#known-petsc-rbf-test-failures) applies to you (e.g. try running with nearest-neighbor mapping instead of RBF).
-
-After installing both solvers and preCICE, you need to [build the OpenFOAM adapter (for your OpenFOAM version)](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter (for your CalculiX version)](https://github.com/precice/calculix-adapter/).
+- [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library. **Important:** Get/build it with PETSc enabled! (PETSc-enabled RBF mapping) In case you have problems running this tutorial, check if [this PETSc-related known problem](https://github.com/precice/precice/wiki/Tests#known-petsc-rbf-test-failures) applies to you (e.g. try running with nearest-neighbor mapping instead of RBF).
+- [OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM): the package that provides the fluid solver.
+- [OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building).
+- [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver. You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). You may need to adjust the run scripts (`runFluid`,`runSolid`,`Allrun`) or create an alias/link to the cgx executable. In case you have troubles installing CGX, you can also skip it (look for comments later).
+- [CalculiX adapter](https://github.com/precice/calculix-adapter/wiki/Building-the-Adapter)
 
 ## Step 2: Setup solvers
 
@@ -121,11 +116,11 @@ The parallel version differs in the following way:
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
 * It reconstructs the OpenFOAM case at the end.
 
-Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.13`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.13`. In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory.
+Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.16`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.16`. In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory.
 
 **Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`. In the `cylinderFlap` case, you may want to enable `residualControl`, which also depends on the OpenFOAM version you are using.
 
-In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or the with fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
+In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or with the fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
 
 ## Step 4: Visualize
 
@@ -137,7 +132,7 @@ For the OpenFOAM results, you can use ParaView and open the allready-provided `F
 
 In case you run the fluid case in parallel, you need to reconstruct it before being able to visualize it in ParaView. This can be done with the command `reconstructPar`, which is automatically executed at the end of the `Allrun_parallel`, if the simulation completed successfully.
 
-Note that there is an [open issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions under implicit coupling, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
+Note that there is an [issue](https://github.com/precice/openfoam-adapter/issues/26) that leads to additional "empty" result directories when running with some OpenFOAM versions under implicit coupling, leading to inconveniences during post-processing. Please run the script `removeObsoleteSolvers.sh` to delete the additional files.
 
 ### CalculiX results
 
