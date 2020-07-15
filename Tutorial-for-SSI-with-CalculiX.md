@@ -1,4 +1,4 @@
-This tutorial describes how to run a structure-structure interaction simulation with CalculiX running on both sides. Necessary files can be found in [this repository](https://github.com/precice/tutorials/tree/master/SSI/)  and are prepared for the CalculiX solver `ccx_2.13` and graphical interface `cgx_2.15`. Newer versions of `ccx` should work, as well.
+This tutorial describes how to run a structure-structure interaction simulation with CalculiX running on both sides. Necessary files can be found in [this repository](https://github.com/precice/tutorials/tree/master/SSI/).
 
 ## Case setup
 
@@ -14,11 +14,9 @@ We have a rectangular linear elastic beam of dimensions 1 x 1 x 8 m, divided in 
 
 For simulating the described case, the following software is necessary:
 
-* CalculiX (`ccx`) and its graphical interface (`cgx`). You can find installation instructions for [ccx](http://www.dhondt.de/ccx_2.13.README.INSTALL) and [cgx](http://www.dhondt.de/cgx_2.15.INSTALL) in the website. 
-
-* preCICE. The coupling library. Build it according to [this guide](https://github.com/precice/precice/wiki/Building),  with PETSc enabled, if you need [RBF Mapping](https://github.com/precice/precice/wiki/Mapping-Configuration).
-
-* The preCICE adapter for CalculiX version 2.13. The building of the adapter, along with CalculiX itself, is described in the [wiki of the preCICE adapter for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX). Note that if you have `cgx` installed as e.g. `cgx_2.13`, you will need to adjust the run scripts or create an alias/link to it.
+- [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library.
+- [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver. You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). You may need to adjust the run scripts or create an alias/link to the cgx executable.
+- [CalculiX adapter](https://github.com/precice/calculix-adapter/wiki/Building-the-Adapter)
 
 ## Step 2: Setup solvers
 
