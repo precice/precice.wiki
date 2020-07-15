@@ -8,7 +8,7 @@ For running this tutorial, you have to install
 
 * **preCICE**, see [preCICE wiki](https://github.com/precice/precice/wiki/Building).
 * **OpenFOAM**, see [Notes on OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM).
-* **OpenFOAM adapter**, see [OpenFOAM adapter wiki](https://github.com/precice/openfoam-adapter/wiki/Building). If you have problems compiling, see the [troubleshooting section](https://github.com/precice/precice/wiki/CHT-with-OpenFOAM-and-FEniCS#troubleshooting) below.
+* **OpenFOAM adapter**, see [OpenFOAM adapter wiki](https://github.com/precice/openfoam-adapter/wiki/Building). If you have problems compiling, see the [troubleshooting section](#troubleshooting) below.
 * **FEniCS**, see [fenicsproject.org](https://fenicsproject.org/download/).
 * **FEniCS adapter**, see [precice/fenics-adapter](https://github.com/precice/fenics-adapter).
 
