@@ -36,29 +36,29 @@ If you are new to preCICE, we recommend that you start here (choose your style):
 Afterwards, depending on your interests, you may continue here:
 ### Heat Transfer
    * Partitioned heat equation
-      * [FEniCS + FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS) (**new**)
+      * [FEniCS + FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-solving-the-heat-equation-in-a-partitioned-fashion-using-FEniCS)
 ### Conjugate Heat Transfer
    * Flow over a heated plate
       * [OpenFOAM + OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate)
-      * [OpenFOAM + FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS) (**new**)
-      * [OpenFOAM + Nutils](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-nutils) (**new**)
-      * [OpenFOAM + Code_Aster](https://github.com/precice/code_aster-adapter/wiki/Flow-over-plate-Code_Aster-Tutorial) (**new**) (steady-state case)
+      * [OpenFOAM + FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-CHT:-Flow-over-a-heated-plate-with-OpenFOAM-and-FEniCS)
+      * [OpenFOAM + Nutils](https://github.com/precice/tutorials/tree/master/CHT/flow-over-plate/buoyantPimpleFoam-nutils)
+      * [OpenFOAM + Code_Aster](https://github.com/precice/code_aster-adapter/wiki/Flow-over-plate-Code_Aster-Tutorial) (steady-state case)
    * Shell-and-tubes heat exchanger
       * [OpenFOAM + CalculiX](Tutorial-for-CHT-with-OpenFOAM-and-CalculiX)
 ### Fluid-Structure Interaction
    * Perpendicular flap
       * [SU2 + CalculiX](FSI-tutorial)
-      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
-      * [OpenFOAM + deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM) (**new**)
+      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
+      * [OpenFOAM + deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM)
       * [OpenFOAM + FEniCS](Tutorial-for-FSI-with-FEniCS-and-OpenFOAM) (*under construction*)
    * Cylinder with a flap
-      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
-      * [OpenFOAM + deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM) (**new**)
+      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
+      * [OpenFOAM + deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM)
    * Three-dimensional expanding tube
-      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX) (**new**)
+      * [OpenFOAM + CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
 ### Structure-Structure Coupling
    * Partitioned beam
-      * [CalculiX + CalculiX](Tutorial-for-SSI-with-CalculiX) (**new**)
+      * [CalculiX + CalculiX](Tutorial-for-SSI-with-CalculiX)
 
 ***
 
