@@ -41,6 +41,7 @@ On the structural side, the flap is clamped at the bottom.
    ```
    ./linear_elasticity ./Solid/linear_elasticity.prm
    ```
+   or simply `./runSolid -linear`. Similarly for the non-linear case.
    It is important to start both solvers in the same directory.
 ## Postprocessing
 After the simulation has finished, you can visualize your results using e.g. ParaView. Fluid results are in the OpenFOAM format and you may load the `Fluid.foam` file. Solid results are in VTK format and located in the `dealii_output` directory. If you want to plot both domains with ParaView, keep in mind that the deal.II solver we presented here writes results every few timesteps, while the OpenFOAM solver writes in reference to simulated time. For this reason, make sure that you use compatible write intervals. You may also need to convert the OpenFOAM results to VTK (with the command `foamToVTK`).
