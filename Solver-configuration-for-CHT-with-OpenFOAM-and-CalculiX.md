@@ -42,7 +42,7 @@ boundaryField
 }
 ```
 
-Refer to the [OpenFOAM User Guide](https://cfd.direct/openfoam/user-guide/boundaries/) for more information. The boundary values will be overwritten by preCICE.
+Refer to the [OpenFOAM User Guide](https://www.openfoam.com/documentation/user-guide/boundaries.php) for more information. The boundary values will be overwritten by preCICE.
 
 ### Model properties
 
