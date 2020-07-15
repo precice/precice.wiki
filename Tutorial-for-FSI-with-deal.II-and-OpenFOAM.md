@@ -1,7 +1,7 @@
 These tutorial cases provide examples for fluid-structure interaction simulations with deal.II and OpenFOAM. The files for this tutorial can be found in the [tutorials repository](https://github.com/precice/tutorials/tree/master/FSI). The first section covers the [perpendicular flap](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM/#perpendicular-flap), while the second section the FSI3 similar [cylinder with a flap](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-deal.II-and-OpenFOAM/#cylinder-with-a-flap).
 Note: These tutorial cases are available with a real 2D-FE mesh in deal.II (name ends with _2D) and a 3D-FE mesh, where the 3rd dimension is restricted (quasi 2D). The results and physics are the same, but the real 2D calculation is much faster and more efficient.
 
-Specific information about each solver/adapter can be found in the [deal.II-adapter wiki](https://github.com/precice/dealii-adapter/wiki) and in the [OpenFOAM-adapter wiki](https://github.com/precice/openfoam-adapter). It is assumed that both adapters have been built successfully.
+Specific information about each solver/adapter can be found in the [deal.II-adapter wiki](https://github.com/precice/dealii-adapter/wiki) and in the [OpenFOAM-adapter wiki](https://github.com/precice/openfoam-adapter/wiki). It is assumed that both adapters have been built successfully.
 
 # Perpendicular Flap
 
