@@ -69,7 +69,7 @@ functions
 
 Each OpenFOAM case needs to have its own adapter configuration file in its case directory, `system/preciceDict`. In this case, it contains the following:
 
-```yml
+```c++
 preciceConfig "precice-config.xml";
 
 participant Inner-Fluid;
