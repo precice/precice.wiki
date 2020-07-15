@@ -26,7 +26,7 @@ On the structural side, the flap is clamped at the bottom.
 
 ## Running the Simulation
 1. Preparation:
-   To run the coupled simulation, copy the deal.II executable `coupled_elasto_dynamics` in the `Solid` folder.           For OpenFOAM: The name of your solver might differ, depending on your OpenFOAM version. Have a look in the `Fluid/system/controlDict` file and set the appropriate solver name.
+   To run the coupled simulation, copy the deal.II executable `linear_elasticity` or `nonlinear_elasticity` into the `Solid` folder.           For OpenFOAM: The name of your solver might differ, depending on your OpenFOAM version. Have a look in the `Fluid/system/controlDict` file and set the appropriate solver name.
 2. Starting:
    We prepared a shell script to start the `Fluid` participant. Run
    ```
