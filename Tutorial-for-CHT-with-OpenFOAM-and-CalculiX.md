@@ -22,26 +22,15 @@ Fluid flow (both participants): **OpenFOAM**, solver buoyantSimpleFoam. This is 
 
 Heat transfer on the solid: **CalculiX**. This is a free three-dimensional finite element solver.
 
-This tutorial is known to work with OpenFOAM 5.0 and CalculiX 2.13. OpenFOAM v1706 is also compatible, as well as CalculiX 2.12.
-
-[OpenFOAM website](https://openfoam.org/) (variant from The OpenFOAM Foundation)
-
-[OpenFOAM website](https://www.openfoam.com/) (variant from the ESI Group)
-
-[CalculiX website](http://www.calculix.de/)
-
 ## Step 1: Install required software
-
 
 For simulating the described case, the following software is necessary:
 
-* [OpenFOAM](https://openfoam.org/version/5-0/): the package that provides the fluid solver. If you are using Ubuntu, [precompiled packages](https://openfoam.org/download/5-0-ubuntu/) are available.
+* [OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM): the package that provides the fluid solver.
+* [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver.
+* [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library.
 
-* [CalculiX](http://www.dhondt.de/cgx_2.12.all.tar.bz2): the package that provides the solid solver. See the [building instructions](http://www.dhondt.de/cgx_2.12.INSTALL). We have also collected some [installation instructions for CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX).
-
-* [preCICE](https://github.com/precice/precice/wiki/Building): the coupling library.
-
-After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter for version 2.12](https://github.com/precice/calculix-adapter/tree/v2.12).
+After installing both solvers and preCICE, you need to [build the OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building) and the [CalculiX adapter](https://github.com/precice/calculix-adapter/wiki/Building-the-Adapter).
 
 ## Step 2: Setup solvers
 
