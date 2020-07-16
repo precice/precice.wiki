@@ -19,6 +19,10 @@ Information per iteration with current residuals (only for `second` participant 
 
 Recorded events with timestamps. See page on [performance measurements](Performance-Measurements).
 
+### `precice-MySolver-events-summary.log`
+
+Summary of all events timings. See page on [performance measurements](Performance-Measurements).
+
 ### `precice-postProcessingInfo.log`
 
 Advanced information on the numerical performance of the Quasi-Newton coupling (if used and enabled) 
