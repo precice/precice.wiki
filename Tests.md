@@ -79,9 +79,7 @@ ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at 
 
 #### Known PETSc RBF test failures 
 
-There is a [known error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions [when using PETSc from the distributions repository](https://github.com/precice/precice/issues/115#issuecomment-438406529).
-
-If you want to ignore this test suite so that you can execute the rest of the tests, you can run `make test_base`.
+We have observed [issues](https://github.com/precice/precice/issues/115) with PETSc versions earlier than 3.12. Please upgrade PETSc or ignore these tests using `make test_base`.
 
 #### Known TCP/IP test failures
 Tests using TCP/IP sockets sometimes fail if run without network connection. [We are investigating the problem](https://github.com/precice/precice/issues/187). 
