@@ -55,7 +55,12 @@ Don't worry if you see warnings, such as
 (0) 19:02:09 [mapping::NearestProjectionMapping]:131 in computeMapping: WARNING: 3D Mesh "InMesh" does not contain triangles. Nearest projection mapping will map to primitives of lower dimension.
 ``` 
 Some tests are supposed to throw warnings. [We are currently working on a mechanism to catch and test those](https://github.com/precice/precice/issues/280).
-### Known MPI Port test failures
+
+### Known issues
+
+Since preCICE v2.1.0, `make test` should always work. In older preCICE versions, there are a few cases where the tests are expected to fail. If you still encounter such issues with recent versions of preCICE, please [let us know](https://www.precice.org/resources/#contact).
+
+#### Known MPI Port test failures
 
 There is a known error triggered when using OpenMPI (and maybe other MPI implementations, please [inform us](https://www.precice.org/resources/#contact)):
 
@@ -72,16 +77,16 @@ A similar error message that can also be bypassed in the same way is:
 ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at line 406
 ```
 
-### Known PETSc RBF test failures 
+#### Known PETSc RBF test failures 
 
 There is a [known error](https://github.com/precice/precice/issues/115) triggered when using PETSc RBF mapping in Ubuntu 17.10/18.04 and maybe other distributions [when using PETSc from the distributions repository](https://github.com/precice/precice/issues/115#issuecomment-438406529).
 
 If you want to ignore this test suite so that you can execute the rest of the tests, you can run `make test_base`.
 
-### Known TCP/IP test failures
+#### Known TCP/IP test failures
 Tests using TCP/IP sockets sometimes fail if run without network connection. [We are investigating the problem](https://github.com/precice/precice/issues/187). 
 
-### Known mesh test failure
+#### Known mesh test failure
 There is one mesh test that currently fails on Ubuntu 16.04, see [issue](https://github.com/precice/precice/issues/186).
 
 #### Invalid path argument
