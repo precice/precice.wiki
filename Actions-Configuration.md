@@ -1,4 +1,6 @@
-Often real world software to be coupled (participants) may be subject to minor incompatibilities. For instance, a fluid solver may only provide access to its surface forces whereas a structure solver to be coupled may only work with stresses. In such cases, the surface force values need to be divided by the corresponding surface area to be used within the structure solver. In order to flexibly modify the coupling values exchanged between the participants, preCICE supports _coupling actions_. Coupling actions are essentially a set of preCICE's functionalities that has access to a coupling mesh and the corresponding data values. preCICE offers two approaches for realizing coupling actions: pre-implemented coupling actions and a Python callback interface.
+Often, the solvers we want to couple may offer similar but not exactly the same kind of data on their interfaces. For instance, a fluid solver may only provide access to its surface forces, whereas a structure solver may only work with stresses. In such cases, the surface force values need to be divided by the corresponding surface area within the structure solver.
+
+In order to flexibly modify the coupling values exchanged between the participants, preCICE supports _coupling actions_. Coupling actions are essentially a set of preCICE functionalities that have access to a coupling mesh and the corresponding data values. preCICE offers two approaches for defining coupling actions: pre-implemented coupling actions and through a Python callback interface.
 
 # Basics and Pre-implemented Actions 
 
