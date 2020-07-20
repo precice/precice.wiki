@@ -2,20 +2,21 @@
 
 preCICE is [extensively tested](https://codecov.io/gh/precice/precice) with until and integration tests implemented with the Boost Test unit testing framework. These tests run automatically for every commit, while every night we also run [system tests](https://github.com/precice/systemtests) to check for regressions in complete simulations.
 
-If you are only using preCICE, tests can still be useful for you to check that preCICE works correctly with the dependencies on your system, as well as testing that preCICE is correctly installed. We do our best so that these tests always work. If you encounter any issue, please let us know.
+If you are only using preCICE, tests can still be useful for you to check that preCICE works correctly with the dependencies on your system, as well as testing that preCICE is correctly installed. We do our best so that these tests always work. If you encounter any issue, please [let us know](https://www.precice.org/resources/#contact).
 
 ### Testing a build
-After building preCICE, we strongly suggest that you test it: You can do this by using `make test` (runs all tests) or `make test_base` (only some tests). You can also use `ctest`, which provides more options.
+After building preCICE, we strongly suggest that you test it: You can do this by using `make test` (runs all tests):
 
-```
+```bash
 cd precice/build
 make test
 ``` 
-
 This executes all the boost tests on 4 MPI ranks.
 
-Some MPI implementations such as OpenMPI do not allow oversubscription of cores by default. In case you run into issues on 2-Core machines, you can pass additional flags to disable this behaviour to `mpiexec` (e.g. `--oversubscribe`) via the CMake variable `PRECICE_CTEST_MPI_FLAGS` when configuring preCICE.
+**Too few cores?** Some MPI implementations such as OpenMPI do not allow oversubscription of cores by default. In case you run into issues on 2-Core machines, you can pass additional flags to disable this behaviour to `mpiexec` (e.g. `--oversubscribe`) via the CMake variable `PRECICE_CTEST_MPI_FLAGS` when configuring preCICE.
 You can also enable OpenMPI oversubscription using the following environment variable: `export OMPI_MCA_rmaps_base_oversubscribe=1`.
+
+Apart from `make test`, you can alternatively use `make test_base` (only some tests, more details) or `ctest` (more options).
 
 Apart from the screen output, running the tests will create the `precice/build/TestOutput` directory with several output files.
 
