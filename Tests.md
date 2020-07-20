@@ -98,7 +98,3 @@ os.chdir(args.root)
 TypeError: chdir: can't specify None for path argument
 ```
 then most probably the `$PRECICE_ROOT` is not specified correctly. See the instructions above.
-
-#### Version-related Python errors
-
-If you get Python errors, make sure that you are using the correct python version. The `compileAndTest` script requires Python 3. Try running `python3 ./tools/compileAndTest [your arguments]`.
