@@ -21,12 +21,14 @@ Apart from `make test`, you can alternatively use `make test_base` (only some te
 Apart from the screen output, running the tests will create the `precice/build/TestOutput` directory with several output files.
 
 ## Testing an installation
-After installing preCICE, you can test the installed binary and libraries.
+After installing preCICE, you can test the installed binary and libraries:
 
 ```
 cd precice/build
 make test_install
 ```
+
+Alternatively, you can find ready-to-use examples in the `examples/` directory. Try building and running these in a local directory to check the preCICE linking.
 
 ## FAQ
 
