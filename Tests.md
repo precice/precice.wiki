@@ -62,20 +62,19 @@ Since preCICE v2.1.0, `make test` should always work. In older preCICE versions,
 
 #### Known MPI Port test failures
 
-There is a known error triggered when using OpenMPI (and maybe other MPI implementations, please [inform us](https://www.precice.org/resources/#contact)):
+There are known errors expected when using OpenMPI (and maybe other MPI implementations, please [let us know](https://www.precice.org/resources/#contact)):
 
-```
-PACK-PMIX-VALUE: UNSUPPORTED TYPE 0
-PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
-```
+- Variant 1:
+   ```
+   PACK-PMIX-VALUE: UNSUPPORTED TYPE 0
+   PMIX ERROR: ERROR in file src/server/pmix_server.c at line 1956
+   ```
+- Variant 2:
+   ```
+   ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at line 406
+   ```
 
 If you want to ignore this test case so that you can execute the rest of the tests, you can run `ctest -E MPI_Ports`.
-
-A similar error message that can also be bypassed in the same way is:
-
-```
-ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at line 406
-```
 
 #### Known PETSc RBF test failures 
 
