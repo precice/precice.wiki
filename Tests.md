@@ -1,7 +1,8 @@
 # Tests
-The tests are implemented using the Boost Test unit testing framework. 
 
-## Tests for preCICE users
+preCICE is [extensively tested](https://codecov.io/gh/precice/precice) with until and integration tests implemented with the Boost Test unit testing framework. These tests run automatically for every commit, while every night we also run [system tests](https://github.com/precice/systemtests) to check for regressions in complete simulations.
+
+If you are only using preCICE, tests can still be useful for you to check that preCICE works correctly with the dependencies on your system, as well as testing that preCICE is correctly installed. We do our best so that these tests always work. If you encounter any issue, please let us know.
 
 ### Testing a build
 After building preCICE, we strongly suggest that you test it: You can do this by using `make test` (runs all tests) or `make test_base` (only some tests). You can also use `ctest`, which provides more options.
@@ -18,7 +19,7 @@ You can also enable OpenMPI oversubscription using the following environment var
 
 Apart from the screen output, running the tests will create the `precice/build/TestOutput` directory with several output files.
 
-### Testing the installation
+## Testing an installation
 After installing preCICE, you can test the installed binary and libraries.
 
 ```
