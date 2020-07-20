@@ -11,7 +11,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.12)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
-* [MPI (optional)](Dependencies#mpi-optional) (warning: problems with MPI_Ports using OpenMPI, but you probably don't need this feature)
+* [MPI (optional)](Dependencies#mpi-optional)
 
 ## The easy way
 If you want build preCICE on your own computer and you are using one of the following Linux distributions, we provide a summary here to quickly install everything you need. If everything works, you may ignore the rest of this page.
@@ -235,6 +235,6 @@ You probably already have Python installed. Howewer, in order to use the Python 
 
 You can build preCICE without [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface#Official_implementations) in case of compatibility issues with a certain solver (e.g. a closed source solver with a binary-distributed MPI version, or when running on Windows). To do so, use `-DPRECICE_MPICommunication=OFF` when building with CMake. In such a case, you can still use TCP/IP sockets instead. This might, however, result in lower performance and is, therefore, not recommended if not necessary. 
 
-Please note that OpenMPI does not currently fully support the MPI ports functionality [citation needed]. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. Additionally, the tests for MPI Ports will fail. Read more in the [Tests Troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
+Please note that OpenMPI does not currently fully support the MPI ports functionality [citation needed]. In case you link to OpenMPI, you cannot use MPI for the m2n communication of preCICE. With preCICE versions earlier than 2.1.0, [the tests for MPI Ports will fail](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
 Keep in mind that already [PETSc](Dependencies#petsc-optional) should have installed MPI. **Make sure that PETSc, preCICE, and your solvers are all compiled with the same MPI version!**
