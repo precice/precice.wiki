@@ -20,6 +20,17 @@ Apart from `make test`, you can alternatively use `make test_base` (only some te
 
 Apart from the screen output, running the tests will create the `precice/build/TestOutput` directory with several output files.
 
+### More options with ctest
+
+Running `make test` is the easiest way to run the tests, which uses `ctest` under the hood. You can also directly use `ctest` with more options. For example: 
+
+* **How to configure logging for the tests?**
+   Use a file `log.conf` as described in [[Logging-Configuration]].
+* **How to get more information on the progress of the tests?**
+   Use the option `-V` or even `-VV`, i.e. `ctest -V`. 
+* **How to filter test cases?**
+   Use the option `-R` for running a specific test or `-E` to exclude a test, i.e. `ctest -R Base`.
+
 ## Testing an installation
 After installing preCICE, you can test the installed binary and libraries:
 
@@ -29,12 +40,6 @@ make test_install
 ```
 
 Alternatively, you can find ready-to-use examples in the `examples/` directory. Try building and running these in a local directory to check the preCICE linking.
-
-## FAQ
-
-* **How to configure logging for the tests?** Use a file `log.conf` as described in [[Logging-Configuration]].
-* **How to get more information on the progress of the tests?** Use the option `-V` or even `-VV`, i.e. `ctest -V`. 
-* **How to filter test cases?** Use the option `-R` for running a specific test or `-E` to exclude a test, i.e. `ctest -R Base`.
 
 ## Troubleshooting
 
