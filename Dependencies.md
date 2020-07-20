@@ -70,14 +70,15 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
    ```
 2. Then, install the preCICE dependencies:
    ```bash
-   yum install cmake libxml2-devel boost-devel openmpi-devel eigen3-devel
+   yum install cmake libxml2-devel boost-devel openmpi-devel eigen3-devel python3-devel
+   pip3 install --user numpy
    exit # Exit superuser mode
    ```
 3. By default, OpenMPI is not globally available. Add to your `~/.bashrc` (exit root first):
    ```bash
    export PATH=/usr/lib64/openmpi/bin:$PATH
    ```
-4. If you need PETSc (for large parallel cases with RBF mapping), [build it from source](Dependencies#petsc-optional).
+4. If you need PETSc (for large parallel cases with RBF mapping), [build it from source](Dependencies#petsc-optional). Otherwise, build preCICE with `-DPRECICE_PETScMapping=OFF`.
 
 
 ### CentOS 7
