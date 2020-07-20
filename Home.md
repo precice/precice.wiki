@@ -1,5 +1,3 @@
-:telephone_receiver: Meet preCICE: [2nd community hour](https://precice.discourse.group/t/meet-precice-2nd-community-hour-videoconference-july-20-2020/267) on July 20, 2020 :woman_technologist: :earth_africa: :man_technologist:
-
 :movie_camera: Did you miss the [1st preCICE Workshop](https://www.precice.org/preCICE2020/)? You can now find the recorded talks on [YouTube](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A). :movie_camera:
 
 ***
