@@ -7,7 +7,7 @@ This page describes the dependencies used by preCICE and how to build them. Afte
 * [C++ compiler](Dependencies#c-compiler) (with support for C++11, e.g. GCC version >= 5)
 * [CMake](Dependencies#cmake) (version high enough to support your boost version)
 * [Eigen](Dependencies#eigen)
-* [Boost](Dependencies#boost) (version >= 1.65.1, version < 1.73.0 up to preCICE 2.0.2)
+* [Boost](Dependencies#boost) (version >= 1.65.1)
 * [libxml2](Dependencies#libxml2)
 * [PETSc (optional)](Dependencies#petsc-optional) (version >= 3.12)
 * [Python (optional)](Dependencies#python-optional) (with NumPy)
@@ -131,7 +131,7 @@ See [this page for instructions](https://askubuntu.com/questions/355565/how-do-i
 
 ## Boost
 preCICE uses [Boost](http://www.boost.org/) for several features and at least version 1.65.1 or higher is required. While Boost 1.67 or newer also works with preCICE, it may complicate how you install adapters that use yaml-cpp. Note that users have experienced problems building Boost 1.69 with some compilers.
-Boost 1.73.0 is not supported up to preCICE 2.0.2.
+Boost 1.73.0 is not supported before preCICE 2.1.0.
 
 You might save some time and space by installing only the necessary libraries:
 * `boost_log`
