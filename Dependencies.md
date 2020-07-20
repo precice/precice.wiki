@@ -186,7 +186,7 @@ preCICE uses [libxml2](http://www.xmlsoft.org/) for parsing the configuration fi
 Most likely, the library is already installed. In order to compile preCICE, you also need the development package (`libxml2-dev` on Debian/Ubuntu).
 
 ## PETSc (optional)
-You need [PETSc](https://www.mcs.anl.gov/petsc/) if you want to use parallel RBF mappings. If you don't need this feature, you may specify `PRECICE_PETScMapping=off`.
+[PETSc](https://www.mcs.anl.gov/petsc/) is used for RBF mappings. For large cases, parallel RBF with PETSc is faster than the Eigen library variant.  If you don't need this feature, you may specify `PRECICE_PETScMapping=off`.
 
 We require at least version 3.12. Older version between 3.6 and 3.12 might still work, but need to be build with 64bit index sizes. In particular on [Ubuntu 18.04, we require at least 3.12](https://github.com/precice/precice/issues/115).
 
