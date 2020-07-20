@@ -29,6 +29,8 @@ sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-de
 
 ### Ubuntu 18.04
 
+<details><summary>Please upgrade, or click to read more (...)</summary>
+
 With every release, we also ship [binary packages for Ubuntu 18.04](https://github.com/precice/precice/releases). However, if you still want to build from source, almost everything is available through the distribution's repositories:
 
 ```
@@ -37,8 +39,11 @@ sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-de
 ```
 
 (optional) Please [build PETSc from source to avoid problems with the Ubuntu PETSc packages](https://github.com/precice/precice/issues/115).
+</details>
 
 ### Ubuntu 16.04
+
+<details><summary>Please upgrade, or click to read more (...)</summary>
 
 In Ubuntu 16.04, almost everything is available through the distribution's repositories. You only have to install Boost in another way, since only an older, incompatible version is available.
 
@@ -51,6 +56,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 3. [Get Eigen from source](Dependencies#eigen). You could alternatively install the package `libeigen3-dev`, but you may face [issues with nearest-projection mapping](https://github.com/precice/precice/issues/603#issuecomment-573139840).
 4. Get a [recent version of CMake](Dependencies#cmake).
 5. (optional) [Get PETSc from source](Dependencies#petsc-optional)
+</details>
 
 ### CentOS 7
 1. Packages are installed as follows:
