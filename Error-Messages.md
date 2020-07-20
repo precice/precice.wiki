@@ -1,5 +1,7 @@
 In this page you can find some description for common errors.
 
+:information_source: In preCICE v2.1, [all the error messages were rewritten](https://github.com/precice/precice/issues/698) and many of them now offer next steps. A good reason to upgrade!
+
 ## Receive failed
 
 ```
