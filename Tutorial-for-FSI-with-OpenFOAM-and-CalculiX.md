@@ -44,7 +44,7 @@ The expanding tube test case comes with the interface surface mesh connectivity 
 
 For simulating the described case, the following software is necessary:
 
-- [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library. **Important:** Get/build it with PETSc enabled! (PETSc-enabled RBF mapping) In case you have problems running this tutorial, check if [this PETSc-related known problem](https://github.com/precice/precice/wiki/Tests#known-petsc-rbf-test-failures) applies to you (e.g. try running with nearest-neighbor mapping instead of RBF).
+- [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library.
 - [OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM): the package that provides the fluid solver.
 - [OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building).
 - [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver. You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). You may need to adjust the run scripts (`runFluid`,`runSolid`,`Allrun`) or create an alias/link to the cgx executable. In case you have troubles installing CGX, you can also skip it (look for comments later).
@@ -117,7 +117,7 @@ In the preCICE configuration file (`precice-config.xml`), each of the fluid mesh
 </mesh>
 ```
 
-Similarly, we can use all the defined meshes in the `Fluid` participant, write and read data from the respective meshes and do the mappings there (in this case, [RBF mapping](https://github.com/precice/precice/wiki/Mapping-Configuration), which requires preCICE to be [built with PETSc enabled](https://github.com/precice/precice/wiki/Building)). You may change these tags to `mapping:nearest-neighbor` if you don't have PETSc installed, but expect less accurate results.
+Similarly, we can use all the defined meshes in the `Fluid` participant, write and read data from the respective meshes and do the mappings there (in this case, [RBF mapping](https://github.com/precice/precice/wiki/Mapping-Configuration).
 
 ```xml
 <write-data name="Forces0" mesh="Fluid-Mesh-Faces"/>
