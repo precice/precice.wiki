@@ -4,7 +4,7 @@ preCICE is [extensively tested](https://codecov.io/gh/precice/precice) with unti
 
 If you are only using preCICE, tests can still be useful for you to check that preCICE works correctly with the dependencies on your system, as well as testing that preCICE is correctly installed. We do our best so that these tests always work. If you encounter any issue, please [let us know](https://www.precice.org/resources/#contact).
 
-### Testing a build
+## Testing a build
 After building preCICE, we strongly suggest that you test it: You can do this by using `make test` (runs all tests):
 
 ```bash
