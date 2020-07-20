@@ -106,6 +106,8 @@ You can install this using your package manager (to be able to remove properly):
 In case you want to remove, use your package manager: `sudo apt purge libprecicex.y.z` (replace `x.y.z` with your version)
 
 ### Ubuntu 16.04
+<details><summary>Please upgrade soon, or click to read a workaround (...)</summary>
+
 One can ignore the unavailable Boost dependency using `dpkg` instead of `apt`. In that case, make sure to use the package prepared for Ubuntu 18.04 and install Boost 1.65.1 (the version of Boost this package is linked against).
 ```
 #### Install with dpkg, ignoring boost
@@ -118,6 +120,8 @@ dpkg -l | grep precice
 sudo dpkg -P libprecice1.3.0
 ```
 This, of course, requires that you have a working Boost installation elsewhere.
+
+</details>
 
 ## Static library
 
