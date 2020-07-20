@@ -33,10 +33,11 @@
 
    To execute all tests, including tests known to hang or fail due to dependency issues, run `make test`. In case of any issues, please refer to the [Tests troubleshooting](https://github.com/precice/precice/wiki/Tests#troubleshooting).
 
-5. To install preCICE to the prefix, run `make install`.
+5. To install preCICE on your system, there are two ways: build a binary package to install with your package manager, or run `make install`. We recommend the first one.
+   - Recommended: [build a binary package](#debian-packages).
+   - Advanced: `make install` will install preCICE to your prefix.
    You may have to add `<prefix>/lib/pkconfig` to your `PKG_CONFIG_PATH` in order for pkgconfig to be able to locate it.
-   
-   You can run `make uninstall` to remove the files (v1.6.0 and later). However, this may not always work as expected. If possible, we recommend to [build packages](#debian-packages) and install them using your package manager instead.
+   You can run `make uninstall` to remove the files. However, this may not always work as expected. Keep track of the files that preCICE installs and remove them before an upgrade.
 
 6. To use preCICE in your project, see the page [Linking to preCICE](Linking-to-preCICE).
 
