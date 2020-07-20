@@ -6,7 +6,7 @@
 * [xSDK Compliance](#xsdk-compliance)
 * [General information on CMake](#general-information-on-cmake)
 
-:information_source: Struggling to install dependencies or build preCICE from source?<br/> :information_source:  You can also [get a binary package](https://github.com/precice/precice/releases) or [get everything built with Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack).
+:information_source: Struggling to install dependencies or build preCICE from source?<br/> &nbsp; &nbsp; &nbsp; You can also [get a binary package](https://github.com/precice/precice/releases) or [get everything built with Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack).
 
 ## Main steps
 
@@ -62,7 +62,7 @@ BUILD_SHARED_LIBS    | Boolean | OFF                | Build as a shared library.
 PRECICE_MPICommunication | Boolean | ON             | Build with MPI.
 [MPI_CXX_COMPILER](https://cmake.org/cmake/help/v3.10/module/FindMPI.html#variables-for-locating-mpi)   | Path    |  | MPI compiler wrapper to use for detection.
 PYTHON_EXECUTABLE    | Path    |                    | Path to the python interpreter to use.
-PRECICE_PETScMapping | Boolean | ON                 | Build with PETSc (for RBF mapping), requires PRECICE_MPICommunication=ON.
+PRECICE_PETScMapping | Boolean | ON                 | Build with PETSc (for MPI-parallel RBF mapping), requires PRECICE_MPICommunication=ON.
 PRECICE_PythonActions | Boolean | ON                | Build support for python actions.
 PRECICE_Packages     | Boolean | ON                 | Enable package configuration.
 PRECICE_InstallTest  | Boolean | OFF                | Install `testprecice` and test configuration files.
@@ -145,13 +145,14 @@ cmake -DPRECICE_PythonActions=ON -DPYTHON_EXECUTABLE=/usr/bin/python3.8 .
 
 ### PETSc could not be found
 
+Note: PETSc is an optional dependency, only needed for parallel RBF mapping, which you can switch off. Since preCICE v2.1.0, single-node-parallel RBF mapping is also possible without PETSc.
+
 There are multiple problems than can lead to FindPETSc failing:
 
 1) `PETSC_DIR`and `PETSC_ARCH` not set, or set incorrectly.  
    In this case, FindPETSc fails **before** running tests.
 2) _Pre 1.5.0:_ Compiler CXX not set to the compiler wrapper provided by your MPI distribution.  
    In this case, FindPETSc fails **after** running tests.
-
 
 #### Tests fail
 
@@ -171,7 +172,7 @@ The end of your log output looks like this:
 CMake Error at /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
   PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.
   (missing: PETSC_EXECUTABLE_RUNS) (found suitable version "3.10.2", minimum
-  required is "3.6")
+  required is "3.12")
 Call Stack (most recent call first):
   /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
   tools/cmake-modules/FindPETSc.cmake:343 (find_package_handle_standard_args)
@@ -195,7 +196,7 @@ The end of your log output looks like this:
 CMake Error at /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
   PETSc could not be found.  Be sure to set PETSC_DIR and PETSC_ARCH.
   (missing: PETSC_INCLUDES PETSC_LIBRARIES PETSC_EXECUTABLE_RUNS) (Required
-  is at least version "3.6")
+  is at least version "3.12")
 Call Stack (most recent call first):
   /.../.../.../.../cmake/share/cmake-3.10/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
   tools/cmake-modules/FindPETSc.cmake:343 (find_package_handle_standard_args)
