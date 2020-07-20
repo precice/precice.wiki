@@ -60,11 +60,11 @@ Don't worry if you see warnings, such as
 ``` 
 Some tests are supposed to throw warnings. [We are currently working on a mechanism to catch and test those](https://github.com/precice/precice/issues/280).
 
-## Known issues
+### Known issues
 
 Since preCICE v2.1.0, `make test` should always work. In older preCICE versions, there are a few cases where the tests are expected to fail. If you still encounter such issues with recent versions of preCICE, please [let us know](https://www.precice.org/resources/#contact).
 
-### Known MPI Port test failures
+#### Known MPI Port test failures
 
 There are known errors expected when using OpenMPI (and maybe other MPI implementations, please [let us know](https://www.precice.org/resources/#contact)):
 
@@ -78,12 +78,12 @@ There are known errors expected when using OpenMPI (and maybe other MPI implemen
    ORTE_ERROR_LOG: Data unpack would read past end of buffer in file dpm_orte.c at line 406
    ```
 
-If you want to ignore this test case so that you can execute the rest of the tests, you can run `ctest -E MPI_Ports`.
+If you want to ignore this test case so that you can execute the rest of the tests, you can run `ctest -E MPI_Ports` or `make test_base`.
 
-### Known PETSc RBF test failures 
+#### Known PETSc RBF test failures 
 
 We have observed [issues](https://github.com/precice/precice/issues/115) with PETSc versions earlier than 3.12. Please upgrade PETSc or ignore these tests using `make test_base`.
 
-### Known TCP/IP test failures
+#### Known TCP/IP test failures
 Tests using TCP/IP sockets sometimes fail if run without network connection. [We are investigating the problem](https://github.com/precice/precice/issues/187). 
 
