@@ -88,13 +88,3 @@ Tests using TCP/IP sockets sometimes fail if run without network connection. [We
 
 #### Known mesh test failure
 There is one mesh test that currently fails on Ubuntu 16.04, see [issue](https://github.com/precice/precice/issues/186).
-
-#### Invalid path argument
-If you get the following error:
-```
-Traceback (most recent call last):
-File "./compileAndTest.py", line 53, in <module>
-os.chdir(args.root)
-TypeError: chdir: can't specify None for path argument
-```
-then most probably the `$PRECICE_ROOT` is not specified correctly. See the instructions above.
