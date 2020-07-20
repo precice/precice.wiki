@@ -58,7 +58,32 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 5. (optional) [Get PETSc from source](Dependencies#petsc-optional)
 </details>
 
+### CentOS 8
+
+1. First, make sure that a few common dependencies are installed. You need to install the [Development Tools](https://serverfault.com/questions/814671/centos-how-do-i-check-if-development-tools-is-installed) (compilers, Git, make, pkg-config, ...) and to enable the [PowerTools](https://serverfault.com/questions/997896/how-to-enable-powertools-repository-in-centos-8) repository (eigen).
+   ```bash
+   su # Enter superuser mode
+   yum install dnf-plugins-core
+   yum config-manager --set-enabled PowerTools
+   yum groupinstall 'Development Tools'
+   yum update
+   ```
+2. Then, install the preCICE dependencies:
+   ```bash
+   yum install cmake libxml2-devel boost-devel openmpi-devel eigen3-devel
+   exit # Exit superuser mode
+   ```
+3. By default, OpenMPI is not globally available. Add to your `~/.bashrc` (exit root first):
+   ```bash
+   export PATH=/usr/lib64/openmpi/bin:$PATH
+   ```
+4. If you need PETSc (for large parallel cases with RBF mapping), [build it from source](Dependencies#petsc-optional).
+
+
 ### CentOS 7
+
+<details><summary>Please upgrade, or click to read more (...)</summary>
+
 1. Packages are installed as follows:
 
 ```
@@ -89,6 +114,8 @@ scl enable devtoolset-7 bash
 ```
 
 5. Use `cmake3` instead of `cmake` for the configuration of preCICE.
+
+</details>
 
 ## C++ compiler
 A [C++ compiler with full  support for C++11](https://en.cppreference.com/w/cpp/compiler_support#cpp11) is needed to build preCICE. We plan to increase this requirement to C++14 soon.
