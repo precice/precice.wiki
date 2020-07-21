@@ -9,7 +9,7 @@ In order to flexibly modify the coupling values exchanged between the participan
     <use-mesh name="MyMesh1" provide="yes"/> 
     <write-data name="Forces" mesh="MyMesh1"/> 
     ...
-    <action:divide-by-area mesh="MyMesh1" timing="on-exchange-prior">
+    <action:divide-by-area mesh="MyMesh1" timing="write-mapping-post">
         <target-data name="Forces"/>
     </action:divide-by-area>
     ...
@@ -19,11 +19,17 @@ In order to flexibly modify the coupling values exchanged between the participan
 This example divides the force values by the respective element area, transforming forces into stresses. Please note that **mesh connectivity information needs to be provided** (edges, triangles, etc. through `setMeshEdge` or similar API functions).
 
 `timing` defines _when_ the action is executed. Options are:
-* `regular-prior`: In every `advance` call (also for subcycling) and in `initializeData`, after `write` data is mapped, but _before_ data might be sent. 
-* `regular-post`: In every `advance` call (also for subcycling), in `initializeData` and in `initialize`, before `read` data is mapped, but _after_ data might be received and after acceleration.
-* `on-exchange-prior`: Only in those `advance` calls which lead to data exchange (and in `initializeData`), after `write` data is mapped, but _before_ data might be sent.  
-* `on-exchange-post`: Only in those `advance` calls which lead to data exchange (and in `initializeData` and `ìnitialize`), before `read` data is mapped, but _after_ data might be received.
-* `on-time-window-complete-post`: At the end of every time window, before `read` data is mapped, but _after_ data might be received and after acceleration.
+- `write-mapping-prior` and `write-mapping-post`: directly before or after each time the write mappings are applied.
+- `read-mapping-prior` and `read-mapping-post`: directly before or after each time the read mappings are applied.
+- `on-time-window-complete-post`: after the coupling in a complete time window has converged, before `read` data is mapped, but _after_ data might be received and after acceleration..
+
+<details><summary>Older (preCICE version < 2.1.0) timings that are now deprecated and will revert to one of the above options: (...)</summary>
+
+* `regular-prior`: In every `advance` call (also for subcycling) and in `initializeData`, after `write` data is mapped, but _before_ data might be sent. (*v2.1 or later: reverts to `write-mapping-prior`*)
+* `regular-post`: In every `advance` call (also for subcycling), in `initializeData` and in `initialize`, before `read` data is mapped, but _after_ data might be received and after acceleration. (*v2.1 or later: reverts to `read-mapping-prior`*)
+* `on-exchange-prior`: Only in those `advance` calls which lead to data exchange (and in `initializeData`), after `write` data is mapped, but _before_ data might be sent. (*v2.1 or later: reverts to `write-mapping-post`*)
+* `on-exchange-post`: Only in those `advance` calls which lead to data exchange (and in `initializeData` and `ìnitialize`), before `read` data is mapped, but _after_ data might be received. (*v2.1 or later: reverts to `read-mapping-prior`*)
+</details>
 
 Pre-implemented actions are:
 * `multiply-by-area` / `divide-by-area`: Modify coupling data by mesh area
@@ -46,7 +52,7 @@ We show an example for the [1D elastic tube](1D-Example):
     <use-mesh name="Structure_Nodes" provide="yes"/>
     <write-data name="CrossSectionLength" mesh="Structure_Nodes"/>
     <read-data  name="Pressure"      mesh="Structure_Nodes"/>
-    <action:python mesh="Structure_Nodes" timing="regular-post">
+    <action:python mesh="Structure_Nodes" timing="read-mapping-prior">
         <path name="<PATH_TO_PYTHON_ACTION_SCRIPT>"/>
         <module name="<PYTHON_SCRIPT_NAME_WITHOUT_.PY>"/>
         <source-data name="Pressure"/>
