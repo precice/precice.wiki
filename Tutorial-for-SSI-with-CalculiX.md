@@ -15,7 +15,7 @@ We have a rectangular linear elastic beam of dimensions 1 x 1 x 8 m, divided in 
 For simulating the described case, the following software is necessary:
 
 - [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library.
-- [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver. You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). You may need to adjust the run scripts or create an alias/link to the cgx executable.
+- [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver. You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). You may need to adjust the run scripts or create an alias/link to the cgx executable. In case CGX is waiting for input, see [this issue](https://github.com/precice/tutorials/issues/43).
 - [CalculiX adapter](https://github.com/precice/calculix-adapter/wiki/Building-the-Adapter)
 
 ## Step 2: Setup solvers
