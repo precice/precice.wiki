@@ -53,6 +53,9 @@ Apart from the usual result files, a watchpoint has been defined in the `precice
 Besides the obtained results of our coupled deal.II-OpenFOAM case, the graph shows reference data, which have been calculated with a geometrical nonlinear structural model. Here, it is easy to see, that our linear model is not sufficient for large displacements. Therefore, it is recommended to use the nonlinear solver.
 
 # Cylinder with a Flap
+
+:warning: We are currently investigating a new [convergence issue with this case](https://github.com/precice/tutorials/issues/94). Please wait for updates. :warning: 
+
 This tutorial is based on the the cylinder with a flap benchmarking case from Turek and Hron [1].
 
 ## Case setup
