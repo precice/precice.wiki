@@ -115,7 +115,6 @@ Configuration of simulation relevant features.
   * [sockets](#m2nsockets) `0..*`
   * [mpi](#m2nmpi) `0..*`
   * [mpi-singleports](#m2nmpi-singleports) `0..*`
-  * [mpi-single](#m2nmpi-single) `0..*`
 
 
 ### data:scalar
@@ -200,7 +199,7 @@ Communication via Sockets.
 | port | integer | Port number (16-bit unsigned integer) to be used for socket communication. The default is "0", what means that the OS will dynamically search for a free port (if at least one exists) and bind it automatically. | `0` | none |
 | exchange-directory | string | Directory where connection information is exchanged. By default, the directory of startup is chosen, and both solvers have to be started in the same directory. | `` | none |
 | from | string | First participant name involved in communication. For performance reasons, we recommend to use the participant with less ranks at the coupling interface as "from" in the m2n communication. | _none_ | none |
-| network | string | Interface name to be used for socket communiation. Default is "lo", i.e., the local host loopback. Might be different on supercomputing systems, e.g. "ib0" for the InfiniBand on SuperMUC. For macOS use "lo0".  | `lo` | none |
+| network | string | Interface name to be used for socket communiation. Default is the cannonical name of the loopback interface of your platform. Might be different on supercomputing systems, e.g. "ib0" for the InfiniBand on SuperMUC.  | `lo` | none |
 | to | string | Second participant name involved in communication. | _none_ | none |
 | enforce-gather-scatter | boolean | Enforce the distributed communication to a gather-scatter scheme. Only recommended for trouble shooting. | `0` | none |
 | use-two-level-initialization | boolean | Use a two-level initialization scheme. Recommended for large parallel runs (>5000 MPI ranks). | `0` | none |
@@ -245,24 +244,6 @@ Communication via MPI with startup in separated communication spaces, using a si
 
 
 
-### m2n:mpi-single
-
-Communication via MPI with startup in common communication space.
-
-**Example:**  
-```xml
-<m2n:mpi-single from="{string}" to="{string}" enforce-gather-scatter="0" use-two-level-initialization="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| from | string | First participant name involved in communication. For performance reasons, we recommend to use the participant with less ranks at the coupling interface as "from" in the m2n communication. | _none_ | none |
-| to | string | Second participant name involved in communication. | _none_ | none |
-| enforce-gather-scatter | boolean | Enforce the distributed communication to a gather-scatter scheme. Only recommended for trouble shooting. | `0` | none |
-| use-two-level-initialization | boolean | Use a two-level initialization scheme. Recommended for large parallel runs (>5000 MPI ranks). | `0` | none |
-
-
-
 ### participant
 
 Represents one solver using preCICE. At least two participants have to be defined.
@@ -272,7 +253,7 @@ Represents one solver using preCICE. At least two participants have to be define
 <participant name="{string}">
   <write-data mesh="{string}" name="{string}"/>
   <read-data mesh="{string}" name="{string}"/>
-  <mapping:rbf-thin-plate-splines solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+  <mapping:rbf-thin-plate-splines solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
   <action:multiply-by-area mesh="{string}" timing="{string}">
     ...
   </action:multiply-by-area>
@@ -299,7 +280,9 @@ Represents one solver using preCICE. At least two participants have to be define
   * [scale-by-computed-dt-ratio](#actionscale-by-computed-dt-ratio) `0..*`
   * [scale-by-computed-dt-part-ratio](#actionscale-by-computed-dt-part-ratio) `0..*`
   * [scale-by-dt](#actionscale-by-dt) `0..*`
+  * [summation](#actionsummation) `0..*`
   * [compute-curvature](#actioncompute-curvature) `0..*`
+  * [recorder](#actionrecorder) `0..*`
   * [python](#actionpython) `0..*`
 * export
   * [vtk](#exportvtk) `0..*`
@@ -358,7 +341,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-thin-plate-splines solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-thin-plate-splines solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -371,7 +354,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -384,7 +367,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-multiquadrics shape-parameter="{float}" solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-multiquadrics shape-parameter="{float}" solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -398,7 +381,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -411,7 +394,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-inverse-multiquadrics shape-parameter="{float}" solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-inverse-multiquadrics shape-parameter="{float}" solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -425,7 +408,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -438,7 +421,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-volume-splines solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-volume-splines solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -451,7 +434,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -464,7 +447,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-gaussian shape-parameter="{float}" solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-gaussian shape-parameter="{float}" solver-rtol="1e-09" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -478,7 +461,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -491,7 +474,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-compact-tps-c2 solver-rtol="1e-09" support-radius="{float}" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-compact-tps-c2 solver-rtol="1e-09" support-radius="{float}" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -505,7 +488,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -518,7 +501,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-compact-polynomial-c0 solver-rtol="1e-09" support-radius="{float}" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-compact-polynomial-c0 solver-rtol="1e-09" support-radius="{float}" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -532,7 +515,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -545,7 +528,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 
 **Example:**  
 ```xml
-<mapping:rbf-compact-polynomial-c6 solver-rtol="1e-09" support-radius="{float}" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-lu-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
+<mapping:rbf-compact-polynomial-c6 solver-rtol="1e-09" support-radius="{float}" constraint="{string}" direction="{string}" from="{string}" polynomial="separate" preallocation="tree" timing="initial" to="{string}" use-qr-decomposition="0" x-dead="0" y-dead="0" z-dead="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
@@ -559,7 +542,7 @@ Sets data to be read by the participant from preCICE. Data is defined by using t
 | preallocation | string | Sets kind of preallocation for PETSc RBF implementation | `tree` | `estimate`, `compute`, `off`, `save`, `tree` |
 | timing | string |  | `initial` | `initial`, `onadvance`, `ondemand` |
 | to | string |  | _none_ | none |
-| use-lu-decomposition | boolean | If set to true, LU decomposition is used to solve the RBF system (only supported in serial) | `0` | none |
+| use-qr-decomposition | boolean | If set to true, QR decomposition is used to solve the RBF system | `0` | none |
 | x-dead | boolean | If set to true, the x axis will be ignored for the mapping | `0` | none |
 | y-dead | boolean | If set to true, the y axis will be ignored for the mapping | `0` | none |
 | z-dead | boolean | If set to true, the z axis will be ignored for the mapping | `0` | none |
@@ -618,7 +601,7 @@ Multiplies data values with mesh area associated to vertex holding the value.
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -627,7 +610,7 @@ Multiplies data values with mesh area associated to vertex holding the value.
 
 ##### target-data
 
-
+Data to read from and write to.
 
 **Example:**  
 ```xml
@@ -656,7 +639,7 @@ Divides data values by mesh area associated to vertex holding the value.
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -665,7 +648,7 @@ Divides data values by mesh area associated to vertex holding the value.
 
 ##### target-data
 
-
+Data to read from and write to.
 
 **Example:**  
 ```xml
@@ -695,7 +678,7 @@ Multiplies source data values by ratio of full dt / last computed dt, and writes
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -705,7 +688,7 @@ Multiplies source data values by ratio of full dt / last computed dt, and writes
 
 ##### source-data
 
-Data to read from and write to.
+Single data to read from. 
 
 **Example:**  
 ```xml
@@ -720,7 +703,7 @@ Data to read from and write to.
 
 ##### target-data
 
-
+Data to read from and write to.
 
 **Example:**  
 ```xml
@@ -750,7 +733,7 @@ Multiplies source data values by ratio of full dt / computed dt part, and writes
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -760,7 +743,7 @@ Multiplies source data values by ratio of full dt / computed dt part, and writes
 
 ##### source-data
 
-Data to read from and write to.
+Single data to read from. 
 
 **Example:**  
 ```xml
@@ -775,7 +758,7 @@ Data to read from and write to.
 
 ##### target-data
 
-
+Data to read from and write to.
 
 **Example:**  
 ```xml
@@ -805,7 +788,7 @@ Multiplies source data values by last computed dt, and writes the result into ta
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -815,7 +798,7 @@ Multiplies source data values by last computed dt, and writes the result into ta
 
 ##### source-data
 
-Data to read from and write to.
+Single data to read from. 
 
 **Example:**  
 ```xml
@@ -830,7 +813,62 @@ Data to read from and write to.
 
 ##### target-data
 
+Data to read from and write to.
 
+**Example:**  
+```xml
+<target-data name="{string}"/>
+```
+
+| Attribute | Type | Description | Default | Options |
+| --- | --- | --- | --- | --- |
+| name | string | Name of data. | _none_ | none |
+
+
+
+
+
+#### action:summation
+
+Sums up multiple source data values and writes the result into target data.
+
+**Example:**  
+```xml
+<action:summation mesh="{string}" timing="{string}">
+  <source-data name="{string}"/>
+  <target-data name="{string}"/>
+</action:summation>
+```
+
+| Attribute | Type | Description | Default | Options |
+| --- | --- | --- | --- | --- |
+| mesh | string | Determines mesh used in action. | _none_ | none |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
+
+**Valid Subtags:**
+
+* [source-data](#source-data-1) `1..*`
+* [target-data](#target-data-1) `1`
+
+
+##### source-data
+
+Multiple data to read from.
+
+**Example:**  
+```xml
+<source-data name="{string}"/>
+```
+
+| Attribute | Type | Description | Default | Options |
+| --- | --- | --- | --- | --- |
+| name | string | Name of data. | _none_ | none |
+
+
+
+##### target-data
+
+Data to read from and write to.
 
 **Example:**  
 ```xml
@@ -859,7 +897,7 @@ Computes curvature values at mesh vertices.
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -868,7 +906,7 @@ Computes curvature values at mesh vertices.
 
 ##### target-data
 
-
+Data to read from and write to.
 
 **Example:**  
 ```xml
@@ -880,6 +918,22 @@ Computes curvature values at mesh vertices.
 | name | string | Name of data. | _none_ | none |
 
 
+
+
+
+#### action:recorder
+
+Records action invocations for testing purposes.
+
+**Example:**  
+```xml
+<action:recorder mesh="{string}" timing="{string}"/>
+```
+
+| Attribute | Type | Description | Default | Options |
+| --- | --- | --- | --- | --- |
+| mesh | string | Determines mesh used in action. | _none_ | none |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 
 
@@ -900,7 +954,7 @@ Calls Python script to execute action. See preCICE file "src/action/PythonAction
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | mesh | string | Determines mesh used in action. | _none_ | none |
-| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post` |
+| timing | string | Determines when (relative to advancing the coupling scheme) the action is executed. | _none_ | `regular-prior`, `regular-post`, `on-exchange-prior`, `on-exchange-post`, `on-time-window-complete-post`, `write-mapping-prior`, `write-mapping-post`, `read-mapping-prior`, `read-mapping-post` |
 
 **Valid Subtags:**
 
@@ -1040,7 +1094,7 @@ A solver in parallel needs a communication between its ranks. By default, the pa
 | --- | --- | --- | --- | --- |
 | port | integer | Port number (16-bit unsigned integer) to be used for socket communiation. The default is "0", what means that OS will dynamically search for a free port (if at least one exists) and bind it automatically. | `0` | none |
 | exchange-directory | string | Directory where connection information is exchanged. By default, the directory of startup is chosen. | `` | none |
-| network | string | Network name to be used for socket communiation. Default is "lo", i.e., the local host loopback. | `lo` | none |
+| network | string | Interface name to be used for socket communiation. Default is the cannonical name of the loopback interface of your platform. Might be different on supercomputing systems, e.g. "ib0" for the InfiniBand on SuperMUC.  | `lo` | none |
 
 
 
@@ -1247,7 +1301,7 @@ Explicit coupling scheme according to conventional parallel staggered procedure 
 | --- | --- | --- | --- | --- |
 | value | float |  | `-1` | none |
 | valid-digits | integer |  | `10` | none |
-| method | string |  | `fixed` | `fixed`, `first-participant` |
+| method | string |  | `fixed` | `fixed` |
 
 
 
@@ -1303,10 +1357,10 @@ Implicit coupling scheme according to block Gauss-Seidel iterations (S-System). 
   <acceleration:constant>
     ...
   </acceleration:constant>
-  <absolute-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <residual-relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <min-iteration-convergence-measure level="0" min-iterations="{integer}" data="{string}" mesh="{string}" suffices="0"/>
+  <absolute-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <residual-relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <min-iteration-convergence-measure min-iterations="{integer}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
   <max-iterations value="{integer}"/>
   <extrapolation-order value="{integer}"/>
 </coupling-scheme:serial-implicit>
@@ -1330,7 +1384,6 @@ Implicit coupling scheme according to block Gauss-Seidel iterations (S-System). 
   * [aitken](#accelerationaitken) `0..1`
   * [IQN-ILS](#accelerationiqn-ils) `0..1`
   * [IQN-IMVJ](#accelerationiqn-imvj) `0..1`
-  * [MM](#accelerationmm) `0..1`
   * [broyden](#accelerationbroyden) `0..1`
 
 
@@ -1785,597 +1838,6 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 
 
-#### acceleration:MM
-
-
-
-**Example:**  
-```xml
-<acceleration:MM>
-  <acceleration:constant>
-    ...
-  </acceleration:constant>
-  <estimate-jacobian value="{boolean}"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:MM>
-```
-
-**Valid Subtags:**
-
-* [estimate-jacobian](#estimate-jacobian) `0..1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-* acceleration
-  * [constant](#accelerationconstant-1) `0..1`
-  * [aitken](#accelerationaitken-1) `0..1`
-  * [IQN-ILS](#accelerationiqn-ils-1) `0..1`
-  * [IQN-IMVJ](#accelerationiqn-imvj-1) `0..1`
-  * [broyden](#accelerationbroyden-1) `0..1`
-
-
-##### acceleration:constant
-
-
-
-**Example:**  
-```xml
-<acceleration:constant>
-  <relaxation value="{float}"/>
-</acceleration:constant>
-```
-
-**Valid Subtags:**
-
-* [relaxation](#relaxation-1) `1`
-
-
-###### relaxation
-
-
-
-**Example:**  
-```xml
-<relaxation value="{float}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-
-
-
-
-
-##### acceleration:aitken
-
-
-
-**Example:**  
-```xml
-<acceleration:aitken>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <data mesh="{string}" name="{string}"/>
-</acceleration:aitken>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [data](#data-1) `1..*`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-
-
-##### acceleration:IQN-ILS
-
-
-
-**Example:**  
-```xml
-<acceleration:IQN-ILS>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:IQN-ILS>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-###### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-###### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
-##### acceleration:IQN-IMVJ
-
-
-
-**Example:**  
-```xml
-<acceleration:IQN-IMVJ always-build-jacobian="0">
-  <initial-relaxation value="{float}" enforce="0"/>
-  <imvj-restart-mode truncation-threshold="0.0001" chunk-size="8" reused-time-windows-at-restart="8" type="RS-SVD"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:IQN-IMVJ>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| always-build-jacobian | boolean | If set to true, the IMVJ will set up the Jacobian matrix in each coupling iteration, which is inefficient. If set to false (or not set) the Jacobian is only build in the last iteration and the updates are computed using (relatively) cheap MATVEC products. | `0` | none |
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [imvj-restart-mode](#imvj-restart-mode-1) `0..1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### imvj-restart-mode
-
-Type of IMVJ restart mode that is used
-  no-restart: IMVJ runs in normal mode with explicit representation of Jacobian
-  RS-ZERO:    IMVJ runs in restart mode. After M time steps all Jacobain information is dropped, restart with no information
-  RS-LS:      IMVJ runs in restart mode. After M time steps a IQN-LS like approximation for the initial guess of the Jacobian is computed.
-  RS-SVD:     IMVJ runs in restart mode. After M time steps a truncated SVD of the Jacobian is updated.
-  RS-SLIDE:   IMVJ runs in sliding window restart mode.
-
-
-**Example:**  
-```xml
-<imvj-restart-mode truncation-threshold="0.0001" chunk-size="8" reused-time-windows-at-restart="8" type="RS-SVD"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| truncation-threshold | float | If IMVJ restart-mode=RS-SVD, the truncation threshold for the updated SVD can be set. | `0.0001` | none |
-| chunk-size | integer | Specifies the number of time steps M after which the IMVJ restarts, if run in restart-mode. Defaul value is M=8. | `8` | none |
-| reused-time-windows-at-restart | integer | If IMVJ restart-mode=RS-LS, the number of reused time steps at restart can be specified. | `8` | none |
-| type | string |  | `RS-SVD` | `no-restart`, `RS-0`, `RS-LS`, `RS-SVD`, `RS-SLIDE` |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-###### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-###### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
-##### acceleration:broyden
-
-
-
-**Example:**  
-```xml
-<acceleration:broyden>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-</acceleration:broyden>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-
-
-##### estimate-jacobian
-
-
-
-**Example:**  
-```xml
-<estimate-jacobian value="{boolean}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | boolean | If manifold mapping is used as acceleration one can switch between explicit estimation and updating of the Jacobian (multi-vector method) and a matrix free computation. The default is matrix free. | _none_ | none |
-
-
-
-##### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-##### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-##### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-##### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-##### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
 #### acceleration:broyden
 
 
@@ -2469,16 +1931,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<absolute-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<absolute-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -2488,16 +1950,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -2507,16 +1969,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<residual-relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<residual-relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -2526,16 +1988,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<min-iteration-convergence-measure level="0" min-iterations="{integer}" data="{string}" mesh="{string}" suffices="0"/>
+<min-iteration-convergence-measure min-iterations="{integer}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | min-iterations | integer |  | _none_ | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -2586,10 +2048,10 @@ Parallel Implicit coupling scheme according to block Jacobi iterations (V-System
   <acceleration:constant>
     ...
   </acceleration:constant>
-  <absolute-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <residual-relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <min-iteration-convergence-measure level="0" min-iterations="{integer}" data="{string}" mesh="{string}" suffices="0"/>
+  <absolute-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <residual-relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <min-iteration-convergence-measure min-iterations="{integer}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
   <max-iterations value="{integer}"/>
   <extrapolation-order value="{integer}"/>
 </coupling-scheme:parallel-implicit>
@@ -2613,7 +2075,6 @@ Parallel Implicit coupling scheme according to block Jacobi iterations (V-System
   * [aitken](#accelerationaitken-1) `0..1`
   * [IQN-ILS](#accelerationiqn-ils-1) `0..1`
   * [IQN-IMVJ](#accelerationiqn-imvj-1) `0..1`
-  * [MM](#accelerationmm-1) `0..1`
   * [broyden](#accelerationbroyden-1) `0..1`
 
 
@@ -2660,7 +2121,7 @@ Parallel Implicit coupling scheme according to block Jacobi iterations (V-System
 | --- | --- | --- | --- | --- |
 | value | float |  | `-1` | none |
 | valid-digits | integer |  | `10` | none |
-| method | string |  | `fixed` | `fixed`, `first-participant` |
+| method | string |  | `fixed` | `fixed` |
 
 
 
@@ -3068,597 +2529,6 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 
 
-#### acceleration:MM
-
-
-
-**Example:**  
-```xml
-<acceleration:MM>
-  <acceleration:constant>
-    ...
-  </acceleration:constant>
-  <estimate-jacobian value="{boolean}"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:MM>
-```
-
-**Valid Subtags:**
-
-* [estimate-jacobian](#estimate-jacobian-1) `0..1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-* acceleration
-  * [constant](#accelerationconstant-1) `0..1`
-  * [aitken](#accelerationaitken-1) `0..1`
-  * [IQN-ILS](#accelerationiqn-ils-1) `0..1`
-  * [IQN-IMVJ](#accelerationiqn-imvj-1) `0..1`
-  * [broyden](#accelerationbroyden-1) `0..1`
-
-
-##### acceleration:constant
-
-
-
-**Example:**  
-```xml
-<acceleration:constant>
-  <relaxation value="{float}"/>
-</acceleration:constant>
-```
-
-**Valid Subtags:**
-
-* [relaxation](#relaxation-1) `1`
-
-
-###### relaxation
-
-
-
-**Example:**  
-```xml
-<relaxation value="{float}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-
-
-
-
-
-##### acceleration:aitken
-
-
-
-**Example:**  
-```xml
-<acceleration:aitken>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <data mesh="{string}" name="{string}"/>
-</acceleration:aitken>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [data](#data-1) `1..*`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-
-
-##### acceleration:IQN-ILS
-
-
-
-**Example:**  
-```xml
-<acceleration:IQN-ILS>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:IQN-ILS>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-###### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-###### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
-##### acceleration:IQN-IMVJ
-
-
-
-**Example:**  
-```xml
-<acceleration:IQN-IMVJ always-build-jacobian="0">
-  <initial-relaxation value="{float}" enforce="0"/>
-  <imvj-restart-mode truncation-threshold="0.0001" chunk-size="8" reused-time-windows-at-restart="8" type="RS-SVD"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:IQN-IMVJ>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| always-build-jacobian | boolean | If set to true, the IMVJ will set up the Jacobian matrix in each coupling iteration, which is inefficient. If set to false (or not set) the Jacobian is only build in the last iteration and the updates are computed using (relatively) cheap MATVEC products. | `0` | none |
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [imvj-restart-mode](#imvj-restart-mode-1) `0..1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### imvj-restart-mode
-
-Type of IMVJ restart mode that is used
-  no-restart: IMVJ runs in normal mode with explicit representation of Jacobian
-  RS-ZERO:    IMVJ runs in restart mode. After M time steps all Jacobain information is dropped, restart with no information
-  RS-LS:      IMVJ runs in restart mode. After M time steps a IQN-LS like approximation for the initial guess of the Jacobian is computed.
-  RS-SVD:     IMVJ runs in restart mode. After M time steps a truncated SVD of the Jacobian is updated.
-  RS-SLIDE:   IMVJ runs in sliding window restart mode.
-
-
-**Example:**  
-```xml
-<imvj-restart-mode truncation-threshold="0.0001" chunk-size="8" reused-time-windows-at-restart="8" type="RS-SVD"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| truncation-threshold | float | If IMVJ restart-mode=RS-SVD, the truncation threshold for the updated SVD can be set. | `0.0001` | none |
-| chunk-size | integer | Specifies the number of time steps M after which the IMVJ restarts, if run in restart-mode. Defaul value is M=8. | `8` | none |
-| reused-time-windows-at-restart | integer | If IMVJ restart-mode=RS-LS, the number of reused time steps at restart can be specified. | `8` | none |
-| type | string |  | `RS-SVD` | `no-restart`, `RS-0`, `RS-LS`, `RS-SVD`, `RS-SLIDE` |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-###### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-###### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
-##### acceleration:broyden
-
-
-
-**Example:**  
-```xml
-<acceleration:broyden>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-</acceleration:broyden>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-
-
-##### estimate-jacobian
-
-
-
-**Example:**  
-```xml
-<estimate-jacobian value="{boolean}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | boolean | If manifold mapping is used as acceleration one can switch between explicit estimation and updating of the Jacobian (multi-vector method) and a matrix free computation. The default is matrix free. | _none_ | none |
-
-
-
-##### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-##### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-##### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-##### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-##### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
 #### acceleration:broyden
 
 
@@ -3752,16 +2622,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<absolute-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<absolute-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -3771,16 +2641,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -3790,16 +2660,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<residual-relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<residual-relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -3809,16 +2679,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<min-iteration-convergence-measure level="0" min-iterations="{integer}" data="{string}" mesh="{string}" suffices="0"/>
+<min-iteration-convergence-measure min-iterations="{integer}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | min-iterations | integer |  | _none_ | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -3869,10 +2739,10 @@ Multi coupling scheme according to block Jacobi iterations. Improved implicit it
   <acceleration:constant>
     ...
   </acceleration:constant>
-  <absolute-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <residual-relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
-  <min-iteration-convergence-measure level="0" min-iterations="{integer}" data="{string}" mesh="{string}" suffices="0"/>
+  <absolute-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <residual-relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
+  <min-iteration-convergence-measure min-iterations="{integer}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
   <max-iterations value="{integer}"/>
   <extrapolation-order value="{integer}"/>
 </coupling-scheme:multi>
@@ -3896,7 +2766,6 @@ Multi coupling scheme according to block Jacobi iterations. Improved implicit it
   * [aitken](#accelerationaitken-1) `0..1`
   * [IQN-ILS](#accelerationiqn-ils-1) `0..1`
   * [IQN-IMVJ](#accelerationiqn-imvj-1) `0..1`
-  * [MM](#accelerationmm-1) `0..1`
   * [broyden](#accelerationbroyden-1) `0..1`
 
 
@@ -3943,7 +2812,7 @@ Multi coupling scheme according to block Jacobi iterations. Improved implicit it
 | --- | --- | --- | --- | --- |
 | value | float |  | `-1` | none |
 | valid-digits | integer |  | `10` | none |
-| method | string |  | `fixed` | `fixed`, `first-participant` |
+| method | string |  | `fixed` | `fixed` |
 
 
 
@@ -4351,597 +3220,6 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 
 
-#### acceleration:MM
-
-
-
-**Example:**  
-```xml
-<acceleration:MM>
-  <acceleration:constant>
-    ...
-  </acceleration:constant>
-  <estimate-jacobian value="{boolean}"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:MM>
-```
-
-**Valid Subtags:**
-
-* [estimate-jacobian](#estimate-jacobian-1) `0..1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-* acceleration
-  * [constant](#accelerationconstant-1) `0..1`
-  * [aitken](#accelerationaitken-1) `0..1`
-  * [IQN-ILS](#accelerationiqn-ils-1) `0..1`
-  * [IQN-IMVJ](#accelerationiqn-imvj-1) `0..1`
-  * [broyden](#accelerationbroyden-1) `0..1`
-
-
-##### acceleration:constant
-
-
-
-**Example:**  
-```xml
-<acceleration:constant>
-  <relaxation value="{float}"/>
-</acceleration:constant>
-```
-
-**Valid Subtags:**
-
-* [relaxation](#relaxation-1) `1`
-
-
-###### relaxation
-
-
-
-**Example:**  
-```xml
-<relaxation value="{float}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-
-
-
-
-
-##### acceleration:aitken
-
-
-
-**Example:**  
-```xml
-<acceleration:aitken>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <data mesh="{string}" name="{string}"/>
-</acceleration:aitken>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [data](#data-1) `1..*`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-
-
-##### acceleration:IQN-ILS
-
-
-
-**Example:**  
-```xml
-<acceleration:IQN-ILS>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:IQN-ILS>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-###### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-###### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
-##### acceleration:IQN-IMVJ
-
-
-
-**Example:**  
-```xml
-<acceleration:IQN-IMVJ always-build-jacobian="0">
-  <initial-relaxation value="{float}" enforce="0"/>
-  <imvj-restart-mode truncation-threshold="0.0001" chunk-size="8" reused-time-windows-at-restart="8" type="RS-SVD"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-  <filter limit="1e-16" type="{string}"/>
-  <preconditioner freeze-after="-1" type="{string}"/>
-</acceleration:IQN-IMVJ>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| always-build-jacobian | boolean | If set to true, the IMVJ will set up the Jacobian matrix in each coupling iteration, which is inefficient. If set to false (or not set) the Jacobian is only build in the last iteration and the updates are computed using (relatively) cheap MATVEC products. | `0` | none |
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [imvj-restart-mode](#imvj-restart-mode-1) `0..1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-* [filter](#filter-1) `0..1`
-* [preconditioner](#preconditioner-1) `0..1`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### imvj-restart-mode
-
-Type of IMVJ restart mode that is used
-  no-restart: IMVJ runs in normal mode with explicit representation of Jacobian
-  RS-ZERO:    IMVJ runs in restart mode. After M time steps all Jacobain information is dropped, restart with no information
-  RS-LS:      IMVJ runs in restart mode. After M time steps a IQN-LS like approximation for the initial guess of the Jacobian is computed.
-  RS-SVD:     IMVJ runs in restart mode. After M time steps a truncated SVD of the Jacobian is updated.
-  RS-SLIDE:   IMVJ runs in sliding window restart mode.
-
-
-**Example:**  
-```xml
-<imvj-restart-mode truncation-threshold="0.0001" chunk-size="8" reused-time-windows-at-restart="8" type="RS-SVD"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| truncation-threshold | float | If IMVJ restart-mode=RS-SVD, the truncation threshold for the updated SVD can be set. | `0.0001` | none |
-| chunk-size | integer | Specifies the number of time steps M after which the IMVJ restarts, if run in restart-mode. Defaul value is M=8. | `8` | none |
-| reused-time-windows-at-restart | integer | If IMVJ restart-mode=RS-LS, the number of reused time steps at restart can be specified. | `8` | none |
-| type | string |  | `RS-SVD` | `no-restart`, `RS-0`, `RS-LS`, `RS-SVD`, `RS-SLIDE` |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-###### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-###### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
-##### acceleration:broyden
-
-
-
-**Example:**  
-```xml
-<acceleration:broyden>
-  <initial-relaxation value="{float}" enforce="0"/>
-  <max-used-iterations value="{integer}"/>
-  <time-windows-reused value="{integer}"/>
-  <data scaling="1" mesh="{string}" name="{string}"/>
-</acceleration:broyden>
-```
-
-**Valid Subtags:**
-
-* [initial-relaxation](#initial-relaxation-1) `1`
-* [max-used-iterations](#max-used-iterations-1) `1`
-* [time-windows-reused](#time-windows-reused-1) `1`
-* [data](#data-1) `1..*`
-
-
-###### initial-relaxation
-
-
-
-**Example:**  
-```xml
-<initial-relaxation value="{float}" enforce="0"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | float |  | _none_ | none |
-| enforce | boolean |  | `0` | none |
-
-
-
-###### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-###### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-
-
-##### estimate-jacobian
-
-
-
-**Example:**  
-```xml
-<estimate-jacobian value="{boolean}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | boolean | If manifold mapping is used as acceleration one can switch between explicit estimation and updating of the Jacobian (multi-vector method) and a matrix free computation. The default is matrix free. | _none_ | none |
-
-
-
-##### max-used-iterations
-
-
-
-**Example:**  
-```xml
-<max-used-iterations value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-##### time-windows-reused
-
-
-
-**Example:**  
-```xml
-<time-windows-reused value="{integer}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| value | integer |  | _none_ | none |
-
-
-
-##### data
-
-
-
-**Example:**  
-```xml
-<data scaling="1" mesh="{string}" name="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| scaling | float | To improve the performance of a parallel or a multi coupling schemes, data values can be manually scaled. We recommend, however, to use an automatic scaling via a preconditioner. | `1` | none |
-| mesh | string |  | _none_ | none |
-| name | string |  | _none_ | none |
-
-
-
-##### filter
-
-Type of filtering technique that is used to maintain good conditioning in the least-squares system. Possible filters:
-  QR1-filter: updateQR-dec with (relative) test R(i,i) < eps *||R||
-  QR1_absolute-filter: updateQR-dec with (absolute) test R(i,i) < eps|
-  QR2-filter: en-block QR-dec with test |v_orth| < eps * |v|
-Please note that a QR1 is based on Given's rotations whereas QR2 uses modified Gram-Schmidt. This can give different results even when no columns are filtered out.
-
-**Example:**  
-```xml
-<filter limit="1e-16" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| limit | float |  | `1e-16` | none |
-| type | string |  | _none_ | `QR1`, `QR1-absolute`, `QR2` |
-
-
-
-##### preconditioner
-
-
-
-**Example:**  
-```xml
-<preconditioner freeze-after="-1" type="{string}"/>
-```
-
-| Attribute | Type | Description | Default | Options |
-| --- | --- | --- | --- | --- |
-| freeze-after | integer | After the given number of time steps, the preconditioner weights are freezed and the preconditioner acts like a constant preconditioner. | `-1` | none |
-| type | string | To improve the performance of a parallel or a multi coupling schemes a preconditioner can be applied. A constant preconditioner scales every acceleration data by a constant value, which you can define as an attribute of data.  A value preconditioner scales every acceleration data by the norm of the data in the previous time window. A residual preconditioner scales every acceleration data by the current residual. A residual-sum preconditioner scales every acceleration data by the sum of the residuals from the current time window. | _none_ | `constant`, `value`, `residual`, `residual-sum` |
-
-
-
-
-
 #### acceleration:broyden
 
 
@@ -5035,16 +3313,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<absolute-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<absolute-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -5054,16 +3332,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -5073,16 +3351,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<residual-relative-convergence-measure limit="{float}" level="0" data="{string}" mesh="{string}" suffices="0"/>
+<residual-relative-convergence-measure limit="{float}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | limit | float |  | _none_ | none |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -5092,16 +3370,16 @@ Please note that a QR1 is based on Given's rotations whereas QR2 uses modified G
 
 **Example:**  
 ```xml
-<min-iteration-convergence-measure level="0" min-iterations="{integer}" data="{string}" mesh="{string}" suffices="0"/>
+<min-iteration-convergence-measure min-iterations="{integer}" data="{string}" mesh="{string}" strict="0" suffices="0"/>
 ```
 
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
-| level | integer | For multi-level based coupling schemes: Indicates the coarseness level of the associated coupling data for this convergence measure. | `0` | none |
 | min-iterations | integer |  | _none_ | none |
 | data | string | Data to be measured. | _none_ | none |
 | mesh | string | Mesh holding the data. | _none_ | none |
-| suffices | boolean | If true, suffices to lead to convergence. | `0` | none |
+| strict | boolean | If true, non-convergence of this measure ends the simulation. "strict" overrules "suffices". | `0` | none |
+| suffices | boolean | If true, convergence of this measure is sufficient for overall convergence. | `0` | none |
 
 
 
@@ -5132,6 +3410,7 @@ Sets order of predictor of interface values for first participant.
 | Attribute | Type | Description | Default | Options |
 | --- | --- | --- | --- | --- |
 | value | integer |  | _none_ | none |
+
 
 
 </details>
