@@ -139,7 +139,7 @@ The parallel version differs in the following way:
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
 * It reconstructs the OpenFOAM case at the end.
 
-Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.16`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.16`. In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory.
+Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.16`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.16`. In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory. In case it is waiting for input, see [this issue](https://github.com/precice/tutorials/issues/43).
 
 **Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`. In the `cylinderFlap` case, you may want to enable `residualControl`, which also depends on the OpenFOAM version you are using.
 
