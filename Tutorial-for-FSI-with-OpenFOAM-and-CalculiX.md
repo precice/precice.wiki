@@ -47,7 +47,7 @@ For simulating the described case, the following software is necessary:
 - [preCICE](https://github.com/precice/precice/wiki/Get-preCICE): the coupling library.
 - [OpenFOAM](https://github.com/precice/openfoam-adapter/wiki/Notes-on-OpenFOAM): the package that provides the fluid solver.
 - [OpenFOAM adapter](https://github.com/precice/openfoam-adapter/wiki/Building).
-- [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver. You also need CGX to be installed and executable as `cgx` (for example, on Ubuntu, installing the `calculix-cgx` package). You may need to adjust the run scripts (`runFluid`,`runSolid`,`Allrun`) or create an alias/link to the cgx executable. In case you have troubles installing CGX, you can also skip it (look for comments later).
+- [CalculiX](https://github.com/precice/calculix-adapter/wiki/Installation-instructions-for-CalculiX): the package that provides the solid solver.
 - [CalculiX adapter](https://github.com/precice/calculix-adapter/wiki/Building-the-Adapter)
 
 ## Step 2: Setup solvers
@@ -139,8 +139,6 @@ The parallel version differs in the following way:
 * It runs the OpenFOAM solvers with MPI (and the `-parallel` flag).
 * It reconstructs the OpenFOAM case at the end.
 
-Note that CGX is used to prepare the Solid participant and it should be executable by running `cgx`. If it has a different name (e.g. `cgx_2.16`), adapt the respective run script, or set an alias/link from `cgx` to `cgx_2.16`. In case CGX is waiting for input, see [this issue](https://github.com/precice/tutorials/issues/43). In case you don't have CGX installed, you can try [adding these files](https://github.com/precice/tutorials/issues/35#issuecomment-610322386) into your `Solid/` directory.
-
 **Important:** Note also that, if you use an OpenFOAM version older than v1806 or 6, you need to change the solver from `pimpleFoam` to `pimpleDyMFoam` in the file `Fluid/system/controlDict`. In the `cylinderFlap` case, you may want to enable `residualControl`, which also depends on the OpenFOAM version you are using.
 
 In both scenarios, try experimenting with the inlet velocity (file `Fluid/0.orig/U`, patch `inlet`), or with the fluid density and viscosity (file `Fluid/constant/transportProperties`, parameters `rho` and `nu`). You may also experiment with the Young's modulus and the material density (file `Solid/add_material.inp`/`Solid/flap.inp`, entries `ELASTIC` and `DENSITY`).
@@ -159,7 +157,7 @@ Note that there is an [issue](https://github.com/precice/openfoam-adapter/issues
 
 ### CalculiX results
 
-Unfortunately, ParaView does not support CalculiX result files. You may see the results in CGX or convert them using 3rd-party tools.
+Unfortunately, ParaView does not support CalculiX result files. You may visualize the results in CGX (additional CalculiX package) or convert them using 3rd-party tools.
 
 You may run CGX as `cgx -v Solid/flap.frd`. We also provide a script as a shortcut to the CGX commands required for showing a simple animation. Execute it with `cgx -b Solid/post_flap.fbd`.
 
