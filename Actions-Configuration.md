@@ -21,7 +21,7 @@ This example divides the force values by the respective element area, transformi
 `timing` defines _when_ the action is executed. Options are:
 - `write-mapping-prior` and `write-mapping-post`: directly before or after each time the write mappings are applied.
 - `read-mapping-prior` and `read-mapping-post`: directly before or after each time the read mappings are applied.
-- `on-time-window-complete-post`: after the coupling in a complete time window has converged, before `read` data is mapped, but _after_ data might be received and after acceleration..
+- `on-time-window-complete-post`: after the coupling in a complete time window has converged, after `read` data is mapped.
 
 <details><summary>Older (preCICE version < 2.1.0) timings that are now deprecated and will revert to one of the above options: (...)</summary>
 
