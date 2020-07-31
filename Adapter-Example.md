@@ -401,4 +401,4 @@ If the solver you are using provides a callback functionality you can separate t
 
 ***
 
-Don't forget to also have a look at the [definite API documentation](http://xgm.de/precice/docs/develop/classprecice_1_1SolverInterface.html).  
+Don't forget to also have a look at the [definite API documentation](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp).  
