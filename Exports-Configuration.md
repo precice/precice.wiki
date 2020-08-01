@@ -19,5 +19,5 @@ Optional parameters:
 # Visualization with ParaView
 
 If you have not defined edges or triangles, the VTK files will only contain point data. You can visualize them in ParaView using either of:
-* Glyphs, or
+* Glyphs - Note that more recent paraView version use as default representation 'arrows', which might be perpendicular in the 2D plane and therefore not visible by default. You might need to switch the representation.  
 * A `Delaunay 2D` filter to get a surface from the points. If your coupling surface is not XY-aligned, use the `best fitting plane` setting of the filter. If `Delaunay 2D` is not able to reconstruct a meaningful surface (i.e. in the case of a thin flap), `Delaunay 3D` may give a meaningful volume.
