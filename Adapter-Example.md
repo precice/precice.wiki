@@ -1,5 +1,5 @@
 ## Step by step tutorial for building adapters
-Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. Once you are through, you should also have a look at the [definite API documentation](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). Note that this example refers to preCICE v2.x: [see the differences from preCICE v1.x](https://github.com/precice/precice/wiki/Porting-adapters-from-preCICE-1.x-to-2.x).
+Do you want to build your own adapter? It is not so difficult if you *approach it step-by-step*! In this tutorial, we  build an example adapter going through all steps. Once you are through, you should also have a look at the [definite API documentation](https://www.precice.org/doxygen/master/classprecice_1_1SolverInterface.html). Note that this example refers to preCICE v2.x: [see the differences from preCICE v1.x](https://github.com/precice/precice/wiki/Porting-adapters-from-preCICE-1.x-to-2.x).
 
 [Contact us](https://www.precice.org/resources/#contact) if you have any questions. Even if you don't have any questions, please [let us know about your experience when your adapter is ready](https://precice.typeform.com/to/IeiyKF)!
 
@@ -30,7 +30,7 @@ while (not simulationDone()){ // time loop
 turnOffSolver();
 ```
 
-The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some part of the preCICE API is briefly described in each step, but for more detailed descriptions please refer to the actual [source code](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). In this tutorial, we use the `C++` API of preCICE. The API is, however, also available in other scientific programming languages: plain `C`, `Fortran 90/95`, `Fortran 2003`, and `Python`, (see [non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)). All the API methods reside in the namespace `precice`. 
+The example is borrowed from the [thesis of Benjamin](https://mediatum.ub.tum.de/doc/1320661/document.pdf) (Section 2. An Introduction to preCICE), where you can find more detailed information. Some part of the preCICE API is briefly described in each step, but for more detailed descriptions please refer to the actual [source code documentation](https://www.precice.org/doxygen/master/classprecice_1_1SolverInterface.html). In this tutorial, we use the `C++` API of preCICE. The API is, however, also available in other scientific programming languages: plain `C`, `Fortran 90/95`, `Fortran 2003`, and `Python`, (see [non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)). All the API methods reside in the namespace `precice`. 
 
 As a first preparation step, you need to include the preCICE library headers. In C++, you need to include the file [SolverInterface.hpp](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp). Again, see also the [instructions for other programming languages](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs).
 
@@ -401,4 +401,4 @@ If the solver you are using provides a callback functionality you can separate t
 
 ***
 
-Don't forget to also have a look at the [definite API documentation](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp).  
+Don't forget to also have a look at the [definite API documentation](https://www.precice.org/doxygen/master/classprecice_1_1SolverInterface.html).  
