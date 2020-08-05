@@ -125,7 +125,7 @@
 ## 6. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/)
 * [Adapter Example](Adapter-Example)
-* [C++ API](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp)
+* [C++ API](https://www.precice.org/doxygen/master/classprecice_1_1SolverInterface.html)
 * [C++ Dummy Solver](https://github.com/precice/precice/tree/develop/examples/solverdummies/cpp)
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
