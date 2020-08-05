@@ -101,7 +101,7 @@ If you want to set up your own coupled case, you should know about these basic f
 ## 6. How to couple codes with preCICE
 * [Available adapters](https://www.precice.org/codes/) (link to precice.org)
 * [Adapter example](Adapter-Example)
-* [C++ API](https://github.com/precice/precice/blob/develop/src/precice/SolverInterface.hpp)
+* [C++ API](https://www.precice.org/doxygen/master/classprecice_1_1SolverInterface.html)
 * [C++ Dummy Solver](https://github.com/precice/precice/tree/develop/examples/solverdummies/cpp)
 * [Non-C++ APIs](Non–standard-APIs)
 * [Managing timestep sizes](Adapter's-Time-Step-Sizes)
