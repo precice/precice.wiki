@@ -38,7 +38,7 @@ sudo apt update && \
 sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev python3-dev python3-numpy
 ```
 
-(optional) Please [build PETSc from source to avoid problems with the Ubuntu PETSc packages](https://github.com/precice/precice/issues/115).
+(optional) Please [build PETSc from source](Dependencies#petsc-optional).
 </details>
 
 ### Ubuntu 16.04 Xenial Xerus
