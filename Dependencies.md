@@ -38,7 +38,7 @@ sudo apt update && \
 sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev python3-dev python3-numpy
 ```
 
-(optional) Please [build PETSc from source](Dependencies#petsc-optional).
+(optional) Please [build PETSc from source](Dependencies#petsc-optional) or [build with `-DPRECICE_PETScMapping=OFF`](Building:-Using-CMake#options) (only needed for large cases with RBF mapping).
 </details>
 
 ### Ubuntu 16.04 Xenial Xerus
@@ -55,7 +55,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 2. Install Boost. In the Ubuntu 16.04 repositories, only Boost 1.58 is avaiable, so you need to build an appropriate Boost version from source (see [option 2](Dependencies#boost)). Also, you need to build petsc from the source if you are to use OpenFOAM adapter (see below how to install it from the source).
 3. [Get Eigen from source](Dependencies#eigen). You could alternatively install the package `libeigen3-dev`, but you may face [issues with nearest-projection mapping](https://github.com/precice/precice/issues/603#issuecomment-573139840).
 4. Get a [recent version of CMake](Dependencies#cmake).
-5. (optional) [Get PETSc from source](Dependencies#petsc-optional)
+5. (optional) [Get PETSc from source](Dependencies#petsc-optional) or [build with `-DPRECICE_PETScMapping=OFF`](Building:-Using-CMake#options) (only needed for large cases with RBF mapping)
 </details>
 
 ### Debian 11 Bullseye
@@ -67,6 +67,21 @@ su
 apt update && \
 apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev petsc-dev python3-dev python3-numpy
 ```
+
+### Debian 10 Buster
+
+<details><summary>Please upgrade, or click to read more (...)</summary>
+
+In Debian 10.5, almost everything is available through the distribution's repositories:
+
+```
+su
+apt update && \
+apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev python3-dev python3-numpy
+```
+
+(optional) Please [build PETSc from source](Dependencies#petsc-optional) or [build with `-DPRECICE_PETScMapping=OFF`](Building:-Using-CMake#options) (only needed for large cases with RBF mapping).
+</details>
 
 ### CentOS 8
 
