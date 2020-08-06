@@ -63,7 +63,7 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 Everything is available from the distribution's repositories:
 
 ```
-su && \
+su
 apt update && \
 apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev petsc-dev python3-dev python3-numpy
 ```
