@@ -58,6 +58,16 @@ In Ubuntu 16.04, almost everything is available through the distribution's repos
 5. (optional) [Get PETSc from source](Dependencies#petsc-optional)
 </details>
 
+### Debian 11 Bullseye
+
+Everything is available from the distribution's repositories:
+
+```
+su && \
+apt update && \
+apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev petsc-dev python3-dev python3-numpy
+```
+
 ### CentOS 8
 
 1. First, make sure that a few common dependencies are installed. You need to install the [Development Tools](https://serverfault.com/questions/814671/centos-how-do-i-check-if-development-tools-is-installed) (compilers, Git, make, pkg-config, ...) and to enable the [PowerTools](https://serverfault.com/questions/997896/how-to-enable-powertools-repository-in-centos-8) repository (eigen).
