@@ -18,7 +18,7 @@ If you want build preCICE on your own computer and you are using one of the foll
 
 Other modern versions of popular Linux distributions are also perfectly compatible, here we just list a few popular options. Since our users have tried preCICE on various distributions, you may as well ask on our [forum](https://precice.discourse.group/) for any questions.
 
-### Ubuntu 20.04
+### Ubuntu 20.04 Focal Fossa
 
 With every release, we also ship [binary packages for Ubuntu 20.04](https://github.com/precice/precice/releases). However, if you still want to build from source, everything is available through the distribution's repositories:
 
@@ -27,7 +27,7 @@ sudo apt update && \
 sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev petsc-dev python3-dev python3-numpy
 ```
 
-### Ubuntu 18.04
+### Ubuntu 18.04 Bionic Beaver
 
 <details><summary>Please upgrade, or click to read more (...)</summary>
 
@@ -41,7 +41,7 @@ sudo apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-de
 (optional) Please [build PETSc from source to avoid problems with the Ubuntu PETSc packages](https://github.com/precice/precice/issues/115).
 </details>
 
-### Ubuntu 16.04
+### Ubuntu 16.04 Xenial Xerus
 
 <details><summary>Please upgrade, or click to read more (...)</summary>
 
