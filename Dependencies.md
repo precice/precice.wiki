@@ -83,6 +83,26 @@ apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev pyt
 (optional) Please [build PETSc from source](Dependencies#petsc-optional) or [build with `-DPRECICE_PETScMapping=OFF`](Building:-Using-CMake#options) (only needed for large cases with RBF mapping).
 </details>
 
+### Fedora 32
+
+In Fedora 32, almost everything is available through the distribution's repositories:
+
+```
+dnf update
+sudo dnf groupinstall "Development Tools"
+sudo dnf install cmake libxml2-devel boost-devel openmpi-devel eigen3-devel python3-devel
+pip3 install --user numpy
+```
+
+Before configuring & building preCICE, load MPI:
+```
+module load mpi/openmpi-x86_64
+```
+
+If you need PETSc (for large parallel cases with RBF mapping), [build it from source](Dependencies#petsc-optional). Otherwise, build preCICE with `-DPRECICE_PETScMapping=OFF`. There is also the package `petsc-openmpi-devel`, which provides a recent enough version, however CMake cannot find it out-of-the-box (if you find a solution, please let us know).
+
+Currently [a preCICE test case is failing on Fedora](https://github.com/precice/precice/issues/847), so proceed with caution.
+
 ### CentOS 8
 
 1. First, make sure that a few common dependencies are installed. You need to install the [Development Tools](https://serverfault.com/questions/814671/centos-how-do-i-check-if-development-tools-is-installed) (compilers, Git, make, pkg-config, ...) and to enable the [PowerTools](https://serverfault.com/questions/997896/how-to-enable-powertools-repository-in-centos-8) repository (eigen).
@@ -105,6 +125,7 @@ apt install build-essential cmake libeigen3-dev libxml2-dev libboost-all-dev pyt
    ```
 4. If you need PETSc (for large parallel cases with RBF mapping), [build it from source](Dependencies#petsc-optional). Otherwise, build preCICE with `-DPRECICE_PETScMapping=OFF`.
 
+Currently [a preCICE test case is failing on CentOS](https://github.com/precice/precice/issues/847), so proceed with caution.
 
 ### CentOS 7
 
