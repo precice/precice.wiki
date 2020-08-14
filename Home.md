@@ -3,7 +3,7 @@
 ***
 
 
-Welcome to the preCICE Wiki! Here, we collect information for users of preCICE. Information only relevant for developers of the preCICE library is given in our [Doxygen documentation](http://xgm.de/precice/docs/). 
+Welcome to the preCICE Wiki! Here, we collect information for users of preCICE. Information only relevant for developers of the preCICE library is given in our [Doxygen documentation](https://www.precice.org/doxygen/). 
 
 If you want to contact us or if have any question, please have a look at the [preCICE Forum](https://precice.discourse.group/) or our [Gitter chat room](https://gitter.im/precice/Lobby). *Please include at least the `precice-config.xml` file whenever you ask for support!* If you want to stay up to date with recent developments please subscribe to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
 
