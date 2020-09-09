@@ -34,5 +34,4 @@ Note that when SU2 is executed in parallel, no flow solution files are written d
 SU2_SOL euler_config_coupled_mergeSolution.cfg
 ```
 
-
-For the convenience of the user, we also provide the simple bash scripts `runTutorial_serial.sh` and `runTutorial_parallel.sh`, which can be used automate the simulation. "serial" and "parallel" refer to SU2 being executed with one process or several processes, respectively. After running one of the scripts and entering the name of the case, [tmux](https://github.com/tmux/tmux) will be used for multiplexing the terminal. After detaching from tmux the results will be copied to an `Output/$CASENAME` folder. The serial script assumes that the executables `SU2_CFD` and `cxx_preCICE` are accessible and tmux installed. The parallel script additionally needs access to the executable `SU2_SOL`, which merges the results of all process that are used to simulate the fluid region in parallel. After the simulation is finished press `tmux` shortcut `CTRL+b d` in order to detach from the tmux session, return to the normal bash terminal and proceed with the script.
+For the convenience of the user, we also provide the simple bash scripts `runFluid`, `runSolid`, and (alternatively) `Allrun`. You can also use them as `runFluid -parallel` or `Allrun -parallel` to start SU2 in parallel.
