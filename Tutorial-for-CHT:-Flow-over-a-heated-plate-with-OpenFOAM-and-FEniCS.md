@@ -52,6 +52,8 @@ To create VTK output for the Fluid solver, go to the directory `precice/tutorial
 
 ![Visualization of the temperature](images/CHT_OpenFOAM_FEniCS.png)
 
+We observe that the contour lines visualizing the temperature are continuous across the coupling interface. This validates that the coupling conditions are implemented correctly.
+
 This is how your setup in paraview should look like, to obtain this output:
 
 ![Paraview](images/CHT_OpenFOAM_FEniCS_paraview.png)
