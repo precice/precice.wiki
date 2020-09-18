@@ -1,0 +1,12 @@
+[submodule "images/DistributedMeshes/parallelizationSingleMesh/mytikz"]
+	path = images/DistributedMeshes/parallelizationSingleMesh/mytikz
+	url = https://github.com/BenjaminRueth/mytikz
+[submodule "images/DistributedMeshes/parallelizationSingleMeshDuplicate/mytikz"]
+	path = images/DistributedMeshes/parallelizationSingleMeshDuplicate/mytikz
+	url = https://github.com/BenjaminRueth/mytikz
+[submodule "images/DistributedMeshes/parallelizationTwoMeshes/mytikz"]
+	path = images/DistributedMeshes/parallelizationTwoMeshes/mytikz
+	url = https://github.com/BenjaminRueth/mytikz
+[submodule "images/DistributedMeshes/parallelizationWOCoupling/mytikz"]
+	path = images/DistributedMeshes/parallelizationWOCoupling/mytikz
+	url = https://github.com/BenjaminRueth/mytikz

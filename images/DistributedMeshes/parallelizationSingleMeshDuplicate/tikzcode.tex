@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1]
+
+\node[draw, circle, fill=preciceBlue, label={[xshift=-.2cm]left:\mintinline{bash}{v1}}](v1){};
+\node[draw, circle, fill=preciceBlue, above=of v1, label={[xshift=-.2cm]left:\mintinline{bash}{v2}}](v2){};
+\node[draw, circle, fill=preciceBlue, above=of v2, label={[xshift=-.2cm]left:\mintinline{bash}{v3}}](v3){};
+\node[draw, circle, fill=preciceOrange, draw=preciceBlue, very thick, above=of v3, label={[xshift=-.2cm]left:\mintinline{bash}{v4}}](v4){};
+\node[draw, circle, fill=preciceOrange, above=of v4, label={[xshift=-.2cm]left:\mintinline{bash}{v5}}](v5){};
+
+\draw[very thick, preciceBlue] (v1) -- node[left,black]{\mintinline{bash}{e12}} (v2);
+\draw[very thick, preciceBlue] (v2) -- node[left,black]{\mintinline{bash}{e23}} (v3);
+\draw[very thick, preciceBlue] (v3) -- node[left,black]{\mintinline{bash}{e34}} (v4);
+\draw[very thick, preciceOrange] (v4) -- node[left,black]{\mintinline{bash}{e45}} (v5);
+
+\draw[<-] (v4) to[bend right=25] ++ (2,-.7) node[right, text width=3cm]{\mintinline{bash}{v4} \tikz{\draw[fill=preciceOrange,draw=none] circle(.5*\eX);} is owned by \mintinline{bash}{rk2}, but \mintinline{bash}{rk1} also maintains a copy of \mintinline{bash}{v4} \tikz{\draw[draw=preciceBlue,fill=none, very thick] circle(.5*\eX);} on its own \mintinline{bash}{mesh} (read \& write!).};
+
+%\draw [draw=preciceBlue,decorate,decoration={brace,amplitude=10pt}] ($(v1.west)-(1,0)$) -- ($(v3.west)-(1,0)$) node [left,midway,xshift=-10pt] {\mintinline{bash}{write_mesh} of \mintinline{bash}{rk1}};
+%\draw [draw=preciceOrange,decorate,decoration={brace,amplitude=10pt}] ($(v4.west)-(1,0)$) -- ($(v5.west)-(1,0)$) node [left,midway,xshift=-10pt] {\mintinline{bash}{write_mesh} of \mintinline{bash}{rk2}};
+
+\draw [draw=preciceBlue,decorate,decoration={brace,amplitude=10pt}] ($(v1.west)-(1.2,0)$) -- ($(v4.west)-(1.2,0)$) node [left,midway,xshift=-10pt] {\mintinline{bash}{mesh} of \mintinline{bash}{rk1}};
+\draw [draw=preciceOrange,decorate,decoration={brace,amplitude=10pt}] ($(v4.west)-(1.6,0)$) -- ($(v5.west)-(1.6,0)$) node [left,midway,xshift=-10pt] {\mintinline{bash}{mesh} of \mintinline{bash}{rk2}};
+
+\end{tikzpicture}

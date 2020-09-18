@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1]
+
+\node[draw, circle, fill=preciceBlue, label={[xshift=-.2cm]left:\mintinline{bash}{v1}}](v1){};
+\node[draw, circle, fill=preciceBlue, above=of v1, label={[xshift=-.2cm]left:\mintinline{bash}{v2}}](v2){};
+\node[draw, circle, fill=preciceBlue, above=of v2, label={[xshift=-.2cm]left:\mintinline{bash}{v3}}](v3){};
+\node[draw, circle, fill=preciceOrange, above=of v3, draw=preciceBlue, very thick, label={[xshift=-.2cm]left:\mintinline{bash}{v4}}](v4){};
+\node[draw, circle, fill=preciceOrange, above=of v4, label={[xshift=-.2cm]left:\mintinline{bash}{v5}}](v5){};
+
+\draw[very thick, preciceBlue] (v1) -- node[left,black]{\mintinline{bash}{e12}} (v2);
+\draw[very thick, preciceBlue] (v2) -- node[left,black]{\mintinline{bash}{e23}} (v3);
+\draw[very thick, preciceBlue] (v3) -- node[left,black]{\mintinline{bash}{e34}} (v4);
+\draw[very thick, preciceOrange] (v4) -- node[left,black]{\mintinline{bash}{e45}} (v5);
+
+\draw[<-] ($.5*(v4)+.5*(v3)$) to [bend left=25] ++ (1,-.5) node[below right, text width=3cm]{Computing element requires DoF from neighbors.};
+
+\draw[<-] (v4) to [bend right=25] ++ (1,.5) node[above right, text width=3cm]{\mintinline{bash}{rk1} gets a copy \tikz{\draw[draw=preciceBlue,fill=none, very thick] circle(0.5*\eX);} of DoF \mintinline{bash}{v4} \tikz{\draw[fill=preciceOrange,draw=none] circle(0.5*\eX);} from \mintinline{bash}{rk2}.};
+
+\draw [draw=preciceBlue,decorate,decoration={brace,amplitude=10pt}] ($(v1.west)-(1,0)$) -- ($(v4.west)-(1,1.5ex)$) node [left,midway,xshift=-10pt, text width=4cm] {DoFs \tikz{\draw[fill=preciceBlue,draw=none] circle(0.5*\eX);} and elements \tikz[baseline=0pt]{\draw[preciceBlue, very thick] (0,0) -- (0,\eX);} are owned by \mintinline{bash}{rk1}};
+\draw [draw=preciceOrange,decorate,decoration={brace,amplitude=10pt}] ($(v4.west)-(1,1ex)$) -- ($(v5.west)-(1,0)$) node [left,midway,xshift=-10pt, text width=4cm] {DoFs \tikz{\draw[fill=preciceOrange,draw=none] circle(0.5*\eX);} and elements \tikz[baseline=0pt]{\draw[preciceOrange, very thick] (0,0) -- (0,\eX);} are owned by \mintinline{bash}{rk2}};
+
+
+
+\end{tikzpicture}

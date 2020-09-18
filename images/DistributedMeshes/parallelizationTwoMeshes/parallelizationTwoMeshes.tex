@@ -1,0 +1,24 @@
+\providecommand{\main}{mytikz} % relative path to master.tex
+\documentclass[\main/master.tex]{subfiles}
+
+\usetikzlibrary{decorations.pathreplacing}
+
+\newcommand{\uline}[2][]{%
+    \tikz[baseline=(todotted.base)]{
+        \node[inner sep=2pt,outer sep=0pt] (todotted) {#2};
+        \draw[#1] (todotted.south west) -- (todotted.south east);
+    }%
+}%
+
+\definecolor{preciceOrange}{RGB}{243,98,33}
+\definecolor{preciceBlue}{RGB}{0,102,189}
+\definecolor{preciceColor}{RGB}{ 161, 177, 25}
+\newcommand{\eX}{\dimexpr\fontcharht\font`X\relax}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\begin{document}
+
+\input{tikzcode.tex}
+
+\end{document}
