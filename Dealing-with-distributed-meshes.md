@@ -6,7 +6,9 @@ As preCICE is designed for HPC, adapter developers often have to deal with distr
 
 We will focus on distributed meshes as they are often used in parallelized finite element codes, such as FEniCS or deal.II. In a distributed memory parallelization, the ranks usually only own a fraction of the mesh. At the interface between two partitions of the mesh vertices or elements owned by one rank usually have to be communicated to another one in order to make sure that all the information needed for the computations is available.
 
-![](https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationWOCoupling/parallelizationWOCoupling.png)
+<img src="https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationWOCoupling/parallelizationWOCoupling.png"
+ alt="General Setup of a distributed mesh"
+ width="600px">
 
 This distributed mesh setup is not only relevant for the internal degrees of freedom, but also for the coupling mesh of preCICE: The ranks have to call `precice::setMeshVertex(...)` or `precice::setMeshVertices(...)` to define the coupling mesh. In the following we want to discuss strategies how preCICE can be used in such a situation and how we can deal with the need for duplicate vertices.
 
@@ -16,7 +18,9 @@ In this approach we do not define any copied vertices in preCICE, but only the v
 
 Note that it might be required to add another communication step inside the adapter or the solver to synchronize the data on the copied vertices among ranks.
 
-![](https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationSingleMesh/parallelizationSingleMesh.png)
+<img src="https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationSingleMesh/parallelizationSingleMesh.png"
+ alt="Use a single mesh"
+ width="600px">
 
 Discussion of this approach:
 
@@ -28,7 +32,9 @@ Discussion of this approach:
 
 Each rank can only access the vertices that it has previously defined. Therefore, in this approach we have to call `precice::setMeshVertex(...)` for all vertices owned by the rank **and** for vertices where the rank requires access to a copy, since we will have to read coupling data from these vertices, as well. Note that we will additionally have to write data to copied vertices, since they are equal to owned vertices from the perspective of preCICE. Here, it becomes especially important to make sure that the values written by the rank that owns the vertices and the rank(s) where the vertices are only a copy of the original vertex are consistent, otherwise problems will occur.
 
-![](https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationSingleMeshDuplicate/parallelizationSingleMeshDuplicate.png)
+<img src="https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationSingleMeshDuplicate/parallelizationSingleMeshDuplicate.png"
+ alt="Use a single mesh with duplicate vertices"
+ width="600px">
 
 Discussion of this approach:
 
@@ -40,9 +46,11 @@ Discussion of this approach:
 
 We create a `write_mesh` where we call `precice::setMeshVertex(...)` *only* for the vertices owned by the rank. We do no add any copies of vertices to the `write_mesh`, since they are owned by another rank and only the rank having ownership is allowed to write values (e.g. via `precice::writeBlockScalarData(...)`) to vertices on that mesh.
 
-Additionally, we create a `read_mesh`, where we call `precice::setMeshVertex(...)` for vertices owned by the rank *and* "ghost vertices". This allows the rank to read the values for owned as well as for copied vertices (e.g. via `precice::readBlockScalarData(...)`).
+Additionally, we create a `read_mesh`, where we call `precice::setMeshVertex(...)` for vertices owned by the rank *and* vertices where a copy is required. This allows the rank to read the values for owned as well as for copied vertices (e.g. via `precice::readBlockScalarData(...)`).
 
-![](https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationTwoMeshes/parallelizationTwoMeshes.png)
+<img src="https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationTwoMeshes/parallelizationTwoMeshes.png"
+ alt="Use two meshes and duplicate vertices"
+ width="600px">
 
 Discussion of this approach:
 
