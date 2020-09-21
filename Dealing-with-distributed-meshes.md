@@ -1,5 +1,3 @@
-🚧 **This page is under construction** 🚧 
-
 As preCICE is designed for HPC, adapter developers often have to deal with distributed meshes. Note that there is no "golden bullet". Depending on the API of the adapted solver and the parallalization approach different strategies might work. Therefore, in the following we want to give examples how one can deal with distributed meshes.
 
 ## General Setup
