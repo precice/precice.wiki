@@ -1,5 +1,12 @@
 As preCICE is designed for HPC, adapter developers often have to deal with distributed meshes. Note that there is no "golden bullet". Depending on the API of the adapted solver and the parallalization approach different strategies might work. Therefore, in the following we want to give examples how one can deal with distributed meshes.
 
+## Content
+
+1. [General Setup](https://github.com/precice/precice/wiki/Dealing-with-distributed-meshes/_edit#general-setup)
+2. [Use a single `mesh` and communicate values for copied vertices inside adapter](https://github.com/precice/precice/wiki/Dealing-with-distributed-meshes#use-a-single-mesh-and-communicate-values-for-copied-vertices-inside-adapter)
+3. [Use a single `mesh` and duplicate copied vertices](https://github.com/precice/precice/wiki/Dealing-with-distributed-meshes#use-a-single-mesh-and-duplicate-copied-vertices)
+4. [Define two separate meshes as `read_mesh` and `write_mesh`](https://github.com/precice/precice/wiki/Dealing-with-distributed-meshes#define-two-separate-meshes-as-read_mesh-and-write_mesh)
+
 ## General Setup
 
 We will focus on distributed meshes as they are often used in parallelized finite element codes, such as FEniCS or deal.II. In a distributed memory parallelization, the ranks usually only own a fraction of the mesh. At the interface between two partitions of the mesh vertices or elements owned by one rank usually have to be communicated to another one in order to make sure that all the information needed for the computations is available.
