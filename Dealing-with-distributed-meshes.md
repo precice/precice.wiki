@@ -14,7 +14,7 @@ This distributed mesh setup is not only relevant for the internal degrees of fre
 
 In this approach we do not define any copied vertices in preCICE, but only the vertices owned by a rank. Therefore, each vertex is globally only defined once via `precice::setMeshVertex(...)`. The rank that owns the vertices uses the read and write functions of preCICE (`precice::readBlockScalarData(...)` and `precice::writeBlockScalarData(...)`) to update the coupling data on the mesh.
 
-For copied vertices on the coupling mesh, we have to implement another layer of communication (after the "owned" vertices are up-to-date) inside the adapter using the API of the solver to synchronize the data on the copied vertices. The rank that owns the verticies is responsible for broadcasting updated values to all ranks that use a copy of vertices it owns.
+Note that it might be required to add another communication step inside the adapter or the solver to synchronize the data on the copied vertices among ranks.
 
 ![](https://raw.githubusercontent.com/wiki/precice/precice/images/DistributedMeshes/parallelizationSingleMesh/parallelizationSingleMesh.png)
 
@@ -22,7 +22,7 @@ Discussion of this approach:
 
 * Only one mesh is needed.
 * Same `precice-config.xml` as for serial case.
-* Solver API function required to broadcast updates to copied vertices after preCICE communication is complete.
+* Additional communication step after preCICE communication is complete might be required.
 
 ## Use a single `mesh` and duplicate copied vertices
 
