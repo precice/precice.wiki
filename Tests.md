@@ -11,7 +11,7 @@ After building preCICE, we strongly suggest that you test it: You can do this by
 cd precice/build
 make test
 ``` 
-This executes all the boost tests on 4 MPI ranks.
+This executes all the boost tests on 4 MPI ranks (and this requires that you have built preCICE as a shared library).
 
 **Too few cores?** Some MPI implementations such as OpenMPI do not allow oversubscription of cores by default. In case you run into issues on 2-Core machines, you can pass additional flags to disable this behaviour to `mpiexec` (e.g. `--oversubscribe`) via the CMake variable `PRECICE_CTEST_MPI_FLAGS` when configuring preCICE.
 You can also enable OpenMPI oversubscription using the following environment variable: `export OMPI_MCA_rmaps_base_oversubscribe=1`.
@@ -44,6 +44,10 @@ Alternatively, you can find ready-to-use examples in the `examples/` directory. 
 ## Troubleshooting
 
 Are the tests misbehaving? Here are a few hints that may help you understand what is going on.
+
+### All tests fail
+
+Have you built preCICE as a shared library? For example, using `cmake -DBUILD_SHARED_LIBS=ON ..`.
 
 ### Getting more output
 
