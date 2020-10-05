@@ -1,5 +1,7 @@
 :movie_camera: Did you miss the [1st preCICE Workshop](https://www.precice.org/preCICE2020/)? You can now find the recorded talks on [YouTube](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A). :movie_camera:
 
+Don't forget to join at the [2nd preCICE Workshop](https://www.precice.org/preCICE2021/) in 2021.
+
 ***
 
 
