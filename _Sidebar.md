@@ -82,11 +82,13 @@
 </ul>
 
 * [OpenFOAM|deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM#perpendicular-flap)
+* [OpenFOAM|FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-FEniCS-and-OpenFOAM#perpendicular-flap)
 
 ### FSI: Cylinder with flap
 
 * [OpenFOAM|CalculiX](Tutorial-for-FSI-with-OpenFOAM-and-CalculiX)
 * [OpenFOAM|deal.II](Tutorial-for-FSI-with-deal.II-and-OpenFOAM#cylinder-with-a-flap)
+* [OpenFOAM|FEniCS](https://github.com/precice/precice/wiki/Tutorial-for-FSI-with-FEniCS-and-OpenFOAM#fsi3-cylinder-with-a-flap)
 
 ### SSI: Partitioned beam
 
