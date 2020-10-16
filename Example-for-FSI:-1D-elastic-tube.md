@@ -25,3 +25,7 @@ In order to run the case and visualize the results, see [these instructions](htt
 ***
 
 If you prefer Python you can also try the [example using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API).
+
+***
+
+On the [action configuration page](https://github.com/precice/precice/wiki/Actions-Configuration#python-callback-interface), we show how to combine this case with user-defined callback Python scripts to, for example, ramp up the forces during the first timesteps.
