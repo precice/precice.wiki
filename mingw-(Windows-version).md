@@ -14,7 +14,7 @@ UPDATE: Since version 1.6.1 no modifications to the source code are required for
 
 Start mingw64 shell and use pacman package manager to download and install required packages.
 
-You can download the built package in msys: 
+You can download the built package in msys (https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-precice): 
 ```
 pacman -S mingw-w64-x86_64-precice
 ```
