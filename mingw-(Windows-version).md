@@ -12,7 +12,13 @@ UPDATE: Since version 1.6.1 no modifications to the source code are required for
 * [msys2](http://www.msys2.org)
 # 2. Install msys2, selecting the packages necessary to compile the source code
 
-Start mingw64 shell and use pacman package manager to download and install required packages:
+Start mingw64 shell and use pacman package manager to download and install required packages.
+
+You can download the built package in msys: 
+```
+pacman -S mingw-w64-x86_64-precice
+```
+or compile from scratch:
 
 ```
 pacman -S mingw-w64-x86_64-toolchain
