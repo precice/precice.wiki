@@ -1,17 +1,12 @@
-:movie_camera: Did you miss the [1st preCICE Workshop](https://www.precice.org/preCICE2020/)? You can now find the recorded talks on [YouTube](https://www.youtube.com/channel/UCxZdSQdmDrheEqxq8g48t6A). :movie_camera:
+:construction: The preCICE Wiki is scheduled for retirement. Soon all documentation will be in one place: on our [website](https://www.precice.org) :tada: .
+
+During the moving you still find the tutorials documentation here. For everything else please go to the [website](https://www.precice.org).
 
 Don't forget to join at the [2nd preCICE Workshop](https://www.precice.org/preCICE2021/) in 2021.
 
 ***
 
-
-Welcome to the preCICE Wiki! Here, we collect information for users of preCICE. Information only relevant for developers of the preCICE library is given in our [Doxygen documentation](https://www.precice.org/doxygen/). 
-
-If you want to contact us or if have any question, please have a look at the [preCICE Forum](https://precice.discourse.group/) or our [Gitter chat room](https://gitter.im/precice/Lobby). *Please include at least the `precice-config.xml` file whenever you ask for support!* If you want to stay up to date with recent developments please subscribe to our [mailing list](https://mailman.informatik.uni-stuttgart.de/mailman/listinfo/precice). 
-
-You don't know yet what preCICE is? Have a look at our [website](https://www.precice.org/), [our reference paper](http://www.sciencedirect.com/science/article/pii/S0045793016300974), [our literature guide](Literature-guide), or [these slides](https://github.com/precice/precice.github.io/blob/master/material/slides/preCICE_Slides.pdf).
-
-Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell us](https://www.precice.org/resources/#contact)!
+Missing a feature? Maybe it is already on our [Roadmap](Roadmap).
 
 ***
 
