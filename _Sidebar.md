@@ -96,18 +96,8 @@
 
 
 ## 3. Configuration of preCICE
-* [Basics](Basic-Configuration)
-    * [XML reference](XML-Reference)
-* [Mapping](Mapping-Configuration)
-* [Communication](Communication-Configuration)
-* [Coupling Scheme](Coupling-Scheme-Configuration)
-    * [Multi Coupling](Multi-Coupling-Configuration)
-    * [Mesh Exchange Configuration](Mesh-Exchange-Configuration) 
-* [Acceleration](Acceleration-Configuration)
-* [Logging](Logging-Configuration)
-* [Export](Exports-Configuration)
-* [Action](Actions-Configuration)
-* [Watchpoint](Watchpoint-Configuration)
+
+We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/configuration-overview.html).
 
 ## 4. Using preCICE
 * [Using tests](Tests)
