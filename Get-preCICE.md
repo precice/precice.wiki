@@ -1,31 +1,8 @@
-This is an overview of all the different ways you can get preCICE. If you want to install preCICE on your Linux desktop (and you have root access), we recommend that you download our binary packages. Otherwise, try building with CMake (Spack can do this automatically for you).
+We moved the documentation to the preCICE website.
 
-## Download binary packages
+For a general overview on how to get preCICE go [here](https://www.precice.org/installation-overview.html).
 
-Start using preCICE on your Desktop.
-
-:information_source: Are you looking for the [Python bindings](https://github.com/precice/python-bindings) or the [Fortran (2003) module](https://github.com/precice/fortran-module)? Since preCICE v2.0.0, they are in separate repositories.
-
-### Debian packages
-
-* [Download preCICE Debian packages](https://github.com/precice/precice/releases) (:star2: **recommended** :star2: )
-* [Build your own Debian package](https://github.com/precice/precice/wiki/Building:-Using-CMake#debian-packages)
-
-### Arch Linux packages
-
-* [Get preCICE from AUR](https://aur.archlinux.org/packages/precice/)
-
-## Build from source
-
-We don't support your system with a binary package yet? You don't have root access? Are you a developer?
-
-### Build on Linux
-
-* [Dependencies](Dependencies)
-* [Build using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake) (:star2: **recommended** :star2: )
-* [Linking to preCICE](Linking-to-preCICE)
-
-#### Special systems
+## Special systems
 
 * [SuperMUC-NG](SuperMUC-NG) (Lenovo/Intel, Munich)
 * [CooLMUC](CooLMUC) (LRZ Linux Cluster, Munich)
@@ -37,7 +14,7 @@ Archived systems:
 * [MAC Cluster](mac_cluster) (various architectures, Munich)
 * [MareNostrum](MareNostrum) (Lenovo/Intel, Barcelona)
 
-### Build on other operating systems
+## Build on other operating systems
 
 * [Build on macOS](https://github.com/precice/precice/wiki/macOS) (experimental, out-of-date)
 * [Build on Windows](https://github.com/precice/precice/wiki/mingw-(Windows-version)) (experimental, out-of-date)
