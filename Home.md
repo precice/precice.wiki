@@ -17,13 +17,9 @@ Missing a feature? Maybe it is already on our [Roadmap](Roadmap)! If not, [tell 
 
 ## 1. Get preCICE
 
-If you want to get preCICE on your Linux desktop, you may find [binary packages with our releases](https://github.com/precice/precice/releases).
+We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/installation-overview.html).
 
-If the binary packages are not enough for you, you can [build preCICE using CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake), or explore [more options to get preCICE](Get-preCICE).
-
-After installing preCICE, you may need to have a look at the page [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE).
-
-You can quickly check your installation using the bundled examples. Copy the folder `examples/` (e.g. from `usr/share/precice`) to a local directory and build and run one of our [solver dummies](https://github.com/precice/precice/tree/master/examples/solverdummies).
+* [More options](Get-preCICE)
 
 ***
 
