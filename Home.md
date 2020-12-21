@@ -91,7 +91,7 @@ If you want to set up your own coupled case, you should know about these basic f
 
 We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/couple-your-code-prerequisites.html).
 
-* [C++ Dummy Solver](https://github.com/precice/precice/tree/develop/examples/solverdummies/cpp)
+* [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 
 ***
 
