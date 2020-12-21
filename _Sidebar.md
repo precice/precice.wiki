@@ -101,7 +101,6 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 
 ## 4. Using preCICE
 * [Using tests](Tests)
-* [Start a coupled simulation](Starting-a-Coupled-Simulation)
 * [Output files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
@@ -122,6 +121,7 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 
 ## 7. Deprecated pages
 
+* [Start a coupled simulation](Starting-a-Coupled-Simulation)
 * [Manifold mapping](Manifold-Mapping)
 * [Quasi-Newton acceleration methods](Quasi-Newton-Acceleration-Methods)
 * [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
