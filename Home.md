@@ -71,7 +71,6 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 ## 4. Using preCICE
 If you want to set up your own coupled case, you should know about these basic features.
 * [Using Tests](Tests)
-* [Start a coupled simulation](Starting-a-Coupled-Simulation)
 * [Output Files](Output-Files)
 * [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
@@ -100,6 +99,7 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 * [Manifold mapping](Manifold-Mapping)
 * [Quasi-Newton acceleration methods](Quasi-Newton-Acceleration-Methods)
 * [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
+* [Start a coupled simulation](Starting-a-Coupled-Simulation)
 
 ***
 
