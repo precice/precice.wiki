@@ -95,11 +95,11 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 
 ***
 
-## 7. Information on numerical methods
-For specific methods, we collected information here in the wiki. Nevertheless, we also recommend preCICE-related [publications](https://www.precice.org/publications/). Our [literature guide](Literature-guide) will help you start.
-* [Manifold Mapping](Manifold-Mapping)
-* [Quasi-Newton Acceleration Methods](Quasi-Newton-Acceleration-Methods)
-   * [Generalized Broyden Acceleration (IMVJ)](https://github.com/precice/precice/wiki/Generalized-Broyden-Acceleration-(IMVJ))
+## 7. Deprecated pages
+
+* [Manifold mapping](Manifold-Mapping)
+* [Quasi-Newton acceleration methods](Quasi-Newton-Acceleration-Methods)
+* [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
 
 ***
 
