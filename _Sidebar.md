@@ -120,9 +120,9 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 
 
-## 7. Information on numerical methods
-* [Literature guide](Literature-guide)
+## 7. Deprecated pages
+
 * [Manifold mapping](Manifold-Mapping)
 * [Quasi-Newton acceleration methods](Quasi-Newton-Acceleration-Methods)
-    * [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
+* [Generalized Broyden Acceleration (IMVJ)](Generalized-Broyden-Acceleration-(IMVJ))
 
