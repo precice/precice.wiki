@@ -3,12 +3,11 @@
 [Search the wiki](https://github.com/search/advanced?r=precice%2Fprecice&type=Wikis)
 
 ## 1. Get preCICE
-* [Binary packages](https://github.com/precice/precice/releases)
-* [Build with CMake](https://github.com/precice/precice/wiki/Building:-Using-CMake)
-* [Linking to preCICE](https://github.com/precice/precice/wiki/Linking-to-preCICE)
-* [Get preCICE from Spack](https://github.com/precice/precice/wiki/preCICE-with-Spack)
+
+We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/installation-overview.html).
+
 * [More options](Get-preCICE)
-* [Dependencies](Dependencies)
+
 
 ## 2. Getting started - Tutorials
 
