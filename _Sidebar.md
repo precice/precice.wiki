@@ -100,11 +100,12 @@
 We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/configuration-overview.html).
 
 ## 4. Using preCICE
+
+We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/tooling-overview.html).
+
 * [Using tests](Tests)
-* [Output files](Output-Files)
-* [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
-* [Performance Measurements](Performance-Measurements)
+
 
 ## 5. Troubleshooting
 * [Problems running the tests](Tests#troubleshooting)
