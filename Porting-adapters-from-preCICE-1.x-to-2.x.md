@@ -1,1 +1,1 @@
-We moved the documentation to the preCICE website. You now find the content this page [here](https://www.precice.org/couple-your-code-porting-adapters.html).
+We moved the documentation to the preCICE website. You now find the content of this page [here](https://www.precice.org/couple-your-code-porting-adapters.html).
