@@ -69,12 +69,11 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 ***
 
 ## 4. Using preCICE
-If you want to set up your own coupled case, you should know about these basic features.
+
+We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/tooling-overview.html).
+
 * [Using Tests](Tests)
-* [Output Files](Output-Files)
-* [Tools](Tools-included-in-preCICE)
 * [Restart](Restarting-a-Coupled-Simulation)
-* [Performance Measurements](Performance-Measurements)
 
 ***
 
