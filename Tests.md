@@ -1,5 +1,9 @@
 # Tests
 
+:information_source: This page was moved to [our website](https://www.precice.org/installation-source-testing.html) and much of the troubleshooting information here should not be needed anymore since preCICE v2.1 and v2.2. The information here will be retired soon. Please let us know if you could not find something on the new documentation.
+
+____
+
 preCICE is [extensively tested](https://codecov.io/gh/precice/precice) with until and integration tests implemented with the Boost Test unit testing framework. These tests run automatically for every commit, while every night we also run [system tests](https://github.com/precice/systemtests) to check for regressions in complete simulations.
 
 If you are only using preCICE, tests can still be useful for you to check that preCICE works correctly with the dependencies on your system, as well as testing that preCICE is correctly installed. We do our best so that these tests always work. If you encounter any issue, please [let us know](https://www.precice.org/resources/#contact).
