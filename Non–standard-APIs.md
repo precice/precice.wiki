@@ -1,10 +1,1 @@
-As preCICE is written in C++, using it with your C++ solver is straightforward: Simply use the API in `$PRECICE_ROOT/src/precice/SolverInterface.hpp`. preCICE, however, also offers wrappers around the `C++` API in other languages:
- * **C API**: `$PRECICE_ROOT/extras/bindings/c`. Have a look at the corresponding [dummy solver](https://github.com/precice/precice/tree/develop/examples/solverdummies/c) or the [CalculiX Adapter](https://github.com/precice/calculix-adapter/blob/master/adapter/PreciceInterface.c) for an example.
- * **Fortran 77/90/95 API**: `$PRECICE_ROOT/extras/bindings/fortran`. Have a look at the corresponding [dummy solver](https://github.com/precice/precice/tree/develop/examples/solverdummies/fortran) for an example.
- * **Fortran 2003 API / Fortran module**: see the [fortran-module repository](https://github.com/precice/fortran-module). Have a look at the corresponding [dummy solver](https://github.com/precice/fortran-module/tree/master/examples/solverdummy) for an example.
- * [**Python API**](https://github.com/precice/python-bindings): Have a look at the corresponding [dummy solver](https://github.com/precice/precice/tree/develop/tools/solverdummies) or [the 1D elastic tube example using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API) for an example.
-* [**MATLAB API**](https://github.com/precice/matlab-bindings): To build it, have a look at the [instructions](https://github.com/precice/matlab-bindings/blob/develop/README.md). Have a look at the corresponding [dummy solver](https://github.com/precice/precice/tree/develop/tools/solverdummies/matlab) for an example.
-
-All the language bindings are calling the C++ API of preCICE and some of them are interdependent. Here is an overview of what uses what:
-
-![Overview of the preCICE language bindings](images/Bindings/Bindings.png)
+We moved this page to [precice.org](https://www.precice.org/couple-your-code-api.html)
