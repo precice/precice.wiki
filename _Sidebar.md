@@ -15,16 +15,7 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 
 <ul>
 <li><a href="http://run.precice.org/">Web-based FSI tutorial</a></li>
-<li><details><summary><a href="https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube">FSI: 1D elastic tube</a> (...)</summary>
-<p>
-<!-- We need the above p tag and a line break before we start formatting -->
-
-* [Case description](https://github.com/precice/precice/wiki/1D-elastic-tube:-Case-Description)
-* [Building](https://github.com/precice/precice/wiki/Building-the-1D-elastic-tube-example) 
-* [Running](https://github.com/precice/precice/wiki/Running-the-1D-elastic-tube-example)
-* [[experimental] using the Python API](https://github.com/precice/precice/wiki/1D-elastic-tube-using-the-Python-API)
-</p>
-</details></li>
+<li><a href="https://github.com/precice/precice/wiki/Example-for-FSI:-1D-elastic-tube">FSI: 1D elastic tube</a></li>
 </ul>
 
 ### HT: Heat equation
