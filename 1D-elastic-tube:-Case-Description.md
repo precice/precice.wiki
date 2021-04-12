@@ -1,3 +1,8 @@
+:warning: We moved the most important elements of this page to the preCICE website: https://www.precice.org/tutorials-elastic-tube-1d.html
+This page remains here only for archiving purposes
+
+___
+
 The FSI scenario has been taken from [[1](http://www.sciencedirect.com/science/article/pii/S0045794908001466)], and consists of an internal flow in a flexible tube as shown in the figure below, where the flow is unsteady and incompressible. (image from [[2](http://www5.in.tum.de/pub/Gatzhammer2014_preCICE.pdf)])
 
 ![schematic](http://i.imgur.com/M1PtLSe.png)
