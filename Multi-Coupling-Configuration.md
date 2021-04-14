@@ -1,1 +1,1 @@
-We moved the documentation to the preCICE website. You can now find the content of this page [here](https://www.precice.orgconfiguration-coupling-multi.html).
+We moved the documentation to the preCICE website. You can now find the content of this page [here](https://www.precice.org/configuration-coupling-multi.html).
