@@ -1,14 +1,5 @@
 :construction: The preCICE Wiki is scheduled for retirement. Soon all documentation will be in one place: on our [website](https://www.precice.org) :tada: .
 
-During the moving you still find the tutorials documentation here. For everything else please go to the [website](https://www.precice.org).
-
-Don't forget to join at the [2nd preCICE Workshop](https://www.precice.org/preCICE2021/) in 2021.
-
-***
-
-Missing a feature? Maybe it is already on our [Roadmap](Roadmap).
-
-***
 
 ## 1. Get preCICE
 
