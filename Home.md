@@ -1,4 +1,4 @@
-:construction: The preCICE Wiki is scheduled for retirement. Soon all documentation will be in one place: on our [website](https://www.precice.org) :tada: .
+:construction: The preCICE Wiki is scheduled for retirement. All documentation is now in one place: on our [website](https://www.precice.org) :tada: .
 
 
 ## 1. Get preCICE
