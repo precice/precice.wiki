@@ -1,9 +1,9 @@
-:construction: The preCICE Wiki is scheduled for retirement. All documentation is now in one place: on our [website](https://www.precice.org) :tada: .
+:construction: The preCICE Wiki is scheduled for retirement. All documentation is now in one place: on our [website](https://precice.org) :tada: .
 
 
 ## 1. Get preCICE
 
-We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/installation-overview.html).
+We moved this documentation to the preCICE website. Start looking [here](https://precice.org/installation-overview.html).
 
 * [More options](Get-preCICE)
 
@@ -17,13 +17,13 @@ We moved the description of all tutorials to the preCICE website. Start looking 
 
 ## 3. Configuration of preCICE
 
-We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/configuration-overview.html).
+We moved this documentation to the preCICE website. Start looking [here](https://precice.org/configuration-overview.html).
 
 ***
 
 ## 4. Using preCICE
 
-We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/tooling-overview.html).
+We moved this documentation to the preCICE website. Start looking [here](https://precice.org/tooling-overview.html).
 
 * [Using Tests](Tests)
 * [Restart](Restarting-a-Coupled-Simulation)
@@ -40,7 +40,7 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 
 ## 6. How to couple codes with preCICE
 
-We moved this documentation to the preCICE website. Start looking [here](https://www.precice.org/couple-your-code-prerequisites.html).
+We moved this documentation to the preCICE website. Start looking [here](https://precice.org/couple-your-code-prerequisites.html).
 
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 
