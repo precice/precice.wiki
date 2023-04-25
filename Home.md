@@ -40,7 +40,7 @@ We moved this documentation to the preCICE website. Start looking [here](https:/
 
 ## 6. How to couple codes with preCICE
 
-We moved this documentation to the preCICE website. Start looking [here](https://precice.org/couple-your-code-prerequisites.html).
+We moved this documentation to the preCICE website. Start looking [here](https://precice.org/couple-your-code-overview.html).
 
 * [Non-C++ APIs](https://github.com/precice/precice/wiki/Non%E2%80%93standard-APIs)
 
